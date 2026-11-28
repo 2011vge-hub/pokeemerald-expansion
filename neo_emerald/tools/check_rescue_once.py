@@ -19,7 +19,8 @@ expected='data/maps/MossdeepCity_Waterfront/scripts.inc'
 # mission/XP change from arbitrary map scripts.
 city_path='data/maps/RustboroCity/scripts.inc'
 office_path='data/maps/RustboroCity_Flat1_1F/scripts.inc'
-expected_payers=[expected,expected,city_path,city_path,office_path,office_path]
+slateport_path='data/maps/SlateportCity_SternsShipyard_2F/scripts.inc'
+expected_payers=[expected,expected,city_path,city_path,office_path,office_path,slateport_path,slateport_path]
 if [str(x[0]) for x in payers]!=expected_payers:
     fail.append(f'Unexpected mission/XP writers: {payers}')
 city=(ROOT/city_path).read_text()
@@ -44,11 +45,16 @@ assert c4.index('setflag FLAG_NEO_C4_REPORTED') < c4.index('call NeoOffice_Missi
 assert office.index('goto_if_set FLAG_NEO_C4_REPORTED') < office.index('goto_if_set FLAG_NEO_C4_SURVEY')
 assert 'goto_if_eq VAR_NEO_CH3_STEP, 9, NeoOffice_Complete' in office
 assert 'goto_if_eq VAR_NEO_CH3_STEP, 8, NeoOffice_Report' in office
+slateport=(ROOT/slateport_path).read_text()
+hale=slateport.split('NeoSlateport_Hale::',1)[1].split('NeoSlateport_HaleOrders:',1)[0]
+assert hale.index('goto_if_set FLAG_NEO_C4_REPORTED') < hale.index('setflag FLAG_NEO_C4_REPORTED') < hale.index('addvar VAR_NEO_RANGER_MISSIONS')
+assert hale.count('addvar VAR_NEO_RANGER_MISSIONS, 1') == 1
+assert hale.count('addvar VAR_NEO_RANGER_XP, 100') == 1
 wf=(ROOT/expected).read_text()
-if not re.search(r'map_script_2 VAR_NEO_FERRY_DISPATCH, 4, MossdeepCity_Waterfront_EventScript_Boarding',wf):
+if 'goto_if_eq VAR_NEO_FERRY_DISPATCH, 4, MossdeepCity_Waterfront_EventScript_Boarding' not in wf:
     fail.append('boarding scene must run only at state 4')
 if wf.count('MossdeepCity_Waterfront_EventScript_Boarding')!=2:
-    fail.append('boarding referenced somewhere other than ON_FRAME and its label')
+    fail.append('boarding referenced somewhere other than crew interaction and its label')
 body=wf.split('MossdeepCity_Waterfront_EventScript_Boarding:',1)[1].split('\tend',1)[0]
 i_state=body.find('setvar VAR_NEO_FERRY_DISPATCH, 5')
 i_pay=body.find('addvar VAR_NEO_RANGER_MISSIONS')

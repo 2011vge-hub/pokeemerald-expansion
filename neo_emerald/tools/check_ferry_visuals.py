@@ -18,7 +18,11 @@ assert f['graphics_id']=='OBJ_EVENT_GFX_SS_TIDAL' and f['flag']=='FLAG_NEO_HIDE_
 assert (f['x'],f['y'],f['elevation'])==(26,37,1)
 w=(ROOT/'data/maps/MossdeepCity_Waterfront/scripts.inc').read_text()
 s=(ROOT/'data/maps/MossdeepCity/scripts.inc').read_text()
-assert 'warp MAP_MOSSDEEP_CITY_WATERFRONT, 19, 37' in s
+rescue=s.split('MossdeepCity_RangerChildRescue:',1)[1].split('\tend',1)[0]
+assert not any(cmd in rescue for cmd in ('\twarp ', '\twarpsilent ')), 'Player must walk to waterfront'
+assert 'setvar VAR_NEO_FERRY_DISPATCH, 4' in rescue
+city=json.loads((ROOT/'data/maps/MossdeepCity/map.json').read_text())
+assert any(c['map']=='MAP_MOSSDEEP_CITY_WATERFRONT' for c in city['connections'])
 assert 'removeobject LOCALID_WATERFRONT_FERRY' in w
 assert w.count('setflag FLAG_NEO_HIDE_DEPARTED_FERRY')==2
 assert 'goto_if_ge VAR_NEO_FERRY_DISPATCH, 5, MossdeepCity_Waterfront_FerryVisibilityDone' in w
