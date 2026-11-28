@@ -569,6 +569,11 @@ u8 *GetPopUpMapName(u8 *dest, const struct MapHeader *mapHeader)
     if (mapHeader->floorNumber == 0)
         return dest;
     MapNamePopupAppendFloorNum(dest, mapHeader->floorNumber);
+    // Keep the complete Dewford Underground name in the narrow Gen III popup.
+    // Floor numbers remain in map metadata and on the district signs.
+    if (OW_POPUP_GENERATION == GEN_3 && mapHeader->regionMapSectionId == MAPSEC_GRANITE_CAVE
+        && GetStringWidth(FONT_NARROWER, dest, 0) > 80)
+        GetMapName(dest, mapHeader->regionMapSectionId, 0);
     return dest;
 }
 
