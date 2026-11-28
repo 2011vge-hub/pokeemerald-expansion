@@ -11,7 +11,8 @@ fi
 
 # Apply deterministic, native-format Relicrest scenery before tile validation.
 python3 neo_emerald/tools/relicrest_scenery.py
-python3 neo_emerald/tools/refine_hale_walking.py
+# Rejected Hale walking draft: do not run refine_hale_walking.py.
+# Retain previous provisional runtime sprite until a reference-faithful replacement is approved.
 
 # Restore the missing final 17 cave tile graphics before gbagfx runs.
 # Preserve all 432 original indexed tiles, the existing metatile IDs,
