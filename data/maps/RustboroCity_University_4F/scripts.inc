@@ -10,6 +10,17 @@ RustboroCity_University_4F_EventScript_Roxanne::
 	end
 
 RustboroCity_University_4F_EventScript_RoxanneWithBadge:
+	goto_if_set FLAG_NEO_PLAYER_CUTTER, RustboroCity_University_4F_CutterOwned
+	goto_if_ge VAR_NEO_CH3_STEP, 6, RustboroCity_University_4F_MigrateCutter
+	msgbox RustboroCity_University_4F_CutterAwardText, MSGBOX_DEFAULT
+	setflag FLAG_NEO_PLAYER_CUTTER
+	playfanfare MUS_OBTAIN_ITEM
+	waitfanfare
+	msgbox RustboroCity_University_4F_CutterReceivedText, MSGBOX_DEFAULT
+	goto RustboroCity_University_4F_CutterOwned
+RustboroCity_University_4F_MigrateCutter:
+	setflag FLAG_NEO_PLAYER_CUTTER
+RustboroCity_University_4F_CutterOwned:
 	msgbox RustboroCity_University_4F_Text_RoxanneWithBadge, MSGBOX_DEFAULT
 	release
 	end
@@ -41,11 +52,21 @@ RustboroCity_University_4F_Text_RoxanneGreeting:
 	.string "Then meet me at the GYM.$"
 
 RustboroCity_University_4F_Text_RoxanneWithBadge:
-	.string "ROXANNE: You earned a\n"
-	.string "badge and still came back\n"
-	.string "to study. Good!\p"
-	.string "That is the spirit this\n"
-	.string "university needs.$"
+	.string "ROXANNE: Your CUTTER is ready.\p"
+	.string "Report to HALE at the west\n"
+	.string "field office for your next duty.$"
+
+RustboroCity_University_4F_CutterAwardText:
+	.string "ROXANNE: Welcome back, RANGER.\p"
+	.string "Your work in the field and at\n"
+	.string "the GYM shows you're ready.\p"
+	.string "This CUTTER upgrade clears small\n"
+	.string "branches without a POKéMON move.\p"
+	.string "Use it responsibly.$"
+
+RustboroCity_University_4F_CutterReceivedText:
+	.string "{PLAYER} received the CUTTER\n"
+	.string "upgrade!$"
 
 RustboroCity_University_4F_Text_FacultyAide:
 	.string "DEAN ROXANNE oversees\n"

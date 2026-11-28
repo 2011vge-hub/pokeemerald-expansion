@@ -1571,6 +1571,7 @@ RustboroCity_Text_NeoCampusResident:
 
 
 RustboroCity_NeoCampusCertifiedNext:
+	goto_if_set FLAG_NEO_PLAYER_CUTTER, RustboroCity_NeoCampusPromotionNext
 	msgbox RustboroCity_NeoCampusCertifiedText, MSGBOX_DEFAULT
 	release
 	end
@@ -1584,8 +1585,16 @@ RustboroCity_NeoCampusLater:
 	end
 RustboroCity_NeoCampusCertifiedText:
 	.string "Nice work on the STONE BADGE!\p"
-	.string "HALE is at the west field office\n"
-	.string "for your CUTTER certification.$"
+	.string "ROXANNE is on UNIVERSITY 4F\n"
+	.string "with your CUTTER upgrade.$"
+
+RustboroCity_NeoCampusPromotionNext:
+	msgbox RustboroCity_NeoCampusPromotionText, MSGBOX_DEFAULT
+	release
+	end
+RustboroCity_NeoCampusPromotionText:
+	.string "CUTTER ready? HALE is waiting\n"
+	.string "at the west field office.$"
 RustboroCity_NeoCampusFieldworkText:
 	.string "Your fieldwork is helping our\n"
 	.string "research team, RANGER.\p"

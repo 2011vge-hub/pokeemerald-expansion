@@ -90,7 +90,7 @@
 #define FLAG_NEO_C4_WORKER_SAFE 0x44 // Dewford resident welfare check
 #define FLAG_NEO_C4_COURIER_SAFE 0x45 // Dewford resident welfare check
 #define FLAG_NEO_C4_ASSISTANT_SAFE 0x46 // Dewford resident welfare check
-#define FLAG_UNUSED_0x047    0x47 // Unused Flag
+#define FLAG_NEO_PLAYER_CUTTER 0x47 // Roxanne's persistent Ranger Cutter upgrade
 #define FLAG_UNUSED_0x048    0x48 // Unused Flag
 #define FLAG_UNUSED_0x049    0x49 // Unused Flag
 #define FLAG_UNUSED_0x04A    0x4A // Unused Flag

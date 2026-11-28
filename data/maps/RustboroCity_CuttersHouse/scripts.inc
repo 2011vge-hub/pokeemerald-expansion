@@ -2,20 +2,12 @@ RustboroCity_CuttersHouse_MapScripts::
 	.byte 0
 
 RustboroCity_CuttersHouse_EventScript_Cutter::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_HM_CUT, RustboroCity_CuttersHouse_EventScript_ExplainCut
-	msgbox RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse, MSGBOX_DEFAULT
-	giveitem ITEM_HM_CUT
-	setflag FLAG_RECEIVED_HM_CUT
-	msgbox RustboroCity_CuttersHouse_Text_ExplainCut, MSGBOX_DEFAULT
-	release
+	msgbox RustboroCity_CuttersHouse_Text_Retired, MSGBOX_NPC
 	end
-
-RustboroCity_CuttersHouse_EventScript_ExplainCut::
-	msgbox RustboroCity_CuttersHouse_Text_ExplainCut, MSGBOX_DEFAULT
-	release
-	end
+RustboroCity_CuttersHouse_Text_Retired:
+	.string "I've retired from field work.\p"
+	.string "ROXANNE handles Ranger gear\n"
+	.string "at the UNIVERSITY now.$"
 
 RustboroCity_CuttersHouse_EventScript_Lass::
 	msgbox RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees, MSGBOX_NPC

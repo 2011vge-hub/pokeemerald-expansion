@@ -109,8 +109,8 @@ RustboroCity_Gym_Text_GymGuideAdvice:
 RustboroCity_Gym_Text_GymGuidePostVictory:
 	.string "Well done, RANGER!\p"
 	.string "The STONE BADGE is yours.\p"
-	.string "Visit HALE at the west field\n"
-	.string "office for your next assignment.$"
+	.string "ROXANNE is expecting you at\n"
+	.string "the UNIVERSITY, on floor four.$"
 
 RustboroCity_Gym_Text_JoshIntro:
 	.string "Don't take us GYM TRAINERS lightly!\n"
@@ -163,7 +163,8 @@ RustboroCity_Gym_Text_ReceivedStoneBadge:
 
 RustboroCity_Gym_Text_StoneBadgeInfoTakeThis:
 	.string "The STONE BADGE is proof of\nyour progress as a TRAINER.\p"
-	.string "If you're a RANGER, report to HALE\nfor your equipment certification.$"
+	.string "Visit my office at the UNIVERSITY.\n"
+	.string "I have something for your duties.$"
 
 RustboroCity_Gym_Text_ExplainMetalClaw:
 	.string "TM51 contains METAL CLAW.\p"
@@ -173,8 +174,8 @@ RustboroCity_Gym_Text_ExplainMetalClaw:
 RustboroCity_Gym_Text_RoxannePostBattle:
 	.string "ROXANNE: A badge is a beginning,\n"
 	.string "not an end.\p"
-	.string "HALE can certify your field gear.\n"
-	.string "His office is west of the campus.\p"
+	.string "Visit my office at the UNIVERSITY.\n"
+	.string "I'll prepare your field gear.\p"
 	.string "Keep asking questions, RANGER.$"
 
 RustboroCity_Gym_Text_GymStatue:
