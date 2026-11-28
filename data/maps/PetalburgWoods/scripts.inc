@@ -551,6 +551,7 @@ PetalburgWoods_EventScript_NeoMagmaContact::
 	faceplayer
 	goto_if_unset FLAG_NEO_C2_RIVAL_MET, PetalburgWoods_EventScript_NeoMagmaAwait
 	goto_if_set FLAG_NEO_C2_MAGMA_DONE, PetalburgWoods_EventScript_NeoMagmaFinished
+	goto_if_unset FLAG_DEFEATED_RIVAL_ROUTE_104, PetalburgWoods_EventScript_NeoMagmaSparPending
 	turnobject LOCALID_PETALBURG_WOODS_DEVON_EMPLOYEE, DIR_NORTH
 	msgbox PetalburgWoods_Text_NeoMagmaContact, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_GRUNT_PETALBURG_WOODS, PetalburgWoods_Text_YoureKiddingMe
@@ -580,6 +581,15 @@ PetalburgWoods_Text_NeoResearcherHelp:
 	.string "DEVON: That NEO MAGMA grunt\n"
 	.string "is after our pressure records!\p"
 	.string "Please speak to him, RANGER.$"
+
+PetalburgWoods_EventScript_NeoMagmaSparPending:
+	msgbox PetalburgWoods_Text_NeoMagmaSparPending, MSGBOX_DEFAULT
+	releaseall
+	end
+PetalburgWoods_Text_NeoMagmaSparPending:
+	.string "Your partner is waiting outside.\p"
+	.string "Finish your training spar on\n"
+	.string "ROUTE 104 before we proceed.$"
 
 PetalburgWoods_EventScript_NeoMagmaAwait:
 	msgbox PetalburgWoods_Text_C2Orders, MSGBOX_DEFAULT
