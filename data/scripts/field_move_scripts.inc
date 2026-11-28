@@ -1,6 +1,9 @@
 @ Interact with cuttable tree
 EventScript_CutTree::
 	lockall
+	goto_if_unset FLAG_NEO_PLAYER_CUTTER, EventScript_CutTreeLegacy
+	goto_if_set FLAG_BADGE01_GET, NeoRanger_CutOrdinaryTree
+EventScript_CutTreeLegacy:
 	checkfieldmove FIELD_MOVE_CUT, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CheckTreeCantCut
 	setfieldeffectargument 0, VAR_RESULT
@@ -23,6 +26,24 @@ EventScript_CutTreeDown:: @ fallthrough
 	removeobject VAR_LAST_TALKED
 	releaseall
 	end
+
+@ Ranger gear replaces HM Cut for ordinary trees after certification.
+NeoRanger_CutOrdinaryTree:
+	msgbox NeoRanger_CutOrdinaryTreePrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_CancelCut
+	msgbox NeoRanger_CutOrdinaryTreeText, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_CUT
+	applymovement VAR_LAST_TALKED, Movement_CutTreeDown
+	waitmovement 0
+	removeobject VAR_LAST_TALKED
+	releaseall
+	end
+
+NeoRanger_CutOrdinaryTreePrompt:
+	.string "Use your RANGER CUTTER?$"
+NeoRanger_CutOrdinaryTreeText:
+	.string "{PLAYER} used the CUTTER!$"
 
 @ Use cut from party menu
 EventScript_UseCut::
