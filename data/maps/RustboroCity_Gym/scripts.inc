@@ -2,6 +2,9 @@ RustboroCity_Gym_MapScripts::
 	.byte 0
 
 RustboroCity_Gym_EventScript_Roxanne::
+	goto_if_set FLAG_BADGE01_GET, RustboroCity_Gym_EventScript_RoxanneBattle
+	goto_if_unset FLAG_NEO_C2_DEBRIEF_DONE, RustboroCity_Gym_NeoAssignmentPending
+RustboroCity_Gym_EventScript_RoxanneBattle:
 	trainerbattle_single TRAINER_ROXANNE_1, RustboroCity_Gym_Text_RoxanneIntro, RustboroCity_Gym_Text_RoxanneDefeat, RustboroCity_Gym_EventScript_RoxanneDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, RustboroCity_Gym_EventScript_RoxanneRematch
@@ -9,6 +12,16 @@ RustboroCity_Gym_EventScript_Roxanne::
 	msgbox RustboroCity_Gym_Text_RoxannePostBattle, MSGBOX_DEFAULT
 	release
 	end
+
+RustboroCity_Gym_NeoAssignmentPending:
+	msgbox RustboroCity_Gym_NeoAssignmentPendingText, MSGBOX_NPC
+	end
+
+RustboroCity_Gym_NeoAssignmentPendingText:
+	.string "ROXANNE: Finish your assignment\n"
+	.string "with the RANGER field team.\p"
+	.string "Check your Field Log for orders.\n"
+	.string "Then return for your challenge.$"
 
 RustboroCity_Gym_EventScript_RoxanneDefeated::
 	message RustboroCity_Gym_Text_ReceivedStoneBadge
