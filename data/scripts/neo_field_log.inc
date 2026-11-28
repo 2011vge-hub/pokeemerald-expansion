@@ -1,5 +1,7 @@
 NeoRanger_FieldLog::
 	lockall
+	goto_if_set FLAG_NEO_RELIC_BADGE, Relicrest_LogBadge
+	goto_if_set FLAG_NEO_RELICREST_CLEARANCE, Relicrest_LogProgress
 	goto_if_set FLAG_NEO_C4_STERN_REVIEWED, NeoLog_SternReviewed
 	goto_if_set FLAG_NEO_C4_REPORTED, NeoLog_Filed
 	goto_if_set FLAG_NEO_C4_SURVEY, NeoLog_ReturnReport
@@ -87,7 +89,11 @@ NeoLog_Badge:
 	msgbox NeoLog_BadgeText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoLog_Certification:
+	goto_if_set FLAG_NEO_PLAYER_CUTTER, NeoLog_Promotion
 	msgbox NeoLog_CertificationText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoLog_Promotion:
+	msgbox NeoLog_PromotionText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoLog_Liaison:
 	msgbox NeoLog_LiaisonText, MSGBOX_DEFAULT
@@ -176,11 +182,17 @@ NeoLog_CrewText:
 NeoLog_CutterText:
 	.string "Route 116, east of Rustboro.\nUse your Cutter near the berries.$"
 NeoLog_BadgeText:
-	.string "Earn Roxanne's Stone Badge.\nSee Hale in the west field office\lfor your Cutter certification.$"
+	.string "Earn Roxanne's Stone Badge.\n"
+	.string "Revisit her at the UNIVERSITY.$"
 NeoLog_CertificationText:
 	.string "STONE BADGE earned!\p"
-	.string "See HALE in the west RUSTBORO\n"
-	.string "field office for your CUTTER.$"
+	.string "Visit ROXANNE on UNIVERSITY 4F\n"
+	.string "to receive your CUTTER upgrade.$"
+
+NeoLog_PromotionText:
+	.string "CUTTER acquired!\p"
+	.string "Report to HALE at the west\n"
+	.string "field office for Rank 2.$"
 NeoLog_LiaisonText:
 	.string "Return to RUSTBORO UNIVERSITY.\p"
 	.string "Find the field student outside\n"

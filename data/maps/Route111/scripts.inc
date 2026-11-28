@@ -38,6 +38,8 @@ Route111_EventScript_ShowTemporaryMirageTower::
 	return
 
 Route111_OnTransition:
+	clearflag FLAG_TEMP_4
+	call_if_set FLAG_NEO_RELICREST_CLEARANCE, Relicrest_RouteOpen
 	setvar VAR_TRAINER_HILL_IS_ACTIVE, 0
 	special SetMirageTowerVisibility
 	call_if_unset FLAG_MIRAGE_TOWER_VISIBLE, Route111_EventScript_SetLayoutNoMirageTower
@@ -187,6 +189,7 @@ Route111_EventScript_ViciousSandstormTriggerRight::
 	end
 
 Route111_EventScript_ViciousSandstormTrigger::
+	goto_if_set FLAG_NEO_RELICREST_CLEARANCE, Relicrest_SandstormAccess
 	checkitem ITEM_GO_GOGGLES
 	goto_if_eq VAR_RESULT, FALSE, Route111_EventScript_PreventRouteAccess
 	setvar VAR_TEMP_3, 1
@@ -715,3 +718,22 @@ Route111_Text_TrainerHillSign:
 	.string "“Scale the heights, you hot-blooded\n"
 	.string "TRAINERS!”$"
 
+
+Relicrest_RouteOpen:
+	setflag FLAG_TEMP_4
+	return
+Relicrest_SandstormAccess:
+	setvar VAR_TEMP_3, 1
+	releaseall
+	end
+Relicrest_RouteGate::
+	msgbox Relicrest_RouteGateText, MSGBOX_NPC
+	end
+Relicrest_RouteGateText:
+	.string "The excavation is closed until\n"
+	.string "RANGER headquarters clears it.$"
+Relicrest_RouteSign::
+	msgbox Relicrest_RouteSignText, MSGBOX_SIGN
+	end
+Relicrest_RouteSignText:
+	.string "RELICREST - EXCAVATION ACCESS$"

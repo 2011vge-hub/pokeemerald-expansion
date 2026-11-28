@@ -1514,7 +1514,10 @@ static void DrawStarsAndBadgesOnCard(void)
     static const u8 yOffsets[] = {7, 7};
 
     s16 i, x, y;
-    u16 tileNum = 192;
+    u16 tileNum;
+    // Original badge art slots, reordered to Neo Emerald's sequential badge flags.
+    // Relic, Stern and Coral use reserved legacy art until custom icons are ready.
+    static const u8 sNeoBadgeArtOrder[NUM_BADGES] = {0, 5, 3, 7, 2, 4, 1, 6};
     u8 palNum = 3;
 
     FillBgTilemapBufferRect(3, 143, 15, yOffsets[sData->isHoenn], sData->trainerCard.stars, 1, 4);
@@ -1522,8 +1525,9 @@ static void DrawStarsAndBadgesOnCard(void)
     {
         x = 4;
         y = IS_FRLG ? 16 : 15;
-        for (i = 0; i < NUM_BADGES; i++, tileNum += 2, x += 3)
+        for (i = 0; i < NUM_BADGES; i++, x += 3)
         {
+            tileNum = 192 + 2 * (IS_FRLG ? i : sNeoBadgeArtOrder[i]);
             if (sData->badgeCount[i])
             {
                 FillBgTilemapBufferRect(3, tileNum, x, y, 1, 1, palNum);

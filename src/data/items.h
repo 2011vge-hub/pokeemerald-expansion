@@ -13077,7 +13077,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("TM53"),
         .price = 3000,
-        .description = COMPOUND_STRING("A blast of hot water\nthat may burn the\ntarget."),
+        .description = COMPOUND_STRING("Hot water may burn\nthe target."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,

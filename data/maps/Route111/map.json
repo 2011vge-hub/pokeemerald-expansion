@@ -640,6 +640,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route111_EventScript_RockSmashTipFatMan",
       "flag": "FLAG_HIDE_ROUTE_111_ROCK_SMASH_TIP_GUY"
+    },
+    {
+      "local_id": "LOCALID_NEO_RELICREST_ROUTE_GATE",
+      "graphics_id": "OBJ_EVENT_GFX_WORKER_M",
+      "x": 22,
+      "y": 110,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Relicrest_RouteGate",
+      "flag": "FLAG_TEMP_4"
     }
   ],
   "warp_events": [
@@ -676,6 +690,13 @@
       "y": 113,
       "elevation": 0,
       "dest_map": "MAP_TRAINER_HILL_ENTRANCE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 22,
+      "y": 110,
+      "elevation": 3,
+      "dest_map": "MAP_RELICREST",
       "dest_warp_id": "0"
     }
   ],
@@ -1123,6 +1144,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route111_EventScript_TrainerHillSign"
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 111,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Relicrest_RouteSign"
     }
   ]
 }

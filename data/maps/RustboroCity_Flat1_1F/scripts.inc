@@ -25,6 +25,7 @@ NeoOffice_Hale::
 	goto_if_eq VAR_NEO_CH3_STEP, 8, NeoOffice_Report
 	goto_if_ge VAR_NEO_CH3_STEP, 6, NeoOffice_Tunnel
 	goto_if_unset FLAG_BADGE01_GET, NeoOffice_Badge
+	goto_if_unset FLAG_NEO_PLAYER_CUTTER, NeoOffice_UniversityFirst
 	goto_if_ge VAR_NEO_RANGER_RANK, RANGER_RANK_RANGER, NeoOffice_Install
 	setvar VAR_NEO_RANGER_RANK, RANGER_RANK_RANGER
 NeoOffice_Install:
@@ -36,6 +37,14 @@ NeoOffice_Tunnel:
 	msgbox NeoOffice_Inspect, MSGBOX_DEFAULT
 	release
 	end
+NeoOffice_UniversityFirst:
+	msgbox NeoOffice_UniversityFirstText, MSGBOX_DEFAULT
+	release
+	end
+NeoOffice_UniversityFirstText:
+	.string "HALE: Visit ROXANNE on the fourth\n"
+	.string "floor of the UNIVERSITY.\p"
+	.string "She has your CUTTER upgrade.$"
 NeoOffice_Badge:
 	msgbox NeoOffice_OneBadge, MSGBOX_DEFAULT
 	release
@@ -77,7 +86,8 @@ NeoOffice_Certified:
 	.string "Two techs went in before dawn.\n"
 	.string "Their names are still on my board.\p"
 	.string "You've earned Rank 2, Ranger.\n"
-	.string "Hold still. There. Cutter's live.$"
+	.string "ROXANNE approved your CUTTER.\n"
+	.string "Good work. You're cleared.$"
 
 NeoOffice_Inspect:
 	.string "NEXT: ROUTE 116, east of town.\p"
@@ -90,8 +100,8 @@ NeoOffice_OneBadge:
 	.string "HALE: Two tunnel technicians\n"
 	.string "missed their check-in.\p"
 	.string "Earn ROXANNE's STONE BADGE\n"
-	.string "and return to me for Rank 2.\p"
-	.string "Then I'll issue your CUTTER.$"
+	.string "then visit her at the UNIVERSITY.\p"
+	.string "Return here for your promotion.$"
 
 NeoOffice_Notice:
 	.string "HALE: Follow the supply run from\n"

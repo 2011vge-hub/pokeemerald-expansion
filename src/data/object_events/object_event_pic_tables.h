@@ -1,3 +1,17 @@
+static const struct SpriteFrameImage sPicTable_NeoHale[] = {
+    overworld_ascending_frames(gObjectEventPic_NeoHaleWalk, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_NeoVern[] = {
+    overworld_ascending_frames(gObjectEventPic_NeoVernWalk, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_NeoNessa[] = {
+    overworld_ascending_frames(gObjectEventPic_NeoNessaWalk, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_NeoPlayerCadetNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_NeoPlayerCadetNormal, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_BrendanNormal[] = {
     overworld_ascending_frames(gObjectEventPic_BrendanNormalRunning, 2, 4),
 };
@@ -408,6 +422,10 @@ static const struct SpriteFrameImage sPicTable_EnemyZigzagoon[] = {
 
 static const struct SpriteFrameImage sPicTable_Artist[] = {
     overworld_ascending_frames(gObjectEventPic_Artist, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_NeoPlayerSupportNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_NeoPlayerSupportNormal, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_MayNormal[] = {
