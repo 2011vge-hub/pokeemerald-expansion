@@ -10573,7 +10573,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_GRUNT_UNUSED ===
 Name: RILL
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Rill
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -17209,7 +17209,7 @@ Ability: Truant
 === TRAINER_NEO_FLINT ===
 Name: CAYTON
 Class: Leader
-Pic: Expert M
+Pic: Neo Cayton
 Gender: Male
 Music: Male
 Double Battle: No

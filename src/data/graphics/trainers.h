@@ -597,6 +597,11 @@ const union AnimCmd *const sBackAnims_OldManPokedude[] = {
         .animation = anim,                                                                   \
     }}
 
+const u32 gTrainerFrontPic_NeoCayton[] = INCGFX_U32("graphics/trainers/front_pics/neo_cayton.png", ".4bpp.smol");
+const u16 gTrainerPalette_NeoCayton[] = INCGFX_U16("graphics/trainers/front_pics/neo_cayton.png", ".gbapal");
+const u32 gTrainerFrontPic_NeoRill[] = INCGFX_U32("graphics/trainers/front_pics/neo_rill.png", ".4bpp.smol");
+const u16 gTrainerPalette_NeoRill[] = INCGFX_U16("graphics/trainers/front_pics/neo_rill.png", ".gbapal");
+
 const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
 {
     [TRAINER_PIC_NONE] =
@@ -687,6 +692,14 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_MAGMA_GRUNT_M] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_MagmaGruntM, gTrainerPalette_MagmaGruntM),
+    },
+    [TRAINER_PIC_NEO_CAYTON] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoCayton, gTrainerPalette_NeoCayton),
+    },
+    [TRAINER_PIC_NEO_RILL] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoRill, gTrainerPalette_NeoRill),
     },
     [TRAINER_PIC_EXPERT_M] =
     {
