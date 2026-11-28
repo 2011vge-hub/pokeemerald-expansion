@@ -17,11 +17,12 @@ python3 - <<'PY'
 from pathlib import Path
 from PIL import Image, ImageDraw
 import struct
+import re
 
 path = Path("data/tilesets/secondary/cave/tiles.png")
 with Image.open(path) as src:
     src.load()
-    if src.mode != "P" or src.width != 128 or src.height not in (216, 232):
+    if src.mode != "P" or src.width != 128 or src.height % 8 or src.height < 216 or src.height > 256:
         raise SystemExit(f"Unexpected cave atlas format: {src.mode} {src.size}")
     if src.height == 216:
         atlas = Image.new("P", (128, 232), 0)
@@ -69,12 +70,18 @@ with Image.open(path) as src:
         atlas.save(path, bits=4)
         print("Restored cave atlas slots 432–448; original slots preserved.")
 with Image.open(path) as atlas:
-    assert atlas.mode == "P" and atlas.width * atlas.height // 64 >= 449
+    assert atlas.mode == "P" and atlas.width == 128
+    capacity = atlas.width * atlas.height // 64
     assert max(atlas.getdata()) < 16
+graphics = Path("src/data/tilesets/graphics.h").read_text()
+match = re.search(r'gTilesetTiles_Cave\[\].*?-num_tiles (\d+)', graphics)
+assert match, "Missing native cave graphics declaration"
+loaded = int(match.group(1))
+assert 449 <= loaded <= min(512, capacity), (loaded, capacity)
 raw = path.with_name("metatiles.bin").read_bytes()
 assert len(raw) % 16 == 0
 ids = [word & 0x3ff for (word,) in struct.iter_unpack("<H", raw)]
-assert max(ids) < 512 + 449, "Cave metatile references an unloaded secondary tile"
+assert max(ids) < 512 + loaded, "Cave metatile references an unloaded secondary tile"
 print("Cave atlas capacity and metatile tile references verified.")
 PY
 
