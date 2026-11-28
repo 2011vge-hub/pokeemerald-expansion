@@ -858,7 +858,7 @@
 #define TRAINER_RED                         851
 #define TRAINER_LEAF                        852
 #define TRAINER_BRENDAN_PLACEHOLDER         853
-#define TRAINER_MAY_PLACEHOLDER             854
+#define TRAINER_NEO_SABLE                   854 // Reclaimed unused May placeholder; preserve trainer flag layout
 #define TRAINER_NEO_AQUA_ROUTE104            855
 
 // NOTE: Each trainer uses a defeat flag. Do not exceed MAX_TRAINERS_COUNT_EMERALD without auditing flag and save layout.

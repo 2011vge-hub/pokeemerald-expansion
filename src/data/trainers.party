@@ -17035,17 +17035,36 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Extreme Speed
 - Earthquake
 
-=== TRAINER_MAY_PLACEHOLDER ===
-Name: MAY
-Class: RS Protag
-Pic: RS May
+=== TRAINER_NEO_SABLE ===
+Name: SABLE
+Class: Team Magma
+Pic: Neo Sable
 Gender: Female
-Music: Male
+Music: Magma
 Double Battle: No
+AI: Check Bad Move / Try To Faint
 
-Kyogre
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Houndour
+Level: 19
+- Ember
+- Bite
+- Howl
+- Smog
+
+Rolycoly
+Level: 20
+- Rock Tomb
+- Flame Charge
+- Smack Down
+- Rapid Spin
+
+Numel @ Sitrus Berry
+Level: 21
+- Flame Burst
+- Magnitude
+- Yawn
+- Rock Tomb
+
 
 === TRAINER_NEO_AQUA_ROUTE104 ===
 Name: GRUNT

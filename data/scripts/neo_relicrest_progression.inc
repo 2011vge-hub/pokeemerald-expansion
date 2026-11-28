@@ -70,20 +70,44 @@ Relicrest_RescueWorkerText:
 	.string "Thank goodness you're here.\n"
 	.string "I'll get back to the lab.$"
 Relicrest_Sable::
-	msgbox Relicrest_SableText, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_defeated TRAINER_NEO_SABLE, Relicrest_SableAfter
+	msgbox Relicrest_SableText, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_NEO_SABLE, Relicrest_SableDefeatText
+Relicrest_SableAfter:
+	msgbox Relicrest_SableAfterText, MSGBOX_DEFAULT
+	release
 	end
 Relicrest_SableText:
 	.string "SABLE: NEO MAGMA needs these\n"
 	.string "seismic records.\p"
-	.string "You're too late to stop us.$"
+	.string "The heat beneath this desert\n"
+	.string "could change everything.\p"
+	.string "I won't let a RANGER stop us!$"
+Relicrest_SableDefeatText:
+	.string "The readings have already been\n"
+	.string "transmitted.$"
+Relicrest_SableAfterText:
+	.string "SABLE: You've won this time.\p"
+	.string "CAYTON's equipment is yours.\n"
+	.string "But this is far from over.$"
 Relicrest_Evidence::
 	lock
 	faceplayer
 	goto_if_unset FLAG_NEO_RELICREST_CREW_SAFE, Relicrest_EvidenceWait
+	goto_if_not_defeated TRAINER_NEO_SABLE, Relicrest_EvidenceGuarded
 	msgbox Relicrest_EvidenceText, MSGBOX_DEFAULT
 	setflag FLAG_NEO_RELICREST_EVIDENCE
 	release
 	end
+Relicrest_EvidenceGuarded:
+	msgbox Relicrest_EvidenceGuardedText, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_EvidenceGuardedText:
+	.string "NEO MAGMA is guarding the data.\n"
+	.string "Confront SABLE first, RANGER.$"
 Relicrest_EvidenceWait:
 	msgbox Relicrest_EvidenceWaitText, MSGBOX_DEFAULT
 	release
@@ -211,8 +235,22 @@ Relicrest_LogBadgeText:
 Relicrest_LogProgress:
 	goto_if_set FLAG_NEO_RELICREST_GYM_READY, Relicrest_LogGym
 	goto_if_set FLAG_NEO_RELICREST_EVIDENCE, Relicrest_LogLab
+	goto_if_set FLAG_NEO_RELICREST_CREW_SAFE, Relicrest_LogSable
 	msgbox Relicrest_LogExcavateText, MSGBOX_DEFAULT
 	goto NeoLog_Close
+Relicrest_LogSable:
+	goto_if_defeated TRAINER_NEO_SABLE, Relicrest_LogReadings
+	msgbox Relicrest_LogSableText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+Relicrest_LogReadings:
+	msgbox Relicrest_LogReadingsText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+Relicrest_LogSableText:
+	.string "The worker is safe.\p"
+	.string "Defeat SABLE in the excavation.$"
+Relicrest_LogReadingsText:
+	.string "Collect the seismic data from\n"
+	.string "the excavation scientist.$"
 Relicrest_LogGym:
 	msgbox Relicrest_LogGymText, MSGBOX_DEFAULT
 	goto NeoLog_Close

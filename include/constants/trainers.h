@@ -179,6 +179,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_PAINTER_FRLG,
     TRAINER_PIC_NEO_CAYTON,
     TRAINER_PIC_NEO_RILL,
+    TRAINER_PIC_NEO_SABLE,
     TRAINER_PIC_COUNT,
 };
 

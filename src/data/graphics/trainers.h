@@ -602,6 +602,9 @@ const u16 gTrainerPalette_NeoCayton[] = INCGFX_U16("graphics/trainers/front_pics
 const u32 gTrainerFrontPic_NeoRill[] = INCGFX_U32("graphics/trainers/front_pics/neo_rill.png", ".4bpp.smol");
 const u16 gTrainerPalette_NeoRill[] = INCGFX_U16("graphics/trainers/front_pics/neo_rill.png", ".gbapal");
 
+const u32 gTrainerFrontPic_NeoSable[] = INCGFX_U32("graphics/trainers/front_pics/neo_sable.png", ".4bpp.smol");
+const u16 gTrainerPalette_NeoSable[] = INCGFX_U16("graphics/trainers/front_pics/neo_sable.png", ".gbapal");
+
 const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
 {
     [TRAINER_PIC_NONE] =
@@ -696,6 +699,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_NEO_CAYTON] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoCayton, gTrainerPalette_NeoCayton),
+    },
+    [TRAINER_PIC_NEO_SABLE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoSable, gTrainerPalette_NeoSable),
     },
     [TRAINER_PIC_NEO_RILL] =
     {
