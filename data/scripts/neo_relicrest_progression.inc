@@ -387,3 +387,112 @@ Relicrest_LogPuzzleText:
 	.string "Study the fossil exhibit inside\n"
 	.string "RELICREST GYM.\p"
 	.string "Pass the curator's three tests.$"
+
+Relicrest_BazaarRareBerries::
+	lock
+	faceplayer
+	msgbox Relicrest_BazaarRareBerriesText, MSGBOX_DEFAULT
+	pokemart Relicrest_BazaarRareBerriesStock
+	goto Relicrest_BazaarRareBerriesExit
+Relicrest_BazaarRareBerriesExit:
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_BazaarRareBerriesText:
+	.string "I'm NAHLA, a desert botanist.\n"
+	.string "Rare berries thrive in the shade.$"
+	.align 2
+Relicrest_BazaarRareBerriesStock:
+	.2byte ITEM_LUM_BERRY
+	.2byte ITEM_LEPPA_BERRY
+	.2byte ITEM_SHUCA_BERRY
+	.2byte ITEM_YACHE_BERRY
+	.2byte ITEM_RINDO_BERRY
+	.2byte ITEM_CHOPLE_BERRY
+	.2byte ITEM_CHARTI_BERRY
+	.2byte ITEM_KELPSY_BERRY
+	.2byte ITEM_TAMATO_BERRY
+	pokemartlistend
+
+Relicrest_BazaarBattleGear::
+	lock
+	faceplayer
+	msgbox Relicrest_BazaarBattleGearText, MSGBOX_DEFAULT
+	pokemart Relicrest_BazaarBattleGearStock
+	goto Relicrest_BazaarBattleGearExit
+Relicrest_BazaarBattleGearExit:
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_BazaarBattleGearText:
+	.string "BRAM: Gear for tough battles!\n"
+	.string "A good item can save your team.$"
+	.align 2
+Relicrest_BazaarBattleGearStock:
+	.2byte ITEM_FOCUS_SASH
+	.2byte ITEM_FOCUS_BAND
+	.2byte ITEM_QUICK_CLAW
+	.2byte ITEM_SCOPE_LENS
+	.2byte ITEM_EXPERT_BELT
+	pokemartlistend
+
+Relicrest_BazaarGroundTms::
+	lock
+	faceplayer
+	msgbox Relicrest_BazaarGroundTmsText, MSGBOX_DEFAULT
+	goto_if_set FLAG_NEO_RELIC_BADGE, Relicrest_BazaarGroundTmsLate
+	pokemart Relicrest_BazaarGroundTmsStock
+	goto Relicrest_BazaarGroundTmsExit
+Relicrest_BazaarGroundTmsLate:
+	pokemart Relicrest_BazaarGroundTmsLateStock
+Relicrest_BazaarGroundTmsExit:
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_BazaarGroundTmsText:
+	.string "SAHIR: TMs from the desert.\n"
+	.string "Master the ground beneath you.$"
+	.align 2
+Relicrest_BazaarGroundTmsStock:
+	.2byte ITEM_TM_DIG
+	pokemartlistend
+	.align 2
+Relicrest_BazaarGroundTmsLateStock:
+	.2byte ITEM_TM_DIG
+	.2byte ITEM_TM_EARTHQUAKE
+	pokemartlistend
+
+Relicrest_BazaarTypeGear::
+	lock
+	faceplayer
+	msgbox Relicrest_BazaarTypeGearText, MSGBOX_DEFAULT
+	pokemart Relicrest_BazaarTypeGearStock
+	goto Relicrest_BazaarTypeGearExit
+Relicrest_BazaarTypeGearExit:
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_BazaarTypeGearText:
+	.string "MIRA: Match a held item to\n"
+	.string "your partner's move type.$"
+	.align 2
+Relicrest_BazaarTypeGearStock:
+	.2byte ITEM_SOFT_SAND
+	.2byte ITEM_HARD_STONE
+	.2byte ITEM_CHARCOAL
+	.2byte ITEM_MYSTIC_WATER
+	.2byte ITEM_MIRACLE_SEED
+	.2byte ITEM_MAGNET
+	.2byte ITEM_NEVER_MELT_ICE
+	.2byte ITEM_BLACK_BELT
+	.2byte ITEM_POISON_BARB
+	.2byte ITEM_SHARP_BEAK
+	.2byte ITEM_TWISTED_SPOON
+	.2byte ITEM_SILVER_POWDER
+	.2byte ITEM_SPELL_TAG
+	.2byte ITEM_DRAGON_FANG
+	.2byte ITEM_BLACK_GLASSES
+	.2byte ITEM_METAL_COAT
+	.2byte ITEM_SILK_SCARF
+	.2byte ITEM_FAIRY_FEATHER
+	pokemartlistend

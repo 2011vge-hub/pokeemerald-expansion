@@ -1,0 +1,2 @@
+# Relicrest Bazaar V1
+Four shop NPCs and native pokemart scripts. Stock uses verified item constants and existing global prices; price balance and purchases require runtime tests. Earthquake opens after Relic Badge; Dig available on arrival. Placements use four distinct existing open plaza tiles; no warp or layout modifications. Native merchant sprites are provisional; architecture V2 remains unregistered. No new trainer IDs or flags. Compiler and emulator pending.
