@@ -397,9 +397,11 @@ Relicrest_LogLab:
 	msgbox Relicrest_LogLabText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 Relicrest_LogExcavateText:
-	.string "Travel via MAUVILLE to ROUTE 111.\p"
-	.string "Enter RELICREST. Find CAYTON\n"
-	.string "and rescue his excavation crew.$"
+	.string "From SLATEPORT, take ROUTE 110\n"
+	.string "north to MAUVILLE.\p"
+	.string "Continue north onto ROUTE 111.\n"
+	.string "Follow the RELICREST sign.\p"
+	.string "Find CAYTON at the fossil lab.$"
 Relicrest_LogLabText:
 	.string "Return the report to CAYTON\n"
 	.string "at the RELICREST fossil lab.$"
