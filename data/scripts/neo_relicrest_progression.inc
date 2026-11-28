@@ -1,0 +1,231 @@
+Relicrest_TownWorker::
+	msgbox Relicrest_TownWorkerText, MSGBOX_NPC
+	end
+Relicrest_TownWorkerText:
+	.string "CAYTON is in the fossil lab.\n"
+	.string "Our excavation crew needs help.$"
+Relicrest_TownResident::
+	msgbox Relicrest_TownResidentText, MSGBOX_NPC
+	end
+Relicrest_TownResidentText:
+	.string "We built RELICREST to study\n"
+	.string "the desert's ancient history.$"
+Relicrest_LabSign::
+	msgbox Relicrest_LabSignText, MSGBOX_SIGN
+	end
+Relicrest_LabSignText:
+	.string "RELICREST FOSSIL LAB$"
+Relicrest_GymSign::
+	msgbox Relicrest_GymSignText, MSGBOX_SIGN
+	end
+Relicrest_GymSignText:
+	.string "RELICREST POKéMON GYM$"
+Relicrest_ExcavationSign::
+	msgbox Relicrest_ExcavationSignText, MSGBOX_SIGN
+	end
+Relicrest_ExcavationSignText:
+	.string "EXCAVATION - AUTHORIZED CREW$"
+Relicrest_GymGate::
+	msgbox Relicrest_GymGateText, MSGBOX_NPC
+	end
+Relicrest_GymGateText:
+	.string "The GYM is closed during the\n"
+	.string "excavation emergency. See CAYTON.$"
+Relicrest_CaytonLab::
+	lock
+	faceplayer
+	goto_if_set FLAG_NEO_RELICREST_GYM_READY, Relicrest_LabComplete
+	goto_if_unset FLAG_NEO_RELICREST_CREW_SAFE, Relicrest_LabBrief
+	goto_if_unset FLAG_NEO_RELICREST_EVIDENCE, Relicrest_LabBrief
+	setflag FLAG_NEO_RELICREST_GYM_READY
+Relicrest_LabComplete:
+	msgbox Relicrest_LabCompleteText, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_LabBrief:
+	msgbox Relicrest_LabBriefText, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_LabBriefText:
+	.string "CAYTON: The tremor trapped my\n"
+	.string "crew inside the excavation.\p"
+	.string "Find the repair worker and\n"
+	.string "check the survey equipment.\p"
+	.string "NEO MAGMA has been sighted there.$"
+Relicrest_LabCompleteText:
+	.string "CAYTON: The crew is safe.\p"
+	.string "These readings match DEWFORD.\n"
+	.string "Something is moving below us.\p"
+	.string "You've earned my respect.\n"
+	.string "Meet me at the GYM, RANGER.$"
+Relicrest_RescueWorker::
+	lock
+	faceplayer
+	msgbox Relicrest_RescueWorkerText, MSGBOX_DEFAULT
+	setflag FLAG_NEO_RELICREST_CREW_SAFE
+	release
+	end
+Relicrest_RescueWorkerText:
+	.string "The chamber collapsed behind me.\p"
+	.string "Thank goodness you're here.\n"
+	.string "I'll get back to the lab.$"
+Relicrest_Sable::
+	msgbox Relicrest_SableText, MSGBOX_NPC
+	end
+Relicrest_SableText:
+	.string "SABLE: NEO MAGMA needs these\n"
+	.string "seismic records.\p"
+	.string "You're too late to stop us.$"
+Relicrest_Evidence::
+	lock
+	faceplayer
+	goto_if_unset FLAG_NEO_RELICREST_CREW_SAFE, Relicrest_EvidenceWait
+	msgbox Relicrest_EvidenceText, MSGBOX_DEFAULT
+	setflag FLAG_NEO_RELICREST_EVIDENCE
+	release
+	end
+Relicrest_EvidenceWait:
+	msgbox Relicrest_EvidenceWaitText, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_EvidenceWaitText:
+	.string "Find the missing worker first.$"
+Relicrest_EvidenceText:
+	.string "The record shows a heat pulse\n"
+	.string "before the cavern shifted.\p"
+	.string "NEO MAGMA copied the readings.\n"
+	.string "Bring this report to CAYTON.$"
+Relicrest_LabScientist::
+	msgbox Relicrest_LabScientistText, MSGBOX_NPC
+	end
+Relicrest_LabScientistText:
+	.string "Ancient fossils preserve clues\n"
+	.string "to the region's past.$"
+Relicrest_Merchant::
+	lock
+	faceplayer
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart Relicrest_Mart
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+	.align 2
+Relicrest_Mart:
+	.2byte ITEM_POKE_BALL
+	.2byte ITEM_POTION
+	.2byte ITEM_SUPER_POTION
+	.2byte ITEM_REPEL
+	.2byte ITEM_ESCAPE_ROPE
+	pokemartlistend
+Relicrest_GymGuide::
+	msgbox Relicrest_GymGuideText, MSGBOX_NPC
+	end
+Relicrest_GymGuideText:
+	.string "CAYTON studies prehistoric life.\p"
+	.string "Read the fossil marker and\n"
+	.string "answer the curator's question.$"
+Relicrest_PuzzleSign::
+	msgbox Relicrest_PuzzleSignText, MSGBOX_SIGN
+	end
+Relicrest_PuzzleSignText:
+	.string "TYRUNT was restored from a\n"
+	.string "JAW FOSSIL.$"
+Relicrest_GymPuzzle::
+	lock
+	faceplayer
+	msgbox Relicrest_GymPuzzleText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Relicrest_GymPuzzleWrong
+	msgbox Relicrest_GymPuzzleCorrectText, MSGBOX_DEFAULT
+	setflag FLAG_NEO_RELICREST_PUZZLE
+	setflag FLAG_TEMP_1
+	removeobject LOCALID_RELICREST_PUZZLE
+	release
+	end
+Relicrest_GymPuzzleWrong:
+	msgbox Relicrest_GymPuzzleWrongText, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_GymPuzzleText:
+	.string "Was TYRUNT restored from a\n"
+	.string "JAW FOSSIL?$"
+Relicrest_GymPuzzleWrongText:
+	.string "Read the fossil marker again.$"
+Relicrest_GymPuzzleCorrectText:
+	.string "Correct! You may proceed.$"
+Relicrest_CaytonGym::
+	lock
+	faceplayer
+	goto_if_set FLAG_NEO_RELIC_BADGE, Relicrest_CaytonReward
+	goto_if_unset FLAG_NEO_RELICREST_GYM_READY, Relicrest_CaytonWait
+	goto_if_unset FLAG_NEO_RELICREST_PUZZLE, Relicrest_CaytonWait
+	goto_if_defeated TRAINER_NEO_FLINT, Relicrest_CaytonAward
+	msgbox Relicrest_CaytonIntroText, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_NEO_FLINT, Relicrest_CaytonDefeatText
+Relicrest_CaytonAward:
+	setflag FLAG_NEO_RELIC_BADGE
+	setflag FLAG_BADGE02_GET
+	message Relicrest_BadgeText
+	waitmessage
+	call Common_EventScript_PlayGymBadgeFanfare
+	msgbox Relicrest_BadgeInfoText, MSGBOX_DEFAULT
+Relicrest_CaytonReward:
+	goto_if_set FLAG_NEO_RELIC_TM, Relicrest_CaytonRepeat
+	giveitem ITEM_TM_ANCIENT_POWER
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_NEO_RELIC_TM
+	msgbox Relicrest_TmText, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_CaytonRepeat:
+	msgbox Relicrest_CaytonRepeatText, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_CaytonWait:
+	msgbox Relicrest_GymGateText, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_CaytonIntroText:
+	.string "CAYTON: Fossils tell stories\n"
+	.string "of survival and adaptation.\p"
+	.string "Show me how your team adapts!$"
+Relicrest_CaytonDefeatText:
+	.string "Excellent. You've earned it!$"
+Relicrest_BadgeText:
+	.string "{PLAYER} received the RELIC BADGE!$"
+Relicrest_BadgeInfoText:
+	.string "CAYTON: That's your second badge.\n"
+	.string "You've earned this TM, too.$"
+Relicrest_TmText:
+	.string "ANCIENT POWER carries the might\n"
+	.string "of the prehistoric world.$"
+Relicrest_CaytonRepeatText:
+	.string "Our research will continue.\n"
+	.string "Thank you, RANGER.$"
+Relicrest_LogBadge:
+	msgbox Relicrest_LogBadgeText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+Relicrest_LogBadgeText:
+	.string "RELIC BADGE earned!\n"
+	.string "Await the next Ranger assignment.$"
+Relicrest_LogProgress:
+	goto_if_set FLAG_NEO_RELICREST_GYM_READY, Relicrest_LogGym
+	goto_if_set FLAG_NEO_RELICREST_EVIDENCE, Relicrest_LogLab
+	msgbox Relicrest_LogExcavateText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+Relicrest_LogGym:
+	msgbox Relicrest_LogGymText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+Relicrest_LogLab:
+	msgbox Relicrest_LogLabText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+Relicrest_LogExcavateText:
+	.string "Travel via MAUVILLE to ROUTE 111.\p"
+	.string "Enter RELICREST. Find CAYTON\n"
+	.string "and rescue his excavation crew.$"
+Relicrest_LogLabText:
+	.string "Return the report to CAYTON\n"
+	.string "at the RELICREST fossil lab.$"
+Relicrest_LogGymText:
+	.string "Challenge CAYTON at the\n"
+	.string "RELICREST GYM.$"

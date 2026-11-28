@@ -1756,3 +1756,10 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/battle_frontier.inc"
 	.include "data/scripts/apricorn_tree.inc"
 	.include "data/scripts/wild_encounter.inc"
+
+	.include "data/maps/Relicrest/scripts.inc"
+	.include "data/maps/Relicrest_Lab/scripts.inc"
+	.include "data/maps/Relicrest_Gym/scripts.inc"
+	.include "data/maps/Relicrest_Excavation/scripts.inc"
+	.include "data/scripts/neo_relicrest_fossil_philosopher.inc"
+	.include "data/scripts/neo_relicrest_progression.inc"

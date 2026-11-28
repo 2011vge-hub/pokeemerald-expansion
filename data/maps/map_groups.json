@@ -134,7 +134,8 @@
     "Underwater_Route129",
     "Underwater_Route105",
     "Underwater_Route125",
-    "MossdeepCity_Waterfront"
+    "MossdeepCity_Waterfront",
+    "Relicrest"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",
@@ -350,7 +351,9 @@
   ],
   "gMapGroup_IndoorRoute111": [
     "Route111_WinstrateFamilysHouse",
-    "Route111_OldLadysRestStop"
+    "Route111_OldLadysRestStop",
+    "Relicrest_Lab",
+    "Relicrest_Gym"
   ],
   "gMapGroup_IndoorRoute112": [
     "Route112_CableCarStation",
@@ -484,7 +487,8 @@
     "GraniteCave_ResidentialAnnex",
     "GraniteCave_B3F",
     "GraniteCave_B4F",
-    "GraniteCave_B5F"
+    "GraniteCave_B5F",
+    "Relicrest_Excavation"
   ],
   "gMapGroup_IndoorDynamic": [
     "SecretBase_RedCave1",

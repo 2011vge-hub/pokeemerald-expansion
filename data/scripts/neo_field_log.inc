@@ -1,5 +1,7 @@
 NeoRanger_FieldLog::
 	lockall
+	goto_if_set FLAG_NEO_RELIC_BADGE, Relicrest_LogBadge
+	goto_if_set FLAG_NEO_RELICREST_CLEARANCE, Relicrest_LogProgress
 	goto_if_set FLAG_NEO_C4_STERN_REVIEWED, NeoLog_SternReviewed
 	goto_if_set FLAG_NEO_C4_REPORTED, NeoLog_Filed
 	goto_if_set FLAG_NEO_C4_SURVEY, NeoLog_ReturnReport

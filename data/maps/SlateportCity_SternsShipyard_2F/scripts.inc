@@ -57,6 +57,7 @@ NeoSlateport_Hale::
 	special NeoRangerCreditMissionTraining
 	msgbox NeoSlateport_HaleFiled, MSGBOX_DEFAULT
 NeoSlateport_HaleOrders:
+	setflag FLAG_NEO_RELICREST_CLEARANCE
 	msgbox NeoSlateport_HaleOrdersText, MSGBOX_DEFAULT
 	release
 	end
@@ -92,7 +93,7 @@ NeoSlateport_HaleOrdersText:
 	.string "Protect CAYTON's crew. Find out\n"
 	.string "what is happening underground.\p"
 	.string "Our route leads through MAUVILLE.\n"
-	.string "Await desert route clearance.$"
+	.string "Relicrest access is cleared.$"
 NeoSlateport_HaleWaitText:
 	.string "HALE: Speak with CAPT. STERN.\n"
 	.string "We need his comparison first.$"

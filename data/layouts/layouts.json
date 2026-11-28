@@ -9488,6 +9488,50 @@
       "border_filepath": "data/layouts/GraniteCave_B5F/border.bin",
       "blockdata_filepath": "data/layouts/GraniteCave_B5F/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RELICREST",
+      "name": "Relicrest_Layout",
+      "width": 28,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mauville",
+      "border_filepath": "data/layouts/Relicrest/border.bin",
+      "blockdata_filepath": "data/layouts/Relicrest/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RELICREST_LAB",
+      "name": "Relicrest_Lab_Layout",
+      "width": 18,
+      "height": 14,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/Relicrest_Lab/border.bin",
+      "blockdata_filepath": "data/layouts/Relicrest_Lab/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RELICREST_GYM",
+      "name": "Relicrest_Gym_Layout",
+      "width": 18,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/Relicrest_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Relicrest_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RELICREST_EXCAVATION",
+      "name": "Relicrest_Excavation_Layout",
+      "width": 24,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/Relicrest_Excavation/border.bin",
+      "blockdata_filepath": "data/layouts/Relicrest_Excavation/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

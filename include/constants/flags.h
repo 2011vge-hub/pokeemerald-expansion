@@ -91,14 +91,14 @@
 #define FLAG_NEO_C4_COURIER_SAFE 0x45 // Dewford resident welfare check
 #define FLAG_NEO_C4_ASSISTANT_SAFE 0x46 // Dewford resident welfare check
 #define FLAG_NEO_PLAYER_CUTTER 0x47 // Roxanne's persistent Ranger Cutter upgrade
-#define FLAG_UNUSED_0x048    0x48 // Unused Flag
-#define FLAG_UNUSED_0x049    0x49 // Unused Flag
-#define FLAG_UNUSED_0x04A    0x4A // Unused Flag
-#define FLAG_UNUSED_0x04B    0x4B // Unused Flag
-#define FLAG_UNUSED_0x04C    0x4C // Unused Flag
-#define FLAG_UNUSED_0x04D    0x4D // Unused Flag
-#define FLAG_UNUSED_0x04E    0x4E // Unused Flag
-#define FLAG_UNUSED_0x04F    0x4F // Unused Flag
+#define FLAG_NEO_RELICREST_CLEARANCE 0x48 // Neo Emerald Relicrest
+#define FLAG_NEO_RELICREST_CREW_SAFE 0x49 // Neo Emerald Relicrest
+#define FLAG_NEO_RELICREST_EVIDENCE 0x4A // Neo Emerald Relicrest
+#define FLAG_NEO_RELICREST_GYM_READY 0x4B // Neo Emerald Relicrest
+#define FLAG_NEO_RELICREST_SKULL_FOSSIL 0x4C // Neo Emerald Relicrest
+#define FLAG_NEO_RELIC_BADGE 0x4D // Neo Emerald Relicrest
+#define FLAG_NEO_RELIC_TM 0x4E // Neo Emerald Relicrest
+#define FLAG_NEO_RELICREST_PUZZLE 0x4F // Neo Emerald Relicrest
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50
