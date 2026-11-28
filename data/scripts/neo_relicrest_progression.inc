@@ -120,11 +120,65 @@ Relicrest_EvidenceText:
 	.string "NEO MAGMA copied the readings.\n"
 	.string "Bring this report to CAYTON.$"
 Relicrest_LabScientist::
-	msgbox Relicrest_LabScientistText, MSGBOX_NPC
+	lock
+	faceplayer
+	checkitem ITEM_SKULL_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, Relicrest_RestoreSkullOffer
+	msgbox Relicrest_LabScientistText, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_RestoreSkullOffer:
+	msgbox Relicrest_RestoreSkullOfferText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Relicrest_RestoreDecline
+	checkitem ITEM_SKULL_FOSSIL
+	goto_if_ne VAR_RESULT, TRUE, Relicrest_RestoreDecline
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_CRANIDOS
+	givemon SPECIES_CRANIDOS, 20
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Relicrest_RestoreParty
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Relicrest_RestorePC
+	goto Common_EventScript_NoMoreRoomForPokemon
+Relicrest_RestoreParty:
+	call Relicrest_RestoreSuccess
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Relicrest_RestoreFinish
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto Relicrest_RestoreFinish
+Relicrest_RestorePC:
+	call Relicrest_RestoreSuccess
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Relicrest_RestoreTransfer
+	call Common_EventScript_NameReceivedBoxMon
+Relicrest_RestoreTransfer:
+	call Common_EventScript_TransferredToPC
+Relicrest_RestoreFinish:
+	release
+	end
+Relicrest_RestoreSuccess:
+	removeitem ITEM_SKULL_FOSSIL
+	setflag FLAG_RECEIVED_REVIVED_FOSSIL_MON
+	playfanfare MUS_OBTAIN_ITEM
+	message Relicrest_RestoreSuccessText
+	waitmessage
+	waitfanfare
+	bufferspeciesname STR_VAR_1, SPECIES_CRANIDOS
+	return
+Relicrest_RestoreDecline:
+	msgbox Relicrest_RestoreDeclineText, MSGBOX_DEFAULT
+	release
 	end
 Relicrest_LabScientistText:
 	.string "Ancient fossils preserve clues\n"
-	.string "to the region's past.$"
+	.string "to the region's past.\p"
+	.string "Bring me a SKULL FOSSIL and I\n"
+	.string "can restore it to life.$"
+Relicrest_RestoreSkullOfferText:
+	.string "That's a SKULL FOSSIL!\p"
+	.string "Shall I restore it to life?$"
+Relicrest_RestoreSuccessText:
+	.string "{PLAYER} received CRANIDOS!$"
+Relicrest_RestoreDeclineText:
+	.string "Come back whenever you're ready.$"
 Relicrest_Merchant::
 	lock
 	faceplayer
