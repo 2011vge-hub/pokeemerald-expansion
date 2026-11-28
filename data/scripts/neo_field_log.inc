@@ -26,11 +26,7 @@ NeoRanger_FieldLog::
 	msgbox NeoLog_OrientationText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoLog_SternReviewed:
-	goto_if_set FLAG_NEO_C4_REPORTED, NeoLog_InlandPending
 	msgbox NeoLog_MeetSlateportHaleText, MSGBOX_DEFAULT
-	goto NeoLog_Close
-NeoLog_InlandPending:
-	msgbox NeoLog_InlandPendingText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoLog_Filed:
 	msgbox NeoLog_FiledText, MSGBOX_DEFAULT
@@ -153,10 +149,10 @@ NeoLog_SailHomeText:
 	.string "Meet STERN at his shipyard,\n"
 	.string "second floor.$"
 NeoLog_HaleReportText:
-	.string "Return via BRINEY to DEWFORD.\n"
-	.string "Sail to SLATEPORT for STERN.\p"
-	.string "HALE in RUSTBORO can also file\n"
-	.string "your survey report.$"
+	.string "Ask BRINEY at ROUTE 104 to\n"
+	.string "take you back to DEWFORD.\p"
+	.string "Then sail to SLATEPORT. Find\n"
+	.string "STERN at his shipyard, floor 2.$"
 NeoLog_WorkerText:
 	.string "DEWFORD: Search B3F for the\n"
 	.string "missing repair worker.$"
@@ -245,6 +241,3 @@ NeoLog_MeetSlateportHaleText:
 	.string "STERN compared the readings.\p"
 	.string "Speak to HALE on the second\n"
 	.string "floor of STERN's shipyard.$"
-NeoLog_InlandPendingText:
-	.string "Inland investigation pending.\p"
-	.string "Await desert route clearance.$"
