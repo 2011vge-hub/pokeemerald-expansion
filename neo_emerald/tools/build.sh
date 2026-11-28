@@ -11,6 +11,7 @@ fi
 
 # Apply deterministic, native-format Relicrest scenery before tile validation.
 python3 neo_emerald/tools/relicrest_scenery.py
+python3 neo_emerald/tools/refine_hale_walking.py
 
 # Restore the missing final 17 cave tile graphics before gbagfx runs.
 # Preserve all 432 original indexed tiles, the existing metatile IDs,
