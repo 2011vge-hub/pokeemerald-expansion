@@ -1,0 +1,1 @@
+Two new native sandstone roof and window wall metatiles {"sandstoneRoof":1022,"sandstoneWindow":1023}, 8 formerly unreferenced graphics slots 503–510. Occupied pixels and palettes unchanged. Sheet capacity 512, compiler request 511. Map placement separate, visual review pending.
