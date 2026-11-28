@@ -61,24 +61,60 @@ Relicrest_LabCompleteText:
 Relicrest_RescueWorker::
 	lock
 	faceplayer
-	msgbox Relicrest_RescueWorkerText, MSGBOX_DEFAULT
+	goto_if_set FLAG_NEO_RELICREST_CREW_SAFE, Relicrest_RescueAlreadySafe
+	msgbox Relicrest_RescueWorkerText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Relicrest_RescuePause
+	msgbox Relicrest_RescueBraceText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Relicrest_RescuePause
+	msgbox Relicrest_RescueSuccessText, MSGBOX_DEFAULT
 	setflag FLAG_NEO_RELICREST_CREW_SAFE
 	release
 	end
+Relicrest_RescueAlreadySafe:
+	msgbox Relicrest_RescueAlreadySafeText, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_RescuePause:
+	msgbox Relicrest_RescuePauseText, MSGBOX_DEFAULT
+	release
+	end
 Relicrest_RescueWorkerText:
-	.string "The chamber collapsed behind me.\p"
-	.string "Thank goodness you're here.\n"
-	.string "I'll get back to the lab.$"
+	.string "The roof support has slipped.\p"
+	.string "Secure the brace before we\n"
+	.string "move the fallen beam?$"
+Relicrest_RescueBraceText:
+	.string "The brace is holding.\p"
+	.string "Shall we use the hand winch\n"
+	.string "to lift the fallen beam?$"
+Relicrest_RescueSuccessText:
+	.string "The passage is clear!\p"
+	.string "I'll lead the crew to safety.\n"
+	.string "Stop MAGMA and check the data.$"
+Relicrest_RescueAlreadySafeText:
+	.string "The crew is safe, RANGER.\n"
+	.string "Thank you for your help.$"
+Relicrest_RescuePauseText:
+	.string "We'll wait here for now.\n"
+	.string "Come back when you're ready.$"
 Relicrest_Sable::
 	lock
 	faceplayer
 	goto_if_defeated TRAINER_NEO_SABLE, Relicrest_SableAfter
+	goto_if_unset FLAG_NEO_RELICREST_CREW_SAFE, Relicrest_SableWait
 	msgbox Relicrest_SableText, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_NEO_SABLE, Relicrest_SableDefeatText
 Relicrest_SableAfter:
 	msgbox Relicrest_SableAfterText, MSGBOX_DEFAULT
 	release
 	end
+Relicrest_SableWait:
+	msgbox Relicrest_SableWaitText, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_SableWaitText:
+	.string "SABLE: Your crew is still trapped.\p"
+	.string "We can settle this after they're\n"
+	.string "out of danger.$"
 Relicrest_SableText:
 	.string "SABLE: NEO MAGMA needs these\n"
 	.string "seismic records.\p"
@@ -201,18 +237,26 @@ Relicrest_GymGuide::
 	end
 Relicrest_GymGuideText:
 	.string "CAYTON studies prehistoric life.\p"
-	.string "Read the fossil marker and\n"
-	.string "answer the curator's question.$"
+	.string "Study the fossil exhibit, then\n"
+	.string "pass the curator's three tests.$"
 Relicrest_PuzzleSign::
 	msgbox Relicrest_PuzzleSignText, MSGBOX_SIGN
 	end
 Relicrest_PuzzleSignText:
-	.string "TYRUNT was restored from a\n"
-	.string "JAW FOSSIL.$"
+	.string "FOSSIL EXHIBIT: FIELD NOTES\p"
+	.string "SHIELDON: ARMOR FOSSIL.\n"
+	.string "CRANIDOS: SKULL FOSSIL.\p"
+	.string "TYRUNT: JAW FOSSIL.\n"
+	.string "AMAURA: SAIL FOSSIL.$"
 Relicrest_GymPuzzle::
 	lock
 	faceplayer
+	goto_if_set FLAG_NEO_RELICREST_PUZZLE, Relicrest_GymPuzzleDone
 	msgbox Relicrest_GymPuzzleText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Relicrest_GymPuzzleWrong
+	msgbox Relicrest_GymPuzzleSecondText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, NO, Relicrest_GymPuzzleWrong
+	msgbox Relicrest_GymPuzzleThirdText, MSGBOX_YESNO
 	goto_if_ne VAR_RESULT, YES, Relicrest_GymPuzzleWrong
 	msgbox Relicrest_GymPuzzleCorrectText, MSGBOX_DEFAULT
 	setflag FLAG_NEO_RELICREST_PUZZLE
@@ -224,13 +268,26 @@ Relicrest_GymPuzzleWrong:
 	msgbox Relicrest_GymPuzzleWrongText, MSGBOX_DEFAULT
 	release
 	end
+Relicrest_GymPuzzleDone:
+	msgbox Relicrest_GymPuzzleCorrectText, MSGBOX_DEFAULT
+	release
+	end
 Relicrest_GymPuzzleText:
-	.string "Was TYRUNT restored from a\n"
+	.string "TEST 1: Defensive adaptation.\p"
+	.string "Does SHIELDON come from the\n"
+	.string "ARMOR FOSSIL?$"
+Relicrest_GymPuzzleSecondText:
+	.string "TEST 2: Fossil identification.\p"
+	.string "Does CRANIDOS come from the\n"
+	.string "SAIL FOSSIL?$"
+Relicrest_GymPuzzleThirdText:
+	.string "TEST 3: Predator research.\p"
+	.string "Does TYRUNT come from the\n"
 	.string "JAW FOSSIL?$"
 Relicrest_GymPuzzleWrongText:
 	.string "Read the fossil marker again.$"
 Relicrest_GymPuzzleCorrectText:
-	.string "Correct! You may proceed.$"
+	.string "All three tests passed!\pYou may challenge CAYTON.$"
 Relicrest_CaytonGym::
 	lock
 	faceplayer
@@ -306,6 +363,10 @@ Relicrest_LogReadingsText:
 	.string "Collect the seismic data from\n"
 	.string "the excavation scientist.$"
 Relicrest_LogGym:
+	goto_if_set FLAG_NEO_RELICREST_PUZZLE, Relicrest_LogGymReady
+	msgbox Relicrest_LogPuzzleText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+Relicrest_LogGymReady:
 	msgbox Relicrest_LogGymText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 Relicrest_LogLab:
@@ -321,3 +382,8 @@ Relicrest_LogLabText:
 Relicrest_LogGymText:
 	.string "Challenge CAYTON at the\n"
 	.string "RELICREST GYM.$"
+
+Relicrest_LogPuzzleText:
+	.string "Study the fossil exhibit inside\n"
+	.string "RELICREST GYM.\p"
+	.string "Pass the curator's three tests.$"
