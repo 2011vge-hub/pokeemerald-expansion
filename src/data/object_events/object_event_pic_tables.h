@@ -1,6 +1,9 @@
 static const struct SpriteFrameImage sPicTable_NeoHale[] = {
     overworld_ascending_frames(gObjectEventPic_NeoHaleWalk, 2, 4),
 };
+static const struct SpriteFrameImage sPicTable_NeoCayton[] = {
+    overworld_ascending_frames(gObjectEventPic_NeoCaytonWalk, 2, 4),
+};
 static const struct SpriteFrameImage sPicTable_NeoVern[] = {
     overworld_ascending_frames(gObjectEventPic_NeoVernWalk, 2, 4),
 };

@@ -588,6 +588,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_NeoVern,               OBJ_EVENT_PAL_TAG_NEO_VERN},
     {gObjectEventPal_NeoNessa,              OBJ_EVENT_PAL_TAG_NEO_NESSA},
     {gObjectEventPal_NeoHale,               OBJ_EVENT_PAL_TAG_NEO_HALE},
+    {gObjectEventPal_NeoCayton,             OBJ_EVENT_PAL_TAG_NEO_CAYTON},
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
