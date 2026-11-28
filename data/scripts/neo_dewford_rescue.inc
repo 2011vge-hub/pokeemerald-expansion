@@ -2,7 +2,10 @@ DewfordUnderground_Worker::
 	lock
 	faceplayer
 	goto_if_unset FLAG_NEO_C4_BRIEF, DewfordUnderground_NoBrief
-	msgbox DewfordUnderground_WorkerText, MSGBOX_DEFAULT
+	goto_if_set FLAG_NEO_C4_WORKER_SAFE, DewfordUnderground_WorkerDone
+	msgbox DewfordUnderground_WorkerActionText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, DewfordUnderground_Decline
+	msgbox DewfordUnderground_WorkerSuccessText, MSGBOX_DEFAULT
 	setflag FLAG_NEO_C4_WORKER_SAFE
 	release
 	end
@@ -13,7 +16,10 @@ DewfordUnderground_Courier::
 	lock
 	faceplayer
 	goto_if_unset FLAG_NEO_C4_BRIEF, DewfordUnderground_NoBrief
-	msgbox DewfordUnderground_CourierText, MSGBOX_DEFAULT
+	goto_if_set FLAG_NEO_C4_COURIER_SAFE, DewfordUnderground_CourierDone
+	msgbox DewfordUnderground_CourierActionText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, DewfordUnderground_Decline
+	msgbox DewfordUnderground_CourierSuccessText, MSGBOX_DEFAULT
 	setflag FLAG_NEO_C4_COURIER_SAFE
 	release
 	end
@@ -40,6 +46,8 @@ DewfordUnderground_Aqua::
 	faceplayer
 	goto_if_unset FLAG_NEO_C4_BRIEF, DewfordUnderground_NoBrief
 	goto_if_defeated TRAINER_GRUNT_UNUSED, DewfordUnderground_AquaDefeated
+	goto_if_unset FLAG_NEO_C4_WORKER_SAFE, DewfordUnderground_AquaWait
+	goto_if_unset FLAG_NEO_C4_COURIER_SAFE, DewfordUnderground_AquaWait
 	msgbox DewfordUnderground_AquaText, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_GRUNT_UNUSED, DewfordUnderground_AquaLoseText
 DewfordUnderground_AquaDefeated:
@@ -78,3 +86,32 @@ DewfordUnderground_AnnexResidentIdle::
 DewfordUnderground_SurveyIdle::
 	msgbox DewfordUnderground_NoBriefText, MSGBOX_NPC
 	end
+
+DewfordUnderground_WorkerActionText:
+	.string "The support brace is loose.\nSecure it with me, RANGER?$"
+DewfordUnderground_WorkerSuccessText:
+	.string "The brace is secure.\nI can return to the refuge.$"
+DewfordUnderground_WorkerDone:
+	msgbox DewfordUnderground_WorkerSuccessText, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordUnderground_CourierActionText:
+	.string "Debris blocks my escape route.\nHelp me clear the passage?$"
+DewfordUnderground_CourierSuccessText:
+	.string "The passage is clear.\nI'll return to the refuge.$"
+DewfordUnderground_CourierDone:
+	msgbox DewfordUnderground_CourierSuccessText, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordUnderground_Decline:
+	release
+	end
+DewfordUnderground_AquaWait:
+	msgbox DewfordUnderground_AquaWaitText, MSGBOX_DEFAULT
+	release
+	end
+DewfordUnderground_AquaWaitText:
+	.string "Two residents still need help.\n"
+	.string "Get them to safety first.$"
