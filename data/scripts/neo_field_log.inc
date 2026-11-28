@@ -47,8 +47,20 @@ NeoLog_RefugeTravel:
 	goto_if_eq VAR_BOARD_BRINEY_BOAT_STATE, 2, NeoLog_Dewford
 NeoLog_RefugeProgress:
 	goto_if_set FLAG_NEO_C4_CREW_CHECKED, NeoLog_CrewChecked
+	goto_if_unset FLAG_NEO_C4_WORKER_SAFE, NeoLog_Worker
+	goto_if_unset FLAG_NEO_C4_COURIER_SAFE, NeoLog_Courier
+	goto_if_unset FLAG_NEO_C4_ASSISTANT_SAFE, NeoLog_Assistant
 	goto_if_set FLAG_NEO_C4_READING_CHECKED, NeoLog_Bunks
 	msgbox NeoLog_RefugeText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoLog_Worker:
+	msgbox NeoLog_WorkerText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoLog_Courier:
+	msgbox NeoLog_CourierText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoLog_Assistant:
+	msgbox NeoLog_AssistantText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoLog_CrewChecked:
 	goto_if_set FLAG_NEO_C4_READING_CHECKED, NeoLog_CaveReport
@@ -145,20 +157,27 @@ NeoLog_HaleReportText:
 	.string "Sail to SLATEPORT for STERN.\p"
 	.string "HALE in RUSTBORO can also file\n"
 	.string "your survey report.$"
+NeoLog_WorkerText:
+	.string "DEWFORD: Search B3F for the\n"
+	.string "missing repair worker.$"
+NeoLog_CourierText:
+	.string "Worker accounted for.\p"
+	.string "Search B4F for the courier.$"
+NeoLog_AssistantText:
+	.string "Worker and courier are safe.\p"
+	.string "Find the assistant on B5F.\n"
+	.string "Resolve the NEO AQUA incident.$"
 NeoLog_RefugeText:
-	.string "Route 106: enter GRANITE CAVE.\p"
-	.string "Take the ladder by the crates.\n"
-	.string "Check the warden's roster.\p"
-	.string "Find the annex residents and\n"
-	.string "the survey assistant to the east.$"
+	.string "Return to the refuge on 1F.\p"
+	.string "Check the warden's roster.$"
 NeoLog_BunksText:
 	.string "Gauge readings copied.\p"
-	.string "Check the annex residents.\n"
+	.string "Return to the refuge on 1F.\n"
 	.string "Report to the bunk warden.$"
 NeoLog_GaugeText:
 	.string "Refuge crew accounted for.\p"
-	.string "Head east from the bunks.\n"
-	.string "Speak to the gauge keeper.$"
+	.string "Speak to the assistant on B5F\n"
+	.string "for the pressure readings.$"
 NeoLog_CaveReportText:
 	.string "Both checks are complete.\p"
 	.string "Return up the refuge ladder.\n"
@@ -167,10 +186,10 @@ NeoLog_CaveReportText:
 NeoLog_DewfordText:
 	.string "Ask BRINEY at his ROUTE 104\n"
 	.string "cottage for passage to DEWFORD.\p"
-	.string "Meet BRAWLY outside the GYM.$"
+	.string "Find BRAWLY by the GYM on B2F.$"
 NeoLog_DewfordBriefText:
-	.string "DEWFORD: Meet BRAWLY outside\n"
-	.string "the GYM for your cave briefing.$"
+	.string "Enter DEWFORD UNDERGROUND.\p"
+	.string "Meet BRAWLY by the GYM on B2F.$"
 NeoLog_RelayReportText:
 	.string "Take the relay copy to Hale.\nHis office is in west Rustboro.$"
 NeoLog_CopyText:
