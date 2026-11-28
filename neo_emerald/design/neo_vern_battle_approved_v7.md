@@ -1,0 +1,2 @@
+# Vern battle front V7 — approved
+User explicitly accepted V7 on 2026-11-28. Native 64x64 indexed PNG with transparency at index 0 and 16 palette entries. SHA256 75759cb2d6ce4a2488656b34009a7f9fc068afbcc169d52c74856b92dca48206. V7 supersedes rejected V1–V6 drafts. Preserve Cadet brown hair, visor, uniform and restrained facial expression. Installed in existing TRAINER_PIC_NEO_VERN binding; no trainer records or teams changed. Battle back and overworld assets are separate; compile and emulator validation pending.
