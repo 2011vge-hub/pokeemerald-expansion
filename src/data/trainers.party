@@ -10927,7 +10927,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_BRENDAN_RUSTBORO_TREECKO ===
 Name: VERN
 Class: Rival
-Pic: Brendan
+Pic: Neo Vern
 Gender: Male
 Music: Male
 Double Battle: No
@@ -10944,7 +10944,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_BRENDAN_RUSTBORO_MUDKIP ===
 Name: VERN
 Class: Rival
-Pic: Brendan
+Pic: Neo Vern
 Gender: Male
 Music: Male
 Double Battle: No
@@ -11051,7 +11051,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_BRENDAN_RUSTBORO_TORCHIC ===
 Name: VERN
 Class: Rival
-Pic: Brendan
+Pic: Neo Vern
 Gender: Male
 Music: Male
 Double Battle: No
@@ -11068,7 +11068,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_MAY_RUSTBORO_MUDKIP ===
 Name: NESSA
 Class: Rival
-Pic: May
+Pic: Neo Nessa
 Gender: Female
 Music: Female
 Double Battle: No
@@ -14291,7 +14291,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_MAY_RUSTBORO_TREECKO ===
 Name: NESSA
 Class: Rival
-Pic: May
+Pic: Neo Nessa
 Gender: Female
 Music: Female
 Double Battle: No
@@ -14308,7 +14308,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_MAY_RUSTBORO_TORCHIC ===
 Name: NESSA
 Class: Rival
-Pic: May
+Pic: Neo Nessa
 Gender: Female
 Music: Female
 Double Battle: No
