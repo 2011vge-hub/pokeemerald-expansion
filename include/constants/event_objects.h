@@ -413,6 +413,7 @@ enum
     OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG,
     OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
+    OBJ_EVENT_GFX_NEO_HALE,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -615,6 +616,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_NEO_MAGMA               0x11E1
 #define OBJ_EVENT_PAL_TAG_NEO_VERN                0x11E2
 #define OBJ_EVENT_PAL_TAG_NEO_NESSA               0x11E3
+#define OBJ_EVENT_PAL_TAG_NEO_HALE                0x11E4
 // Not a real OW palette tag; used for the white flash applied to followers
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
