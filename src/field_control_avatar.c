@@ -1150,6 +1150,15 @@ static s8 GetWarpEventAtPosition(struct MapHeader *mapHeader, u16 x, u16 y, u8 e
                     || !FlagGet(FLAG_BADGE05_GET) || !FlagGet(FLAG_BADGE06_GET)))
                 return WARP_ID_NONE;
 
+            // The Route 111 entrance must not bypass Hale's Slateport clearance.
+            if (mapHeader == &gMapHeader
+                && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE111)
+                && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE111)
+                && warpEvent->mapGroup == MAP_GROUP(MAP_RELICREST)
+                && warpEvent->mapNum == MAP_NUM(MAP_RELICREST)
+                && !FlagGet(FLAG_NEO_RELICREST_CLEARANCE))
+                return WARP_ID_NONE;
+
             // Relicrest Gym authorization must survive relocation of its exterior warp.
             if (mapHeader == &gMapHeader
                 && warpEvent->mapGroup == MAP_GROUP(MAP_RELICREST_GYM)
