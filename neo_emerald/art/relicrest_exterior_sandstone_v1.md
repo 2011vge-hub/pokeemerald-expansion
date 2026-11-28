@@ -1,0 +1,1 @@
+Applied native sandstone roof and window wall metatiles 1022/1023 to fossil lab, Gym and two auxiliary structures. 56 map cells changed; all event coordinates preserved, flood-fill and NPC adjacency passed. Doors retain existing warp tiles. Native rendering still needs review; this is first-pass architecture, not final detailed landmark art.
