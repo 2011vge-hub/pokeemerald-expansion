@@ -1,0 +1,2 @@
+# Nessa battle front V3 — approved
+User explicitly approved exact V3 on 2026-11-28. Native 64x64 indexed 4bpp-compatible PNG, transparent index 0, 16 palette entries, SHA256 e1a41ecd955409a0dff654a6a51b0df604685b3387713cd9d1aad51060eba0a2. Preserve brown ponytail, cap-adjusting pose, navy/orange Support Crew uniform, utility belt and asymmetrical legwear. Installed into existing TRAINER_PIC_NEO_NESSA binding; original archived. Do not modify existing trainer records, teams or IDs. Battle-back and throwing animations not yet authored. Compile/emulator verification pending.
