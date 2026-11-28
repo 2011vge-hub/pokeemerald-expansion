@@ -1,0 +1,40 @@
+name: Neo Emerald Build 25 Preview
+on:
+  push:
+    branches:
+      - neo-emerald/build-25-preview
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GAME_VERSION: EMERALD
+      GAME_REVISION: 0
+      GAME_LANGUAGE: ENGLISH
+      COMPARE: 0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ARM toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
+          arm-none-eabi-gcc --version
+      - name: Compile preview ROM
+        run: make -j$(nproc) -O all
+      - name: Validate and package ROM
+        run: |
+          test -s pokeemerald.gba
+          mkdir -p preview-artifact
+          cp pokeemerald.gba preview-artifact/Pokemon-Neo-Emerald-Build-25-Preview.gba
+          cd preview-artifact
+          sha256sum Pokemon-Neo-Emerald-Build-25-Preview.gba > SHA256SUMS.txt
+          printf '%s\n' "$GITHUB_SHA" > SOURCE-COMMIT.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Neo-Emerald-Build-25-Preview
+          path: preview-artifact/
+          if-no-files-found: error
+          retention-days: 7
