@@ -65,9 +65,12 @@ def objective(flags, step=9, boat=0, dispatch=5):
     raise AssertionError("Field Log failed to resolve an objective")
 
 cases = [
-    ([], "NeoLog_RefugeText"),
+    ([], "NeoLog_WorkerText"),
+    (["WORKER_SAFE"], "NeoLog_CourierText"),
+    (["WORKER_SAFE", "COURIER_SAFE"], "NeoLog_AssistantText"),
+    (["WORKER_SAFE", "COURIER_SAFE", "ASSISTANT_SAFE"], "NeoLog_RefugeText"),
     (["CREW_CHECKED"], "NeoLog_GaugeText"),
-    (["READING_CHECKED"], "NeoLog_BunksText"),
+    (["WORKER_SAFE", "COURIER_SAFE", "ASSISTANT_SAFE", "READING_CHECKED"], "NeoLog_BunksText"),
     (["CREW_CHECKED", "READING_CHECKED"], "NeoLog_CaveReportText"),
     (["CREW_CHECKED", "READING_CHECKED", "SURVEY"], "NeoLog_SailHomeText"),
     (["CREW_CHECKED", "READING_CHECKED", "SURVEY", "REPORTED"], "NeoLog_FiledText"),
@@ -100,7 +103,9 @@ hall = mp("GraniteCave_RefugeHall")
 station = mp("GraniteCave_SurveyStation")
 entrance = mp("GraniteCave_1F")
 assert any(o["script"] == "GraniteCave_NeoRefugeCrew" for o in hall["object_events"])
-assert any(o["script"] == "GraniteCave_NeoRefugeSurveyor" for o in station["object_events"])
+assert any(o["script"] == "DewfordUnderground_SurveyIdle" for o in station["object_events"])
+for floor, script in (("B3F", "DewfordUnderground_Worker"), ("B4F", "DewfordUnderground_Courier"), ("B5F", "DewfordUnderground_Assistant"), ("B5F", "DewfordUnderground_Aqua")):
+    assert any(o["script"] == script for o in mp("GraniteCave_" + floor)["object_events"])
 annex = mp("GraniteCave_ResidentialAnnex")
 cave_maps = {m["id"]: m for m in (hall, station, entrance, annex)}
 for source in cave_maps.values():
@@ -122,7 +127,7 @@ assembly = read("data/event_scripts.s")
 groups = json.loads(read("data/maps/map_groups.json"))
 assert any(w["dest_map"] == annex["id"] for w in hall["warp_events"])
 assert any(w["dest_map"] == hall["id"] for w in annex["warp_events"])
-assert any(o["script"] == "GraniteCave_AnnexResident" for o in annex["object_events"])
+assert any(o["script"] == "DewfordUnderground_AnnexResidentIdle" for o in annex["object_events"])
 assert any(o["script"] == "GraniteCave_AnnexRoster" for o in annex["bg_events"])
 for room in (hall, station, annex):
     name = room["name"]
@@ -222,14 +227,17 @@ assert objective(survey | {"FLAG_NEO_C4_STERN_REVIEWED", "FLAG_NEO_C4_REPORTED"}
 print("Slateport research handoff and one-time credit source guards passed")
 
 # Resident checks precede new crew certification; legacy certification remains valid.
-annex_scripts = sc("GraniteCave_ResidentialAnnex")
+rescue_scripts = read("data/scripts/neo_dewford_rescue.inc")
 crew = sc("GraniteCave_1F").split("GraniteCave_NeoRefugeCrew::", 1)[1].split("GraniteCave_NeoRefugeSurveyor::", 1)[0]
 assert crew.index("goto_if_set FLAG_NEO_C4_CREW_CHECKED") < crew.index("goto_if_unset FLAG_NEO_C4_WORKER_SAFE")
 for resident in ("WORKER_SAFE", "COURIER_SAFE", "ASSISTANT_SAFE"):
     assert crew.index("goto_if_unset FLAG_NEO_C4_" + resident) < crew.index("setflag FLAG_NEO_C4_CREW_CHECKED")
-assert "setflag FLAG_NEO_C4_WORKER_SAFE" in annex_scripts
-assert "setflag FLAG_NEO_C4_COURIER_SAFE" in annex_scripts
-assert "setflag FLAG_NEO_C4_ASSISTANT_SAFE" in sc("GraniteCave_1F")
+assert "setflag FLAG_NEO_C4_WORKER_SAFE" in rescue_scripts
+assert "setflag FLAG_NEO_C4_COURIER_SAFE" in rescue_scripts
+assert "setflag FLAG_NEO_C4_ASSISTANT_SAFE" in rescue_scripts
+assistant = rescue_scripts.split("DewfordUnderground_Assistant::", 1)[1].split("DewfordUnderground_Aqua::", 1)[0]
+assert assistant.index("goto_if_defeated TRAINER_GRUNT_UNUSED") < assistant.index("setflag FLAG_NEO_C4_ASSISTANT_SAFE")
+assert "setflag FLAG_NEO_C4_READING_CHECKED" in assistant
 print("Dewford individual welfare checks and legacy crew state guards passed")
 
 # Player-controlled Mossdeep evacuation; crew interaction gates boarding.
