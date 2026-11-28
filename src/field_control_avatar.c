@@ -1136,18 +1136,20 @@ static s8 GetWarpEventAtPosition(struct MapHeader *mapHeader, u16 x, u16 y, u8 e
     u8 warpCount = mapHeader->events->warpCount;
 
 
-    // Neo Emerald: Dewford is the seventh Gym; protect the door warp itself.
-    if (mapHeader == &gMapHeader && mapHeader->mapLayoutId == LAYOUT_DEWFORD_TOWN
-        && x == 8 && y == 17
-        && (!FlagGet(FLAG_BADGE01_GET) || !FlagGet(FLAG_BADGE02_GET)
-            || !FlagGet(FLAG_BADGE03_GET) || !FlagGet(FLAG_BADGE04_GET)
-            || !FlagGet(FLAG_BADGE05_GET) || !FlagGet(FLAG_BADGE06_GET)))
-        return WARP_ID_NONE;
-
     for (i = 0; i < warpCount; i++, warpEvent++)
     {
-        if ((u16)warpEvent->x == x && (u16)warpEvent->y == y)
+        if ((u16)warpEvent->x == x && (u16)warpEvent->y == y
+            && (warpEvent->elevation == elevation || warpEvent->elevation == ELEVATION_TRANSITION))
         {
+            // Dewford is the seventh Gym. Gate the destination, including its underground entrance.
+            if (mapHeader == &gMapHeader
+                && warpEvent->mapGroup == MAP_GROUP(MAP_DEWFORD_TOWN_GYM)
+                && warpEvent->mapNum == MAP_NUM(MAP_DEWFORD_TOWN_GYM)
+                && (!FlagGet(FLAG_BADGE01_GET) || !FlagGet(FLAG_BADGE02_GET)
+                    || !FlagGet(FLAG_BADGE03_GET) || !FlagGet(FLAG_BADGE04_GET)
+                    || !FlagGet(FLAG_BADGE05_GET) || !FlagGet(FLAG_BADGE06_GET)))
+                return WARP_ID_NONE;
+
             // Relicrest Gym authorization must survive relocation of its exterior warp.
             if (mapHeader == &gMapHeader
                 && warpEvent->mapGroup == MAP_GROUP(MAP_RELICREST_GYM)
@@ -1155,8 +1157,7 @@ static s8 GetWarpEventAtPosition(struct MapHeader *mapHeader, u16 x, u16 y, u8 e
                 && !FlagGet(FLAG_NEO_RELICREST_GYM_READY))
                 return WARP_ID_NONE;
 
-            if (warpEvent->elevation == elevation || warpEvent->elevation == ELEVATION_TRANSITION)
-                return i;
+            return i;
         }
     }
     return WARP_ID_NONE;
