@@ -1,0 +1,88 @@
+{
+  "status": "candidate artwork; not runtime registered",
+  "width": 192,
+  "height": 96,
+  "bitDepth": 4,
+  "paletteEntries": 16,
+  "transparentIndex": 0,
+  "palette": "architecture_v1.pal",
+  "assets": [
+    {
+      "name": "survey_tent",
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "name": "medical_tent",
+      "x": 48,
+      "y": 0,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "name": "merchant_tent",
+      "x": 96,
+      "y": 0,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "name": "expedition_tent",
+      "x": 144,
+      "y": 0,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "name": "research_lab",
+      "x": 0,
+      "y": 48,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "name": "fossil_gym",
+      "x": 48,
+      "y": 48,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "name": "residence",
+      "x": 96,
+      "y": 48,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "name": "brace",
+      "x": 144,
+      "y": 48,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "name": "winch",
+      "x": 160,
+      "y": 48,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "name": "crate",
+      "x": 144,
+      "y": 64,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "name": "seismograph",
+      "x": 160,
+      "y": 64,
+      "w": 16,
+      "h": 16
+    }
+  ]
+}
