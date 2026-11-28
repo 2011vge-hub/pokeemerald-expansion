@@ -1,0 +1,3 @@
+# Hale dialogue portrait approval
+User approved both neutral and intense reference-extracted 64x64 portraits on November 28. Archived original indexed PNGs under art/ranger_reference_pass_2026_11_28/approved. Neutral SHA256 74479dad51218d76e1760d37203f47db590ca71e4a96fdf771a3ac96e0dc678a; intense SHA256 6e7193b9b271f4524468128010133a6db8a0246ef98a7f25819f8f5969868713. Shared embedded palette. No dialogue renderer integration yet; preserve existing text and scripts until safe rendering path tested.
+Vern male Cadet and Nessa female Support Crew are confirmed by latest supplied visual references. New overworld candidates pending user approval, including ponytail detail and west-facing animation refinement.
