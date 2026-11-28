@@ -9,6 +9,9 @@ if ! command -v arm-none-eabi-gcc >/dev/null 2>&1; then
   exit 127
 fi
 
+# Apply deterministic, native-format Relicrest scenery before tile validation.
+python3 neo_emerald/tools/relicrest_scenery.py
+
 # Restore the missing final 17 cave tile graphics before gbagfx runs.
 # Preserve all 432 original indexed tiles, the existing metatile IDs,
 # palette banks, and the native lava animation slots. The new overlays
