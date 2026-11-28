@@ -293,7 +293,7 @@ Relicrest_CaytonGym::
 	faceplayer
 	goto_if_set FLAG_NEO_RELIC_BADGE, Relicrest_CaytonReward
 	goto_if_unset FLAG_NEO_RELICREST_GYM_READY, Relicrest_CaytonWait
-	goto_if_unset FLAG_NEO_RELICREST_PUZZLE, Relicrest_CaytonWait
+	goto_if_unset FLAG_NEO_RELICREST_PUZZLE, Relicrest_CaytonPuzzleWait
 	goto_if_defeated TRAINER_NEO_FLINT, Relicrest_CaytonAward
 	msgbox Relicrest_CaytonIntroText, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_NEO_FLINT, Relicrest_CaytonDefeatText
@@ -307,9 +307,13 @@ Relicrest_CaytonAward:
 Relicrest_CaytonReward:
 	goto_if_set FLAG_NEO_RELIC_TM, Relicrest_CaytonRepeat
 	giveitem ITEM_TM_ANCIENT_POWER
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Relicrest_CaytonBagFull
 	setflag FLAG_NEO_RELIC_TM
 	msgbox Relicrest_TmText, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_CaytonBagFull:
+	msgbox Relicrest_CaytonBagFullText, MSGBOX_DEFAULT
 	release
 	end
 Relicrest_CaytonRepeat:
@@ -320,6 +324,18 @@ Relicrest_CaytonWait:
 	msgbox Relicrest_GymGateText, MSGBOX_DEFAULT
 	release
 	end
+Relicrest_CaytonPuzzleWait:
+	msgbox Relicrest_CaytonPuzzleWaitText, MSGBOX_DEFAULT
+	release
+	end
+Relicrest_CaytonPuzzleWaitText:
+	.string "CAYTON: Study the fossil exhibit.\p"
+	.string "Pass the curator's three tests,\n"
+	.string "then return to challenge me.$"
+Relicrest_CaytonBagFullText:
+	.string "CAYTON: Your BAG is full.\p"
+	.string "Make room and return for your\n"
+	.string "ANCIENT POWER TM. It's yours.$"
 Relicrest_CaytonIntroText:
 	.string "CAYTON: Fossils tell stories\n"
 	.string "of survival and adaptation.\p"
@@ -338,8 +354,16 @@ Relicrest_CaytonRepeatText:
 	.string "Our research will continue.\n"
 	.string "Thank you, RANGER.$"
 Relicrest_LogBadge:
+	goto_if_unset FLAG_NEO_RELIC_TM, Relicrest_LogRewardPending
 	msgbox Relicrest_LogBadgeText, MSGBOX_DEFAULT
 	goto NeoLog_Close
+Relicrest_LogRewardPending:
+	msgbox Relicrest_LogRewardPendingText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+Relicrest_LogRewardPendingText:
+	.string "RELIC BADGE earned!\p"
+	.string "Make room in your BAG and\n"
+	.string "collect CAYTON's ANCIENT POWER TM.$"
 Relicrest_LogBadgeText:
 	.string "RELIC BADGE earned!\n"
 	.string "Await the next Ranger assignment.$"
