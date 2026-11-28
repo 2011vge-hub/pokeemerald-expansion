@@ -42,6 +42,7 @@
 #include "constants/flags.h"
 #include "constants/field_poison.h"
 #include "constants/layouts.h"
+#include "constants/maps.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/songs.h"
 #include "constants/trainer_hill.h"
@@ -1147,6 +1148,13 @@ static s8 GetWarpEventAtPosition(struct MapHeader *mapHeader, u16 x, u16 y, u8 e
     {
         if ((u16)warpEvent->x == x && (u16)warpEvent->y == y)
         {
+            // Relicrest Gym authorization must survive relocation of its exterior warp.
+            if (mapHeader == &gMapHeader
+                && warpEvent->mapGroup == MAP_GROUP(MAP_RELICREST_GYM)
+                && warpEvent->mapNum == MAP_NUM(MAP_RELICREST_GYM)
+                && !FlagGet(FLAG_NEO_RELICREST_GYM_READY))
+                return WARP_ID_NONE;
+
             if (warpEvent->elevation == elevation || warpEvent->elevation == ELEVATION_TRANSITION)
                 return i;
         }
