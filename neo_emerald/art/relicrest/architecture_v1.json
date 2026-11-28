@@ -1,0 +1,75 @@
+{
+  "status": "native indexed candidate; not runtime registered",
+  "dimensions": [
+    128,
+    128
+  ],
+  "paletteEntries": 16,
+  "transparentIndex": 0,
+  "assets": [
+    {
+      "name": "Survey tent",
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "name": "Medical tent",
+      "x": 48,
+      "y": 0,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "name": "Merchant tent",
+      "x": 0,
+      "y": 48,
+      "w": 48,
+      "h": 32,
+      "notes": "lower edge overlaps gym roof; requires separation in next pass"
+    },
+    {
+      "name": "Research lab",
+      "x": 48,
+      "y": 48,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "name": "Fossil gym",
+      "x": 0,
+      "y": 80,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "name": "Brace",
+      "x": 96,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "name": "Winch",
+      "x": 112,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "name": "Crate",
+      "x": 96,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "name": "Seismograph",
+      "x": 112,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    }
+  ]
+}
