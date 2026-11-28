@@ -5,6 +5,7 @@ const u16 gObjectEventPal_NeoVern[] = INCGFX_U16("graphics/object_events/palette
 const u32 gObjectEventPic_NeoNessaWalk[] = INCGFX_U32("graphics/object_events/pics/people/neo_nessa_walking.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_NeoNessa[] = INCGFX_U16("graphics/object_events/palettes/neo_nessa.pal", ".gbapal");
 
+const u32 gObjectEventPic_NeoPlayerCadetNormal[] = INCGFX_U32("graphics/object_events/pics/people/neo_cadet_male_normal.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_BrendanNormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/brendan/walking.4bpp", "graphics/object_events/pics/people/brendan/running.4bpp");
 const u16 gObjectEventPal_Brendan[] = INCGFX_U16("graphics/object_events/palettes/brendan.pal", ".gbapal");
 const u32 gObjectEventPic_RubySapphireBrendanNormal[] = INCGFX_U32("graphics/object_events/pics/people/ruby_sapphire_brendan/walking.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -38,6 +39,7 @@ const u32 gObjectEventPic_MayDecorating[] = INCGFX_U32("graphics/object_events/p
 const u32 gObjectEventPic_BrendanUnderwater[] = INCGFX_U32("graphics/object_events/pics/people/brendan/underwater.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_MayUnderwater[] = INCGFX_U32("graphics/object_events/pics/people/may/underwater.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_PlayerUnderwater[] = INCGFX_U16("graphics/object_events/palettes/player_underwater.pal", ".gbapal");
+const u32 gObjectEventPic_NeoPlayerSupportNormal[] = INCGFX_U32("graphics/object_events/pics/people/neo_support_female_normal.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_MayNormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/may/walking.4bpp", "graphics/object_events/pics/people/may/running.4bpp");
 const u16 gObjectEventPal_May[] = INCGFX_U16("graphics/object_events/palettes/may.pal", ".gbapal");
 const u16 gObjectEventPal_MayReflection[] = INCGFX_U16("graphics/object_events/palettes/may_reflection.pal", ".gbapal");
