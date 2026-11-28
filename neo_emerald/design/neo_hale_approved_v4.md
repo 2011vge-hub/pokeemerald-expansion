@@ -1,0 +1,3 @@
+# Commander Hale — approved overworld V4
+
+User explicitly approved the exact reference-extracted preview on November 28, 2026. Runtime PNG SHA-256: ebdb7322d0d003325a07a3ac82eced4172b2211325b7dd692fa77c43064f2c5c. Native 144×32 indexed PNG, 9 frames (16×32), transparency index zero; matching 16-entry JASC palette. Frame order: south/north/west idle, south steps, north steps, west steps. East mirrored. Replace previous provisional art and palette together; do not run rejected v2 or unapproved v3. Existing OBJ_EVENT_GFX_NEO_HALE graphics ID and animation table retained. This approval covers walking/idle overworld only; battle sprite, portraits and specialized poses remain open. Compilation and emulator verification pending.
