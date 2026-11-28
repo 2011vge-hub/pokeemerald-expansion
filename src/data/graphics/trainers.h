@@ -605,6 +605,21 @@ const u16 gTrainerPalette_NeoRill[] = INCGFX_U16("graphics/trainers/front_pics/n
 const u32 gTrainerFrontPic_NeoSable[] = INCGFX_U32("graphics/trainers/front_pics/neo_sable.png", ".4bpp.smol");
 const u16 gTrainerPalette_NeoSable[] = INCGFX_U16("graphics/trainers/front_pics/neo_sable.png", ".gbapal");
 
+const u32 gTrainerFrontPic_NeoMagmaM[] = INCGFX_U32("graphics/trainers/front_pics/neo_magma_m.png", ".4bpp.smol");
+const u16 gTrainerPalette_NeoMagmaM[] = INCGFX_U16("graphics/trainers/front_pics/neo_magma_m.png", ".gbapal");
+const u32 gTrainerFrontPic_NeoMagmaF[] = INCGFX_U32("graphics/trainers/front_pics/neo_magma_f.png", ".4bpp.smol");
+const u16 gTrainerPalette_NeoMagmaF[] = INCGFX_U16("graphics/trainers/front_pics/neo_magma_f.png", ".gbapal");
+const u32 gTrainerFrontPic_NeoAquaM[] = INCGFX_U32("graphics/trainers/front_pics/neo_aqua_m.png", ".4bpp.smol");
+const u16 gTrainerPalette_NeoAquaM[] = INCGFX_U16("graphics/trainers/front_pics/neo_aqua_m.png", ".gbapal");
+const u32 gTrainerFrontPic_NeoAquaF[] = INCGFX_U32("graphics/trainers/front_pics/neo_aqua_f.png", ".4bpp.smol");
+const u16 gTrainerPalette_NeoAquaF[] = INCGFX_U16("graphics/trainers/front_pics/neo_aqua_f.png", ".gbapal");
+const u32 gTrainerFrontPic_NeoStern[] = INCGFX_U32("graphics/trainers/front_pics/neo_stern.png", ".4bpp.smol");
+const u16 gTrainerPalette_NeoStern[] = INCGFX_U16("graphics/trainers/front_pics/neo_stern.png", ".gbapal");
+const u32 gTrainerFrontPic_NeoBrawly[] = INCGFX_U32("graphics/trainers/front_pics/neo_brawly.png", ".4bpp.smol");
+const u16 gTrainerPalette_NeoBrawly[] = INCGFX_U16("graphics/trainers/front_pics/neo_brawly.png", ".gbapal");
+const u32 gTrainerFrontPic_NeoSteven[] = INCGFX_U32("graphics/trainers/front_pics/neo_steven.png", ".4bpp.smol");
+const u16 gTrainerPalette_NeoSteven[] = INCGFX_U16("graphics/trainers/front_pics/neo_steven.png", ".gbapal");
+
 const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
 {
     [TRAINER_PIC_NONE] =
@@ -695,6 +710,34 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_MAGMA_GRUNT_M] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_MagmaGruntM, gTrainerPalette_MagmaGruntM),
+    },
+    [TRAINER_PIC_NEO_MAGMA_M] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoMagmaM, gTrainerPalette_NeoMagmaM),
+    },
+    [TRAINER_PIC_NEO_MAGMA_F] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoMagmaF, gTrainerPalette_NeoMagmaF),
+    },
+    [TRAINER_PIC_NEO_AQUA_M] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoAquaM, gTrainerPalette_NeoAquaM),
+    },
+    [TRAINER_PIC_NEO_AQUA_F] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoAquaF, gTrainerPalette_NeoAquaF),
+    },
+    [TRAINER_PIC_NEO_STERN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoStern, gTrainerPalette_NeoStern),
+    },
+    [TRAINER_PIC_NEO_BRAWLY] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoBrawly, gTrainerPalette_NeoBrawly),
+    },
+    [TRAINER_PIC_NEO_STEVEN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoSteven, gTrainerPalette_NeoSteven),
     },
     [TRAINER_PIC_NEO_CAYTON] =
     {

@@ -99,7 +99,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_AQUA_HIDEOUT_1 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -112,7 +112,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_AQUA_HIDEOUT_2 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -129,7 +129,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_AQUA_HIDEOUT_3 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -142,7 +142,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_AQUA_HIDEOUT_4 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -155,7 +155,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_1 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -168,7 +168,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_2 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -181,7 +181,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_3 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -227,7 +227,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_PETALBURG_WOODS ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -305,7 +305,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_4 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt F
+Pic: Neo Aqua F
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -331,7 +331,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_RUSTURF_TUNNEL ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -344,7 +344,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_WEATHER_INST_1 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -361,7 +361,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_WEATHER_INST_2 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -378,7 +378,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_WEATHER_INST_3 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -399,7 +399,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MUSEUM_1 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -412,7 +412,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MUSEUM_2 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -429,7 +429,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SPACE_CENTER_1 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -442,7 +442,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MT_PYRE_1 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -455,7 +455,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MT_PYRE_2 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -468,7 +468,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MT_PYRE_3 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -485,7 +485,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_WEATHER_INST_4 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt F
+Pic: Neo Aqua F
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -498,7 +498,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_AQUA_HIDEOUT_5 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt F
+Pic: Neo Aqua F
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -511,7 +511,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_AQUA_HIDEOUT_6 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt F
+Pic: Neo Aqua F
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -2181,7 +2181,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_GRUNT_SPACE_CENTER_2 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -2702,7 +2702,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MT_CHIMNEY_1 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt F
+Pic: Neo Magma F
 Gender: Female
 Music: Magma
 Double Battle: No
@@ -3415,7 +3415,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_GRUNT_AQUA_HIDEOUT_7 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt F
+Pic: Neo Aqua F
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -3432,7 +3432,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_AQUA_HIDEOUT_8 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -4791,7 +4791,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_BRAWLY_1 ===
 Name: BRAWLY
 Class: Leader
-Pic: Leader Brawly
+Pic: Neo Brawly
 Gender: Male
 Music: Male
 Double Battle: No
@@ -10556,7 +10556,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_5 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -10595,7 +10595,7 @@ Level: 16
 === TRAINER_GRUNT_MT_PYRE_4 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt F
+Pic: Neo Aqua F
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -10612,7 +10612,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_JAGGED_PASS ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -10754,7 +10754,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MT_CHIMNEY_2 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -10845,7 +10845,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SPACE_CENTER_3 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt F
+Pic: Neo Magma F
 Gender: Female
 Music: Magma
 Double Battle: No
@@ -10862,7 +10862,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SPACE_CENTER_4 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -10875,7 +10875,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SPACE_CENTER_5 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -10888,7 +10888,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SPACE_CENTER_6 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -10901,7 +10901,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_SPACE_CENTER_7 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -10991,7 +10991,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_WEATHER_INST_5 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt F
+Pic: Neo Aqua F
 Gender: Female
 Music: Aqua
 Double Battle: No
@@ -13424,7 +13424,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_1 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13437,7 +13437,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_2 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13450,7 +13450,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_3 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13463,7 +13463,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_4 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13480,7 +13480,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_5 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13497,7 +13497,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_6 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13510,7 +13510,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_7 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13523,7 +13523,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_8 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13536,7 +13536,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_9 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13549,7 +13549,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_10 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13562,7 +13562,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_11 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13575,7 +13575,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_12 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13588,7 +13588,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_13 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -13601,7 +13601,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_14 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt F
+Pic: Neo Magma F
 Gender: Female
 Music: Magma
 Double Battle: No
@@ -13614,7 +13614,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_15 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt F
+Pic: Neo Magma F
 Gender: Female
 Music: Magma
 Double Battle: No
@@ -13627,7 +13627,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_MAGMA_HIDEOUT_16 ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt F
+Pic: Neo Magma F
 Gender: Female
 Music: Magma
 Double Battle: No
@@ -14529,7 +14529,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BRAWLY_2 ===
 Name: BRAWLY
 Class: Leader
-Pic: Leader Brawly
+Pic: Neo Brawly
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -14571,7 +14571,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BRAWLY_3 ===
 Name: BRAWLY
 Class: Leader
-Pic: Leader Brawly
+Pic: Neo Brawly
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -14613,7 +14613,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BRAWLY_4 ===
 Name: BRAWLY
 Class: Leader
-Pic: Leader Brawly
+Pic: Neo Brawly
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -14663,7 +14663,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BRAWLY_5 ===
 Name: BRAWLY
 Class: Leader
-Pic: Leader Brawly
+Pic: Neo Brawly
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -16029,7 +16029,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_STEVEN ===
 Name: STEVEN
 Class: Elite Four
-Pic: Steven
+Pic: Neo Steven
 Gender: Male
 Music: Elite Four
 Double Battle: No
@@ -17069,7 +17069,7 @@ Level: 21
 === TRAINER_NEO_AQUA_ROUTE104 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
+Pic: Neo Aqua M
 Gender: Male
 Music: Aqua
 Double Battle: No
@@ -17102,7 +17102,7 @@ IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 === TRAINER_NEO_TUNNEL ===
 Name: GRUNT
 Class: Team Magma
-Pic: Magma Grunt M
+Pic: Neo Magma M
 Gender: Male
 Music: Magma
 Double Battle: No
@@ -17279,7 +17279,7 @@ Level: 26
 === TRAINER_NEO_STERN ===
 Name: STERN
 Class: Leader
-Pic: Sailor
+Pic: Neo Stern
 Gender: Male
 Music: Male
 Double Battle: No
