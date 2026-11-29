@@ -41,3 +41,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 
 ```
+
+## Native preview art binding
+Exact existing male Null 144x32 nine-frame candidate and 64x64 battle draft copied by original blob SHA; indexed palette registered independently. No redesign. Candidate artwork remains provisional pending animation, silhouette and emulator checks. New static graphic IDs appended; existing static IDs unchanged, dynamic graphics base moves by one, so reload from a different map and regression-test save compatibility. Trainer slot and flag layout unchanged.

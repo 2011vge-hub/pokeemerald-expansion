@@ -1,3 +1,5 @@
+const u32 gObjectEventPic_NeoNullMWalk[] = INCGFX_U32("graphics/object_events/pics/people/neo_null_m_walking.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_NeoNullM[] = INCGFX_U16("graphics/object_events/palettes/neo_null_m.pal", ".gbapal");
 const u32 gObjectEventPic_NeoHaleWalk[] = INCGFX_U32("graphics/object_events/pics/people/neo_hale_walking.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_NeoHale[] = INCGFX_U16("graphics/object_events/palettes/neo_hale.pal", ".gbapal");
 const u32 gObjectEventPic_NeoCaytonWalk[] = INCGFX_U32("graphics/object_events/pics/people/neo_cayton_walking.png", ".4bpp", "-mwidth 2 -mheight 4");
