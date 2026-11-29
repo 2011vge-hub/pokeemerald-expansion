@@ -7,6 +7,8 @@ DewfordUnderground_Worker::
 	goto_if_ne VAR_RESULT, YES, DewfordUnderground_Decline
 	msgbox DewfordUnderground_WorkerSuccessText, MSGBOX_DEFAULT
 	setflag FLAG_NEO_C4_WORKER_SAFE
+	closemessage
+	removeobject VAR_LAST_TALKED
 	release
 	end
 DewfordUnderground_WorkerText:
@@ -21,6 +23,8 @@ DewfordUnderground_Courier::
 	goto_if_ne VAR_RESULT, YES, DewfordUnderground_Decline
 	msgbox DewfordUnderground_CourierSuccessText, MSGBOX_DEFAULT
 	setflag FLAG_NEO_C4_COURIER_SAFE
+	closemessage
+	removeobject VAR_LAST_TALKED
 	release
 	end
 DewfordUnderground_CourierText:
@@ -46,8 +50,8 @@ DewfordUnderground_Aqua::
 	faceplayer
 	goto_if_unset FLAG_NEO_C4_BRIEF, DewfordUnderground_NoBrief
 	goto_if_defeated TRAINER_GRUNT_UNUSED, DewfordUnderground_AquaDefeated
-	goto_if_unset FLAG_NEO_C4_WORKER_SAFE, DewfordUnderground_AquaWait
-	goto_if_unset FLAG_NEO_C4_COURIER_SAFE, DewfordUnderground_AquaWait
+	goto_if_unset FLAG_NEO_C4_WORKER_SAFE, DewfordUnderground_AquaCheckCourier
+	goto_if_unset FLAG_NEO_C4_COURIER_SAFE, DewfordUnderground_AquaWaitCourier
 	msgbox DewfordUnderground_AquaText, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_GRUNT_UNUSED, DewfordUnderground_AquaLoseText
 DewfordUnderground_AquaDefeated:
@@ -80,10 +84,18 @@ DewfordUnderground_NoBriefText:
 	.string "Speak to BRAWLY about the\nmissing residents first.$"
 
 DewfordUnderground_AnnexRepairIdle::
+	goto_if_set FLAG_NEO_C4_WORKER_SAFE, DewfordUnderground_AnnexRepairIdleSafe
 	msgbox GraniteCave_AnnexRepairText, MSGBOX_NPC
 	end
+DewfordUnderground_AnnexRepairIdleSafe:
+	msgbox GraniteCave_AnnexWorkerSafeText, MSGBOX_NPC
+	end
 DewfordUnderground_AnnexResidentIdle::
+	goto_if_set FLAG_NEO_C4_COURIER_SAFE, DewfordUnderground_AnnexResidentIdleSafe
 	msgbox GraniteCave_AnnexResidentText, MSGBOX_NPC
+	end
+DewfordUnderground_AnnexResidentIdleSafe:
+	msgbox GraniteCave_AnnexCourierSafeText, MSGBOX_NPC
 	end
 DewfordUnderground_SurveyIdle::
 	msgbox DewfordUnderground_NoBriefText, MSGBOX_NPC
@@ -96,6 +108,8 @@ DewfordUnderground_WorkerSuccessText:
 	.string "Follow the path southeast to B4F.$"
 DewfordUnderground_WorkerDone:
 	msgbox DewfordUnderground_WorkerSuccessText, MSGBOX_DEFAULT
+	closemessage
+	removeobject VAR_LAST_TALKED
 	release
 	end
 
@@ -106,16 +120,35 @@ DewfordUnderground_CourierSuccessText:
 	.string "Follow the path southeast to B5F.$"
 DewfordUnderground_CourierDone:
 	msgbox DewfordUnderground_CourierSuccessText, MSGBOX_DEFAULT
+	closemessage
+	removeobject VAR_LAST_TALKED
 	release
 	end
 
 DewfordUnderground_Decline:
 	release
 	end
-DewfordUnderground_AquaWait:
-	msgbox DewfordUnderground_AquaWaitText, MSGBOX_DEFAULT
+DewfordUnderground_AquaCheckCourier:
+	goto_if_set FLAG_NEO_C4_COURIER_SAFE, DewfordUnderground_AquaWaitWorker
+	msgbox DewfordUnderground_AquaWaitBothText, MSGBOX_DEFAULT
 	release
 	end
-DewfordUnderground_AquaWaitText:
-	.string "Two residents still need help.\n"
-	.string "Get them to safety first.$"
+DewfordUnderground_AquaWaitWorker:
+	msgbox DewfordUnderground_AquaWaitWorkerText, MSGBOX_DEFAULT
+	release
+	end
+DewfordUnderground_AquaWaitCourier:
+	msgbox DewfordUnderground_AquaWaitCourierText, MSGBOX_DEFAULT
+	release
+	end
+DewfordUnderground_AquaWaitBothText:
+	.string "Find the repair worker on B3F\n"
+	.string "and the courier on B4F first.$"
+DewfordUnderground_AquaWaitWorkerText:
+	.string "The courier is safe, RANGER.\p"
+	.string "The repair worker is on B3F.\n"
+	.string "Find him before we battle.$"
+DewfordUnderground_AquaWaitCourierText:
+	.string "The worker is safe, RANGER.\p"
+	.string "The courier is on B4F.\n"
+	.string "Find him before we battle.$"
