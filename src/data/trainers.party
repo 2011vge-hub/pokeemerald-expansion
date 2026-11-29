@@ -17009,7 +17009,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_BRENDAN_PLACEHOLDER ===
 Name: BRENDAN
 Class: Champion
-Pic: RS Brendan
+Pic: Neo Adult Brendan
 Gender: Male
 Music: Male
 Double Battle: No
@@ -17146,7 +17146,7 @@ IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 === TRAINER_NEO_MAY_EXHIBITION ===
 Name: MAY
 Class: Pkmn Ranger
-Pic: May
+Pic: Neo Adult May
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -17177,7 +17177,7 @@ Level: 19
 === TRAINER_NEO_MAY_NULL ===
 Name: MAY
 Class: Pkmn Ranger
-Pic: May
+Pic: Neo Adult May
 Gender: Female
 Music: Cool
 Double Battle: No

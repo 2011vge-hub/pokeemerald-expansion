@@ -1,3 +1,11 @@
+const u32 gObjectEventPic_NeoAdultWallyStand[] = INCGFX_U32("graphics/object_events/pics/people/neo_wally_standing.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_NeoAdultWally[] = INCGFX_U16("graphics/object_events/palettes/neo_wally_adult.pal", ".gbapal");
+const u32 gObjectEventPic_NeoAdultStevenStand[] = INCGFX_U32("graphics/object_events/pics/people/neo_steven_standing.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_NeoAdultSteven[] = INCGFX_U16("graphics/object_events/palettes/neo_steven_adult.pal", ".gbapal");
+const u32 gObjectEventPic_NeoAdultMayStand[] = INCGFX_U32("graphics/object_events/pics/people/neo_may_standing.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_NeoAdultMay[] = INCGFX_U16("graphics/object_events/palettes/neo_may_adult.pal", ".gbapal");
+const u32 gObjectEventPic_NeoAdultBrendanStand[] = INCGFX_U32("graphics/object_events/pics/people/neo_brendan_standing.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_NeoAdultBrendan[] = INCGFX_U16("graphics/object_events/palettes/neo_brendan_adult.pal", ".gbapal");
 const u32 gObjectEventPic_NeoCoralStand[] = INCGFX_U32("graphics/object_events/pics/people/neo_coral_standing.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_NeoCoral[] = INCGFX_U16("graphics/object_events/palettes/neo_coral.pal", ".gbapal");
 const u32 gObjectEventPic_NeoBrawlyStand[] = INCGFX_U32("graphics/object_events/pics/people/neo_brawly_standing.png", ".4bpp", "-mwidth 2 -mheight 4");
