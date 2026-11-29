@@ -76,13 +76,12 @@ NeoEast_LogWallyWon:
 	msgbox NeoEast_MemorialHintText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoEast_LogMemorial:
-	msgbox NeoEast_MemorialText, MSGBOX_DEFAULT
-	goto NeoLog_Close
+	goto NeoArchive_Log
 
 NeoEast_DispatchText:
 	.string "HALE: Fortree's patrol is overdue.\p"
 	.string "Use the bridge east of MAUVILLE.\n"
-	.string "Ask around near FORTREE's MART.$"
+	.string "Ask near the path above the MART.$"
 NeoEast_FortreeEvidence:
 	.string "Two RANGERS left their patrol tags\n"
 	.string "with me before heading east.\p"
@@ -92,7 +91,7 @@ NeoEast_ScoutText:
 	.string "watching this path all morning.$"
 NeoEast_FortreeNext:
 	.string "The tags list a relay contact\n"
-	.string "near LILYCOVE's west entrance.$"
+	.string "on LILYCOVE's west plaza.$"
 NeoEast_LilycoveEvidence:
 	.string "The patrol hid a message here.\p"
 	.string "It says to tell WALLY the missing\n"

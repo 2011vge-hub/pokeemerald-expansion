@@ -14,11 +14,17 @@ Route119_EventScript_TryRemoveKecleon::
 	return
 
 Route119_OnTransition:
+	call_if_set FLAG_BADGE05_GET, Route119_NeoClearBridge
+	call_if_set FLAG_HIDE_ROUTE_119_TEAM_AQUA, Route119_NeoClearBridge
 	call Common_EventScript_SetupRivalGfxId
 	call Common_EventScript_SetupRivalOnBikeGfxId
 	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 1, Route119_EventScript_MoveInstituteWorkersDownstairs
 	special SetRoute119Weather
 	end
+
+Route119_NeoClearBridge:
+	setflag FLAG_TEMP_F
+	return
 
 Route119_EventScript_MoveInstituteWorkersDownstairs::
 	setflag FLAG_HIDE_WEATHER_INSTITUTE_2F_WORKERS
@@ -37,6 +43,7 @@ Route119_EventScript_RivalTrigger2::
 	end
 
 Route119_EventScript_RivalEncounter::
+	goto_if_set FLAG_BADGE05_GET, Route119_NeoSkipLegacyRival
 	lockall
 	addobject LOCALID_ROUTE119_RIVAL_ON_BIKE
 	checkplayergender
@@ -57,6 +64,9 @@ Route119_EventScript_RivalEncounter::
 	goto_if_eq VAR_RESULT, MALE, Route119_EventScript_BattleMay
 	goto_if_eq VAR_RESULT, FEMALE, Route119_EventScript_BattleBrendan
 	releaseall
+	end
+
+Route119_NeoSkipLegacyRival:
 	end
 
 Route119_EventScript_PlayMayMusic::
