@@ -500,8 +500,9 @@ static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
         }
         else
         {
+            u8 fontId = sCurrentStartMenuActions[index] == MENU_ACTION_FIELD_LOG ? FONT_NARROW : FONT_NORMAL;
             StringExpandPlaceholders(gStringVar4, sStartMenuItems[sCurrentStartMenuActions[index]].text);
-            AddTextPrinterParameterized(GetStartMenuWindowId(), FONT_NORMAL, gStringVar4, 8, (index << 4) + 9, TEXT_SKIP_DRAW, NULL);
+            AddTextPrinterParameterized(GetStartMenuWindowId(), fontId, gStringVar4, 8, (index << 4) + 9, TEXT_SKIP_DRAW, NULL);
         }
 
         index++;
