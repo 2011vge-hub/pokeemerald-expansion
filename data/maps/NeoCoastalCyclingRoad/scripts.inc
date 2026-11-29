@@ -5,8 +5,10 @@ NeoCoastal_SlateportGate::
 	lock
 	faceplayer
 	goto_if_unset FLAG_BADGE05_GET, NeoCoastal_GateClosed
+	goto_if_unset FLAG_NEO_FORTREE_REPORT, NeoCoastal_GateClosed
+	goto_if_unset FLAG_VISITED_LILYCOVE_CITY, NeoCoastal_GateClosed
 	msgbox NeoCoastal_EnterQuestion, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, NeoCoastal_GateCancel
+	goto_if_ne VAR_RESULT, YES, NeoCoastal_GateCancel
 	warp MAP_NEO_COASTAL_CYCLING_ROAD, 3, 5
 	waitstate
 	release
@@ -16,8 +18,10 @@ NeoCoastal_LilycoveGate::
 	lock
 	faceplayer
 	goto_if_unset FLAG_BADGE05_GET, NeoCoastal_GateClosed
+	goto_if_unset FLAG_NEO_FORTREE_REPORT, NeoCoastal_GateClosed
+	goto_if_unset FLAG_VISITED_LILYCOVE_CITY, NeoCoastal_GateClosed
 	msgbox NeoCoastal_EnterQuestion, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, NeoCoastal_GateCancel
+	goto_if_ne VAR_RESULT, YES, NeoCoastal_GateCancel
 	warp MAP_NEO_COASTAL_CYCLING_ROAD, 68, 5
 	waitstate
 	release
@@ -31,8 +35,8 @@ NeoCoastal_GateCancel::
 	release
 	end
 NeoCoastal_GateClosedText:
-	.string "The coastal road is closed until you\n"
-	.string "earn your fifth badge.$"
+	.string "Use the inland route to LILYCOVE\n"
+	.string "and check in at FORTREE first.$"
 NeoCoastal_EnterQuestion:
 	.string "Enter the coastal cycling road?$"
 NeoCoastal_ExitSlateport::
@@ -121,3 +125,22 @@ NeoCoastal_AlyssaLoss:
 	.string "You left me in the dust!$"
 NeoCoastal_AlyssaAfter:
 	.string "Ride safe out there, RANGER!$"
+
+NeoCoastal_Rest::
+	lock
+	faceplayer
+	msgbox NeoCoastal_RestText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, NeoCoastal_GateCancel
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	msgbox NeoCoastal_RestDoneText, MSGBOX_DEFAULT
+	release
+	end
+
+NeoCoastal_RestText:
+	.string "Midpoint rest stop. Would your\n"
+	.string "party like to take a break?$"
+
+NeoCoastal_RestDoneText:
+	.string "Your party is ready to ride.$"
