@@ -226,3 +226,11 @@ DewfordTrail_B5DoneText:
 	.string "B5F - SURVEY COMPLETE\p"
 	.string "Return by the northwest ladder.\n"
 	.string "Report to the refuge warden.$"
+
+DewfordTrail_SurfaceExit::
+	msgbox DewfordTrail_SurfaceExitText, MSGBOX_SIGN
+	end
+DewfordTrail_SurfaceExitText:
+	.string "DEWFORD - SURFACE EXIT\p"
+	.string "One step west, one step south.\n"
+	.string "Head south to the surface.$"

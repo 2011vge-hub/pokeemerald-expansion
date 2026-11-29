@@ -189,7 +189,7 @@ static const struct WindowTemplate sWindowTemplate_PyramidPeak = {
     .baseBlock = 0x8
 };
 
-static const u8 sText_FieldLog[] = _("FIELD LOG");
+static const u8 sText_FieldLog[] = _("LOG");
 static const u8 sText_MenuDebug[] = _("DEBUG");
 
 static const struct MenuAction sStartMenuItems[] =
