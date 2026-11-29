@@ -97,3 +97,16 @@ NeoSlateport_HaleOrdersText:
 NeoSlateport_HaleWaitText:
 	.string "HALE: Speak with CAPT. STERN.\n"
 	.string "We need his comparison first.$"
+
+SlateportCity_TidalGym_MapScripts::
+	.byte 0
+
+TidalGym_DeckWatch::
+	msgbox TidalGym_DeckWatchText, MSGBOX_NPC
+	end
+
+TidalGym_DeckWatchText:
+	.string "Feel the deck shift? Both tanks\n"
+	.string "fill on the same tide as the beach.\p"
+	.string "STERN stands on the center pier\n"
+	.string "to judge WATER-type battles.$"

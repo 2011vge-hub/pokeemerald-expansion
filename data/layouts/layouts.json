@@ -9532,6 +9532,17 @@
       "border_filepath": "data/layouts/Relicrest_Excavation/border.bin",
       "blockdata_filepath": "data/layouts/Relicrest_Excavation/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SLATEPORT_CITY_TIDAL_GYM",
+      "name": "SlateportCity_TidalGym_Layout",
+      "width": 15,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/SlateportCity_TidalGym/border.bin",
+      "blockdata_filepath": "data/layouts/SlateportCity_TidalGym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
