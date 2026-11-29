@@ -152,3 +152,77 @@ DewfordUnderground_AquaWaitCourierText:
 	.string "The worker is safe, RANGER.\p"
 	.string "The courier is on B4F.\n"
 	.string "Find him before we battle.$"
+
+@ Native sign objects: persistent rescue flags determine the displayed directions.
+DewfordTrail_B3::
+	goto_if_set FLAG_NEO_C4_WORKER_SAFE, DewfordTrail_B3Done
+	msgbox DewfordTrail_B3Text, MSGBOX_SIGN
+	end
+DewfordTrail_B3Done:
+	msgbox DewfordTrail_B3DoneText, MSGBOX_SIGN
+	end
+DewfordTrail_B4::
+	goto_if_set FLAG_NEO_C4_COURIER_SAFE, DewfordTrail_B4Done
+	msgbox DewfordTrail_B4Text, MSGBOX_SIGN
+	end
+DewfordTrail_B4Done:
+	msgbox DewfordTrail_B4DoneText, MSGBOX_SIGN
+	end
+DewfordTrail_B5::
+	goto_if_unset FLAG_NEO_C4_WORKER_SAFE, DewfordTrail_B5CheckCourier
+	goto_if_unset FLAG_NEO_C4_COURIER_SAFE, DewfordTrail_B5Courier
+	goto_if_set FLAG_NEO_C4_ASSISTANT_SAFE, DewfordTrail_B5Done
+	msgbox DewfordTrail_B5Text, MSGBOX_SIGN
+	end
+DewfordTrail_B5CheckCourier:
+	goto_if_set FLAG_NEO_C4_COURIER_SAFE, DewfordTrail_B5Worker
+	msgbox DewfordTrail_B5BothText, MSGBOX_SIGN
+	end
+DewfordTrail_B5Worker:
+	msgbox DewfordTrail_B5WorkerText, MSGBOX_SIGN
+	end
+DewfordTrail_B5Courier:
+	msgbox DewfordTrail_B5CourierText, MSGBOX_SIGN
+	end
+DewfordTrail_B5Done:
+	msgbox DewfordTrail_B5DoneText, MSGBOX_SIGN
+	end
+DewfordTrail_B3Text:
+	.string "B3F - SUPPORT WORKS\p"
+	.string "Repair worker: central passage.\n"
+	.string "B4F: southeast ladder.\l"
+	.string "B2F: northwest ladder.$"
+DewfordTrail_B3DoneText:
+	.string "B3F - WORKER ACCOUNTED FOR\p"
+	.string "B4F: southeast ladder.\n"
+	.string "Return to B2F: northwest.$"
+DewfordTrail_B4Text:
+	.string "B4F - SUPPLY PASSAGE\p"
+	.string "Courier: central passage.\n"
+	.string "B5F: southeast ladder.\l"
+	.string "B3F: northwest ladder.$"
+DewfordTrail_B4DoneText:
+	.string "B4F - COURIER ACCOUNTED FOR\p"
+	.string "B5F: southeast ladder.\n"
+	.string "Return to B3F: northwest.$"
+DewfordTrail_B5Text:
+	.string "B5F - SURVEY CHAMBER\p"
+	.string "Assistant: central passage.\n"
+	.string "Pressure logs: southeast.\l"
+	.string "B4F: northwest ladder.$"
+DewfordTrail_B5BothText:
+	.string "RESCUE CHECKLIST\p"
+	.string "Worker: B3F. Courier: B4F.\n"
+	.string "Return by the northwest ladder.$"
+DewfordTrail_B5WorkerText:
+	.string "RESCUE CHECKLIST\p"
+	.string "Courier safe. Worker on B3F.\n"
+	.string "Return by the northwest ladder.$"
+DewfordTrail_B5CourierText:
+	.string "RESCUE CHECKLIST\p"
+	.string "Worker safe. Courier on B4F.\n"
+	.string "Return by the northwest ladder.$"
+DewfordTrail_B5DoneText:
+	.string "B5F - SURVEY COMPLETE\p"
+	.string "Return by the northwest ladder.\n"
+	.string "Report to the refuge warden.$"
