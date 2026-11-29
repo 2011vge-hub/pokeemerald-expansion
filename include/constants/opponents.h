@@ -857,7 +857,7 @@
 #define TRAINER_EVERETT                     850
 #define TRAINER_RED                         851
 #define TRAINER_LEAF                        852
-#define TRAINER_BRENDAN_PLACEHOLDER         853
+#define TRAINER_NEO_NULL_ROUTE110          853 // Reclaimed placeholder; original party archived in design
 #define TRAINER_NEO_SABLE                   854 // Reclaimed unused May placeholder; preserve trainer flag layout
 #define TRAINER_NEO_AQUA_ROUTE104            855
 

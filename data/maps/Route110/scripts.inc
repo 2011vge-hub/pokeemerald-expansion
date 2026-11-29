@@ -12,6 +12,7 @@ Route110_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	call Common_EventScript_SetupRivalOnBikeGfxId
 	call_if_set FLAG_NEO_C1_FLIGHT_RUSTBORO, Route110_NeoHideLegacyCast
+	setflag FLAG_TEMP_2
 	call_if_set FLAG_NEO_RELICREST_CLEARANCE, Route110_NeoOpenRelicrestRoute
 	call_if_eq VAR_CYCLING_CHALLENGE_STATE, 1, Route110_EventScript_SaveCyclingMusic
 	end
@@ -1000,4 +1001,35 @@ Route110_NeoHideLegacyCast:
 @ Existing Neo saves receive clearance on the next map transition.
 Route110_NeoOpenRelicrestRoute:
 	setflag FLAG_HIDE_ROUTE_110_TEAM_AQUA
+	goto_if_defeated TRAINER_NEO_NULL_ROUTE110, Route110_NeoScoutVisibilityDone
+	clearflag FLAG_TEMP_2
+Route110_NeoScoutVisibilityDone:
 	return
+
+@ Optional covert scout: do not gate northbound travel on this battle.
+Route110_NeoNullScout::
+	lock
+	faceplayer
+	goto_if_defeated TRAINER_NEO_NULL_ROUTE110, Route110_NeoNullScoutDepart
+	msgbox Route110_NeoNullScoutIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_NEO_NULL_ROUTE110, Route110_NeoNullScoutLoss
+	msgbox Route110_NeoNullScoutAfter, MSGBOX_DEFAULT
+Route110_NeoNullScoutDepart:
+	setflag FLAG_TEMP_2
+	closemessage
+	removeobject VAR_LAST_TALKED
+	release
+	end
+
+Route110_NeoNullScoutIntro:
+	.string "AQUA? No. I was only watching.\p"
+	.string "Let's see what you've learned,\n"
+	.string "RANGER.$"
+
+Route110_NeoNullScoutLoss:
+	.string "Interesting. That will do.$"
+
+Route110_NeoNullScoutAfter:
+	.string "The others make so much noise.\p"
+	.string "All signals return to zero.\n"
+	.string "Remember that.$"
