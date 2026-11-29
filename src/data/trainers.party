@@ -9585,25 +9585,33 @@ Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BRENDAN_ROUTE_110_MUDKIP ===
-Name: BRENDAN
-Class: Rival
-Pic: Brendan
+Name: UNKNOWN
+Class: Pkmn Trainer 1
+Pic: Neo Null M
 Gender: Male
-Music: Male
+Music: Suspicious
 Double Battle: No
-AI: Basic Trainer
+AI: Check Bad Move / Try To Faint
 
-Slugma
+Duskull
+Level: 15
+- Astonish
+- Night Shade
+- Disable
+
+Pawniard
 Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Metal Claw
+- Assurance
+- Fury Cutter
+- Leer
 
-Wingull
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Grovyle
+Sableye
 Level: 20
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Shadow Sneak
+- Fake Out
+- Night Shade
+- Detect
 
 === TRAINER_BRENDAN_ROUTE_119_MUDKIP ===
 Name: BRENDAN
@@ -16998,35 +17006,42 @@ Bulbasaur
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_NEO_NULL_ROUTE110 ===
-Name: UNKNOWN
-Class: Pkmn Trainer 1
-Pic: Neo Null M
+=== TRAINER_BRENDAN_PLACEHOLDER ===
+Name: BRENDAN
+Class: Champion
+Pic: RS Brendan
 Gender: Male
-Music: Suspicious
+Music: Male
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Basic Trainer
 
-Duskull
-Level: 15
-- Astonish
-- Night Shade
-- Disable
+Sceptile
+Level: 84
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Pawniard
-Level: 18
-- Metal Claw
-- Assurance
-- Fury Cutter
-- Leer
+Blaziken
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Sableye
-Level: 20
-- Shadow Sneak
-- Fake Out
-- Night Shade
-- Detect
+Swampert
+Level: 85
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
+Flygon
+Level: 86
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+Absol
+Level: 87
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+Rayquaza
+Level: 90
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Ascent
+- Dragon Claw
+- Extreme Speed
+- Earthquake
 
 === TRAINER_NEO_SABLE ===
 Name: SABLE

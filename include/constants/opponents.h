@@ -526,6 +526,7 @@
 #define TRAINER_WALLY_VR_1                  519
 #define TRAINER_BRENDAN_ROUTE_103_MUDKIP    520
 #define TRAINER_BRENDAN_ROUTE_110_MUDKIP    521
+#define TRAINER_NEO_NULL_ROUTE110 TRAINER_BRENDAN_ROUTE_110_MUDKIP // Retired vanilla Route 110 rival slot
 #define TRAINER_BRENDAN_ROUTE_119_MUDKIP    522
 #define TRAINER_BRENDAN_ROUTE_103_TREECKO   523
 #define TRAINER_BRENDAN_ROUTE_110_TREECKO   524
@@ -857,7 +858,7 @@
 #define TRAINER_EVERETT                     850
 #define TRAINER_RED                         851
 #define TRAINER_LEAF                        852
-#define TRAINER_NEO_NULL_ROUTE110          853 // Reclaimed placeholder; original party archived in design
+#define TRAINER_BRENDAN_PLACEHOLDER         853
 #define TRAINER_NEO_SABLE                   854 // Reclaimed unused May placeholder; preserve trainer flag layout
 #define TRAINER_NEO_AQUA_ROUTE104            855
 
