@@ -263,7 +263,7 @@ Route120_EventScript_RouteSign121::
 	end
 
 Route120_EventScript_Colin::
-	trainerbattle_single TRAINER_COLIN, Route120_Text_ColinIntro, Route120_Text_ColinDefeat
+	trainerbattle_double TRAINER_COLIN, Route120_Text_ColinIntro, Route120_Text_ColinDefeat, Route120_Neo_ColinNeedTwo
 	msgbox Route120_Text_ColinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -330,7 +330,7 @@ Route120_EventScript_Chip::
 	end
 
 Route120_EventScript_Clarissa::
-	trainerbattle_single TRAINER_CLARISSA, Route120_Text_ClarissaIntro, Route120_Text_ClarissaDefeat
+	trainerbattle_double TRAINER_CLARISSA, Route120_Text_ClarissaIntro, Route120_Text_ClarissaDefeat, Route120_Neo_ClarissaNeedTwo
 	msgbox Route120_Text_ClarissaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -345,13 +345,13 @@ Route120_EventScript_Keigo::
 	end
 
 Route120_EventScript_Riley::
-	trainerbattle_single TRAINER_RILEY, Route120_Text_RileyIntro, Route120_Text_RileyDefeat
+	trainerbattle_double TRAINER_RILEY, Route120_Text_RileyIntro, Route120_Text_RileyDefeat, Route120_Neo_RileyNeedTwo
 	msgbox Route120_Text_RileyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route120_EventScript_Leonel::
-	trainerbattle_single TRAINER_LEONEL, Route120_Text_LeonelIntro, Route120_Text_LeonelDefeat
-	msgbox Route120_Text_LeonelPostBattle, MSGBOX_AUTOCLOSE
+	trainerbattle_double TRAINER_LEONEL, Route120_Neo_LeonelIntro, Route120_Neo_LeonelLoss, Route120_Neo_LeonelNeedTwo
+	msgbox Route120_Neo_LeonelAfter, MSGBOX_AUTOCLOSE
 	end
 
 Route120_EventScript_Callie::
@@ -427,3 +427,23 @@ Route120_Text_RouteSignFortree:
 Route120_Text_RouteSign121:
 	.string "{RIGHT_ARROW} ROUTE 121\n"
 	.string "{LEFT_ARROW} ROUTE 120$"
+
+Route120_Neo_ColinNeedTwo:
+	.string "Bring two POKéMON that can battle!$"
+
+Route120_Neo_ClarissaNeedTwo:
+	.string "Bring two POKéMON that can battle!$"
+
+Route120_Neo_RileyNeedTwo:
+	.string "Bring two POKéMON that can battle!$"
+
+Route120_Neo_LeonelIntro:
+	.string "We know which roads you take, RANGER.\p"
+	.string "Turn back or face TEAM NULL!$"
+Route120_Neo_LeonelLoss:
+	.string "Our orders were to delay you!$"
+Route120_Neo_LeonelAfter:
+	.string "There are others watching the forest.$"
+
+Route120_Neo_LeonelNeedTwo:
+	.string "Bring two POKéMON that can battle!$"

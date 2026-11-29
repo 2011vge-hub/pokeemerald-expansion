@@ -390,13 +390,13 @@ Route119_EventScript_RematchCatherine::
 	end
 
 Route119_EventScript_Hugh::
-	trainerbattle_single TRAINER_HUGH, Route119_Text_HughIntro, Route119_Text_HughDefeat
+	trainerbattle_double TRAINER_HUGH, Route119_Text_HughIntro, Route119_Text_HughDefeat, Route119_Neo_HughNeedTwo
 	msgbox Route119_Text_HughPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route119_EventScript_Phil::
-	trainerbattle_single TRAINER_PHIL, Route119_Text_PhilIntro, Route119_Text_PhilDefeat
-	msgbox Route119_Text_PhilPostBattle, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_PHIL, Route119_Neo_PhilIntro, Route119_Neo_PhilLoss
+	msgbox Route119_Neo_PhilAfter, MSGBOX_AUTOCLOSE
 	end
 
 Route119_EventScript_Yasu::
@@ -410,7 +410,7 @@ Route119_EventScript_Takashi::
 	end
 
 Route119_EventScript_Hideo::
-	trainerbattle_single TRAINER_HIDEO, Route119_Text_HideoIntro, Route119_Text_HideoDefeat
+	trainerbattle_double TRAINER_HIDEO, Route119_Text_HideoIntro, Route119_Text_HideoDefeat, Route119_Neo_HideoNeedTwo
 	msgbox Route119_Text_HideoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -420,12 +420,12 @@ Route119_EventScript_Chris::
 	end
 
 Route119_EventScript_Fabian::
-	trainerbattle_single TRAINER_FABIAN, Route119_Text_FabianIntro, Route119_Text_FabianDefeat
-	msgbox Route119_Text_FabianPostBattle, MSGBOX_AUTOCLOSE
+	trainerbattle_double TRAINER_FABIAN, Route119_Neo_FabianIntro, Route119_Neo_FabianLoss, Route119_Neo_FabianNeedTwo
+	msgbox Route119_Neo_FabianAfter, MSGBOX_AUTOCLOSE
 	end
 
 Route119_EventScript_Dayton::
-	trainerbattle_single TRAINER_DAYTON, Route119_Text_DaytonIntro, Route119_Text_DaytonDefeat
+	trainerbattle_double TRAINER_DAYTON, Route119_Text_DaytonIntro, Route119_Text_DaytonDefeat, Route119_Neo_DaytonNeedTwo
 	msgbox Route119_Text_DaytonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -608,3 +608,31 @@ Route119_Text_TrainerTipsDecoration:
 	.string "Pick your favorite items and create\n"
 	.string "your very own SECRET BASE exactly the\l"
 	.string "way you want.$"
+
+Route119_Neo_HughNeedTwo:
+	.string "Bring two POKéMON that can battle!$"
+
+Route119_Neo_DaytonNeedTwo:
+	.string "Bring two POKéMON that can battle!$"
+
+Route119_Neo_HideoNeedTwo:
+	.string "Bring two POKéMON that can battle!$"
+
+Route119_Neo_PhilIntro:
+	.string "You never saw me coming!\p"
+	.string "The forest hides my tracks.$"
+Route119_Neo_PhilLoss:
+	.string "You found my weakness!$"
+Route119_Neo_PhilAfter:
+	.string "I'll find a better hiding place.$"
+
+Route119_Neo_FabianIntro:
+	.string "RANGER. You have strayed too far.\p"
+	.string "Your patrol ends here!$"
+Route119_Neo_FabianLoss:
+	.string "Our orders were to delay you!$"
+Route119_Neo_FabianAfter:
+	.string "There are others watching the forest.$"
+
+Route119_Neo_FabianNeedTwo:
+	.string "Bring two POKéMON that can battle!$"
