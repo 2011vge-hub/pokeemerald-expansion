@@ -365,8 +365,9 @@ Relicrest_LogRewardPendingText:
 	.string "Make room in your BAG and\n"
 	.string "collect CAYTON's ANCIENT POWER TM.$"
 Relicrest_LogBadgeText:
-	.string "RELIC BADGE earned!\n"
-	.string "Await the next Ranger assignment.$"
+	.string "RELIC BADGE earned!\p"
+	.string "Return to MAUVILLE for your\n"
+	.string "next briefing from HALE.$"
 Relicrest_LogProgress:
 	goto_if_set FLAG_NEO_RELICREST_GYM_READY, Relicrest_LogGym
 	goto_if_set FLAG_NEO_RELICREST_EVIDENCE, Relicrest_LogLab
