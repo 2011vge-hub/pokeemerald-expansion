@@ -134,7 +134,7 @@
     },
     {
       "local_id": "LOCALID_NEO_DEWFORD_UNDERGROUND_GATE",
-      "graphics_id": "OBJ_EVENT_GFX_BRAWLY",
+      "graphics_id": "OBJ_EVENT_GFX_NEO_BRAWLY",
       "x": 20,
       "y": 14,
       "elevation": 3,

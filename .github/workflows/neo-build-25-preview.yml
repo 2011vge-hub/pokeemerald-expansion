@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - neo-emerald/build-25-preview
+      - neo-emerald/leader-art-preview-v1
   workflow_dispatch:
 permissions:
   contents: read
