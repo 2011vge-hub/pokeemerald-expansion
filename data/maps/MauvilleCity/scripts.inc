@@ -29,7 +29,10 @@ MauvilleCity_EventScript_Boy::
 MauvilleCity_EventScript_Maniac::
 	lock
 	faceplayer
-	goto_if_unset FLAG_BADGE05_GET, Mauville_NeoGridWait
+	goto_if_unset FLAG_BADGE01_GET, Mauville_NeoGridWait
+	goto_if_unset FLAG_BADGE02_GET, Mauville_NeoGridWait
+	goto_if_unset FLAG_BADGE03_GET, Mauville_NeoGridWait
+	goto_if_unset FLAG_BADGE04_GET, Mauville_NeoGridWait
 	goto_if_set FLAG_NEO_GRID_REPORTED, Mauville_NeoGridDone
 	goto_if_unset FLAG_NEO_GRID_ASSIGNED, Mauville_NeoGridOffer
 	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, Mauville_NeoGridReport
@@ -708,7 +711,7 @@ Mauville_NeoGridDone:
 Mauville_NeoGridWaitText:
 	.string "I'm with the power survey team.\p"
 	.string "WATTSON authorizes field work\n"
-	.string "after the DYNAMO BADGE.$"
+	.string "after your fourth BADGE.$"
 Mauville_NeoGridOfferText:
 	.string "The old generator is unstable.\p"
 	.string "Will you isolate it and bring\n"
