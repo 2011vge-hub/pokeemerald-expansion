@@ -1,5 +1,6 @@
 NeoRanger_FieldLog::
 	lockall
+	goto_if_set FLAG_NEO_MAUVILLE_BRIEFED, NeoLog_Summit
 	goto_if_set FLAG_NEO_RELIC_BADGE, Relicrest_LogBadge
 	goto_if_set FLAG_NEO_RELICREST_CLEARANCE, Relicrest_LogProgress
 	goto_if_set FLAG_NEO_C4_STERN_REVIEWED, NeoLog_SternReviewed
@@ -241,3 +242,69 @@ NeoLog_MeetSlateportHaleText:
 	.string "STERN compared the readings.\p"
 	.string "Speak to HALE on the second\n"
 	.string "floor of STERN's shipyard.$"
+
+NeoLog_Summit:
+	buffernumberstring STR_VAR_1, VAR_NEO_RANGER_MISSIONS
+	buffernumberstring STR_VAR_2, VAR_NEO_RANGER_RANK
+	msgbox NeoLog_CallHaleText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, NeoLog_CallHale
+	goto NeoLog_SummitStatus
+
+NeoLog_CallHale:
+	playse SE_PIN
+	goto_if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, NeoLog_ReportSummit
+	goto NeoLog_SummitStatus
+
+NeoLog_ReportSummit:
+	goto_if_set FLAG_NEO_HALE_SUMMIT_REPORTED, NeoLog_SummitStatus
+	setflag FLAG_NEO_HALE_SUMMIT_REPORTED
+	call NeoOffice_MissionCredit
+	msgbox NeoLog_SummitReportText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+
+NeoLog_SummitStatus:
+	goto_if_set FLAG_BADGE03_GET, NeoLog_SummitBadge
+	goto_if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, NeoLog_SummitLavaridge
+	goto_if_set FLAG_NEO_PYRAMID_REPORT, NeoLog_SummitCable
+	msgbox NeoLog_SummitSurveyText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+
+NeoLog_SummitCable:
+	msgbox NeoLog_SummitCableText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+
+NeoLog_SummitLavaridge:
+	msgbox NeoLog_SummitLavaridgeText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+
+NeoLog_SummitBadge:
+	msgbox NeoLog_SummitBadgeText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+
+NeoLog_CallHaleText:
+	.string "Ranger rank: {STR_VAR_2}\n"
+	.string "Missions filed: {STR_VAR_1}\p"
+	.string "Call Commander HALE?$"
+
+NeoLog_SummitSurveyText:
+	.string "Check in with the surveyor at\n"
+	.string "the RELICREST excavation.$"
+
+NeoLog_SummitCableText:
+	.string "Emergency assignment: MT. CHIMNEY.\p"
+	.string "Take the cable car on ROUTE 112.\n"
+	.string "Promotion review is on hold.$"
+
+NeoLog_SummitReportText:
+	.string "HALE: Summit report received.\n"
+	.string "I'll look into VOLCANION.\p"
+	.string "Check in with FLANNERY while\n"
+	.string "you're in LAVARIDGE.$"
+
+NeoLog_SummitLavaridgeText:
+	.string "The summit is secure.\n"
+	.string "Check in with FLANNERY.$"
+
+NeoLog_SummitBadgeText:
+	.string "HEAT BADGE earned.\n"
+	.string "Check in at the SLATEPORT shipyard.$"

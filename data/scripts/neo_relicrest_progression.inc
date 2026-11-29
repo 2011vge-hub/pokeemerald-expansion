@@ -131,6 +131,7 @@ Relicrest_SableAfterText:
 Relicrest_Evidence::
 	lock
 	faceplayer
+	goto_if_set FLAG_NEO_MAUVILLE_BRIEFED, Relicrest_NeoPyramidBrief
 	goto_if_unset FLAG_NEO_RELICREST_CREW_SAFE, Relicrest_EvidenceWait
 	goto_if_not_defeated TRAINER_NEO_SABLE, Relicrest_EvidenceGuarded
 	msgbox Relicrest_EvidenceText, MSGBOX_DEFAULT
@@ -527,3 +528,24 @@ Relicrest_BazaarTypeGearStock:
 	.2byte ITEM_SILK_SCARF
 	.2byte ITEM_FAIRY_FEATHER
 	pokemartlistend
+
+Relicrest_NeoPyramidBrief:
+	goto_if_set FLAG_NEO_PYRAMID_REPORT, Relicrest_NeoPyramidRepeat
+	msgbox Relicrest_NeoPyramidBriefText, MSGBOX_DEFAULT
+	setflag FLAG_NEO_PYRAMID_REPORT
+	setflag FLAG_HIDE_ROUTE_112_TEAM_MAGMA
+	release
+	end
+
+Relicrest_NeoPyramidRepeat:
+	msgbox Relicrest_NeoPyramidBriefText, MSGBOX_DEFAULT
+	release
+	end
+
+Relicrest_NeoPyramidBriefText:
+	.string "The pyramid's ash layer matches\n"
+	.string "fresh samples from MT. CHIMNEY.\p"
+	.string "Someone copied the old vents onto\n"
+	.string "a chart and marked the summit.\p"
+	.string "I've sent HALE the coordinates.\n"
+	.string "Take the cable car on ROUTE 112.$"

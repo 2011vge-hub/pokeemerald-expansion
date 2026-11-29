@@ -24,17 +24,18 @@ MtChimney_EventScript_Archie::
 	end
 
 MtChimney_EventScript_ArchieGoStopTeamMagma::
-	msgbox MtChimney_Text_ArchieGoStopTeamMagma, MSGBOX_DEFAULT
+	msgbox MtChimney_NeoCaspianOnApproachText, MSGBOX_DEFAULT
 	return
 
 MtChimney_EventScript_ArchieBusyFighting::
-	msgbox MtChimney_Text_ArchieIHaveMyHandsFull, MSGBOX_DEFAULT
+	msgbox MtChimney_NeoCaspianOnApproachText, MSGBOX_DEFAULT
 	return
 
 MtChimney_EventScript_Maxie::
 	lockall
+	goto_if_unset FLAG_NEO_PYRAMID_REPORT, MtChimney_NeoWait
 	playbgm MUS_ENCOUNTER_MAGMA, FALSE
-	msgbox MtChimney_Text_MeteoriteWillActivateVolcano, MSGBOX_DEFAULT
+	msgbox MtChimney_NeoVestaText, MSGBOX_DEFAULT
 	applymovement LOCALID_MT_CHIMNEY_MAXIE, Common_Movement_FacePlayer
 	waitmovement 0
 	playse SE_PIN
@@ -42,9 +43,9 @@ MtChimney_EventScript_Maxie::
 	waitmovement 0
 	applymovement LOCALID_MT_CHIMNEY_MAXIE, Common_Movement_Delay48
 	waitmovement 0
-	msgbox MtChimney_Text_MaxieIntro, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_MAXIE_MT_CHIMNEY, MtChimney_Text_MaxieDefeat
-	msgbox MtChimney_Text_MaxieYouHaventSeenLastOfMagma, MSGBOX_DEFAULT
+	msgbox MtChimney_NeoVestaChallengeText, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_MAXIE_MT_CHIMNEY, MtChimney_NeoVestaDefeatText
+	msgbox MtChimney_NeoVestaRetreatText, MSGBOX_DEFAULT
 	closemessage
 	delay 30
 	fadescreenswapbuffers FADE_TO_BLACK
@@ -60,7 +61,7 @@ MtChimney_EventScript_Maxie::
 	call_if_eq VAR_FACING, DIR_NORTH, MtChimney_EventScript_ArchieApproachPlayerNorth
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
-	msgbox MtChimney_Text_ArchieThankYou, MSGBOX_DEFAULT
+	msgbox MtChimney_NeoCaspianText, MSGBOX_DEFAULT
 	closemessage
 	call_if_eq VAR_FACING, DIR_EAST, MtChimney_EventScript_ArchieExitEast
 	call_if_eq VAR_FACING, DIR_NORTH, MtChimney_EventScript_ArchieExitNorth
@@ -851,3 +852,40 @@ MtChimney_Text_SawyerRematchDefeat:
 MtChimney_Text_SawyerPostRematch:
 	.string "Actually, it really is hot here.\n"
 	.string "I'm overdressed for these parts.$"
+
+MtChimney_NeoWait:
+	msgbox MtChimney_NeoWaitText, MSGBOX_DEFAULT
+	releaseall
+	end
+
+MtChimney_NeoWaitText:
+	.string "The summit vents are unstable.\n"
+	.string "Get the RELICREST survey first.$"
+
+MtChimney_NeoVestaText:
+	.string "VESTA: Open the main vent.\p"
+	.string "If NEO AQUA wants our readings,\n"
+	.string "they can dig them out of the ash.$"
+
+MtChimney_NeoVestaChallengeText:
+	.string "VESTA: A RANGER? Stand clear.\n"
+	.string "I'm done waiting for your HQ.$"
+
+MtChimney_NeoVestaDefeatText:
+	.string "Fine. Shut it down.$"
+
+MtChimney_NeoVestaRetreatText:
+	.string "VESTA: Close the vent.\n"
+	.string "We're leaving with the chart.$"
+
+MtChimney_NeoCaspianOnApproachText:
+	.string "CASPIAN: I'll hold their crew.\n"
+	.string "Stop VESTA at the vent controls.$"
+
+MtChimney_NeoCaspianText:
+	.string "CASPIAN: VESTA wanted pressure.\n"
+	.string "I wanted to see what answered.\p"
+	.string "VOLCANION can turn that pressure\n"
+	.string "into steam and move the sea.\p"
+	.string "Tell your commander we'd rather\n"
+	.string "find it before NEO MAGMA does.$"

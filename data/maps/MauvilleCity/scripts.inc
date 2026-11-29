@@ -1,8 +1,10 @@
 MauvilleCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, MauvilleCity_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Mauville_NeoOnFrame
 	.byte 0
 
 MauvilleCity_OnTransition:
+	call_if_set FLAG_NEO_RELIC_BADGE, Mauville_NeoQueueCall
 	setflag FLAG_VISITED_MAUVILLE_CITY
 	clearflag FLAG_FORCE_MIRAGE_TOWER_VISIBLE
 	clearflag FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION
@@ -740,3 +742,73 @@ MauvilleCity_EventScript_GridCourt::
 
 MauvilleCity_Text_GridCourt:
 	.string "GRID COURT\nNorth line: ROUTE 111$"
+
+Mauville_NeoQueueCall:
+	goto_if_set FLAG_NEO_HALE_SUMMIT_CALL, Mauville_NeoNoCall
+	setvar VAR_TEMP_F, 1
+Mauville_NeoNoCall:
+	return
+
+Mauville_NeoOnFrame:
+	map_script_2 VAR_TEMP_F, 1, Mauville_NeoIncomingCall
+	.2byte 0
+
+Mauville_NeoIncomingCall:
+	lockall
+	setvar VAR_TEMP_F, 0
+	setflag FLAG_NEO_HALE_SUMMIT_CALL
+	playse SE_PIN
+	msgbox Mauville_NeoIncomingText, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Mauville_NeoHale::
+	lock
+	faceplayer
+	goto_if_unset FLAG_NEO_RELIC_BADGE, Mauville_NeoHaleWait
+	goto_if_set FLAG_NEO_MAUVILLE_BRIEFED, Mauville_NeoHaleFollowUp
+	checkitem ITEM_GO_GOGGLES
+	goto_if_eq VAR_RESULT, TRUE, Mauville_NeoIssueRing
+	giveitem ITEM_GO_GOGGLES
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+Mauville_NeoIssueRing:
+	setflag FLAG_RECEIVED_GO_GOGGLES
+	checkitem ITEM_MEGA_RING
+	goto_if_eq VAR_RESULT, TRUE, Mauville_NeoIssueStone
+	giveitem ITEM_MEGA_RING
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+Mauville_NeoIssueStone:
+	giveitem ITEM_LUCARIONITE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_NEO_MAUVILLE_BRIEFED
+	msgbox Mauville_NeoBriefingText, MSGBOX_DEFAULT
+	release
+	end
+
+Mauville_NeoHaleWait:
+	msgbox Mauville_NeoHaleWaitText, MSGBOX_DEFAULT
+	release
+	end
+
+Mauville_NeoHaleFollowUp:
+	release
+	goto NeoRanger_FieldLog
+
+Mauville_NeoIncomingText:
+	.string "HALE: Ranger, Cayton sent word.\p"
+	.string "Meet me on the south walk in\n"
+	.string "MAUVILLE for your next assignment.$"
+
+Mauville_NeoHaleWaitText:
+	.string "HALE: I'll be here when you've\n"
+	.string "earned CAYTON's RELIC BADGE.$"
+
+Mauville_NeoBriefingText:
+	.string "HALE: You're cleared to use\n"
+	.string "Mega Evolution in the field.\p"
+	.string "Your kit can also break through\n"
+	.string "loose rock on ROUTE 111.\p"
+	.string "Take those GO-GOGGLES and meet\n"
+	.string "the surveyor in the excavation.\p"
+	.string "They've found something in the\n"
+	.string "ruins beneath RELICREST.$"

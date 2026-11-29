@@ -189,7 +189,6 @@ Route111_EventScript_ViciousSandstormTriggerRight::
 	end
 
 Route111_EventScript_ViciousSandstormTrigger::
-	goto_if_set FLAG_NEO_RELICREST_CLEARANCE, Relicrest_SandstormAccess
 	checkitem ITEM_GO_GOGGLES
 	goto_if_eq VAR_RESULT, FALSE, Route111_EventScript_PreventRouteAccess
 	setvar VAR_TEMP_3, 1
@@ -722,10 +721,6 @@ Route111_Text_TrainerHillSign:
 Relicrest_RouteOpen:
 	setflag FLAG_TEMP_4
 	return
-Relicrest_SandstormAccess:
-	setvar VAR_TEMP_3, 1
-	releaseall
-	end
 Relicrest_RouteGate::
 	msgbox Relicrest_RouteGateText, MSGBOX_NPC
 	end
@@ -737,3 +732,27 @@ Relicrest_RouteSign::
 	end
 Relicrest_RouteSignText:
 	.string "RELICREST - EXCAVATION ACCESS$"
+
+Route111_NeoExpeditionRock::
+	lockall
+	goto_if_unset FLAG_NEO_MAUVILLE_BRIEFED, Route111_NeoRockWait
+	msgbox Route111_NeoRockPrompt, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Route111_NeoRockDone
+	closemessage
+	applymovement VAR_LAST_TALKED, Movement_SmashRock
+	waitmovement 0
+	removeobject VAR_LAST_TALKED
+Route111_NeoRockDone:
+	releaseall
+	end
+
+Route111_NeoRockWait:
+	msgbox Route111_NeoRockWaitText, MSGBOX_DEFAULT
+	goto Route111_NeoRockDone
+
+Route111_NeoRockPrompt:
+	.string "Clear the rock with Ranger gear?$"
+
+Route111_NeoRockWaitText:
+	.string "The rock blocks the trail.\n"
+	.string "Ask HALE for expedition gear.$"

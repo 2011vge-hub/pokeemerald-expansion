@@ -48,6 +48,9 @@ LavaridgeTown_Gym_1F_EventScript_Flannery::
 	faceplayer
 	goto_if_unset FLAG_BADGE01_GET, LavaridgeTown_Gym_1F_NeoWait
 	goto_if_unset FLAG_BADGE02_GET, LavaridgeTown_Gym_1F_NeoWait
+	goto_if_set FLAG_BADGE03_GET, LavaridgeTown_Gym_1F_NeoBattleReady
+	goto_if_unset FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, LavaridgeTown_Gym_1F_NeoSummitWait
+LavaridgeTown_Gym_1F_NeoBattleReady:
 	trainerbattle_single TRAINER_FLANNERY_1, LavaridgeTown_Gym_1F_Text_FlanneryIntro, LavaridgeTown_Gym_1F_Text_FlanneryDefeat, LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, LavaridgeTown_Gym_1F_EventScript_FlanneryRematch
@@ -69,7 +72,7 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated::
 	setvar VAR_0x8008, 4
 	call Common_EventScript_SetGymTrainers
 	setflag FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WALLY
-	setvar VAR_LAVARIDGE_TOWN_STATE, 1
+	setvar VAR_LAVARIDGE_TOWN_STATE, 2
 	call LavaridgeTown_Gym_1F_EventScript_GiveOverheat
 	closemessage
 	delay 30
@@ -400,3 +403,14 @@ LavaridgeTown_Gym_1F_NeoWait:
 LavaridgeTown_Gym_1F_NeoWaitText:
 	.string "Earn your first two BADGES\n"
 	.string "before challenging this GYM.$"
+
+LavaridgeTown_Gym_1F_NeoSummitWait:
+	msgbox LavaridgeTown_Gym_1F_NeoSummitWaitText, MSGBOX_DEFAULT
+	release
+	end
+
+LavaridgeTown_Gym_1F_NeoSummitWaitText:
+	.string "FLANNERY: The summit is still\n"
+	.string "a danger to LAVARIDGE.\p"
+	.string "Help HALE secure MT. CHIMNEY.\n"
+	.string "Then I'll take your challenge.$"

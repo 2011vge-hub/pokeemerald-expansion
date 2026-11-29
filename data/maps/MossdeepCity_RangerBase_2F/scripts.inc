@@ -10,6 +10,9 @@ MossdeepCity_RangerBase_2F_EventScript_Commander::
 	@ Complete the rescue before receiving orders to leave Mossdeep.
 	goto_if_ge VAR_NEO_FERRY_DISPATCH, 5, MossdeepCity_RangerBase_2F_EventScript_Chapter1Debrief
 MossdeepCity_RangerBase_2F_EventScript_RankCheck:
+	goto_if_unset FLAG_NEO_PYRAMID_REPORT, NeoRanger_RankAssessment
+	goto_if_unset FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, NeoRanger_DeferAssessment
+NeoRanger_RankAssessment:
 	goto_if_ge VAR_NEO_RANGER_RANK, RANGER_RANK_MAX, MossdeepCity_RangerBase_2F_EventScript_CommanderTopRank
 	msgbox MossdeepCity_RangerBase_2F_Text_CommanderIntro, MSGBOX_DEFAULT
 	call MossdeepCity_RangerBase_2F_EventScript_CountBadges
@@ -241,3 +244,12 @@ MossdeepCity_RangerBase_2F_Text_Comms:
 	.string "Relay open: SOOTOPOLIS, LILYCOVE,\n"
 	.string "EVER GRANDE.\p"
 	.string "SLATEPORT band: static only.$"
+
+NeoRanger_DeferAssessment:
+	msgbox NeoRanger_DeferAssessmentText, MSGBOX_DEFAULT
+	release
+	end
+
+NeoRanger_DeferAssessmentText:
+	.string "HALE: The summit emergency comes\n"
+	.string "first. We can assess you later.$"
