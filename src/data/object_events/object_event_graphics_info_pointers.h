@@ -21,6 +21,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Man1;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Woman2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExpertM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoHale;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoCoral;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoBrawly;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoFlannery;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoWattson;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoStern;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoNullM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoCayton;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExpertF;
@@ -428,6 +433,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_WOMAN_2] =                  &gObjectEventGraphicsInfo_Woman2,
     [OBJ_EVENT_GFX_EXPERT_M] =                 &gObjectEventGraphicsInfo_ExpertM,
     [OBJ_EVENT_GFX_NEO_HALE] =                 &gObjectEventGraphicsInfo_NeoHale,
+    [OBJ_EVENT_GFX_NEO_CORAL] = &gObjectEventGraphicsInfo_NeoCoral,
+    [OBJ_EVENT_GFX_NEO_BRAWLY] = &gObjectEventGraphicsInfo_NeoBrawly,
+    [OBJ_EVENT_GFX_NEO_FLANNERY] = &gObjectEventGraphicsInfo_NeoFlannery,
+    [OBJ_EVENT_GFX_NEO_WATTSON] = &gObjectEventGraphicsInfo_NeoWattson,
+    [OBJ_EVENT_GFX_NEO_STERN] = &gObjectEventGraphicsInfo_NeoStern,
     [OBJ_EVENT_GFX_NEO_NULL_M] = &gObjectEventGraphicsInfo_NeoNullM,
     [OBJ_EVENT_GFX_NEO_CAYTON] = &gObjectEventGraphicsInfo_NeoCayton,
     [OBJ_EVENT_GFX_EXPERT_F] =                 &gObjectEventGraphicsInfo_ExpertF,

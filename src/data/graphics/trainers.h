@@ -633,6 +633,15 @@ const u16 gTrainerPalette_NeoHaleIdle[] = INCGFX_U16("graphics/trainers/front_pi
 const u32 gTrainerFrontPic_NeoNullM[] = INCGFX_U32("graphics/trainers/front_pics/neo_null_m.png", ".4bpp.smol");
 const u16 gTrainerPalette_NeoNullM[] = INCGFX_U16("graphics/trainers/front_pics/neo_null_m.png", ".gbapal");
 
+const u32 gTrainerFrontPic_NeoWattson[] = INCGFX_U32("graphics/trainers/front_pics/neo_wattson.png", ".4bpp.smol");
+const u16 gTrainerPalette_NeoWattson[] = INCGFX_U16("graphics/trainers/front_pics/neo_wattson.png", ".gbapal");
+
+const u32 gTrainerFrontPic_NeoFlannery[] = INCGFX_U32("graphics/trainers/front_pics/neo_flannery.png", ".4bpp.smol");
+const u16 gTrainerPalette_NeoFlannery[] = INCGFX_U16("graphics/trainers/front_pics/neo_flannery.png", ".gbapal");
+
+const u32 gTrainerFrontPic_NeoCoral[] = INCGFX_U32("graphics/trainers/front_pics/neo_coral.png", ".4bpp.smol");
+const u16 gTrainerPalette_NeoCoral[] = INCGFX_U16("graphics/trainers/front_pics/neo_coral.png", ".gbapal");
+
 const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
 {
     [TRAINER_PIC_NONE] =
@@ -757,6 +766,9 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_NEO_HALE] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoHale, gTrainerPalette_NeoHale) },
     [TRAINER_PIC_NEO_HALE_IDLE] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoHaleIdle, gTrainerPalette_NeoHaleIdle) },
     [TRAINER_PIC_NEO_NULL_M] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoNullM, gTrainerPalette_NeoNullM) },
+    [TRAINER_PIC_NEO_CORAL] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoCoral, gTrainerPalette_NeoCoral) },
+    [TRAINER_PIC_NEO_FLANNERY] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoFlannery, gTrainerPalette_NeoFlannery) },
+    [TRAINER_PIC_NEO_WATTSON] = { .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoWattson, gTrainerPalette_NeoWattson) },
     [TRAINER_PIC_NEO_CAYTON] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeoCayton, gTrainerPalette_NeoCayton),

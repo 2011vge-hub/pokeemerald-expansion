@@ -4843,7 +4843,7 @@ Level: 59
 === TRAINER_WATTSON_1 ===
 Name: WATTSON
 Class: Leader
-Pic: Leader Wattson
+Pic: Neo Wattson
 Gender: Male
 Music: Male
 Double Battle: No
@@ -4894,7 +4894,7 @@ Level: 48
 === TRAINER_FLANNERY_1 ===
 Name: FLANNERY
 Class: Leader
-Pic: Leader Flannery
+Pic: Neo Flannery
 Gender: Female
 Music: Female
 Double Battle: No
@@ -14729,7 +14729,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_WATTSON_2 ===
 Name: WATTSON
 Class: Leader
-Pic: Leader Wattson
+Pic: Neo Wattson
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -14771,7 +14771,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_WATTSON_3 ===
 Name: WATTSON
 Class: Leader
-Pic: Leader Wattson
+Pic: Neo Wattson
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -14821,7 +14821,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_WATTSON_4 ===
 Name: WATTSON
 Class: Leader
-Pic: Leader Wattson
+Pic: Neo Wattson
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -14871,7 +14871,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_WATTSON_5 ===
 Name: WATTSON
 Class: Leader
-Pic: Leader Wattson
+Pic: Neo Wattson
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
@@ -14929,7 +14929,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_FLANNERY_2 ===
 Name: FLANNERY
 Class: Leader
-Pic: Leader Flannery
+Pic: Neo Flannery
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -14971,7 +14971,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_FLANNERY_3 ===
 Name: FLANNERY
 Class: Leader
-Pic: Leader Flannery
+Pic: Neo Flannery
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -15021,7 +15021,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_FLANNERY_4 ===
 Name: FLANNERY
 Class: Leader
-Pic: Leader Flannery
+Pic: Neo Flannery
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -15079,7 +15079,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_FLANNERY_5 ===
 Name: FLANNERY
 Class: Leader
-Pic: Leader Flannery
+Pic: Neo Flannery
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
@@ -17338,7 +17338,7 @@ Level: 41
 === TRAINER_NEO_CORAL ===
 Name: CORAL
 Class: Leader
-Pic: Expert F
+Pic: Neo Coral
 Gender: Female
 Music: Female
 Double Battle: No
