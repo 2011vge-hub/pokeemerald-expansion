@@ -80,6 +80,9 @@ MauvilleCity_Gym_EventScript_Wattson::
 	goto_if_unset FLAG_BADGE02_GET, MauvilleCity_Gym_NeoWait
 	goto_if_unset FLAG_BADGE03_GET, MauvilleCity_Gym_NeoWait
 	goto_if_unset FLAG_BADGE04_GET, MauvilleCity_Gym_NeoWait
+	goto_if_set FLAG_BADGE05_GET, MauvilleCity_Gym_NeoBattleReady
+	goto_if_unset FLAG_NEO_GRID_REPORTED, MauvilleCity_Gym_NeoGridRequired
+MauvilleCity_Gym_NeoBattleReady:
 	trainerbattle_single TRAINER_WATTSON_1, MauvilleCity_Gym_Text_WattsonIntro, MauvilleCity_Gym_Text_WattsonDefeat, MauvilleCity_Gym_EventScript_WattsonDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_Gym_EventScript_WattsonRematch
@@ -450,3 +453,8 @@ MauvilleCity_Gym_NeoInlandWaitText:
 	.string "radio with those tremor reports.\p"
 	.string "Earn four BADGES before we\n"
 	.string "battle. Your duty comes first.$"
+
+MauvilleCity_Gym_NeoGridRequired:
+	msgbox MauvilleCity_Gym_NeoGridHint, MSGBOX_DEFAULT
+	release
+	end
