@@ -27,8 +27,16 @@ NeoRanger_FieldLog::
 	msgbox NeoLog_OrientationText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoLog_SternReviewed:
+	goto_if_set FLAG_NEO_C4_REPORTED, NeoLog_InlandPending
 	msgbox NeoLog_MeetSlateportHaleText, MSGBOX_DEFAULT
 	goto NeoLog_Close
+NeoLog_InlandPending:
+	msgbox NeoLog_InlandPendingText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoLog_InlandPendingText:
+	.string "Dewford and Slateport reports filed.\p"
+	.string "Confirm inland clearance with HALE\n"
+	.string "at the shipyard research room.$"
 NeoLog_Filed:
 	msgbox NeoLog_FiledText, MSGBOX_DEFAULT
 	goto NeoLog_Close
@@ -311,9 +319,31 @@ NeoLog_SummitBadgeText:
 	.string "Check in at the SLATEPORT shipyard.$"
 
 NeoLog_TideBadge:
+	goto_if_set FLAG_NEO_GRID_REPORTED, NeoLog_GridGym
+	goto_if_set FLAG_NEO_GRID_ASSIGNED, NeoLog_GridAssigned
 	msgbox NeoLog_TideBadgeText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 
 NeoLog_TideBadgeText:
 	.string "TIDE BADGE earned.\n"
-	.string "Head to the MAUVILLE GYM.$"
+	.string "Find the engineer near the\lGAME CORNER in MAUVILLE.$"
+
+NeoLog_GridGym:
+	msgbox NeoLog_GridGymText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoLog_GridGymText:
+	.string "The grid is safe. Challenge\nWATTSON at the MAUVILLE GYM.$"
+
+NeoLog_GridAssigned:
+	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, NeoLog_GridReport
+	msgbox NeoLog_GridAssignedText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoLog_GridReport:
+	msgbox NeoLog_GridReportText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoLog_GridAssignedText:
+	.string "Take the engineer's shuttle.\n"
+	.string "Shut down NEW MAUVILLE's generator.$"
+NeoLog_GridReportText:
+	.string "Generator isolated. Report to\n"
+	.string "the engineer at the GAME CORNER.$"

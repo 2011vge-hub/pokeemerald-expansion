@@ -31,7 +31,7 @@ MauvilleCity_EventScript_Boy::
 MauvilleCity_EventScript_Maniac::
 	lock
 	faceplayer
-	goto_if_unset FLAG_BADGE05_GET, Mauville_NeoGridWait
+	goto_if_unset FLAG_BADGE04_GET, Mauville_NeoGridWait
 	goto_if_set FLAG_NEO_GRID_REPORTED, Mauville_NeoGridDone
 	goto_if_unset FLAG_NEO_GRID_ASSIGNED, Mauville_NeoGridOffer
 	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, Mauville_NeoGridReport
@@ -689,7 +689,10 @@ Mauville_NeoGridAssigned:
 	setflag FLAG_NEO_GRID_ASSIGNED
 	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, Mauville_NeoGridReport
 Mauville_NeoGridDirections:
-	msgbox Mauville_NeoGridDirectionsText, MSGBOX_DEFAULT
+	msgbox Mauville_NeoGridDirectionsText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Mauville_NeoGridDecline
+	warp MAP_NEW_MAUVILLE_ENTRANCE, 4, 5
+	waitstate
 	release
 	end
 Mauville_NeoGridDecline:
@@ -708,26 +711,24 @@ Mauville_NeoGridDone:
 	end
 Mauville_NeoGridWaitText:
 	.string "I'm with the power survey team.\p"
-	.string "WATTSON authorizes field work\n"
-	.string "after the DYNAMO BADGE.$"
+	.string "Come back after CAPTAIN STERN\n"
+	.string "has reviewed the coastal surge.$"
 Mauville_NeoGridOfferText:
 	.string "The old generator is unstable.\p"
 	.string "Will you isolate it and bring\n"
 	.string "back the diagnostic record?$"
 Mauville_NeoGridDirectionsText:
-	.string "NEW MAUVILLE is on ROUTE 110.\p"
 	.string "Use the key at the entrance.\n"
-	.string "When you can reach it safely,\l"
-	.string "use the red generator switch.\p"
-	.string "Return to me with the record.$"
+	.string "Find the red generator switch.\p"
+	.string "Take the service shuttle now?$"
 Mauville_NeoGridDeclineText:
 	.string "Come back when you're ready.$"
 Mauville_NeoGridReportText:
 	.string "The old grid is isolated.\p"
 	.string "Its records include a break in\n"
 	.string "the regional warning network.\p"
-	.string "I'll send them to DEVON for\n"
-	.string "comparison with the coast.$"
+	.string "WATTSON can reopen his GYM.\n"
+	.string "Show him you're ready to go east.$"
 
 MauvilleCity_EventScript_CycleCourt::
 	msgbox MauvilleCity_Text_CycleCourt, MSGBOX_SIGN
