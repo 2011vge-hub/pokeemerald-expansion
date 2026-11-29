@@ -80,56 +80,44 @@ NeoEast_LogMemorial:
 	goto NeoLog_Close
 
 NeoEast_DispatchText:
-	.string "HALE: Fortree's patrol is overdue.p"
-	.string "Use the bridge east of MAUVILLE.
-"
+	.string "HALE: Fortree's patrol is overdue.\p"
+	.string "Use the bridge east of MAUVILLE.\n"
 	.string "Ask around near FORTREE's MART.$"
 NeoEast_FortreeEvidence:
-	.string "Two RANGERS left their patrol tags
-"
-	.string "with me before heading east.p"
+	.string "Two RANGERS left their patrol tags\n"
+	.string "with me before heading east.\p"
 	.string "Their last note names TEAM NULL.$"
 NeoEast_ScoutText:
-	.string "That scout you drove off was
-"
+	.string "That scout you drove off was\n"
 	.string "watching this path all morning.$"
 NeoEast_FortreeNext:
-	.string "The tags list a relay contact
-"
+	.string "The tags list a relay contact\n"
 	.string "near LILYCOVE's west entrance.$"
 NeoEast_LilycoveEvidence:
-	.string "The patrol hid a message here.p"
-	.string "It says to tell WALLY the missing
-"
-	.string "crew were taken inland.p"
+	.string "The patrol hid a message here.\p"
+	.string "It says to tell WALLY the missing\n"
+	.string "crew were taken inland.\p"
 	.string "I'll send a copy to HALE.$"
 NeoEast_RelayText:
-	.string "The scout you stopped was trying
-"
+	.string "The scout you stopped was trying\n"
 	.string "to seize this relay.$"
 NeoEast_LilycoveNext:
-	.string "Report to WALLY at PETALBURG GYM.
-"
+	.string "Report to WALLY at PETALBURG GYM.\n"
 	.string "The coastal road can take you west.$"
 NeoEast_WallyWaitText:
-	.string "WALLY: Find the missing patrol's
-"
+	.string "WALLY: Find the missing patrol's\n"
 	.string "relay contact in LILYCOVE first.$"
 NeoEast_MemorialWallyText:
-	.string "A note in WALLY's handwriting…p"
-	.string "I keep the Gym the way he taught
-"
-	.string "me. If NORMAN comes home, he'lll"
+	.string "A note in WALLY's handwriting…\p"
+	.string "I keep the Gym the way he taught\n"
+	.string "me. If NORMAN comes home, he'll\l"
 	.string "know where to find me.$"
 NeoEast_MemorialHintText:
-	.string "BALANCE BADGE earned.
-"
+	.string "BALANCE BADGE earned.\n"
 	.string "Visit NORMAN's PETALBURG marker.$"
 NeoEast_MemorialText:
-	.string "For NORMAN of PETALBURG.
-"
+	.string "For NORMAN of PETALBURG.\n"
 	.string "Until you find your way home.$"
 NeoEast_BridgeText:
-	.string "ROUTE 118 FOOTBRIDGE
-"
+	.string "ROUTE 118 FOOTBRIDGE\n"
 	.string "East to FORTREE via ROUTE 119.$"
