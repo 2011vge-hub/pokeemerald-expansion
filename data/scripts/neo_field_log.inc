@@ -260,6 +260,7 @@ NeoLog_Summit:
 
 NeoLog_CallHale:
 	playse SE_PIN
+	goto_if_set FLAG_NEO_HALE_SUMMIT_REPORTED, NeoLog_SummitStatus
 	goto_if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, NeoLog_ReportSummit
 	goto NeoLog_SummitStatus
 
@@ -319,6 +320,7 @@ NeoLog_SummitBadgeText:
 	.string "Check in at the SLATEPORT shipyard.$"
 
 NeoLog_TideBadge:
+	goto_if_set FLAG_BADGE05_GET, NeoEast_Log
 	goto_if_set FLAG_NEO_GRID_REPORTED, NeoLog_GridGym
 	goto_if_set FLAG_NEO_GRID_ASSIGNED, NeoLog_GridAssigned
 	msgbox NeoLog_TideBadgeText, MSGBOX_DEFAULT

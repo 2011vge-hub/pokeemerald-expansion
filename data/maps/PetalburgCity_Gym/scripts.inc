@@ -1562,6 +1562,7 @@ PetalburgCity_Gym_EventScript_NeoWally::
 	goto_if_unset FLAG_BADGE03_GET, PetalburgCity_Gym_EventScript_NeoWallyWait
 	goto_if_unset FLAG_BADGE04_GET, PetalburgCity_Gym_EventScript_NeoWallyWait
 	goto_if_unset FLAG_BADGE05_GET, PetalburgCity_Gym_EventScript_NeoWallyWait
+	goto_if_unset FLAG_NEO_LILYCOVE_REPORT, NeoEast_WallyWait
 	trainerbattle_no_intro TRAINER_NORMAN_1, PetalburgCity_Gym_Text_NeoWallyDefeat
 	setflag FLAG_BADGE06_GET
 	setflag FLAG_DEFEATED_PETALBURG_GYM
@@ -1587,7 +1588,8 @@ PetalburgCity_Gym_Text_NeoWallyBadge:
 	.string "Received the BALANCE BADGE!$"
 PetalburgCity_Gym_Text_NeoWallyAfter:
 	.string "Strength and compassion together.\p"
-	.string "Take that lesson to DEWFORD.$"
+	.string "If you have time, visit NORMAN's\n"
+	.string "marker on the path outside.$"
 PetalburgCity_Gym_Text_NeoWallyWait:
 	.string "I am WALLY, PETALBURG's LEADER.\p"
 	.string "Come back with five BADGES.$"

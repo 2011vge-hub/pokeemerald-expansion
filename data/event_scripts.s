@@ -386,6 +386,7 @@ gStdScripts_End::
 	.include "data/maps/Underwater_SootopolisCity/scripts.inc"
 	.include "data/maps/DesertRuins/scripts.inc"
 	.include "data/scripts/neo_field_log.inc"
+	.include "data/scripts/neo_east_campaign.inc"
 	.include "data/maps/GraniteCave_1F/scripts.inc"
 	.include "data/maps/GraniteCave_RefugeHall/scripts.inc"
 	.include "data/maps/GraniteCave_SurveyStation/scripts.inc"

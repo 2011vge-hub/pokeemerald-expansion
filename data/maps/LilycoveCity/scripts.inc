@@ -55,6 +55,7 @@ LilycoveCity_EventScript_Man3::
 	end
 
 LilycoveCity_EventScript_Girl::
+	goto_if_set FLAG_NEO_FORTREE_REPORT, NeoEast_LilycoveWitness
 	msgbox Lilycove_NeoGirlText, MSGBOX_NPC
 	end
 

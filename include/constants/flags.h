@@ -524,10 +524,10 @@
 #define FLAG_DEFEATED_HO_OH                  0x1DC
 #define FLAG_DEFEATED_LUGIA                  0x1DD
 
-#define FLAG_UNUSED_0x1DE                    0x1DE // Unused Flag
-#define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
-#define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
-#define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
+#define FLAG_NEO_FORTREE_REPORT                    0x1DE // Fortree patrol tags recovered
+#define FLAG_NEO_LILYCOVE_REPORT                    0x1DF // Lilycove relay message recovered
+#define FLAG_NEO_NORMAN_MEMORIAL                    0x1E0 // Norman memorial visited after Wally
+#define FLAG_NEO_EAST_DISPATCH                    0x1E1 // Hale east dispatch delivered
 #define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
 #define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
 

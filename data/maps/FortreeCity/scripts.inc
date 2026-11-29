@@ -33,6 +33,7 @@ FortreeCity_EventScript_Girl::
 	end
 
 FortreeCity_EventScript_OldMan::
+	goto_if_set FLAG_BADGE05_GET, NeoEast_FortreeWitness
 	msgbox FortreeCity_Text_EveryoneHealthyAndLively, MSGBOX_NPC
 	end
 

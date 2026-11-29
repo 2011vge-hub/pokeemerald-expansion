@@ -117,6 +117,7 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
 	closemessage
 	delay 30
 	setflag FLAG_ENABLE_WATTSON_MATCH_CALL
+	call NeoEast_IncomingDispatch
 	release
 	end
 
@@ -136,7 +137,7 @@ MauvilleCity_Gym_EventScript_GiveShockWave::
 	return
 
 MauvilleCity_Gym_EventScript_CompletedNewMauville::
-	msgbox MauvilleCity_Gym_NeoGridHint, MSGBOX_DEFAULT
+	msgbox NeoEast_DispatchText, MSGBOX_DEFAULT
 	release
 	end
 
