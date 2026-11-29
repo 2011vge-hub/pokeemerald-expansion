@@ -122,10 +122,12 @@ GraniteCave_NeoChildText:
 	.string "Now he knocks on every bunk at\n"
 	.string "lights-out. Even the empty ones.$"
 GraniteCave_NeoRefugeDirectionsText:
-	.string "Take the ladder by the crates.\p"
-	.string "Check the bunk warden's roster.\p"
-	.string "Find the residents on B3F-B5F.\n"
-	.string "Search the lower passages.\p"
+	.string "Take the northeast ladder to B1F.\n"
+	.string "Head east to the next ladder.\p"
+	.string "Find BRAWLY on B2F. Then take\n"
+	.string "the ladder east of him to B3F.\p"
+	.string "Search B3F through B5F.\p"
+	.string "Return to the refuge roster.\p"
 	.string "Bring both reports to the Hiker\n"
 	.string "at the cave mouth.$"
 GraniteCave_NeoCrewMissingText:
@@ -185,10 +187,7 @@ GraniteCave_NeoAssistantCheckText:
 DewfordUnderground_Merchant::
 	lock
 	faceplayer
-	message gText_HowMayIServeYou
-	waitmessage
-	pokemart DewfordUnderground_Mart
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	msgbox DewfordUnderground_MerchantClosedText, MSGBOX_DEFAULT
 	release
 	end
 	.align 2
@@ -201,6 +200,10 @@ DewfordUnderground_Mart:
 	.2byte ITEM_ESCAPE_ROPE
 	.2byte ITEM_REPEL
 	pokemartlistend
+DewfordUnderground_MerchantClosedText:
+	.string "The tremors damaged our shop.\p"
+	.string "The POKéMON CENTER is northeast.\n"
+	.string "Supplies will return when it's safe.$"
 DewfordUnderground_Resident::
 	msgbox DewfordUnderground_ResidentText, MSGBOX_NPC
 	end
@@ -225,7 +228,9 @@ DewfordUnderground_ResidentialSign::
 	msgbox DewfordUnderground_ResidentialText, MSGBOX_SIGN
 	end
 DewfordUnderground_ResidentialText:
-	.string "B1F - RESIDENTIAL DISTRICT\pHomes and workshops.$"
+	.string "B1F - RESIDENTIAL DISTRICT\p"
+	.string "Main descent: east ladder.\n"
+	.string "Return to 1F: west ladder.$"
 DewfordUnderground_GymSign::
 	msgbox DewfordUnderground_GymText, MSGBOX_SIGN
 	end
@@ -235,4 +240,6 @@ DewfordUnderground_ExpeditionSign::
 	msgbox DewfordUnderground_ExpeditionText, MSGBOX_SIGN
 	end
 DewfordUnderground_ExpeditionText:
-	.string "B3F-B5F - LOWER PASSAGES\pExercise caution beyond here.$"
+	.string "B3F-B5F - LOWER PASSAGES\p"
+	.string "Search the lower chambers.\n"
+	.string "Return by the northwest ladder.$"
