@@ -378,10 +378,7 @@ LavaridgeTown_Text_BatheInHotSpringsEveryDay:
 	.string "GYM LEADER like FLANNERY.$"
 
 LavaridgeTown_Text_IfPokemonInHotSprings:
-	.string "If people put POKéMON in hot springs,\n"
-	.string "it might be seriously strange.\p"
-	.string "Why, it might be an electric bath, or\n"
-	.string "a bubble bath, or even a lava bath…$"
+	.string "See the steam by the herb shop?\nWe dry the leaves on racks there.\pToo close to the spring and your\ntea tastes like boiled socks.$"
 
 LavaridgeTown_Text_HotSpringsClaims:
 	.string "They're claiming that these hot springs\n"
@@ -404,3 +401,17 @@ LavaridgeTown_Text_HerbShopSign:
 	.string "POKéMON HERB SHOP\n"
 	.string "“Bitter taste--better cure!”$"
 
+
+LavaridgeTown_EventScript_SpringWalk::
+	msgbox LavaridgeTown_Text_SpringWalk, MSGBOX_SIGN
+	end
+
+LavaridgeTown_Text_SpringWalk:
+	.string "SPRING WALK\nBaths north, Gym southwest$"
+
+LavaridgeTown_EventScript_HerbTerrace::
+	msgbox LavaridgeTown_Text_HerbTerrace, MSGBOX_SIGN
+	end
+
+LavaridgeTown_Text_HerbTerrace:
+	.string "HERB TERRACE\nKeep the spring channels clear.$"

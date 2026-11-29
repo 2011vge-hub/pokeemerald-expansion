@@ -637,8 +637,7 @@ MauvilleCity_Text_RydelVeryGenerous:
 	.string "man.$"
 
 MauvilleCity_Text_PokemonCanJumpYouOnBike:
-	.string "Even if you're riding a BIKE,\n"
-	.string "wild POKéMON could jump you.$"
+	.string "WATTSON can tell which line went\ndown by whose lights stayed on.\pI still have to look at the poles.$"
 
 MauvilleCity_Text_CitySign:
 	.string "MAUVILLE CITY\n"
@@ -727,3 +726,17 @@ Mauville_NeoGridReportText:
 	.string "the regional warning network.\p"
 	.string "I'll send them to DEVON for\n"
 	.string "comparison with the coast.$"
+
+MauvilleCity_EventScript_CycleCourt::
+	msgbox MauvilleCity_Text_CycleCourt, MSGBOX_SIGN
+	end
+
+MauvilleCity_Text_CycleCourt:
+	.string "CYCLE COURT\nEast to RYDEL'S workshop$"
+
+MauvilleCity_EventScript_GridCourt::
+	msgbox MauvilleCity_Text_GridCourt, MSGBOX_SIGN
+	end
+
+MauvilleCity_Text_GridCourt:
+	.string "GRID COURT\nNorth line: ROUTE 111$"

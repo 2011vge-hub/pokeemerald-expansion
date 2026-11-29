@@ -723,10 +723,7 @@ PetalburgCity_Text_WaterReflection:
 	.string "What do you see reflected in your face?$"
 
 PetalburgCity_Text_FullPartyExplanation:
-	.string "Let's say you have six POKéMON.\n"
-	.string "If you catch another one…\p"
-	.string "It is automatically sent to a STORAGE\n"
-	.string "BOX over a PC connection.$"
+	.string "WALLY used to do one lap before\npractice. Now his GARDEVOIR waits\lat every bend until he catches up.$"
 
 PetalburgCity_Text_GymSign:
 	.string "PETALBURG CITY POKéMON GYM\n"
@@ -770,3 +767,17 @@ PetalburgCity_Text_NeoGymNotice:
 PetalburgCity_Text_NeoWallyFamily:
 	.string "WALLY has come a long way.\p"
 	.string "We're proud of our GYM LEADER.$"
+
+PetalburgCity_EventScript_PondWalk::
+	msgbox PetalburgCity_Text_PondWalk, MSGBOX_SIGN
+	end
+
+PetalburgCity_Text_PondWalk:
+	.string "POND WALK\nPlease give nesting birds room.$"
+
+PetalburgCity_EventScript_PracticeGreen::
+	msgbox PetalburgCity_Text_PracticeGreen, MSGBOX_SIGN
+	end
+
+PetalburgCity_Text_PracticeGreen:
+	.string "PRACTICE GREEN\nPartners train in pairs here.$"
