@@ -187,7 +187,10 @@ GraniteCave_NeoAssistantCheckText:
 DewfordUnderground_Merchant::
 	lock
 	faceplayer
-	msgbox DewfordUnderground_MerchantClosedText, MSGBOX_DEFAULT
+	message DewfordUnderground_MerchantGreeting
+	waitmessage
+	pokemart DewfordUnderground_Mart
+	msgbox DewfordUnderground_MerchantFarewell, MSGBOX_DEFAULT
 	release
 	end
 	.align 2
@@ -200,10 +203,10 @@ DewfordUnderground_Mart:
 	.2byte ITEM_ESCAPE_ROPE
 	.2byte ITEM_REPEL
 	pokemartlistend
-DewfordUnderground_MerchantClosedText:
-	.string "The tremors damaged our shop.\p"
-	.string "The POKéMON CENTER is northeast.\n"
-	.string "Supplies will return when it's safe.$"
+DewfordUnderground_MerchantGreeting:
+	.string "Need supplies for the lower levels?$"
+DewfordUnderground_MerchantFarewell:
+	.string "Watch your step down there.$"
 DewfordUnderground_Resident::
 	msgbox DewfordUnderground_ResidentText, MSGBOX_NPC
 	end
