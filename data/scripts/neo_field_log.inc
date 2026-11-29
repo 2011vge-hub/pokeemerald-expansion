@@ -278,6 +278,7 @@ NeoLog_SummitLavaridge:
 	goto NeoLog_Close
 
 NeoLog_SummitBadge:
+	goto_if_set FLAG_BADGE04_GET, NeoLog_TideBadge
 	msgbox NeoLog_SummitBadgeText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 
@@ -308,3 +309,11 @@ NeoLog_SummitLavaridgeText:
 NeoLog_SummitBadgeText:
 	.string "HEAT BADGE earned.\n"
 	.string "Check in at the SLATEPORT shipyard.$"
+
+NeoLog_TideBadge:
+	msgbox NeoLog_TideBadgeText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+
+NeoLog_TideBadgeText:
+	.string "TIDE BADGE earned.\n"
+	.string "Head to the MAUVILLE GYM.$"
