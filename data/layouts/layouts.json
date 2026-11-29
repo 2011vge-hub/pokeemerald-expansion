@@ -9543,6 +9543,17 @@
       "border_filepath": "data/layouts/SlateportCity_TidalGym/border.bin",
       "blockdata_filepath": "data/layouts/SlateportCity_TidalGym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEO_COASTAL_CYCLING_ROAD",
+      "name": "NeoCoastalCyclingRoad_Layout",
+      "width": 72,
+      "height": 12,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mauville",
+      "border_filepath": "data/layouts/NeoCoastalCyclingRoad/border.bin",
+      "blockdata_filepath": "data/layouts/NeoCoastalCyclingRoad/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

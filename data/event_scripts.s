@@ -1763,3 +1763,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Relicrest_Excavation/scripts.inc"
 	.include "data/scripts/neo_relicrest_fossil_philosopher.inc"
 	.include "data/scripts/neo_relicrest_progression.inc"
+
+	.include "data/maps/NeoCoastalCyclingRoad/scripts.inc"
