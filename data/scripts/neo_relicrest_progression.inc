@@ -417,7 +417,8 @@ Relicrest_LogPuzzleText:
 Relicrest_BazaarRareBerries::
 	lock
 	faceplayer
-	msgbox Relicrest_BazaarRareBerriesText, MSGBOX_DEFAULT
+	message Relicrest_BazaarRareBerriesText
+	waitmessage
 	pokemart Relicrest_BazaarRareBerriesStock
 	goto Relicrest_BazaarRareBerriesExit
 Relicrest_BazaarRareBerriesExit:
@@ -443,7 +444,8 @@ Relicrest_BazaarRareBerriesStock:
 Relicrest_BazaarBattleGear::
 	lock
 	faceplayer
-	msgbox Relicrest_BazaarBattleGearText, MSGBOX_DEFAULT
+	message Relicrest_BazaarBattleGearText
+	waitmessage
 	pokemart Relicrest_BazaarBattleGearStock
 	goto Relicrest_BazaarBattleGearExit
 Relicrest_BazaarBattleGearExit:
@@ -465,7 +467,8 @@ Relicrest_BazaarBattleGearStock:
 Relicrest_BazaarGroundTms::
 	lock
 	faceplayer
-	msgbox Relicrest_BazaarGroundTmsText, MSGBOX_DEFAULT
+	message Relicrest_BazaarGroundTmsText
+	waitmessage
 	goto_if_set FLAG_NEO_RELIC_BADGE, Relicrest_BazaarGroundTmsLate
 	pokemart Relicrest_BazaarGroundTmsStock
 	goto Relicrest_BazaarGroundTmsExit
@@ -491,7 +494,8 @@ Relicrest_BazaarGroundTmsLateStock:
 Relicrest_BazaarTypeGear::
 	lock
 	faceplayer
-	msgbox Relicrest_BazaarTypeGearText, MSGBOX_DEFAULT
+	message Relicrest_BazaarTypeGearText
+	waitmessage
 	pokemart Relicrest_BazaarTypeGearStock
 	goto Relicrest_BazaarTypeGearExit
 Relicrest_BazaarTypeGearExit:
