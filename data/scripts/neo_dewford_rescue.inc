@@ -61,15 +61,17 @@ DewfordUnderground_AquaText:
 DewfordUnderground_AquaLoseText:
 	.string "The readings are already sent.$"
 DewfordUnderground_AquaAfterText:
-	.string "RILL: Ask STERN what he knows\n"
-	.string "about the pressure readings.$"
+	.string "RILL: The readings are sent.\p"
+	.string "Go northwest to the assistant.\n"
+	.string "Ask STERN about the readings.$"
 DewfordUnderground_AssistantWait:
 	msgbox DewfordUnderground_AssistantWaitText, MSGBOX_DEFAULT
 	release
 	end
 DewfordUnderground_AssistantWaitText:
-	.string "NEO AQUA has the pressure logs!\n"
-	.string "Please stop them first, RANGER.$"
+	.string "NEO AQUA has the pressure logs!\p"
+	.string "Follow the paved route southeast.\n"
+	.string "RILL is in the lower chamber.$"
 DewfordUnderground_NoBrief:
 	msgbox DewfordUnderground_NoBriefText, MSGBOX_DEFAULT
 	release
@@ -90,7 +92,8 @@ DewfordUnderground_SurveyIdle::
 DewfordUnderground_WorkerActionText:
 	.string "The support brace is loose.\nSecure it with me, RANGER?$"
 DewfordUnderground_WorkerSuccessText:
-	.string "The brace is secure.\nI can return to the refuge.$"
+	.string "The brace is secure.\nI can return to the refuge.\p"
+	.string "Follow the path southeast to B4F.$"
 DewfordUnderground_WorkerDone:
 	msgbox DewfordUnderground_WorkerSuccessText, MSGBOX_DEFAULT
 	release
@@ -99,7 +102,8 @@ DewfordUnderground_WorkerDone:
 DewfordUnderground_CourierActionText:
 	.string "Debris blocks my escape route.\nHelp me clear the passage?$"
 DewfordUnderground_CourierSuccessText:
-	.string "The passage is clear.\nI'll return to the refuge.$"
+	.string "The passage is clear.\nI'll return to the refuge.\p"
+	.string "Follow the path southeast to B5F.$"
 DewfordUnderground_CourierDone:
 	msgbox DewfordUnderground_CourierSuccessText, MSGBOX_DEFAULT
 	release
