@@ -12,6 +12,7 @@ Route110_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	call Common_EventScript_SetupRivalOnBikeGfxId
 	call_if_set FLAG_NEO_C1_FLIGHT_RUSTBORO, Route110_NeoHideLegacyCast
+	call_if_set FLAG_NEO_RELICREST_CLEARANCE, Route110_NeoOpenRelicrestRoute
 	call_if_eq VAR_CYCLING_CHALLENGE_STATE, 1, Route110_EventScript_SaveCyclingMusic
 	end
 
@@ -994,4 +995,9 @@ Route110_NeoHideLegacyCast:
 	setflag FLAG_HIDE_ROUTE_110_RIVAL
 	setflag FLAG_HIDE_ROUTE_110_RIVAL_ON_BIKE
 	setflag FLAG_HIDE_ROUTE_110_BIRCH
+	return
+
+@ Existing Neo saves receive clearance on the next map transition.
+Route110_NeoOpenRelicrestRoute:
+	setflag FLAG_HIDE_ROUTE_110_TEAM_AQUA
 	return
