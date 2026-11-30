@@ -28,7 +28,7 @@ MtChimney_EventScript_ArchieGoStopTeamMagma::
 	return
 
 MtChimney_EventScript_ArchieBusyFighting::
-	msgbox MtChimney_NeoCaspianOnApproachText, MSGBOX_DEFAULT
+	msgbox MtChimney_NeoCaspianRepeatText, MSGBOX_DEFAULT
 	return
 
 MtChimney_EventScript_Maxie::
@@ -61,6 +61,7 @@ MtChimney_EventScript_Maxie::
 	call_if_eq VAR_FACING, DIR_NORTH, MtChimney_EventScript_ArchieApproachPlayerNorth
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
+	call_if_unset FLAG_EVIL_LEADER_PLEASE_STOP, MtChimney_NeoCaspianIntroAfterBattle
 	msgbox MtChimney_NeoCaspianText, MSGBOX_DEFAULT
 	closemessage
 	call_if_eq VAR_FACING, DIR_EAST, MtChimney_EventScript_ArchieExitEast
@@ -867,9 +868,10 @@ MtChimney_NeoVestaText:
 	.string "\nthey can dig them out of the ash.$"
 
 MtChimney_NeoVestaChallengeText:
-	.string "VESTA: A RANGER? Stand clear."
-	.string "\pYour HQ had years to study this."
-	.string "\nI will not abandon our work now."
+	.string "VESTA: A RANGER? Who sent you?"
+	.string "\pI am VESTA, leader of NEO MAGMA."
+	.string "\pYour HQ has ignored this crisis."
+	.string "\nI will not abandon our research."
 	.string "\pIf you want the vent shut down,"
 	.string "\nyou'll have to make me do it.$"
 
@@ -883,9 +885,12 @@ MtChimney_NeoVestaRetreatText:
 	.string "\nwhen your commander reads your report.$"
 
 MtChimney_NeoCaspianOnApproachText:
-	.string "CASPIAN: I'll hold their crew."
-	.string "\nStop VESTA at the vent controls."
-	.string "\pI need those instruments intact.$"
+	.string "A RANGER? Well, that's unexpected."
+	.string "\pI'm CASPIAN, leader of NEO AQUA."
+	.string "\pVESTA is at the vent controls."
+	.string "\nShe's pushing the pressure too high."
+	.string "\pI'll hold her crew here."
+	.string "\nKeep those instruments intact.$"
 
 MtChimney_NeoCaspianText:
 	.string "CASPIAN: VESTA wanted pressure."
@@ -931,3 +936,17 @@ MtChimney_NeoArmorWitnessText:
 MtChimney_NeoArmorRecoveredText:
 	.string "Some CHARCADET react to armor.\p"
 	.string "Let yours choose its own path.$"
+
+MtChimney_NeoCaspianRepeatText:
+	.string "CASPIAN: Still here, RANGER?"
+	.string "\nVESTA is at the vent controls.$"
+
+MtChimney_NeoCaspianIntroAfterBattleText:
+	.string "You're a RANGER, aren't you?"
+	.string "\pI'm CASPIAN, leader of NEO AQUA."
+	.string "\nI saw what you did at the vent.$"
+
+MtChimney_NeoCaspianIntroAfterBattle::
+	msgbox MtChimney_NeoCaspianIntroAfterBattleText, MSGBOX_DEFAULT
+	setflag FLAG_EVIL_LEADER_PLEASE_STOP
+	return
