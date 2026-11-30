@@ -608,17 +608,20 @@ MtChimney_Text_MaxieYouHaventSeenLastOfMagma:
 	.string "obtain that ORB… Fufufu…$"
 
 MtChimney_Text_TabithaIntro:
-	.string "NEO MAGMA OFFICER: Hold it, RANGER!"
-	.string "\pThe vent readings are finally stable."
-	.string "\nVESTA needs more time at the controls.$"
+	.string "SABLE: How persistent you are."
+	.string "\pYou RANGERS do love to interfere."
+	.string "\pVESTA needs those readings."
+	.string "\nAnd I have plans of my own."
+	.string "\pCome on. Show me what you've got.$"
 
 MtChimney_Text_TabithaDefeat:
-	.string "The pressure charts…"
-	.string "\nProtect them!$"
+	.string "How inconvenient…"
+	.string "\nStill, I have what I came for.$"
 
 MtChimney_Text_TabithaPostBattle:
-	.string "You can stop this test, RANGER."
-	.string "\pYou cannot stop what it has revealed.$"
+	.string "SABLE: Go on. Shut down the vent."
+	.string "\pSome things cannot be undone."
+	.string "\nYou'll learn that soon enough.$"
 
 MtChimney_Text_Grunt2Intro:
 	.string "The vent is nearly at full pressure."
