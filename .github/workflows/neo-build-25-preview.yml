@@ -10,6 +10,7 @@ on:
       - neo-emerald/build-26-memory-efficiency
       - neo-emerald/build-26-asset-audit
       - neo-emerald/build-26-storage-retirement
+      - neo-emerald/build-26-pokedex-optimization
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,6 +35,20 @@ jobs:
         with:
           name: Neo-Emerald-Retired-Assets-Backup
           path: retired-assets.zip
+          if-no-files-found: error
+          retention-days: 30
+      - name: Census and species dependency audit
+        if: github.ref_name == 'neo-emerald/build-26-pokedex-optimization'
+        run: |
+          python3 neo_emerald/tools/audit_regional_pokedex.py --out pokedex-audit
+          git show 84ca890a77b41abd595f26ae080312c0cec59057:include/config/species_enabled.h > pokedex-audit/species_enabled.before.h
+          cp include/config/species_enabled.h pokedex-audit/species_enabled.experimental.h
+          printf '%s\n' '84ca890a77b41abd595f26ae080312c0cec59057' > pokedex-audit/BASELINE.txt
+      - uses: actions/upload-artifact@v4
+        if: github.ref_name == 'neo-emerald/build-26-pokedex-optimization'
+        with:
+          name: Neo-Emerald-Pokedex-Census
+          path: pokedex-audit/
           if-no-files-found: error
           retention-days: 30
       - name: Install ARM toolchain
@@ -69,7 +84,7 @@ jobs:
           printf '%s\n' "$GITHUB_SHA" > SOURCE-COMMIT.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Neo-Emerald-Build-26-Storage-Retirement
+          name: ${{ github.ref_name == 'neo-emerald/build-26-pokedex-optimization' && 'Neo-Emerald-Build-26-Pokedex-Experimental' || 'Neo-Emerald-Build-26-Storage-Retirement' }}
           path: preview-artifact/
           if-no-files-found: error
           retention-days: 7
