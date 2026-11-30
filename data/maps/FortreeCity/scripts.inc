@@ -89,47 +89,43 @@ FortreeCity_Movement_KecleonFlee:
 	step_end
 
 FortreeCity_Text_SawGiganticPokemonInSky:
-	.string "No one believes me, but I saw this\n"
-	.string "gigantic POKéMON in the sky.\p"
-	.string "It seemed to squirm as it flew toward\n"
-	.string "ROUTE 131.\p"
-	.string "By the way… Sniff…\n"
-	.string "Um… You, uh…smell singed.\p"
-	.string "Were you at a volcano or something?$"
+	.string "The canopy hides more than it used\n"
+	.string "to. I saw strangers moving below\l"
+	.string "the bridges last night.\p"
+	.string "They weren't wearing RANGER gear.$"
 
 FortreeCity_Text_SomethingBlockingGym:
-	.string "I want to go to the POKéMON GYM,\n"
-	.string "but something's blocking the way.\p"
-	.string "After all the bother I went through\n"
-	.string "training on ROUTE 120…$"
+	.string "Something is blocking that trail.\p"
+	.string "WINONA has been organizing patrols\n"
+	.string "instead of taking GYM challengers.$"
 
 FortreeCity_Text_ThisTimeIllBeatWinona:
-	.string "I've got my pride-and-joy POKéMON\n"
-	.string "with me. This time, I'll beat WINONA.$"
+	.string "The trail is clear again.\p"
+	.string "I'll leave the patrol work to\n"
+	.string "WINONA and the RANGERS.$"
 
 FortreeCity_Text_TreesGrowByDrinkingRainwater:
-	.string "The ground absorbs rainwater, and\n"
-	.string "trees grow by drinking that water…\p"
-	.string "Our FORTREE CITY exists because\n"
-	.string "there's both water and soil.$"
+	.string "The trees grew so fast after the\n"
+	.string "weather changed.\p"
+	.string "We keep moving our bridges higher\n"
+	.string "to stay above the new growth.$"
 
 FortreeCity_Text_EveryoneHealthyAndLively:
-	.string "The CITY consists of homes built on\n"
-	.string "trees.\p"
-	.string "Perhaps because of that lifestyle,\n"
-	.string "everyone is healthy and lively.\p"
-	.string "Why, even myself--I feel as if I've\n"
-	.string "grown thirty years younger.$"
+	.string "I've lived in these trees for\n"
+	.string "most of my life.\p"
+	.string "If you need a patrol report, come\n"
+	.string "back once you're on duty here.$"
 
 FortreeCity_Text_BugPokemonComeThroughWindow:
-	.string "Living on top of trees is okay.\p"
-	.string "But sometimes BUG POKéMON come in\n"
-	.string "through windows.\l"
-	.string "It can be really startling.$"
+	.string "A BUG POKéMON came through my\n"
+	.string "window this morning!\p"
+	.string "I moved it outside instead of\n"
+	.string "waking up the whole house.$"
 
 FortreeCity_Text_PokemonThatEvolveWhenTraded:
-	.string "There are POKéMON that evolve when\n"
-	.string "you trade them! That's what I heard.$"
+	.string "I'm studying POKéMON evolution.\p"
+	.string "Some evolve when traded. Others\n"
+	.string "need a special item or a move.$"
 
 FortreeCity_Text_SomethingUnseeable:
 	.string "Something unseeable is in the way.$"
@@ -146,12 +142,9 @@ FortreeCity_Text_UsedDevonScopePokemonFled:
 
 FortreeCity_Text_CitySign:
 	.string "FORTREE CITY\n"
-	.string "“The treetop city that frolics with\l"
-	.string "nature.”$"
+	.string "Above the ever-growing forest.$"
 
 FortreeCity_Text_GymSign:
-	.string "FORTREE CITY POKéMON GYM\n"
-	.string "LEADER: WINONA\p"
-	.string "“The bird user taking flight into\n"
-	.string "the world.”$"
+	.string "FORTREE RANGER POST\p"
+	.string "WINONA - PATROL COORDINATOR$"
 
