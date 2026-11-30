@@ -2115,6 +2115,7 @@ static void FieldCB_FadeTryShowMapPopup(void)
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
+    struct Coords16 savedPosition = gSaveBlock1Ptr->pos;
 
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
@@ -2153,6 +2154,15 @@ void CB2_ContinueSavedGame(void)
     {
         ClearContinueGameWarpStatus();
         SetWarpDestinationToContinueGameWarp();
+        WarpIntoMap();
+        TryPutTodaysRivalTrainerOnAir();
+        SetMainCallback2(CB2_LoadMap);
+    }
+    else if (savedPosition.x != gSaveBlock1Ptr->pos.x || savedPosition.y != gSaveBlock1Ptr->pos.y)
+    {
+        // A town layout changed beneath this save. Rebuild its field objects at the safe position.
+        SetWarpDestination(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum,
+                           WARP_ID_NONE, gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
         WarpIntoMap();
         TryPutTodaysRivalTrainerOnAir();
         SetMainCallback2(CB2_LoadMap);
