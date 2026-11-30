@@ -99,13 +99,13 @@ FallarborTown_PokemonCenter_1F_Text_LanetteGreeting:
 	.string "My house is on ROUTE 114.$"
 
 FallarborTown_PokemonCenter_1F_Text_FossilManiacEdgeOfTown:
-	.string "I wonder what POKéMON looked like\n"
-	.string "long, long ago?\p"
-	.string "Maybe the FOSSIL MANIAC at the edge\n"
-	.string "of town will know.$"
+	.string "I dreamed I was flying last night.\p"
+	.string "I could feel the wind in my face.\n"
+	.string "It felt as real as being here.$"
 
 FallarborTown_PokemonCenter_1F_Text_PlantHardyTrees:
-	.string "In the fields of FALLARBOR, we plant\n"
-	.string "seedlings of hardy trees that thrive\l"
-	.string "even in volcanic ash.$"
+	.string "Travelers from METEOR FALLS\n"
+	.string "keep telling the strangest stories.\p"
+	.string "They cannot all be dreaming…\n"
+	.string "Can they?$"
 

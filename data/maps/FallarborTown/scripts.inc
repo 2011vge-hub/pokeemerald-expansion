@@ -22,7 +22,7 @@ FallarborTown_EventScript_ExpertMNormal::
 	end
 
 FallarborTown_EventScript_Girl::
-	msgbox FallarborTown_Text_MyPreciousAzurill, MSGBOX_NPC
+	msgbox Fallarbor_NeoLucidDreams, MSGBOX_NPC
 	end
 
 FallarborTown_EventScript_Gentleman::
@@ -95,11 +95,17 @@ FallarborTown_Text_MoveTutorSign:
 
 
 Fallarbor_NeoTownResearch:
-	.string "COZMO works with the university\n"
-	.string "on meteor and rock surveys.\p"
-	.string "His field office is at the\n"
-	.string "southwest edge of town.$"
+	.string "Something strange is happening\n"
+	.string "inside METEOR FALLS.\p"
+	.string "COZMO is investigating it from\n"
+	.string "his office southwest of here.$"
 Fallarbor_NeoAshGardens:
-	.string "We protect seedlings from ash.\p"
-	.string "The gardens have changed, but\n"
-	.string "we still grow our own food.$"
+	.string "MAGIKARP terrifies me.\p"
+	.string "Have you ever seen one?\n"
+	.string "Really looked into its eyes?\p"
+	.string "Terrifying creatures, I tell you.$"
+
+Fallarbor_NeoLucidDreams:
+	.string "My dreams are so vivid lately.\p"
+	.string "Sometimes I know I am dreaming,\n"
+	.string "but I can still walk around.$"

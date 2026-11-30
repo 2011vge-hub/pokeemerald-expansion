@@ -130,7 +130,7 @@ Fallarbor_NeoSurveyClosed:
 	release
 	end
 Fallarbor_NeoSurveyOffer:
-	.string "RESEARCH AIDE: FLINT's cave\n"
+	.string "RESEARCH AIDE: CAYTON's cave\n"
 	.string "comparison reached COZMO.\p"
 	.string "Will you help check his crew\n"
 	.string "and their readings?$"
@@ -151,6 +151,7 @@ Fallarbor_NeoSurveyClosedText:
 	.string "COZMO sent the readings to\n"
 	.string "FLANNERY in LAVARIDGE.$"
 Fallarbor_NeoStationText:
-	.string "This is our field research office.\p"
-	.string "The old observatory records help\n"
-	.string "us understand today's changes.$"
+	.string "Everyone has been having such\n"
+	.string "strange dreams lately.\p"
+	.string "COZMO wonders if METEOR FALLS\n"
+	.string "has something to do with it.$"
