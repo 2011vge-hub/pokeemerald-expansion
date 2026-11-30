@@ -194,7 +194,8 @@ enum {
     PLIST_CONTACTED,
 };
 
-static EWRAM_DATA u8 sUnionRoomPlayerName[12] = {};
+// This buffer can be read by custom Pokémon Centers before InitUnionRoom runs.
+static EWRAM_DATA u8 sUnionRoomPlayerName[12] = {EOS};
 EWRAM_DATA u8 gPlayerCurrActivity = 0;
 static EWRAM_DATA u8 sPlayerActivityGroupSize = 0;
 static EWRAM_DATA union
@@ -3375,19 +3376,24 @@ static void Task_InitUnionRoom(u8 taskId)
 
 bool16 BufferUnionRoomPlayerName(void)
 {
-    if (!ShouldCheckForUnionRoom())
+    u32 i;
+
+    if (!ShouldCheckForUnionRoom() || sUnionRoomPlayerName[0] == EOS)
         return FALSE;
 
-    if (sUnionRoomPlayerName[0] != EOS)
+    // Never copy an unterminated name into the field message buffer.
+    for (i = 1; i < ARRAY_COUNT(sUnionRoomPlayerName); i++)
     {
-        StringCopy(gStringVar1, sUnionRoomPlayerName);
-        sUnionRoomPlayerName[0] = EOS;
-        return TRUE;
+        if (sUnionRoomPlayerName[i] == EOS)
+        {
+            StringCopy(gStringVar1, sUnionRoomPlayerName);
+            sUnionRoomPlayerName[0] = EOS;
+            return TRUE;
+        }
     }
-    else
-    {
-        return FALSE;
-    }
+
+    sUnionRoomPlayerName[0] = EOS;
+    return FALSE;
 }
 
 static u8 HandlePlayerListUpdate(void)
