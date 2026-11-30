@@ -84,6 +84,7 @@ EventScript_UseRockSmash::
 @ Interact with smashable rock
 EventScript_RockSmash::
 	lockall
+	goto_if_set FLAG_NEO_MAUVILLE_BRIEFED, NeoRanger_RockBreaker
 	checkfieldmove FIELD_MOVE_ROCK_SMASH, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSmashRock
 	setfieldeffectargument 0, VAR_RESULT
@@ -112,6 +113,22 @@ EventScript_SmashRock:: @ fallthrough
 	waitstate
 	releaseall
 	end
+
+@ Hale's expedition kit includes a Rock Breaker. Use the existing persistent
+@ briefing flag so upgraded battery saves do not need to earn it twice.
+NeoRanger_RockBreaker::
+	msgbox NeoRanger_RockBreakerPrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_CancelSmash
+	msgbox NeoRanger_RockBreakerUsed, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, FALSE
+	goto EventScript_SmashRock
+
+NeoRanger_RockBreakerPrompt:
+	.string "Use your RANGER ROCK BREAKER?$"
+
+NeoRanger_RockBreakerUsed:
+	.string "{PLAYER} used the ROCK BREAKER!$"
 
 EventScript_FollowerFieldMove:
 	getdirectiontoface VAR_0x8005, OBJ_EVENT_ID_FOLLOWER, OBJ_EVENT_ID_PLAYER
