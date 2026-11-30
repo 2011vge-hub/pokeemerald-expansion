@@ -17,3 +17,5 @@
 
 ## Neo Littleroot retiling
 User approved Petalburg Woods tilesets and shade plus Route119 long grass. Preserve 20x20 dimensions, map/layout numeric IDs, Route101 gate, lab and Kleavor investigation positions; disable obsolete exterior tutorial coordinate triggers. Generate native map from source Petalburg Woods border, Route119 long grass and Rustboro archive facade donor; no extra graphics sheets. Old Petalburg tileset stays for other maps. Refresh cached exterior map for legacy battery saves. Original house entrances remain sealed. Visual and emulator validation outstanding.
+
+- Generator audit run 46374141679 succeeded: 400 cells, 66 long-grass cells, 185 reachable cells; lab donor door 0x77d. Store the exact generated 800-byte map in Git and switch CI to deterministic binary equality verification. Generated SHA-256 3c2d05062edb9de91bd90fa2eb497ee3f54ce9f8a5df770048919b9c923b9ead. No emulator test claimed.

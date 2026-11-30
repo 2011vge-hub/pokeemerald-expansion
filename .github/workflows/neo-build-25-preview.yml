@@ -28,8 +28,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
           arm-none-eabi-gcc --version
-      - name: Generate ruined Littleroot layout
-        run: python3 neo_emerald/tools/build_littleroot_forest.py
+      - name: Verify ruined Littleroot layout
+        run: python3 neo_emerald/tools/build_littleroot_forest.py --check
       - name: Validate map buffer capacity
         run: python3 neo_emerald/tools/validate_map_capacity.py
       - name: Compile preview ROM

@@ -5,6 +5,7 @@ from struct import unpack, pack
 from collections import Counter, deque
 import hashlib
 import base64
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 def words(path, count):
@@ -79,7 +80,11 @@ while q:
 assert {(7,17),(13,14),(10,3)} <= seen, "archive routes blocked"
 assert longgrass in a and len(a)==400
 out=pack("<400H",*a)
-(ROOT/"data/layouts/LittlerootTown/map.bin").write_bytes(out)
+target = ROOT/"data/layouts/LittlerootTown/map.bin"
+if "--check" in sys.argv:
+    assert target.read_bytes() == out, "tracked Littleroot map differs from deterministic generator"
+else:
+    target.write_bytes(out)
 print("LITTLEROOT_MAP_SHA256",hashlib.sha256(out).hexdigest())
 print("LITTLEROOT_MAP_BASE64",base64.b64encode(out).decode())
 print("LITTLEROOT_LAYOUT",len(a),"cells;",a.count(longgrass),"long grass cells;",len(seen),"reachable cells; lab door",hex(a[16*20+7]))
