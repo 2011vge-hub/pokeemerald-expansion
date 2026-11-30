@@ -271,7 +271,7 @@ Route120_EventScript_Robert::
 	trainerbattle_single TRAINER_ROBERT_1, Route120_Text_RobertIntro, Route120_Text_RobertDefeat, Route120_EventScript_RegisterRobert
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_RematchRobert
-	msgbox Route120_Text_RobertPostBattle, MSGBOX_DEFAULT
+	msgbox Route120_NeoEra_RobertPostBattle, MSGBOX_DEFAULT
 	release
 	end
 
@@ -330,8 +330,8 @@ Route120_EventScript_Chip::
 	end
 
 Route120_EventScript_Clarissa::
-	trainerbattle_double TRAINER_CLARISSA, Route120_Text_ClarissaIntro, Route120_Text_ClarissaDefeat, Route120_Neo_ClarissaNeedTwo
-	msgbox Route120_Text_ClarissaPostBattle, MSGBOX_AUTOCLOSE
+	trainerbattle_double TRAINER_CLARISSA, Route120_NeoEra_ClarissaIntro, Route120_NeoEra_ClarissaDefeat, Route120_Neo_ClarissaNeedTwo
+	msgbox Route120_NeoEra_ClarissaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route120_EventScript_Angelica::
@@ -360,7 +360,7 @@ Route120_Neo_LeonelDepartDone:
 
 Route120_EventScript_Callie::
 	trainerbattle_single TRAINER_CALLIE, Route120_Text_CallieIntro, Route120_Text_CallieDefeat
-	msgbox Route120_Text_CalliePostBattle, MSGBOX_AUTOCLOSE
+	msgbox Route120_NeoEra_CalliePostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route120_Text_StevenGreeting:
@@ -451,3 +451,25 @@ Route120_Neo_LeonelAfter:
 
 Route120_Neo_LeonelNeedTwo:
 	.string "Bring two POKéMON that can battle!$"
+
+Route120_NeoEra_ClarissaIntro:
+	.string "Not many TRAINERS pass through\n"
+	.string "these woods anymore.\p"
+	.string "Let's make this battle count!$"
+
+Route120_NeoEra_ClarissaDefeat:
+	.string "I guess I'm out of practice.$"
+
+Route120_NeoEra_ClarissaPostBattle:
+	.string "Once WINONA stepped down to become\n"
+	.string "a RANGER, people started leaving.\p"
+	.string "FORTREE hasn't been the same.$"
+
+Route120_NeoEra_RobertPostBattle:
+	.string "There was a thriving city in those\n"
+	.string "trees once.\p"
+	.string "Now most of the houses are empty.$"
+
+Route120_NeoEra_CalliePostBattle:
+	.string "My family moved away from FORTREE.\p"
+	.string "I still come back to train here.$"
