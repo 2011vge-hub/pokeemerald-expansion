@@ -1435,7 +1435,7 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
     case MAPSEC_LAVARIDGE_TOWN:
         return FlagGet(FLAG_VISITED_LAVARIDGE_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_FALLARBOR_TOWN:
-        return FlagGet(FLAG_VISITED_FALLARBOR_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+        return (FlagGet(FLAG_SYS_GAME_CLEAR) && FlagGet(FLAG_VISITED_FALLARBOR_TOWN)) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_VERDANTURF_TOWN:
         return FlagGet(FLAG_VISITED_VERDANTURF_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_PACIFIDLOG_TOWN:
@@ -2358,7 +2358,11 @@ static void CreateFlyDestIcons(void)
         {
             gSprites[spriteId].oam.shape = shape;
 
-            if (FlagGet(sFlyLocations[i].flag))
+            if (FlagGet(sFlyLocations[i].flag)
+#if !IS_FRLG
+             && (sFlyLocations[i].mapsec != MAPSEC_FALLARBOR_TOWN || FlagGet(FLAG_SYS_GAME_CLEAR))
+#endif
+            )
                 gSprites[spriteId].callback = SpriteCB_FlyDestIcon;
             else
                 shape += 3;
