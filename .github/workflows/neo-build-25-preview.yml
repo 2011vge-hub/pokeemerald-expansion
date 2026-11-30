@@ -8,6 +8,7 @@ on:
       - neo-emerald/build-26-heap-expansion
       - neo-emerald/build-26-memory-budget
       - neo-emerald/build-26-memory-efficiency
+      - neo-emerald/build-26-asset-audit
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,7 +54,7 @@ jobs:
           printf '%s\n' "$GITHUB_SHA" > SOURCE-COMMIT.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Neo-Emerald-Build-26-Memory-Efficiency
+          name: Neo-Emerald-Build-26-Asset-Retirement
           path: preview-artifact/
           if-no-files-found: error
           retention-days: 7

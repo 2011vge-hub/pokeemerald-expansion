@@ -17,6 +17,10 @@ for f in files:
         j = json.loads((ROOT / f).read_text())
         maps[j["id"]] = (f, j)
 patterns = {
+    "truck_opening": r"\bMAP_INSIDE_OF_TRUCK\b|\bLAYOUT_INSIDE_OF_TRUCK\b|InsideOfTruck|inside_of_truck|STEP_CB_TRUCK|LOCALID_TRUCK_|OBJ_EVENT_GFX_MOVING_BOX",
+    "littleroot_intro": r"VAR_LITTLEROOT_INTRO_STATE|LittlerootTown_EventScript_(StepOffTruck|GoInsideWithMom)|PlayersHouse_2F_EventScript_BlockStairsUntilClockIsSet",
+    "littleroot_houses": r"MAP_LITTLEROOT_TOWN_(BRENDANS|MAYS)_HOUSE|LAYOUT_LITTLEROOT_TOWN_(BRENDANS|MAYS)_HOUSE|HEAL_LOCATION_LITTLEROOT_TOWN_(BRENDANS|MAYS)_HOUSE|PlayersHouse_[12]F_",
+    "littleroot_lab": r"MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB|LAYOUT_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB|NeoArchive_|ProfBirch_EventScript_UpdateLocation",
     "old_mossdeep_layout": r"\bLAYOUT_MOSSDEEP_CITY\b|\bMossdeepCity_Layout\b|data/layouts/MossdeepCity/",
     "retired_mossdeep_gym": r"\bMAP_MOSSDEEP_CITY_GYM\b|\bLAYOUT_MOSSDEEP_CITY_GYM\b|MossdeepCity_Gym|MossdeepGym|mossdeep_gym|warpmossdeepgym",
     "older_relicrest_asset": r"relicrest_central|RelicrestCentral|RELICREST_CENTRAL",
@@ -43,11 +47,11 @@ for f in files:
 users = Counter(t for l in layouts for t in (l["primary_tileset"], l["secondary_tileset"]))
 layout_users = Counter(j["layout"] for _,j in maps.values())
 incoming = {}
-for target in ["MAP_MOSSDEEP_CITY_GYM","MAP_DEWFORD_TOWN_GYM","MAP_RUSTBORO_CITY_FLAT1_1F","MAP_RUSTBORO_CITY_FLAT2_1F","MAP_MAUVILLE_CITY_GAME_CORNER","MAP_MOSSDEEP_CITY_GAME_CORNER_1F"]:
+for target in ["MAP_INSIDE_OF_TRUCK","MAP_LITTLEROOT_TOWN","MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F","MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F","MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB","MAP_MOSSDEEP_CITY_GYM","MAP_DEWFORD_TOWN_GYM","MAP_RUSTBORO_CITY_FLAT1_1F","MAP_RUSTBORO_CITY_FLAT2_1F","MAP_MAUVILLE_CITY_GAME_CORNER","MAP_MOSSDEEP_CITY_GAME_CORNER_1F"]:
     incoming[target] = [(mid, i) for mid,(_,j) in maps.items() for i,w in enumerate(j.get("warp_events") or []) if w.get("dest_map")==target]
 selected = []
 for l in layouts:
-    if l["name"] in ["MossdeepCity_Layout","MossdeepCity_Storm_Layout","MossdeepCity_Gym_Layout","Relicrest_Layout","MauvilleCity_Layout"] or l["name"].startswith("NeoRustboroUniversity"):
+    if l["name"] in ["MossdeepCity_Layout","MossdeepCity_Storm_Layout","MossdeepCity_Gym_Layout","Relicrest_Layout","MauvilleCity_Layout"] or l["name"].startswith(("NeoRustboroUniversity","LittlerootTown","InsideOfTruck")):
         ids = set()
         for k in ["blockdata_filepath","border_filepath"]:
             data = (ROOT / l[k]).read_bytes()
