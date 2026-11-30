@@ -749,6 +749,7 @@ MauvilleCity_Text_GridCourt:
 
 Mauville_NeoQueueCall:
 	goto_if_set FLAG_NEO_HALE_SUMMIT_CALL, Mauville_NeoNoCall
+	goto_if_set FLAG_NEO_MAUVILLE_BRIEFED, Mauville_NeoNoCall
 	setvar VAR_TEMP_F, 1
 Mauville_NeoNoCall:
 	return
