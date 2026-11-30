@@ -51,10 +51,14 @@ TidalGym_SternWaitText:
 TidalGym_SternChallengeText:
 	.string "STERN: We pulled the last crew\n"
 	.string "off the breakwater at dawn.\p"
-	.string "The water is still warm where\n"
-	.string "NEO AQUA took their samples.\p"
-	.string "I need to see how you handle\n"
-	.string "a battle on a moving deck.$"
+	.string "NEO AQUA took samples from water\n"
+	.string "that shouldn't be this warm.\p"
+	.string "WATTSON needs those readings.\n"
+	.string "Something is changing offshore.\p"
+	.string "But a RANGER needs to stay calm\n"
+	.string "when the tide turns.\p"
+	.string "Show me how you handle a battle\n"
+	.string "on a moving deck.$"
 
 TidalGym_SternDefeatText:
 	.string "Steady footing, even on the tide.$"

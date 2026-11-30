@@ -9,6 +9,7 @@ NeoEast_FortreeWitness::
 	lock
 	faceplayer
 	goto_if_set FLAG_NEO_FORTREE_REPORT, NeoEast_FortreeRepeat
+	goto_if_not_defeated TRAINER_FABIAN, NeoEast_FortreeScoutPending
 	msgbox NeoEast_FortreeEvidence, MSGBOX_DEFAULT
 	call_if_defeated TRAINER_FABIAN, NeoEast_FortreeScout
 	setflag FLAG_NEO_FORTREE_REPORT
@@ -26,6 +27,8 @@ NeoEast_LilycoveWitness::
 	lock
 	faceplayer
 	goto_if_set FLAG_NEO_LILYCOVE_REPORT, NeoEast_LilycoveRepeat
+	goto_if_unset FLAG_NEO_FORTREE_REPORT, NeoEast_LilycovePatrolPending
+	goto_if_not_defeated TRAINER_LEONEL, NeoEast_LilycoveScoutPending
 	msgbox NeoEast_LilycoveEvidence, MSGBOX_DEFAULT
 	call_if_defeated TRAINER_LEONEL, NeoEast_LilycoveScout
 	setflag FLAG_NEO_LILYCOVE_REPORT
@@ -38,6 +41,21 @@ NeoEast_LilycoveRepeat:
 NeoEast_LilycoveScout:
 	msgbox NeoEast_RelayText, MSGBOX_DEFAULT
 	return
+
+NeoEast_FortreeScoutPending:
+	msgbox NeoEast_FortreeScoutPendingText, MSGBOX_DEFAULT
+	release
+	end
+
+NeoEast_LilycovePatrolPending:
+	msgbox NeoEast_FortreeFirstText, MSGBOX_DEFAULT
+	release
+	end
+
+NeoEast_LilycoveScoutPending:
+	msgbox NeoEast_LilycoveScoutPendingText, MSGBOX_DEFAULT
+	release
+	end
 
 NeoEast_WallyWait::
 	msgbox NeoEast_WallyWaitText, MSGBOX_DEFAULT
@@ -85,7 +103,10 @@ NeoEast_DispatchText:
 NeoEast_FortreeEvidence:
 	.string "Two RANGERS left their patrol tags\n"
 	.string "with me before heading east.\p"
-	.string "Their last note names TEAM NULL.$"
+	.string "They were investigating signals\n"
+	.string "from a restricted RANGER channel.\p"
+	.string "Their last note names TEAM NULL.\n"
+	.string "I haven't heard from them since.$"
 NeoEast_ScoutText:
 	.string "That scout you drove off was\n"
 	.string "watching this path all morning.$"
@@ -94,15 +115,18 @@ NeoEast_FortreeNext:
 	.string "on LILYCOVE's west plaza.$"
 NeoEast_LilycoveEvidence:
 	.string "The patrol hid a message here.\p"
-	.string "It says to tell WALLY the missing\n"
-	.string "crew were taken inland.\p"
-	.string "I'll send a copy to HALE.$"
+	.string "Someone was tracking their calls.\n"
+	.string "They stopped using the radio.\p"
+	.string "Their last note says to tell WALLY\n"
+	.string "the crew were taken inland.\p"
+	.string "I'll send a copy to HALE.\n"
+	.string "Please find out what happened.$"
 NeoEast_RelayText:
 	.string "The scout you stopped was trying\n"
 	.string "to seize this relay.$"
 NeoEast_LilycoveNext:
 	.string "Report to WALLY at PETALBURG GYM.\n"
-	.string "The coastal road can take you west.$"
+	.string "He may recognize the patrol's lead.$"
 NeoEast_WallyWaitText:
 	.string "WALLY: Find the missing patrol's\n"
 	.string "relay contact in LILYCOVE first.$"
@@ -120,3 +144,18 @@ NeoEast_MemorialText:
 NeoEast_BridgeText:
 	.string "ROUTE 118 FOOTBRIDGE\n"
 	.string "East to FORTREE via ROUTE 119.$"
+
+NeoEast_FortreeScoutPendingText:
+	.string "Someone in black is watching\n"
+	.string "the trail on ROUTE 119.\p"
+	.string "Drive that scout off before I\n"
+	.string "hand you the patrol's report.\p"
+	.string "Bring two POKéMON ready to battle.$"
+NeoEast_FortreeFirstText:
+	.string "Speak to the patrol contact in\n"
+	.string "FORTREE before coming here.$"
+NeoEast_LilycoveScoutPendingText:
+	.string "A NULL scout is on ROUTE 120.\p"
+	.string "I can't risk sending the relay\n"
+	.string "while they're watching us.\p"
+	.string "Bring two POKéMON ready to battle.$"

@@ -73,6 +73,10 @@ NeoArchive_ClearEnd:
 
 NeoArchive_Report::
 	goto_if_set FLAG_NEO_ARCHIVE_REPORTED, NeoArchive_Log
+	goto_if_unset FLAG_NEO_KLEAVOR_RESOLVED, NeoArchive_Log
+	goto_if_unset FLAG_NEO_ARCHIVE_CABINET, NeoArchive_Log
+	goto_if_unset FLAG_NEO_ARCHIVE_JOURNAL, NeoArchive_Log
+	goto_if_unset FLAG_NEO_ARCHIVE_RECORDER, NeoArchive_Log
 	setflag FLAG_NEO_ARCHIVE_REPORTED
 	call NeoOffice_MissionCredit
 	msgbox NeoArchive_ReportText, MSGBOX_DEFAULT

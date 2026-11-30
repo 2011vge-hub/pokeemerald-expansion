@@ -1563,6 +1563,7 @@ PetalburgCity_Gym_EventScript_NeoWally::
 	goto_if_unset FLAG_BADGE04_GET, PetalburgCity_Gym_EventScript_NeoWallyWait
 	goto_if_unset FLAG_BADGE05_GET, PetalburgCity_Gym_EventScript_NeoWallyWait
 	goto_if_unset FLAG_NEO_LILYCOVE_REPORT, NeoEast_WallyWait
+	msgbox PetalburgCity_Gym_NeoWallyBrief, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_NORMAN_1, PetalburgCity_Gym_Text_NeoWallyDefeat
 	setflag FLAG_BADGE06_GET
 	setflag FLAG_DEFEATED_PETALBURG_GYM
@@ -1583,13 +1584,26 @@ PetalburgCity_Gym_EventScript_NeoWallyWait:
 	release
 	end
 PetalburgCity_Gym_Text_NeoWallyDefeat:
-	.string "Your strength is remarkable.$"
+	.string "You've become quite a RANGER.\p"
+	.string "NORMAN would have been proud.$"
 PetalburgCity_Gym_Text_NeoWallyBadge:
 	.string "Received the BALANCE BADGE!$"
 PetalburgCity_Gym_Text_NeoWallyAfter:
-	.string "Strength and compassion together.\p"
-	.string "If you have time, visit NORMAN's\n"
-	.string "marker on the path outside.$"
+	.string "I want you to see something.\p"
+	.string "There's a marker for NORMAN\n"
+	.string "on the path outside.\p"
+	.string "He taught me that strength means\n"
+	.string "protecting those who need us.\p"
+	.string "Read the marker before you go.\n"
+	.string "Then check the old LITTLEROOT lab.$"
 PetalburgCity_Gym_Text_NeoWallyWait:
 	.string "I am WALLY, PETALBURG's LEADER.\p"
 	.string "Come back with five BADGES.$"
+
+PetalburgCity_Gym_NeoWallyBrief:
+	.string "HALE sent me the patrol report.\p"
+	.string "I recognize the old trail. NORMAN\n"
+	.string "used to follow it to LITTLEROOT.\p"
+	.string "There may still be records there.\p"
+	.string "But first, let me see what you\n"
+	.string "and your POKéMON can do.$"

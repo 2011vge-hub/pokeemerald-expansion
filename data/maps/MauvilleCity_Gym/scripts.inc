@@ -343,17 +343,15 @@ MauvilleCity_Gym_Text_AngeloPostBattle:
 	.string "forehead. It makes me happy!$"
 
 MauvilleCity_Gym_Text_WattsonIntro:
-	.string "I've given up on my plans to convert\n"
-	.string "the city, I have.\p"
-	.string "And so, I put my time into making\n"
-	.string "door traps in my GYM.\p"
-	.string "Oh? Now, what are you doing here?\p"
-	.string "What's that? You say you've gotten\n"
-	.string "past all my rigged doors?\p"
-	.string "Wahahahah!\n"
-	.string "Now, that is amusing!\p"
-	.string "Then, I, WATTSON, the LEADER of\n"
-	.string "MAUVILLE GYM, shall electrify you!$"
+	.string "Wahahahah! You got the grid running!\p"
+	.string "What was your name again?\n"
+	.string "Ah, the RANGER HALE sent!\p"
+	.string "I've worked on this city's power\n"
+	.string "supply for most of my life.\p"
+	.string "These old hands still know a thing\n"
+	.string "or two about ELECTRIC POKéMON.\p"
+	.string "Come on, youngster! Let's see if\n"
+	.string "you can keep up with WATTSON!$"
 
 MauvilleCity_Gym_Text_WattsonDefeat:
 	.string "Wahahahah!\n"
@@ -366,12 +364,12 @@ MauvilleCity_Gym_Text_ReceivedDynamoBadge:
 	.string "from WATTSON.$"
 
 MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis:
-	.string "With the DYNAMO BADGE, POKéMON can\n"
-	.string "use ROCK SMASH out of battle.\p"
-	.string "And, it will make your POKéMON a little\n"
-	.string "bit faster, too.\p"
-	.string "Hmm…\n"
-	.string "You should take this, too!$"
+	.string "The DYNAMO BADGE is yours!\p"
+	.string "Now the grid is stable, we can\n"
+	.string "open the bridge east of MAUVILLE.\p"
+	.string "HALE has another job for you.\n"
+	.string "Keep your RANGER gear ready.\p"
+	.string "And take this TM, too!$"
 
 MauvilleCity_Gym_Text_ExplainShockWave:
 	.string "TM24 contains THUNDERBOLT.\p"
@@ -382,8 +380,10 @@ MauvilleCity_Gym_Text_RegisteredWattson:
 	.string "in the POKéNAV.$"
 
 MauvilleCity_Gym_Text_WattsonPostBattle:
-	.string "I swell with optimism, seeing a promising\n"
-	.string "young TRAINER like you!$"
+	.string "Wahahahah! Now where did I put\n"
+	.string "my glasses?\p"
+	.string "Oh! You're still here!\n"
+	.string "HALE needs you out east.$"
 
 MauvilleCity_Gym_Text_WattsonGoForthAndEndeavor:
 	.string "Wahahahah!\n"
