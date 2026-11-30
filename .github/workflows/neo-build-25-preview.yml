@@ -27,6 +27,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
           arm-none-eabi-gcc --version
+      - name: Validate map buffer capacity
+        run: python3 neo_emerald/tools/validate_map_capacity.py
       - name: Compile preview ROM
         run: make -j$(nproc) -O all
       - name: Enforce EWRAM budget

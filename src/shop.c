@@ -570,12 +570,18 @@ static void CB2_InitBuyMenu(void)
 
 static void BuyMenuFreeMemory(void)
 {
+    NeoUiHeapCheckpoint("BUY BEFORE FREE");
     if (sMartInfo.martType == MART_TYPE_NORMAL)
+    {
         TryFreeDynamicShopItemList(&sMartInfo.itemList);
+        // The filtered count no longer matches the restored ROM inventory.
+        SetShopItemsForSale(sMartInfo.itemList);
+    }
 
-    Free(sShopData);
-    Free(sListMenuItems);
+    TRY_FREE_AND_SET_NULL(sShopData);
+    TRY_FREE_AND_SET_NULL(sListMenuItems);
     FreeAllWindowBuffers();
+    NeoUiHeapCheckpoint("BUY FREED");
 }
 
 static void BuyMenuBuildListMenuTemplate(void)

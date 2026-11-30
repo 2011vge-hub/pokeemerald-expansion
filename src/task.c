@@ -41,7 +41,8 @@ u8 CreateTask(TaskFunc func, u8 priority)
         }
     }
 
-    return 0;
+    // Diagnostic build: distinguish scheduler exhaustion from valid task ID zero.
+    fatalf("NEO TASK SLOTS EXHAUSTED");
 }
 
 static void InsertTask(u8 newTaskId)

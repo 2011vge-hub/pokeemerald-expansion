@@ -193,8 +193,9 @@ static void InitMapLayoutData(const struct MapHeader *mapHeader)
     gBackupMapLayout.width = mapLayout->width + MAP_OFFSET_W;
     gBackupMapLayout.height = mapLayout->height + MAP_OFFSET_H;
 
-    if (gBackupMapLayout.width * gBackupMapLayout.height > MAX_MAP_DATA_SIZE)
-        return;
+    // Do not leave oversized dimensions active over a smaller backing buffer.
+    fatal_assertf(gBackupMapLayout.width * gBackupMapLayout.height <= MAX_MAP_DATA_SIZE,
+                  "NEO MAP BUFFER LIMIT %d X %d", gBackupMapLayout.width, gBackupMapLayout.height);
 
     InitBackupMapLayoutData(mapLayout->map, mapLayout->width, mapLayout->height);
     InitBackupMapLayoutConnections(mapHeader);
