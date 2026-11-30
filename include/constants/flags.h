@@ -676,7 +676,7 @@
 #define FLAG_NEO_BRAM_SOLD_QUICK_CLAW  0x26B // Permanent Bram stock record
 #define FLAG_NEO_BRAM_SOLD_SCOPE_LENS  0x26C // Permanent Bram stock record
 #define FLAG_NEO_BRAM_SOLD_EXPERT_BELT  0x26D // Permanent Bram stock record
-#define FLAG_UNUSED_0x26E  0x26E // Unused Flag
+#define FLAG_NEO_ARCHIVE_ARRIVAL  0x26E // One-time Littleroot archive arrival scene
 #define FLAG_UNUSED_0x26F  0x26F // Unused Flag
 #define FLAG_UNUSED_0x270  0x270 // Unused Flag
 #define FLAG_UNUSED_0x271  0x271 // Unused Flag
