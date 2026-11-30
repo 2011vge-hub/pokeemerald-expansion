@@ -889,7 +889,7 @@ MtChimney_NeoCaspianOnApproachText:
 	.string "\pI'm CASPIAN, leader of NEO AQUA."
 	.string "\pVESTA is at the vent controls."
 	.string "\nShe's pushing the pressure too high."
-	.string "\pI'll hold her crew here."
+	.string "\pDHELMISE and I will hold them here."
 	.string "\nKeep those instruments intact.$"
 
 MtChimney_NeoCaspianText:
@@ -950,3 +950,11 @@ MtChimney_NeoCaspianIntroAfterBattle::
 	msgbox MtChimney_NeoCaspianIntroAfterBattleText, MSGBOX_DEFAULT
 	setflag FLAG_EVIL_LEADER_PLEASE_STOP
 	return
+
+MtChimney_EventScript_CaspianDhelmise::
+	msgbox MtChimney_Text_CaspianDhelmise, MSGBOX_SIGN
+	end
+
+MtChimney_Text_CaspianDhelmise:
+	.string "DHELMISE sways in the volcanic wind.\n"
+	.string "Its anchor guards CASPIAN.$"
