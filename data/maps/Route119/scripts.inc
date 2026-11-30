@@ -411,7 +411,7 @@ Route119_EventScript_Phil::
 
 Route119_EventScript_Yasu::
 	trainerbattle_single TRAINER_YASU, Route119_Text_YasuIntro, Route119_Text_YasuDefeat
-	msgbox Route119_Text_YasuPostBattle, MSGBOX_AUTOCLOSE
+	msgbox Route119_NeoEra_YasuPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route119_EventScript_Takashi::
@@ -420,8 +420,8 @@ Route119_EventScript_Takashi::
 	end
 
 Route119_EventScript_Hideo::
-	trainerbattle_double TRAINER_HIDEO, Route119_Text_HideoIntro, Route119_Text_HideoDefeat, Route119_Neo_HideoNeedTwo
-	msgbox Route119_Text_HideoPostBattle, MSGBOX_AUTOCLOSE
+	trainerbattle_double TRAINER_HIDEO, Route119_NeoEra_HideoIntro, Route119_NeoEra_HideoDefeat, Route119_Neo_HideoNeedTwo
+	msgbox Route119_NeoEra_HideoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route119_EventScript_Chris::
@@ -650,3 +650,21 @@ Route119_Neo_FabianAfter:
 
 Route119_Neo_FabianNeedTwo:
 	.string "Bring two POKéMON that can battle!$"
+
+Route119_NeoEra_HideoIntro:
+	.string "The old treetop paths are perfect\n"
+	.string "for training in pairs.\p"
+	.string "Show me what your team can do!$"
+
+Route119_NeoEra_HideoDefeat:
+	.string "I couldn't keep up with you!$"
+
+Route119_NeoEra_HideoPostBattle:
+	.string "FORTREE used to be a respected\n"
+	.string "city where people lived in trees.\p"
+	.string "Now the forest is taking it back.$"
+
+Route119_NeoEra_YasuPostBattle:
+	.string "WINONA used to watch over these\n"
+	.string "paths from her GYM.\p"
+	.string "Now her RANGER patrols do it.$"
