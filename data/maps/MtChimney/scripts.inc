@@ -50,6 +50,7 @@ MtChimney_EventScript_Maxie::
 	delay 30
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_MT_CHIMNEY_MAXIE
+	removeobject LOCALID_MT_CHIMNEY_VESTA_CERULEDGE
 	removeobject LOCALID_MT_CHIMNEY_CASPIAN_DHELMISE
 	removeobject LOCALID_MT_CHIMNEY_MAGMA_GRUNT_1
 	removeobject LOCALID_MT_CHIMNEY_TABITHA
@@ -863,6 +864,7 @@ MtChimney_NeoWaitText:
 
 MtChimney_NeoVestaText:
 	.string "VESTA: Open the main vent."
+	.string "\pCERULEDGE, guard the controls."
 	.string "\pThat signal is stronger than it was"
 	.string "\nat RELICREST. Record every reading."
 	.string "\pIf NEO AQUA wants our charts,"
@@ -959,3 +961,11 @@ MtChimney_EventScript_CaspianDhelmise::
 MtChimney_Text_CaspianDhelmise:
 	.string "DHELMISE sways in the ash.\n"
 	.string "Its anchor guards CASPIAN.$"
+
+MtChimney_EventScript_VestaCeruledge::
+	msgbox MtChimney_Text_VestaCeruledge, MSGBOX_SIGN
+	end
+
+MtChimney_Text_VestaCeruledge:
+	.string "CERULEDGE stands watch over VESTA.\n"
+	.string "Violet flames dance on its blades.$"
