@@ -14,3 +14,6 @@
 - Surface House1 and House2 still have reachable doorways, share generic house layouts, and House2 grants Silk Scarf. Repurpose as flood-damaged buildings or move useful NPCs/rewards underground, then retire legacy scripts; no unverified deletion.
 - Shared Dewford secondary tileset has six registered layout users: Dewford, Routes 105/106/107, Birth Island and Navel Rock exteriors. Do not remove wholesale. Individual obsolete metatiles require binary cell, border, animation and scripted tile audit.
 - Add Dewford dependency categories to automated read-only audit. No runtime asset removal performed by this checkpoint.
+
+## Neo Littleroot retiling
+User approved Petalburg Woods tilesets and shade plus Route119 long grass. Preserve 20x20 dimensions, map/layout numeric IDs, Route101 gate, lab and Kleavor investigation positions; disable obsolete exterior tutorial coordinate triggers. Generate native map from source Petalburg Woods border, Route119 long grass and Rustboro archive facade donor; no extra graphics sheets. Old Petalburg tileset stays for other maps. Refresh cached exterior map for legacy battery saves. Original house entrances remain sealed. Visual and emulator validation outstanding.

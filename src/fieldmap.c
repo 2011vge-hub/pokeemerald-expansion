@@ -145,7 +145,7 @@ void InitMapFromSavedGame(void)
     InitMapLayoutData(&gMapHeader);
     InitSecretBaseAppearance(FALSE);
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
-    if (gMapHeader.mapLayoutId == LAYOUT_RELICREST || gMapHeader.mapLayoutId == LAYOUT_MAUVILLE_CITY)
+    if (gMapHeader.mapLayoutId == LAYOUT_RELICREST || gMapHeader.mapLayoutId == LAYOUT_MAUVILLE_CITY || gMapHeader.mapLayoutId == LAYOUT_LITTLEROOT_TOWN)
     {
         // Older battery saves cache blocks from the previous city layouts.
         ClearSavedMapView();
@@ -156,6 +156,11 @@ void InitMapFromSavedGame(void)
             {
                 gSaveBlock1Ptr->pos.x = 14;
                 gSaveBlock1Ptr->pos.y = 21;
+            }
+            else if (gMapHeader.mapLayoutId == LAYOUT_LITTLEROOT_TOWN)
+            {
+                gSaveBlock1Ptr->pos.x = 10;
+                gSaveBlock1Ptr->pos.y = 3;
             }
             else
             {
