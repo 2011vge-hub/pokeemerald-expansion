@@ -1072,9 +1072,7 @@ SlateportCity_Text_HotSpringsAfterOperation:
 	.string "I can't wait!$"
 
 SlateportCity_Text_SeaIsSoWet:
-	.string "The sea is just so vast…\p"
-	.string "Could the sea have been made by\n"
-	.string "the tears shed by POKéMON?$"
+	.string "Hear that bell from the yard?\nThat's the tide turning.\pWe can float a hull by noon if\nthe crew gets her ready.$"
 
 SlateportCity_Text_SinkOldBoats:
 	.string "Do you know what they do with old\n"
@@ -1355,3 +1353,17 @@ SlateportCity_Text_TakingBattleTentChallenge:
 NeoSlateport_HideLegacyQueue:
 	setflag FLAG_HIDE_SLATEPORT_CITY_TEAM_AQUA
 	return
+
+SlateportCity_EventScript_MarketWalk::
+	msgbox SlateportCity_Text_MarketWalk, MSGBOX_SIGN
+	end
+
+SlateportCity_Text_MarketWalk:
+	.string "MARKET WALK\nWest: stalls   East: dry dock$"
+
+SlateportCity_EventScript_DryDock::
+	msgbox SlateportCity_Text_DryDock, MSGBOX_SIGN
+	end
+
+SlateportCity_Text_DryDock:
+	.string "STERN'S DRY DOCK\nShipyard gate ahead$"
