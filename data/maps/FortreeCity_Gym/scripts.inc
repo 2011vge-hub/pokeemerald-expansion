@@ -18,92 +18,57 @@ FortreeCity_Gym_EventScript_InitRotatingGates::
 	end
 
 FortreeCity_Gym_EventScript_Winona::
-	trainerbattle_single TRAINER_WINONA_1, FortreeCity_Gym_Text_WinonaIntro, FortreeCity_Gym_Text_WinonaDefeat, FortreeCity_Gym_EventScript_WinonaDefeated, NO_MUSIC
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_WinonaRematch
-	goto_if_unset FLAG_RECEIVED_TM_AERIAL_ACE, FortreeCity_Gym_EventScript_GiveAerialAce2
-	msgbox FortreeCity_Gym_Text_WinonaPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+@ Legacy battle kept for reference; no active NPC should call it.
+FortreeCity_Gym_LegacyWinonaBattle::
 	release
 	end
 
 FortreeCity_Gym_EventScript_WinonaDefeated::
-	message FortreeCity_Gym_Text_ReceivedFeatherBadge
-	waitmessage
-	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis, MSGBOX_DEFAULT
-	setflag FLAG_DEFEATED_FORTREE_GYM
-	setflag FLAG_BADGE06_GET
-	setvar VAR_0x8008, 6
-	call Common_EventScript_SetGymTrainers
-	call FortreeCity_Gym_EventScript_GiveAerialAce
-	closemessage
-	delay 30
-	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox FortreeCity_Gym_Text_RegisteredWinona, MSGBOX_DEFAULT
-	waitfanfare
-	closemessage
-	delay 30
-	setflag FLAG_ENABLE_WINONA_MATCH_CALL
-	setvar VAR_SCOTT_FORTREE_CALL_STEP_COUNTER, 0
-	setflag FLAG_SCOTT_CALL_FORTREE_GYM
 	release
 	end
 
 FortreeCity_Gym_EventScript_GiveAerialAce2::
-	giveitem ITEM_TM_AERIAL_ACE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox FortreeCity_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_AERIAL_ACE
 	release
 	end
 
 FortreeCity_Gym_EventScript_GiveAerialAce::
-	giveitem ITEM_TM_AERIAL_ACE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox FortreeCity_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_AERIAL_ACE
 	return
 
 FortreeCity_Gym_EventScript_WinonaRematch::
-	trainerbattle_rematch_double TRAINER_WINONA_1, FortreeCity_Gym_Text_WinonaPreRematch, FortreeCity_Gym_Text_WinonaRematchDefeat, FortreeCity_Gym_Text_WinonaRematchNeedTwoMons
-	msgbox FortreeCity_Gym_Text_WinonaPostRematch, MSGBOX_AUTOCLOSE
+	release
 	end
 
 FortreeCity_Gym_EventScript_Jared::
-	trainerbattle_single TRAINER_JARED, FortreeCity_Gym_Text_JaredIntro, FortreeCity_Gym_Text_JaredDefeat
-	msgbox FortreeCity_Gym_Text_JaredPostBattle, MSGBOX_AUTOCLOSE
+	msgbox FortreeCity_Gym_NeoStaffJared, MSGBOX_NPC
 	end
 
 FortreeCity_Gym_EventScript_Edwardo::
-	trainerbattle_single TRAINER_EDWARDO, FortreeCity_Gym_Text_EdwardoIntro, FortreeCity_Gym_Text_EdwardoDefeat
-	msgbox FortreeCity_Gym_Text_EdwardoPostBattle, MSGBOX_AUTOCLOSE
+	msgbox FortreeCity_Gym_NeoStaffEdwardo, MSGBOX_NPC
 	end
 
 FortreeCity_Gym_EventScript_Flint::
-	trainerbattle_single TRAINER_FLINT, FortreeCity_Gym_Text_FlintIntro, FortreeCity_Gym_Text_FlintDefeat
-	msgbox FortreeCity_Gym_Text_FlintPostBattle, MSGBOX_AUTOCLOSE
+	msgbox FortreeCity_Gym_NeoStaffFlint, MSGBOX_NPC
 	end
 
 FortreeCity_Gym_EventScript_Ashley::
-	trainerbattle_single TRAINER_ASHLEY, FortreeCity_Gym_Text_AshleyIntro, FortreeCity_Gym_Text_AshleyDefeat
-	msgbox FortreeCity_Gym_Text_AshleyPostBattle, MSGBOX_AUTOCLOSE
+	msgbox FortreeCity_Gym_NeoStaffAshley, MSGBOX_NPC
 	end
 
 FortreeCity_Gym_EventScript_Humberto::
-	trainerbattle_single TRAINER_HUMBERTO, FortreeCity_Gym_Text_HumbertoIntro, FortreeCity_Gym_Text_HumbertoDefeat
-	msgbox FortreeCity_Gym_Text_HumbertoPostBattle, MSGBOX_AUTOCLOSE
+	msgbox FortreeCity_Gym_NeoStaffHumberto, MSGBOX_NPC
 	end
 
 FortreeCity_Gym_EventScript_Darius::
-	trainerbattle_single TRAINER_DARIUS, FortreeCity_Gym_Text_DariusIntro, FortreeCity_Gym_Text_DariusDefeat
-	msgbox FortreeCity_Gym_Text_DariusPostBattle, MSGBOX_AUTOCLOSE
+	msgbox FortreeCity_Gym_NeoStaffDarius, MSGBOX_NPC
 	end
 
 FortreeCity_Gym_EventScript_GymGuide::
 	lock
 	faceplayer
-	goto_if_set FLAG_DEFEATED_FORTREE_GYM, FortreeCity_Gym_EventScript_GymGuidePostVictory
-	msgbox FortreeCity_Gym_Text_GymGuideAdvice, MSGBOX_DEFAULT
+	msgbox FortreeCity_Gym_NeoGuideText, MSGBOX_DEFAULT
 	release
 	end
 
@@ -113,15 +78,11 @@ FortreeCity_Gym_EventScript_GymGuidePostVictory::
 	end
 
 FortreeCity_Gym_EventScript_LeftGymStatue::
-	lockall
-	goto_if_set FLAG_BADGE06_GET, FortreeCity_Gym_EventScript_GymStatueCertified
-	goto FortreeCity_Gym_EventScript_GymStatue
+	msgbox FortreeCity_Gym_NeoMemorialPlaque, MSGBOX_SIGN
 	end
 
 FortreeCity_Gym_EventScript_RightGymStatue::
-	lockall
-	goto_if_set FLAG_BADGE06_GET, FortreeCity_Gym_EventScript_GymStatueCertified
-	goto FortreeCity_Gym_EventScript_GymStatue
+	msgbox FortreeCity_Gym_NeoMemorialPlaque, MSGBOX_SIGN
 	end
 
 FortreeCity_Gym_EventScript_GymStatueCertified::
@@ -317,3 +278,63 @@ FortreeCity_Gym_Text_WinonaRematchNeedTwoMons:
 	.string "POKéMON with you?\p"
 	.string "Please return with two POKéMON\n"
 	.string "at the very least.$"
+
+FortreeCity_Gym_NeoPatrolText:
+	.string "WINONA: This is a RANGER post.\p"
+	.string "The missing patrol takes priority.\n"
+	.string "We are not awarding GYM BADGES.$"
+
+FortreeCity_Gym_NeoGuideText:
+	.string "This facility supports WINONA\n"
+	.string "and the forest patrols.\p"
+	.string "Report any unusual activity\n"
+	.string "to the RANGERS.$"
+
+FortreeCity_Gym_NeoStaffJared:
+	.string "I used to train here with WINONA.\p"
+	.string "These days I help maintain the\n"
+	.string "patrol equipment.$"
+
+FortreeCity_Gym_NeoStaffEdwardo:
+	.string "The GYM closed when WINONA left\n"
+	.string "the LEAGUE to join the RANGERS.\p"
+	.string "We still use the building.$"
+
+FortreeCity_Gym_NeoStaffFlint:
+	.string "The forest reclaimed our old\n"
+	.string "training grounds.\p"
+	.string "We keep the paths clear now.$"
+
+FortreeCity_Gym_NeoStaffAshley:
+	.string "Most of my friends moved away.\p"
+	.string "I stayed to help the RANGERS.$"
+
+FortreeCity_Gym_NeoStaffHumberto:
+	.string "Those old gates are a reminder\n"
+	.string "of the GYM's better days.$"
+
+FortreeCity_Gym_NeoStaffDarius:
+	.string "Our patrols have been disappearing.\p"
+	.string "Watch your back out there.$"
+
+FortreeCity_Gym_NeoMemorialPlaque:
+	.string "FORMER FORTREE GYM\p"
+	.string "In recognition of WINONA and all\n"
+	.string "who trained here.$"
+
+@ Entrance staging only: do not enable warp until the three destination maps and guard battles are implemented.
+FortreeCity_Gym_NeoNullGuard1::
+	msgbox FortreeCity_Gym_NeoNullGuard1Text, MSGBOX_NPC
+	end
+
+FortreeCity_Gym_NeoNullGuard2::
+	msgbox FortreeCity_Gym_NeoNullGuard2Text, MSGBOX_NPC
+	end
+
+FortreeCity_Gym_NeoNullGuard1Text:
+	.string "This GYM closed years ago.\n"
+	.string "You have no business here.$"
+
+FortreeCity_Gym_NeoNullGuard2Text:
+	.string "Keep away from the platform.\p"
+	.string "This area is off-limits.$"

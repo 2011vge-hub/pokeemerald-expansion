@@ -28,7 +28,7 @@ MtChimney_EventScript_ArchieGoStopTeamMagma::
 	return
 
 MtChimney_EventScript_ArchieBusyFighting::
-	msgbox MtChimney_NeoCaspianOnApproachText, MSGBOX_DEFAULT
+	msgbox MtChimney_NeoCaspianRepeatText, MSGBOX_DEFAULT
 	return
 
 MtChimney_EventScript_Maxie::
@@ -49,10 +49,24 @@ MtChimney_EventScript_Maxie::
 	closemessage
 	delay 30
 	fadescreenswapbuffers FADE_TO_BLACK
+	@ Remove every Magma object, not only the ones near the camera.
 	removeobject LOCALID_MT_CHIMNEY_MAXIE
-	removeobject LOCALID_MT_CHIMNEY_MAGMA_GRUNT_1
 	removeobject LOCALID_MT_CHIMNEY_TABITHA
+	removeobject 4
+	removeobject 5
+	removeobject 10
+	removeobject 12
+	removeobject 13
+	removeobject 14
+	removeobject 15
+	removeobject 16
+	removeobject 17
+	removeobject 19
+	removeobject 21
 	removeobject LOCALID_MT_CHIMNEY_MAGMA_GRUNT_2
+	removeobject 24
+	removeobject LOCALID_MT_CHIMNEY_MAGMA_GRUNT_1
+	removeobject LOCALID_MT_CHIMNEY_VESTA_CERULEDGE
 	setflag FLAG_HIDE_MT_CHIMNEY_TEAM_MAGMA
 	fadescreenswapbuffers FADE_FROM_BLACK
 	setobjectxyperm LOCALID_MT_CHIMNEY_ARCHIE, 10, 12
@@ -61,11 +75,20 @@ MtChimney_EventScript_Maxie::
 	call_if_eq VAR_FACING, DIR_NORTH, MtChimney_EventScript_ArchieApproachPlayerNorth
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
+	call_if_unset FLAG_EVIL_LEADER_PLEASE_STOP, MtChimney_NeoCaspianIntroAfterBattle
 	msgbox MtChimney_NeoCaspianText, MSGBOX_DEFAULT
 	closemessage
 	call_if_eq VAR_FACING, DIR_EAST, MtChimney_EventScript_ArchieExitEast
 	call_if_eq VAR_FACING, DIR_NORTH, MtChimney_EventScript_ArchieExitNorth
+	@ Caspian must remain visible until the Volcanion conversation ends.
 	removeobject LOCALID_MT_CHIMNEY_ARCHIE
+	removeobject 6
+	removeobject 7
+	removeobject 8
+	removeobject LOCALID_MT_CHIMNEY_CASPIAN_DHELMISE
+	removeobject 18
+	removeobject 20
+	removeobject 23
 	setflag FLAG_HIDE_MT_CHIMNEY_TEAM_AQUA
 	setflag FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY
 	clearflag FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO
@@ -97,6 +120,18 @@ MtChimney_EventScript_ArchieExitNorth::
 MtChimney_EventScript_LavaCookieLady::
 	lock
 	faceplayer
+	goto_if_unset FLAG_NEO_CHIMNEY_AUSPICIOUS_ARMOR, MtChimney_NeoCookieShop
+	goto_if_set FLAG_NEO_CHIMNEY_MALICIOUS_ARMOR, MtChimney_NeoCookieShop
+	msgbox MtChimney_NeoArmorWitnessText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MtChimney_NeoCookieShop
+	giveitem ITEM_MALICIOUS_ARMOR
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_NEO_CHIMNEY_MALICIOUS_ARMOR
+	msgbox MtChimney_NeoArmorRecoveredText, MSGBOX_DEFAULT
+	release
+	end
+
+MtChimney_NeoCookieShop::
 	showmoneybox 0, 0
 	msgbox MtChimney_Text_LavaCookiesJust200, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MtChimney_EventScript_DeclineLavaCookie
@@ -451,7 +486,7 @@ MtChimney_EventScript_AquaPoochyena::
 MtChimney_EventScript_MeteoriteMachine::
 	lockall
 	goto_if_unset FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, MtChimney_EventScript_MachineOn
-	goto_if_set FLAG_RECEIVED_METEORITE, MtChimney_EventScript_MachineOff
+	goto_if_set FLAG_RECEIVED_METEORITE, MtChimney_NeoInspectArmorCache
 	msgbox MtChimney_Text_RemoveTheMeteorite, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MtChimney_EventScript_LeaveMeteoriteAlone
 	msgbox MtChimney_Text_PlayerRemovedMeteorite, MSGBOX_DEFAULT
@@ -593,75 +628,65 @@ MtChimney_Text_MaxieYouHaventSeenLastOfMagma:
 	.string "obtain that ORB… Fufufu…$"
 
 MtChimney_Text_TabithaIntro:
-	.string "Hehehe!\p"
-	.string "So you've come all the way here!\p"
-	.string "But you're too late!\n"
-	.string "I've already delivered the METEORITE\l"
-	.string "from METEOR FALLS to the BOSS!$"
+	.string "SABLE: How persistent you are."
+	.string "\pYou RANGERS do love to interfere."
+	.string "\pVESTA needs those readings."
+	.string "\nAnd I have plans of my own."
+	.string "\pCome on. Show me what you've got.$"
 
 MtChimney_Text_TabithaDefeat:
-	.string "Hehehe…\p"
-	.string "Even though I've lost, if our leader\n"
-	.string "awakens that thing…$"
+	.string "How inconvenient…"
+	.string "\nStill, I have what I came for.$"
 
 MtChimney_Text_TabithaPostBattle:
-	.string "BOSS, hurry!\n"
-	.string "Give it the METEORITE's energy!\p"
-	.string "Hehehe…$"
+	.string "SABLE: Go on. Shut down the vent."
+	.string "\pSome things cannot be undone."
+	.string "\nYou'll learn that soon enough.$"
 
 MtChimney_Text_Grunt2Intro:
-	.string "We of TEAM MAGMA are working hard for\n"
-	.string "everyone's sake.\p"
-	.string "Like, if that thing's power made more\n"
-	.string "land, there'd be more places to live.\p"
-	.string "Everyone'd be happy!$"
+	.string "The vent is nearly at full pressure."
+	.string "\pNEO MAGMA will get its readings!$"
 
 MtChimney_Text_Grunt2Defeat:
-	.string "Hunh?\n"
-	.string "What do you mean I lost?$"
+	.string "The sensors are still running…$"
 
 MtChimney_Text_Grunt2PostBattle:
-	.string "Our BOSS says, “It will make everyone\n"
-	.string "happy.”\p"
-	.string "But why does everyone keep getting\n"
-	.string "in our way?$"
+	.string "Our CHARCADET can withstand the heat."
+	.string "\pCan your RANGER gear do the same?$"
 
 MtChimney_Text_Grunt1Intro:
-	.string "If there were more land, I'd be able\n"
-	.string "to get a big house of my own!\p"
-	.string "I'm going to build it on hardened lava!$"
+	.string "NEO AQUA cut our supply line!"
+	.string "\pNo one else gets past this checkpoint.$"
 
 MtChimney_Text_Grunt1Defeat:
-	.string "My dream of a big house…$"
+	.string "I've lost the checkpoint!$"
 
 MtChimney_Text_Grunt1PostBattle:
-	.string "A kid like you, you ought to be\n"
-	.string "splashing about in the waves!$"
+	.string "VESTA is monitoring the main vent."
+	.string "\nYou're too late to stop the readings.$"
 
 MtChimney_Text_TeamAquaAlwaysMessingWithPlans:
-	.string "That annoying TEAM AQUA…\n"
-	.string "They always mess with our plans!$"
+	.string "NEO AQUA wants our pressure charts."
+	.string "\nKeep their crew away from the vents!$"
 
 MtChimney_Text_MeteoritesPackAmazingPower:
-	.string "METEORITES pack amazing power!$"
+	.string "The meteorite amplifies the signal."
+	.string "\nKeep the vent controls protected!$"
 
 MtChimney_Text_YouBetterNotMessWithUs:
-	.string "You'd better not mess with us!\p"
-	.string "We're trying to awaken that thing\n"
-	.string "for the benefit of everyone!$"
+	.string "Stay back, RANGER!"
+	.string "\pThe instruments are under pressure!$"
 
 MtChimney_Text_AquasNameSimilar:
-	.string "We're TEAM MAGMA!\p"
-	.string "They're TEAM AQUA!\p"
-	.string "It totally annoys me that they'd\n"
-	.string "use a name like ours!$"
+	.string "NEO AQUA is after the same signal."
+	.string "\nWe won't hand over our research.$"
 
 MtChimney_Text_DouseThemInFire:
-	.string "Yeah!\n"
-	.string "Douse them in fire!$"
+	.string "Don't let them reach the console!$"
 
 MtChimney_Text_KeepMakingMoreLand:
-	.string "We're going to keep making more land!$"
+	.string "This vent is a restricted test site."
+	.string "\nTurn back, RANGER!$"
 
 MtChimney_Text_Bufoh:
 	.string "Bufoh!$"
@@ -696,18 +721,16 @@ MtChimney_Text_ArchieThankYou:
 	.string "{PLAYER}, we shall meet again!$"
 
 MtChimney_Text_MagmaOutnumbersUs:
-	.string "Darn… TEAM MAGMA outnumbers us!\n"
-	.string "We can't keep up with them!$"
+	.string "NEO MAGMA has the vent surrounded."
+	.string "\nCASPIAN needs us to hold this line.$"
 
 MtChimney_Text_LessHabitatForWaterPokemon:
-	.string "If they expand the land, there'll be\n"
-	.string "less habitats for WATER POKéMON!$"
+	.string "We're tracking a pressure signal."
+	.string "\nNEO MAGMA is blocking the sensors.$"
 
 MtChimney_Text_MagmasNameSimilar:
-	.string "We're TEAM AQUA!\p"
-	.string "They're TEAM MAGMA!\p"
-	.string "It burns me up that they'd use such\n"
-	.string "a confusing name!$"
+	.string "Their readings match our sea charts."
+	.string "\pCASPIAN thinks something is answering.$"
 
 MtChimney_Text_Bushaa:
 	.string "Bushaa!$"
@@ -863,29 +886,109 @@ MtChimney_NeoWaitText:
 	.string "Get the RELICREST survey first.$"
 
 MtChimney_NeoVestaText:
-	.string "VESTA: Open the main vent.\p"
-	.string "If NEO AQUA wants our readings,\n"
-	.string "they can dig them out of the ash.$"
+	.string "VESTA: Open the main vent."
+	.string "\pCERULEDGE, guard the controls."
+	.string "\pThat signal is stronger than it was"
+	.string "\nat RELICREST. Record every reading."
+	.string "\pIf NEO AQUA wants our charts,"
+	.string "\nthey can dig them out of the ash.$"
 
 MtChimney_NeoVestaChallengeText:
-	.string "VESTA: A RANGER? Stand clear.\n"
-	.string "I'm done waiting for your HQ.$"
+	.string "VESTA: A RANGER? Who sent you?"
+	.string "\pI am VESTA, leader of NEO MAGMA."
+	.string "\pYour HQ has ignored this crisis."
+	.string "\nI will not abandon our research."
+	.string "\pIf you want the vent shut down,"
+	.string "\nyou'll have to make me do it.$"
 
 MtChimney_NeoVestaDefeatText:
 	.string "Fine. Shut it down.$"
 
 MtChimney_NeoVestaRetreatText:
-	.string "VESTA: Close the vent.\n"
-	.string "We're leaving with the chart.$"
+	.string "VESTA: Close the vent."
+	.string "\nWe're leaving with the chart."
+	.string "\pThe signal was real. Remember that"
+	.string "\nwhen your commander reads your report.$"
 
 MtChimney_NeoCaspianOnApproachText:
-	.string "CASPIAN: I'll hold their crew.\n"
-	.string "Stop VESTA at the vent controls.$"
+	.string "A RANGER? Well, that's unexpected."
+	.string "\pI'm CASPIAN, leader of NEO AQUA."
+	.string "\pVESTA is at the vent controls."
+	.string "\nShe's pushing the pressure too high."
+	.string "\pDHELMISE and I will hold the line."
+	.string "\nKeep those instruments intact.$"
 
 MtChimney_NeoCaspianText:
-	.string "CASPIAN: VESTA wanted pressure.\n"
-	.string "I wanted to see what answered.\p"
-	.string "VOLCANION can turn that pressure\n"
-	.string "into steam and move the sea.\p"
-	.string "Tell your commander we'd rather\n"
-	.string "find it before NEO MAGMA does.$"
+	.string "CASPIAN: VESTA wanted pressure."
+	.string "\nI wanted to see what answered."
+	.string "\pThe readings match disturbances"
+	.string "\nwe've tracked beneath the sea."
+	.string "\pVOLCANION can turn that pressure"
+	.string "\ninto steam and move the sea."
+	.string "\pImagine that power unleashed along"
+	.string "\nHoenn's coast."
+	.string "\pTell your commander we'd rather"
+	.string "\nfind it before NEO MAGMA does.$"
+
+
+@ Optional post-summit salvage; existing machine and vendor remain accessible.
+MtChimney_NeoInspectArmorCache::
+	goto_if_set FLAG_NEO_CHIMNEY_AUSPICIOUS_ARMOR, MtChimney_EventScript_MachineOff
+	msgbox MtChimney_NeoArmorCacheText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MtChimney_EventScript_MachineOff
+	giveitem ITEM_AUSPICIOUS_ARMOR
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_NEO_CHIMNEY_AUSPICIOUS_ARMOR
+	msgbox MtChimney_NeoArmorLeadText, MSGBOX_DEFAULT
+	releaseall
+	end
+
+MtChimney_NeoArmorCacheText:
+	.string "A suit of armor lies beneath the\n"
+	.string "abandoned NEO MAGMA equipment.\p"
+	.string "Recover it?$"
+
+MtChimney_NeoArmorLeadText:
+	.string "The armor is warm to the touch.\p"
+	.string "A witness near the cable car may\n"
+	.string "know where the other suit went.$"
+
+MtChimney_NeoArmorWitnessText:
+	.string "You found the armor they left?\p"
+	.string "I picked up a different suit when\n"
+	.string "NEO MAGMA fled the summit.\p"
+	.string "Would you take it, RANGER?$"
+
+MtChimney_NeoArmorRecoveredText:
+	.string "Some CHARCADET react to armor.\p"
+	.string "Let yours choose its own path.$"
+
+MtChimney_NeoCaspianRepeatText:
+	.string "CASPIAN: Still here, RANGER?"
+	.string "\nVESTA is at the vent controls.$"
+
+MtChimney_NeoCaspianIntroAfterBattleText:
+	.string "You're a RANGER, aren't you?"
+	.string "\pI'm CASPIAN, leader of NEO AQUA."
+	.string "\nI saw what you did at the vent.$"
+
+MtChimney_NeoCaspianIntroAfterBattle::
+	msgbox MtChimney_NeoCaspianIntroAfterBattleText, MSGBOX_DEFAULT
+	setflag FLAG_EVIL_LEADER_PLEASE_STOP
+	return
+
+MtChimney_EventScript_CaspianDhelmise::
+	msgbox MtChimney_Text_CaspianDhelmise, MSGBOX_SIGN
+	end
+
+MtChimney_Text_CaspianDhelmise:
+	.string "DHELMISE sways in the ash.\n"
+	.string "Its anchor guards CASPIAN.$"
+
+MtChimney_EventScript_VestaCeruledge::
+	msgbox MtChimney_Text_VestaCeruledge, MSGBOX_SIGN
+	end
+
+MtChimney_Text_VestaCeruledge:
+	.string "CERULEDGE stands watch over VESTA.\n"
+	.string "Violet flames dance on its blades.$"
