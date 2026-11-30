@@ -455,10 +455,11 @@ Relicrest_BazaarBattleGearExit:
 	release
 	end
 Relicrest_BazaarBattleGearText:
-	.string "BRAM: Gear for tough battles!\n"
-	.string "A good item can save your team.$"
+	.string "BRAM: Gear for tough battles!\p"
+	.string "Only one of each. Once it sells,\n"
+	.string "it is gone for good!$"
 	.align 2
-Relicrest_BazaarBattleGearStock:
+Relicrest_BazaarBattleGearStock::
 	.2byte ITEM_FOCUS_SASH
 	.2byte ITEM_FOCUS_BAND
 	.2byte ITEM_QUICK_CLAW

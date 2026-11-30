@@ -671,11 +671,11 @@
 #define FLAG_NEO_CHIMNEY_MALICIOUS_ARMOR  0x268 // One-time recovered armor
 #define FLAG_NEO_HIDE_ROUTE119_NULL (TRAINER_FLAGS_START + TRAINER_FABIAN)
 #define FLAG_NEO_HIDE_ROUTE120_NULL (TRAINER_FLAGS_START + TRAINER_LEONEL)
-#define FLAG_UNUSED_0x269  0x269 // Unused Flag
-#define FLAG_UNUSED_0x26A  0x26A // Unused Flag
-#define FLAG_UNUSED_0x26B  0x26B // Unused Flag
-#define FLAG_UNUSED_0x26C  0x26C // Unused Flag
-#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
+#define FLAG_NEO_BRAM_SOLD_FOCUS_SASH  0x269 // Permanent Bram stock record
+#define FLAG_NEO_BRAM_SOLD_FOCUS_BAND  0x26A // Permanent Bram stock record
+#define FLAG_NEO_BRAM_SOLD_QUICK_CLAW  0x26B // Permanent Bram stock record
+#define FLAG_NEO_BRAM_SOLD_SCOPE_LENS  0x26C // Permanent Bram stock record
+#define FLAG_NEO_BRAM_SOLD_EXPERT_BELT  0x26D // Permanent Bram stock record
 #define FLAG_UNUSED_0x26E  0x26E // Unused Flag
 #define FLAG_UNUSED_0x26F  0x26F // Unused Flag
 #define FLAG_UNUSED_0x270  0x270 // Unused Flag

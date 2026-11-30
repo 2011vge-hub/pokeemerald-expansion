@@ -5,6 +5,7 @@
 #include "decoration.h"
 #include "decoration_inventory.h"
 #include "event_object_movement.h"
+#include "event_data.h"
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
 #include "field_weather.h"
@@ -93,6 +94,7 @@ struct MartInfo
     u16 itemCount;
     u8 windowId;
     u8 martType;
+    bool8 bramLimitedStock;
 };
 
 struct ShopData
@@ -343,6 +345,35 @@ static const u8 sShopBuyMenuTextColors[][3] =
 };
 
 static const enum Item sShopItemsListDummy[] = { ITEM_NONE };
+
+#if !IS_FRLG
+extern const u16 Relicrest_BazaarBattleGearStock[];
+#endif
+
+// Flags are per vendor, not global item importance or current bag contents.
+static u16 BramStockFlag(enum Item item)
+{
+    if (!sMartInfo.bramLimitedStock || sMartInfo.martType != MART_TYPE_NORMAL)
+        return 0;
+
+    switch (item)
+    {
+    case ITEM_FOCUS_SASH: return FLAG_NEO_BRAM_SOLD_FOCUS_SASH;
+    case ITEM_FOCUS_BAND: return FLAG_NEO_BRAM_SOLD_FOCUS_BAND;
+    case ITEM_QUICK_CLAW: return FLAG_NEO_BRAM_SOLD_QUICK_CLAW;
+    case ITEM_SCOPE_LENS: return FLAG_NEO_BRAM_SOLD_SCOPE_LENS;
+    case ITEM_EXPERT_BELT: return FLAG_NEO_BRAM_SOLD_EXPERT_BELT;
+    default: return 0;
+    }
+}
+
+static bool32 ShopItemIsSoldOut(enum Item item)
+{
+    u16 flag = BramStockFlag(item);
+    if (flag != 0)
+        return FlagGet(flag);
+    return GetItemImportance(item) && (CheckBagHasItem(item, 1) || CheckPCHasItem(item, 1));
+}
 
 static u8 CreateShopMenu(u8 martType)
 {
@@ -668,7 +699,7 @@ static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)
                 6);
         }
 
-        if (GetItemImportance(itemId) && (CheckBagHasItem(itemId, 1) || CheckPCHasItem(itemId, 1)))
+        if (ShopItemIsSoldOut(itemId))
             StringCopy(gStringVar4, gText_SoldOut);
         else
             StringExpandPlaceholders(gStringVar4, gText_PokedollarVar1);
@@ -1047,7 +1078,7 @@ static void Task_BuyMenu(u8 taskId)
             else
                 sShopData->totalCost = gDecorations[itemId].price;
 
-            if (GetItemImportance(itemId) && (CheckBagHasItem(itemId, 1) || CheckPCHasItem(itemId, 1)))
+            if (ShopItemIsSoldOut(itemId))
                 BuyMenuDisplayMessage(taskId, gText_ThatItemIsSoldOut, BuyMenuReturnToItemList);
             else if (!IsEnoughMoney(&gSaveBlock1Ptr->money, sShopData->totalCost))
             {
@@ -1058,7 +1089,7 @@ static void Task_BuyMenu(u8 taskId)
                 if (sMartInfo.martType == MART_TYPE_NORMAL)
                 {
                     CopyItemName(itemId, gStringVar1);
-                    if (GetItemImportance(itemId))
+                    if (BramStockFlag(itemId) != 0 || GetItemImportance(itemId))
                     {
                         ConvertIntToDecimalStringN(gStringVar2, sShopData->totalCost, STR_CONV_MODE_LEFT_ALIGN, 6);
                         StringExpandPlaceholders(gStringVar4, gText_YouWantedVar1ThatllBeVar2);
@@ -1173,6 +1204,16 @@ static void BuyMenuTryMakePurchase(u8 taskId)
 
     if (sMartInfo.martType == MART_TYPE_NORMAL)
     {
+        if (ShopItemIsSoldOut(tItemId))
+        {
+            BuyMenuDisplayMessage(taskId, gText_ThatItemIsSoldOut, BuyMenuReturnToItemList);
+            return;
+        }
+        if (!IsEnoughMoney(&gSaveBlock1Ptr->money, sShopData->totalCost))
+        {
+            BuyMenuDisplayMessage(taskId, gText_YouDontHaveMoney, BuyMenuReturnToItemList);
+            return;
+        }
         if (AddBagItem(tItemId, tItemCount) == TRUE)
         {
             GetSetItemObtained(tItemId, FLAG_SET_ITEM_OBTAINED);
@@ -1202,8 +1243,12 @@ static void BuyMenuTryMakePurchase(u8 taskId)
 
 static void BuyMenuSubtractMoney(u8 taskId)
 {
+    s16 *data = gTasks[taskId].data;
+    u16 stockFlag = BramStockFlag(tItemId);
     IncrementGameStat(GAME_STAT_SHOPPED);
     RemoveMoney(&gSaveBlock1Ptr->money, sShopData->totalCost);
+    if (stockFlag != 0)
+        FlagSet(stockFlag);
     PlaySE(SE_SHOP);
     PrintMoneyAmountInMoneyBox(WIN_MONEY, GetMoney(&gSaveBlock1Ptr->money), 0);
 
@@ -1234,9 +1279,9 @@ static void Task_ReturnToItemListAfterItemPurchase(u8 taskId)
         }
 
         PlaySE(SE_SELECT);
-        AddBagItem(ITEM_PREMIER_BALL, premierBallsToAdd);
         if (premierBallsToAdd > 0)
         {
+            AddBagItem(ITEM_PREMIER_BALL, premierBallsToAdd);
             ConvertIntToDecimalStringN(gStringVar1, premierBallsToAdd, STR_CONV_MODE_LEFT_ALIGN, MAX_ITEM_DIGITS);
             BuyMenuDisplayMessage(taskId, (premierBallsToAdd >= 2 ? gText_ThrowInPremierBalls : gText_ThrowInPremierBall), BuyMenuReturnToItemList);
         }
@@ -1339,6 +1384,10 @@ static void RecordItemPurchase(u8 taskId)
 
 void CreatePokemartMenu(const u16 *itemsForSale)
 {
+    sMartInfo.bramLimitedStock = FALSE;
+#if !IS_FRLG
+    sMartInfo.bramLimitedStock = (itemsForSale == Relicrest_BazaarBattleGearStock);
+#endif
     CreateShopMenu(MART_TYPE_NORMAL);
     SetShopItemsForSale(itemsForSale);
     ClearItemPurchases();
@@ -1347,6 +1396,7 @@ void CreatePokemartMenu(const u16 *itemsForSale)
 
 void CreateDecorationShop1Menu(const u16 *itemsForSale)
 {
+    sMartInfo.bramLimitedStock = FALSE;
     CreateShopMenu(MART_TYPE_DECOR);
     SetShopItemsForSale(itemsForSale);
     SetShopMenuCallback(ScriptContext_Enable);
@@ -1354,6 +1404,7 @@ void CreateDecorationShop1Menu(const u16 *itemsForSale)
 
 void CreateDecorationShop2Menu(const u16 *itemsForSale)
 {
+    sMartInfo.bramLimitedStock = FALSE;
     CreateShopMenu(MART_TYPE_DECOR2);
     SetShopItemsForSale(itemsForSale);
     SetShopMenuCallback(ScriptContext_Enable);

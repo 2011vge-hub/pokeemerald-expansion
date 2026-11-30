@@ -49,6 +49,15 @@ def main():
         body = shops.split(name + ":", 1)[1].split("pokemartlistend", 1)[0]
         items = re.findall(r"^\s*\.2byte (ITEM_\w+)", body, re.M)
         require(bool(items) and len(set(items)) == len(items), name + " invalid stock")
+    # Bram's stock survives save/reload and is independent of bag possession.
+    shop_code = read("src/shop.c")
+    flags = read("include/constants/flags.h")
+    for item in ("FOCUS_SASH", "FOCUS_BAND", "QUICK_CLAW", "SCOPE_LENS", "EXPERT_BELT"):
+        flag = "FLAG_NEO_BRAM_SOLD_" + item
+        require(flag in flags and "case ITEM_" + item + ": return " + flag in shop_code, "Bram stock flag missing: " + item)
+    require("itemsForSale == Relicrest_BazaarBattleGearStock" in shop_code, "Bram shop identity missing")
+    require("BramStockFlag(itemId) != 0 || GetItemImportance(itemId)" in shop_code, "Bram quantity bypass missing")
+    require("FlagSet(stockFlag)" in shop_code, "Bram stock persistence missing")
     if args.rom:
         rom = args.rom.read_bytes()
         require(len(rom) == 32 * 1024 * 1024, "Unexpected ROM size")
