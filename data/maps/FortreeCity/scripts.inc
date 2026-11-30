@@ -95,14 +95,13 @@ FortreeCity_Text_SawGiganticPokemonInSky:
 	.string "They weren't wearing RANGER gear.$"
 
 FortreeCity_Text_SomethingBlockingGym:
-	.string "Something is blocking that trail.\p"
-	.string "WINONA has been organizing patrols\n"
-	.string "instead of taking GYM challengers.$"
+	.string "That old GYM has been abandoned\n"
+	.string "for years.\p"
+	.string "WINONA left to join the RANGERS.$"
 
 FortreeCity_Text_ThisTimeIllBeatWinona:
-	.string "The trail is clear again.\p"
-	.string "I'll leave the patrol work to\n"
-	.string "WINONA and the RANGERS.$"
+	.string "The path to the old GYM is clear.\p"
+	.string "I wouldn't go in there alone.$"
 
 FortreeCity_Text_TreesGrowByDrinkingRainwater:
 	.string "The trees grew so fast after the\n"
@@ -145,6 +144,6 @@ FortreeCity_Text_CitySign:
 	.string "Above the ever-growing forest.$"
 
 FortreeCity_Text_GymSign:
-	.string "FORTREE RANGER POST\p"
-	.string "WINONA - PATROL COORDINATOR$"
+	.string "FORMER FORTREE POKéMON GYM\p"
+	.string "Closed to challengers.$"
 

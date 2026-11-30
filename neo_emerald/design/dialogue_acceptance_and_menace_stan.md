@@ -12,14 +12,14 @@ User-authored pre-battle dialogue:
 User-authored defeat dialogue:
 > I’m just…. Gonna go back to jail.
 
-Use Poké Maniac battle portrait. Display name MENACE STAN (verify name capacity); male trainer. Five Pokémon, levels pending balance against the prison encounter. Preserve exact move sets; unused move slots must be MOVE_NONE rather than auto-populated moves. Kirlia male; Lopunny and Gardevoir female. Other genders not specified.
+Use Poké Maniac battle portrait. Display name MENACE STAN (verify name capacity); male trainer. Five Pokémon, levels pending balance against the prison encounter. Preserve exact move sets; unused move slots must be MOVE_NONE rather than auto-populated moves. Kirlia male; Gardevoir, Lopunny, Vaporeon and Muk female. Keep the name Menace Stan.
 
 | Species | Command obedience | Moves |
 | --- | --- | --- |
-| Gardevoir | 10% | Protect |
-| Lopunny | 50% | Bounce, Baby-Doll Eyes, Work Up, Attract |
-| Vaporeon | 100% | Acid Armor, Baby-Doll Eyes, Captivate, Nuzzle |
-| Muk | 100% | Minimize, Growth, Spit Up, Gunk Shot |
+| Gardevoir (female) | 10% | Protect |
+| Lopunny (female) | 50% | Bounce, Baby-Doll Eyes, Work Up, Attract |
+| Vaporeon (female) | 100% | Acid Armor, Baby-Doll Eyes, Captivate, Nuzzle |
+| Muk (female) | 100% | Minimize, Growth, Spit Up, Gunk Shot |
 | Kirlia (male) | 50% | Calm Mind |
 
 User-required refusal message: `{attacker name} refused to obey out of disgust for their trainer` (wrap for GBA textbox, preserve wording). Roll independently on attempted commands, not per animation, not repeatedly while a battle script resumes. No PP consumption or executed move on disgust refusal. Kirlia is confused throughout battle including entry and after switching; if an obey roll succeeds, standard confusion handling applies, no silent immunity. Scope entirely to opponent-side battlers owned by the dedicated appended TRAINER_NEO_MENACE_STAN ID in this encounter. Do not use global traded Pokémon obedience logic or alter wild/player/other trainers. Use normal turn termination and move-end cleanup. Ensure no infinite turn loops, protect/Bounce continuation or PP/Struggle regression. Test RNG outcomes deterministically and both loss and victory paths. For the deliberately unconventional moves use explicit trainer moves rather than modifying learnsets.
@@ -45,3 +45,12 @@ Nearby non-Null NPCs and route trainers should mention Fortree's former reputati
 - Trainer IDs are fully allocated: include/constants/opponents.h declares TRAINERS_COUNT_EMERALD and MAX_TRAINERS_COUNT_EMERALD both 864, matching 864 party records. Do not increase the limit blindly because system flags follow the trainer flag range. For Stan and the twins, audit genuinely unused/retired slots and save-state migration, or design a compatible allocation strategy; do not reuse an active trainer's defeat flag. Preserve the requested five-member party and exact post-battle twins line.
 - Candidate twins placement: Route120 near the western Fortree connection; decoded route map shows open elevation-3 tiles near (7,5) and (8,5). Confirm in editor and emulator before appending objects. No existing NPC should be displaced.
 - FortreeCity layout metadata declares 40 x 20 (1600 bytes for u16 block data), while the fetched base64 payload decoded to 1910 bytes in this audit. Verify raw Git blob and actual layout dimensions before writing physical map data; this is an observed mismatch, not a proven runtime defect. Dedicated prison remains unregistered on inspected branches.
+
+## Revised entrance and three-floor base — approved 2026-11-30
+This supersedes the earlier plan to repurpose the former Gym as a Ranger operations post. The Gym is abandoned and secretly used by Team Null as the access point to its Fortree underground base. Winona is not inside; later place her redesigned Ranger sprite elsewhere in Fortree with her Ranger role and dialogue. Remove the entire old Gym roster (including guide and Winona), disable badge/reward/rematch entry points, and ensure Wally alone awards badge 6.
+- Former Gym: retain existing map ID and street exit. Two Team Null grunts stand where Winona once stood and guard a conspicuously colored teleporter. After their encounter, the tile opens access to B1F; enforce the guard requirement even if the player approaches from a side. Use persistent battle/mission state and preserve return travel.
+- B1F: entry/security floor, introduction to Null's hidden facility. Proposed environment: terminal stations, security desk and patrols.
+- B2F: operations floor, with evidence of the missing Rangers and route to detention. Proposed environment: records, communications and additional encounters.
+- B3F: detention floor, Nox guards adjacent cells containing Professor Birch and Menace Stan. Birch rescue is primary story objective. Stan is optional and uses the already specified mechanics and exact gender roster. Preserve the Arceus/Water Bell reveal pacing; no early May identity reveal.
+- Append new maps/layouts and establish reciprocal entry, floor-to-floor, and exit warps. Use native compatible tile graphics and verify metatile behavior, collision, doors and guard positions. Do not activate a warp to a missing map; stage the entrance in isolation until the destination and encounters are implemented.
+Current branch staging: former Gym map has exactly two Null grunt objects, no Winona/old Gym trainers; legacy Winona battle and badge/TM entry scripts are neutralized. City signage reflects closure. Colored warp, floor maps, guards' battles, Winona Ranger art and prison runtime are still outstanding; no release certification. Existing Gym puzzle geometry is still present pending physical reconstruction.
