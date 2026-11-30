@@ -43,9 +43,18 @@ NeoSlateport_SternRepeat:
 	release
 	end
 NeoSlateport_SternGymDirections:
-	msgbox TidalGym_SternDirectionsText, MSGBOX_DEFAULT
+	msgbox NeoSlateport_TidalDeckQuestion, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, NeoSlateport_TidalDeckCancel
+	closemessage
+	warp MAP_SLATEPORT_CITY_TIDAL_GYM, 7, 11
+	waitstate
+NeoSlateport_TidalDeckCancel:
 	release
 	end
+
+NeoSlateport_TidalDeckQuestion:
+	.string "STERN: Ready for the tidal deck?\p"
+	.string "I'll open the passage for you.$"
 NeoSlateport_SternWait:
 	msgbox NeoSlateport_SternWaitText, MSGBOX_DEFAULT
 	release
