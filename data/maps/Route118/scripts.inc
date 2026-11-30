@@ -301,3 +301,22 @@ Route118_Text_RouteSign119:
 
 Route118_Neo_ChesterNeedTwo:
 	.string "Bring two POKéMON that can battle!$"
+
+Route118_NeoBridgeGate::
+	goto_if_set FLAG_BADGE05_GET, Route118_NeoBridgeGateEnd
+	specialvar VAR_RESULT, GetPlayerFacingDirection
+	goto_if_ne VAR_RESULT, DIR_EAST, Route118_NeoBridgeGateEnd
+	lockall
+	msgbox Route118_NeoBridgeClosedText, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkLeft
+	waitmovement 0
+	releaseall
+Route118_NeoBridgeGateEnd:
+	end
+
+Route118_NeoBridgeClosedText:
+	.string "The footbridge is closed while\n"
+	.string "the grid crews check the crossing.\p"
+	.string "Bring WATTSON's DYNAMO BADGE\n"
+	.string "for clearance to proceed east.$"

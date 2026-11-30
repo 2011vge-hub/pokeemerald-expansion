@@ -2129,7 +2129,7 @@ void CB2_ContinueSavedGame(void)
         LoadBattlePyramidFloorObjectEventScripts();
     else if (trainerHillMapId != 0 && trainerHillMapId != TRAINER_HILL_ENTRANCE)
         LoadTrainerHillFloorObjectEventScripts();
-    else if (gMapHeader.mapLayoutId == LAYOUT_RELICREST)
+    else if (gMapHeader.mapLayoutId == LAYOUT_RELICREST || gMapHeader.mapLayoutId == LAYOUT_MAUVILLE_CITY)
         LoadObjEventTemplatesFromHeader();
     else
         LoadSaveblockObjEventScripts();

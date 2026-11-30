@@ -145,15 +145,23 @@ void InitMapFromSavedGame(void)
     InitMapLayoutData(&gMapHeader);
     InitSecretBaseAppearance(FALSE);
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
-    if (gMapHeader.mapLayoutId == LAYOUT_RELICREST)
+    if (gMapHeader.mapLayoutId == LAYOUT_RELICREST || gMapHeader.mapLayoutId == LAYOUT_MAUVILLE_CITY)
     {
-        // Older battery saves cache blocks from the previous city's tileset.
+        // Older battery saves cache blocks from the previous city layouts.
         ClearSavedMapView();
         if (MapGridGetCollisionAt(gSaveBlock1Ptr->pos.x + MAP_OFFSET, gSaveBlock1Ptr->pos.y + MAP_OFFSET))
         {
-            // Use the clear plaza immediately north of the Route 111 exit.
-            gSaveBlock1Ptr->pos.x = 14;
-            gSaveBlock1Ptr->pos.y = 21;
+            // Move a save caught inside a new structure to nearby public pavement.
+            if (gMapHeader.mapLayoutId == LAYOUT_RELICREST)
+            {
+                gSaveBlock1Ptr->pos.x = 14;
+                gSaveBlock1Ptr->pos.y = 21;
+            }
+            else
+            {
+                gSaveBlock1Ptr->pos.x = 16;
+                gSaveBlock1Ptr->pos.y = 7;
+            }
         }
     }
     else

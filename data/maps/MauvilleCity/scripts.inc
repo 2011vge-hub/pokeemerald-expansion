@@ -1,5 +1,6 @@
 MauvilleCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, MauvilleCity_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, Mauville_NeoSetGymAccess
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Mauville_NeoOnFrame
 	.byte 0
 
@@ -701,6 +702,8 @@ Mauville_NeoGridDecline:
 	end
 Mauville_NeoGridReport:
 	setflag FLAG_NEO_GRID_REPORTED
+	setflag FLAG_TEMP_2
+	removeobject LOCALID_MAUVILLE_GYM_SAFETY
 	call NeoOffice_MissionCredit
 	msgbox Mauville_NeoGridReportText, MSGBOX_DEFAULT
 	release
@@ -819,3 +822,61 @@ Mauville_NeoBriefingText:
 	.string "the surveyor in the excavation.\p"
 	.string "They've found something in the\n"
 	.string "ruins beneath RELICREST.$"
+
+Mauville_NeoSetGymAccess:
+	clearflag FLAG_TEMP_2
+	goto_if_set FLAG_BADGE05_GET, Mauville_NeoGymAccessOpen
+	goto_if_set FLAG_NEO_GRID_REPORTED, Mauville_NeoGymAccessOpen
+	end
+Mauville_NeoGymAccessOpen:
+	setflag FLAG_TEMP_2
+	end
+
+Mauville_NeoGymSafety::
+	msgbox Mauville_NeoGymSafetyText, MSGBOX_NPC
+	end
+
+Mauville_NeoTransformerCrew::
+	msgbox Mauville_NeoTransformerCrewText, MSGBOX_NPC
+	end
+
+Mauville_NeoRelayEngineer::
+	msgbox Mauville_NeoRelayEngineerText, MSGBOX_NPC
+	end
+
+Mauville_NeoDispatchTech::
+	msgbox Mauville_NeoDispatchTechText, MSGBOX_NPC
+	end
+
+Mauville_NeoCourtResident::
+	msgbox Mauville_NeoCourtResidentText, MSGBOX_NPC
+	end
+
+Mauville_NeoGymSafetyText:
+	.string "WATTSON disconnected the GYM\n"
+	.string "from the old power grid.\p"
+	.string "The survey lead is west of the\n"
+	.string "main boulevard, by the plaza.$"
+
+Mauville_NeoTransformerCrewText:
+	.string "Keep clear of the yellow stripe.\p"
+	.string "That relay burned through its\n"
+	.string "casing during the coastal surge.$"
+
+Mauville_NeoRelayEngineerText:
+	.string "One feeder is still live. We're\n"
+	.string "keeping it on for the CENTER.\p"
+	.string "The old generator has to come\n"
+	.string "offline before we can repair it.$"
+
+Mauville_NeoDispatchTechText:
+	.string "RANGER operations moved here\n"
+	.string "when the dispatch lights failed.\p"
+	.string "If you're looking for HALE,\n"
+	.string "he's by the teal marker.$"
+
+Mauville_NeoCourtResidentText:
+	.string "I used to cross the river by\n"
+	.string "boat. Now there's a footbridge.\p"
+	.string "The crews are still checking\n"
+	.string "the eastern approach.$"
