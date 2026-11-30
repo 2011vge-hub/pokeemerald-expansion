@@ -38,6 +38,7 @@
 #include "constants/decorations.h"
 #include "constants/event_objects.h"
 #include "constants/items.h"
+#include "constants/maps.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -812,8 +813,16 @@ static void BuyMenuDrawGraphics(void)
 
 static void BuyMenuDrawMapGraphics(void)
 {
-    BuyMenuCollectObjectEventData();
-    BuyMenuDrawObjectEvents();
+    // Custom outdoor/cavern vendors do not need reconstructed NPC sprites.
+    // Keep the terrain preview and the normal Buy/Sell/Cancel functionality.
+    if (!((gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_RELICREST)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_RELICREST))
+        || (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_GRANITE_CAVE_1F)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_GRANITE_CAVE_1F))))
+    {
+        BuyMenuCollectObjectEventData();
+        BuyMenuDrawObjectEvents();
+    }
     BuyMenuDrawMapBg();
 }
 
@@ -901,7 +910,10 @@ static void BuyMenuCollectObjectEventData(void)
             u8 objEventId = GetObjectEventIdByXY(facingX - 4 + x, facingY - 2 + y);
 
             // skip if invalid or an overworld Pokémon that is not following the player
-            if (objEventId != OBJECT_EVENTS_COUNT && !(gObjectEvents[objEventId].active && gObjectEvents[objEventId].graphicsId & OBJ_EVENT_MON && gObjectEvents[objEventId].localId != OBJ_EVENT_ID_FOLLOWER))
+            if (numObjects >= OBJECT_EVENTS_COUNT)
+                return;
+            if (objEventId < OBJECT_EVENTS_COUNT && gObjectEvents[objEventId].active
+                && !(gObjectEvents[objEventId].graphicsId & OBJ_EVENT_MON && gObjectEvents[objEventId].localId != OBJ_EVENT_ID_FOLLOWER))
             {
                 sShopData->viewportObjects[numObjects][OBJ_EVENT_ID] = objEventId;
                 sShopData->viewportObjects[numObjects][X_COORD] = x;

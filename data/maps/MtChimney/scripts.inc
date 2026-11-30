@@ -33,6 +33,7 @@ MtChimney_EventScript_ArchieBusyFighting::
 
 MtChimney_EventScript_Maxie::
 	lockall
+	goto_if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, MtChimney_NeoAlreadyResolved
 	goto_if_unset FLAG_NEO_PYRAMID_REPORT, MtChimney_NeoWait
 	playbgm MUS_ENCOUNTER_MAGMA, FALSE
 	msgbox MtChimney_NeoVestaText, MSGBOX_DEFAULT
@@ -875,6 +876,15 @@ MtChimney_Text_SawyerRematchDefeat:
 MtChimney_Text_SawyerPostRematch:
 	.string "Actually, it really is hot here.\n"
 	.string "I'm overdressed for these parts.$"
+
+MtChimney_NeoAlreadyResolved:
+	msgbox MtChimney_NeoAlreadyResolvedText, MSGBOX_DEFAULT
+	releaseall
+	end
+
+MtChimney_NeoAlreadyResolvedText:
+	.string "The summit operation is over.\n"
+	.string "Report your findings to HALE.$"
 
 MtChimney_NeoWait:
 	msgbox MtChimney_NeoWaitText, MSGBOX_DEFAULT

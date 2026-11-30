@@ -980,10 +980,9 @@ SlateportCity_Text_BuyBricksSoDecorWontGetDirty:
 	.string "when I leave them out.$"
 
 SlateportCity_Text_GoingToCompeteInBattleTent:
-	.string "Wroooar! I'm going to compete in\n"
-	.string "the BATTLE TENT, too!\p"
-	.string "But before that, I need to catch\n"
-	.string "some POKéMON!$"
+	.string "I'm training for the TIDAL GYM!\p"
+	.string "STERN says a good crew needs to\n"
+	.string "stay calm when the current turns.$"
 
 SlateportCity_Text_BushedHikingFromMauville:
 	.string "Whew… I'm just bushed…\p"
@@ -999,14 +998,14 @@ SlateportCity_Text_EveryoneCallsHimCaptStern:
 	.string "So, everyone calls him CAPT. STERN.$"
 
 SlateportCity_Text_WhatsLongLineOverThere:
-	.string "What is that over there?\n"
-	.string "That long line…$"
+	.string "The tide walls held last night.\p"
+	.string "I still check the water level\n"
+	.string "every morning before work.$"
 
 SlateportCity_Text_VisitedMuseumOften:
-	.string "When I was a child, I visited\n"
-	.string "the MUSEUM often.\p"
-	.string "I used to dream about the mysteries of\n"
-	.string "the sea after seeing the exhibits.$"
+	.string "I used to visit the MUSEUM as a kid.\p"
+	.string "Now I read the flood records there.\n"
+	.string "It helps me understand the changes.$"
 
 SlateportCity_Text_QuitPushing:
 	.string "Hey, there! Quit pushing!\n"
@@ -1075,14 +1074,13 @@ SlateportCity_Text_SeaIsSoWet:
 	.string "Hear that bell from the yard?\nThat's the tide turning.\pWe can float a hull by noon if\nthe crew gets her ready.$"
 
 SlateportCity_Text_SinkOldBoats:
-	.string "Do you know what they do with old\n"
-	.string "ships that become too creaky to sail?\p"
-	.string "They sink them in the sea so they\n"
-	.string "become habitats for POKéMON.$"
+	.string "We turn retired hulls into reefs.\p"
+	.string "The restoration crews check them\n"
+	.string "after each major storm.$"
 
 SlateportCity_Text_BuyTooMuch:
-	.string "Whenever I visit here, I get carried\n"
-	.string "away and buy too much.$"
+	.string "I buy supplies for the relief crew\n"
+	.string "every time I come to the market.$"
 
 SlateportCity_Text_GetNameRaterToHelpYou:
 	.string "If you want to change your POKéMON's\n"
@@ -1352,6 +1350,11 @@ SlateportCity_Text_TakingBattleTentChallenge:
 
 NeoSlateport_HideLegacyQueue:
 	setflag FLAG_HIDE_SLATEPORT_CITY_TEAM_AQUA
+	setflag FLAG_HIDE_SLATEPORT_CITY_CAPTAIN_STERN
+	setflag FLAG_HIDE_SLATEPORT_CITY_GABBY_AND_TY
+	setflag FLAG_HIDE_SLATEPORT_CITY_SCOTT
+	setvar VAR_SLATEPORT_CITY_STATE, 0
+	setvar VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 0
 	return
 
 SlateportCity_EventScript_MarketWalk::

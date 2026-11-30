@@ -919,11 +919,11 @@ Route110_Text_CyclingRoadSign:
 	.string "SEASIDE CYCLING ROAD$"
 
 Route110_Text_AquaWasHere:
-	.string "“TEAM AQUA was here!”\p"
-	.string "Someone painted that onto this sign,\n"
-	.string "but then someone else painted over it.\p"
-	.string "“TEAM MAGMA rules!” is what it\n"
-	.string "says now.$"
+	.string "“NEO AQUA was here!”\p"
+	.string "Someone painted over the message.\n"
+	.string "“NEO MAGMA will prevail!”\p"
+	.string "A third symbol has been scratched\n"
+	.string "into the sign. It looks like a zero.$"
 
 Route110_Text_Route103Sign:
 	.string "ROUTE 110\n"
