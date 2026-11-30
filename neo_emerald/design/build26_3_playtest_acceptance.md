@@ -27,3 +27,6 @@ Player reports: existing battery save loads, standard Mauville mart purchase/exi
 | Mossdeep | Storm layout and recovery worker/crates | Preserve completed work; audit remaining reachable original text |
 
 Release gate: distinguish code present, asset bound, compile passed, and emulator tested. A vanilla encounter that functions is not creative acceptance. Audit scope is the playable opening through Littleroot; uninspected maps are not certified. Do not expand campaign or overwrite newer production/storyboard work. Reconcile branch changes before release.
+
+## Caspian — approved signature companion
+Dhelmise is Caspian's signature overworld Pokémon and recurring battle-team member, independent of his approved Mega Sharpedo fallback as ace. Mt. Chimney uses the existing companion object slot 11 at (23,19), native 32x32 species graphics, and the existing Aqua hide flag. It is removed at the summit transition; no new save flags or additional object slots. Keep Dhelmise beside Caspian in later major scenes when map clearance permits; verify idle animation, sprite overlap, collision and departure in emulator. Add Dhelmise to actual Caspian battle rosters when integrating those encounters, not to unrelated legacy Archie trainer records. No runtime test or later battle binding is claimed here.
