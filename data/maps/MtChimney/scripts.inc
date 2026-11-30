@@ -97,6 +97,18 @@ MtChimney_EventScript_ArchieExitNorth::
 MtChimney_EventScript_LavaCookieLady::
 	lock
 	faceplayer
+	goto_if_unset FLAG_NEO_CHIMNEY_AUSPICIOUS_ARMOR, MtChimney_NeoCookieShop
+	goto_if_set FLAG_NEO_CHIMNEY_MALICIOUS_ARMOR, MtChimney_NeoCookieShop
+	msgbox MtChimney_NeoArmorWitnessText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MtChimney_NeoCookieShop
+	giveitem ITEM_MALICIOUS_ARMOR
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_NEO_CHIMNEY_MALICIOUS_ARMOR
+	msgbox MtChimney_NeoArmorRecoveredText, MSGBOX_DEFAULT
+	release
+	end
+
+MtChimney_NeoCookieShop::
 	showmoneybox 0, 0
 	msgbox MtChimney_Text_LavaCookiesJust200, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MtChimney_EventScript_DeclineLavaCookie
@@ -451,7 +463,7 @@ MtChimney_EventScript_AquaPoochyena::
 MtChimney_EventScript_MeteoriteMachine::
 	lockall
 	goto_if_unset FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, MtChimney_EventScript_MachineOn
-	goto_if_set FLAG_RECEIVED_METEORITE, MtChimney_EventScript_MachineOff
+	goto_if_set FLAG_RECEIVED_METEORITE, MtChimney_NeoInspectArmorCache
 	msgbox MtChimney_Text_RemoveTheMeteorite, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MtChimney_EventScript_LeaveMeteoriteAlone
 	msgbox MtChimney_Text_PlayerRemovedMeteorite, MSGBOX_DEFAULT
@@ -889,3 +901,36 @@ MtChimney_NeoCaspianText:
 	.string "into steam and move the sea.\p"
 	.string "Tell your commander we'd rather\n"
 	.string "find it before NEO MAGMA does.$"
+
+
+@ Optional post-summit salvage; existing machine and vendor remain accessible.
+MtChimney_NeoInspectArmorCache::
+	goto_if_set FLAG_NEO_CHIMNEY_AUSPICIOUS_ARMOR, MtChimney_EventScript_MachineOff
+	msgbox MtChimney_NeoArmorCacheText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MtChimney_EventScript_MachineOff
+	giveitem ITEM_AUSPICIOUS_ARMOR
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_NEO_CHIMNEY_AUSPICIOUS_ARMOR
+	msgbox MtChimney_NeoArmorLeadText, MSGBOX_DEFAULT
+	releaseall
+	end
+
+MtChimney_NeoArmorCacheText:
+	.string "A suit of armor lies beneath the\n"
+	.string "abandoned NEO MAGMA equipment.\p"
+	.string "Recover it?$"
+
+MtChimney_NeoArmorLeadText:
+	.string "The armor is warm to the touch.\p"
+	.string "A witness near the cable car may\n"
+	.string "know where the other suit went.$"
+
+MtChimney_NeoArmorWitnessText:
+	.string "You found the armor they left?\p"
+	.string "I picked up a different suit when\n"
+	.string "NEO MAGMA fled the summit.\p"
+	.string "Would you take it, RANGER?$"
+
+MtChimney_NeoArmorRecoveredText:
+	.string "Some CHARCADET react to armor.\p"
+	.string "Let yours choose its own path.$"

@@ -91,7 +91,18 @@ def main():
                 first = block.splitlines()[0].strip()
                 if ':' in first or first.startswith(('#','//','- ')): continue
                 name = first.split(' @ ')[0].strip()
-                name = re.sub(r'\s+\([MF]\)
+                name = re.sub(r'\s+\([MF]\)$','',name)
+                m = re.search(r'\(([^()]*)\)$',name)
+                if m: name=m.group(1)
+                key = name.upper() if name.startswith('SPECIES_') else 'SPECIES_'+re.sub(r'[^A-Z0-9]+','_',name.upper()).strip('_')
+                level = re.search(r'(?m)^Level:\s*(\d+)',block)
+                record = (rel,trainer,first,key,level.group(1) if level else '', 'MATCH' if key in known else 'UNRESOLVED')
+                trainer_rows.append(record)
+                if key in known: usage[key].add(('trainer_party',rel,trainer))
+                else: unresolved.append(record)
+    write_csv(out/'trainer_parties.csv',['path','trainer','raw_species','normalized_species','level','status'],trainer_rows)
+    write_csv(out/'unresolved_trainer_species.csv',['path','trainer','raw_species','normalized_species','level','status'],unresolved)
+    for dirname in ('src','data','include','neo_emerald/design'):
         for path in sorted((ROOT/dirname).rglob('*')):
             if not path.is_file() or path.suffix not in ('.c','.h','.inc','.s','.json','.txt','.md','.pory'):
                 continue

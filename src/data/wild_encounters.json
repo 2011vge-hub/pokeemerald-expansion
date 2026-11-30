@@ -2127,7 +2127,7 @@
               {
                 "min_level": 29,
                 "max_level": 29,
-                "species": "SPECIES_SHUPPET"
+                "species": "SPECIES_DUSKULL"
               },
               {
                 "min_level": 24,
@@ -4140,9 +4140,9 @@
                 "species": "SPECIES_SHUPPET"
               },
               {
-                "min_level": 23,
-                "max_level": 23,
-                "species": "SPECIES_SHUPPET"
+                "min_level": 25,
+                "max_level": 25,
+                "species": "SPECIES_ZORUA_HISUI"
               },
               {
                 "min_level": 22,
@@ -4201,7 +4201,7 @@
               {
                 "min_level": 29,
                 "max_level": 29,
-                "species": "SPECIES_SHUPPET"
+                "species": "SPECIES_ZORUA_HISUI"
               },
               {
                 "min_level": 24,
@@ -4278,9 +4278,9 @@
                 "species": "SPECIES_SHUPPET"
               },
               {
-                "min_level": 23,
-                "max_level": 23,
-                "species": "SPECIES_SHUPPET"
+                "min_level": 28,
+                "max_level": 28,
+                "species": "SPECIES_ZORUA_HISUI"
               },
               {
                 "min_level": 22,
@@ -4441,9 +4441,9 @@
                 "species": "SPECIES_DUSKULL"
               },
               {
-                "min_level": 29,
-                "max_level": 29,
-                "species": "SPECIES_DUSKULL"
+                "min_level": 32,
+                "max_level": 32,
+                "species": "SPECIES_ZOROARK_HISUI"
               }
             ]
           }
@@ -4569,9 +4569,9 @@
                 "species": "SPECIES_DUSKULL"
               },
               {
-                "min_level": 30,
-                "max_level": 30,
-                "species": "SPECIES_DUSKULL"
+                "min_level": 34,
+                "max_level": 34,
+                "species": "SPECIES_ZOROARK_HISUI"
               },
               {
                 "min_level": 28,
