@@ -1343,6 +1343,9 @@
 #define TRAINER_FLAGS_START                                         0x500
 // Reuse the existing defeat bit so migrated saves also despawn Sable.
 #define FLAG_NEO_HIDE_RELICREST_SABLE (TRAINER_FLAGS_START + TRAINER_NEO_SABLE)
+#define FLAG_NEO_HIDE_DEWFORD_RILL (TRAINER_FLAGS_START + TRAINER_GRUNT_UNUSED)
+#define FLAG_NEO_HIDE_ROUTE119_NULL (TRAINER_FLAGS_START + TRAINER_FABIAN)
+#define FLAG_NEO_HIDE_ROUTE120_NULL (TRAINER_FLAGS_START + TRAINER_LEONEL)
 #define TRAINER_FLAGS_END                                           (TRAINER_FLAGS_START + MAX_TRAINERS_COUNT - 1) // 0x85F
 
 // System Flags

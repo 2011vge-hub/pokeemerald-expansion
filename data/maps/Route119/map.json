@@ -546,7 +546,8 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "4",
       "script": "Route119_EventScript_Fabian",
-      "flag": "0"
+      "flag": "FLAG_NEO_HIDE_ROUTE119_NULL",
+      "local_id": "LOCALID_ROUTE119_NEO_NULL_SCOUT"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",

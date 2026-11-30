@@ -351,7 +351,11 @@ Route120_EventScript_Riley::
 
 Route120_EventScript_Leonel::
 	trainerbattle_double TRAINER_LEONEL, Route120_Neo_LeonelIntro, Route120_Neo_LeonelLoss, Route120_Neo_LeonelNeedTwo
-	msgbox Route120_Neo_LeonelAfter, MSGBOX_AUTOCLOSE
+	goto_if_not_defeated TRAINER_LEONEL, Route120_Neo_LeonelDepartDone
+	msgbox Route120_Neo_LeonelAfter, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_ROUTE120_NEO_NULL_SCOUT
+Route120_Neo_LeonelDepartDone:
 	end
 
 Route120_EventScript_Callie::
