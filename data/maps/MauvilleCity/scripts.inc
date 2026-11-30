@@ -761,8 +761,9 @@ Mauville_NeoIncomingCall:
 	lockall
 	setvar VAR_TEMP_F, 0
 	setflag FLAG_NEO_HALE_SUMMIT_CALL
-	playse SE_PIN
-	msgbox Mauville_NeoIncomingText, MSGBOX_DEFAULT
+	pokenavcall Mauville_NeoIncomingText
+	waitmessage
+	closemessage
 	releaseall
 	end
 
