@@ -111,7 +111,6 @@ struct ShopData
 static EWRAM_DATA struct MartInfo sMartInfo = {0};
 static EWRAM_DATA struct ShopData *sShopData = NULL;
 static EWRAM_DATA struct ListMenuItem *sListMenuItems = NULL;
-static EWRAM_DATA u8 (*sItemNames)[ITEM_NAME_LENGTH + 2] = {0};
 static EWRAM_DATA u8 sPurchaseHistoryId = 0;
 EWRAM_DATA struct ItemSlot gMartPurchaseHistory[SMARTSHOPPER_NUM_ITEMS] = {0};
 
@@ -129,7 +128,7 @@ static void BuyMenuBuildListMenuTemplate(void);
 static void BuyMenuInitBgs(void);
 static void BuyMenuInitWindows(void);
 static void BuyMenuDecompressBgGraphics(void);
-static void BuyMenuSetListEntry(struct ListMenuItem *, enum Item, u8 *);
+static void BuyMenuSetListEntry(struct ListMenuItem *, enum Item);
 static void BuyMenuAddItemIcon(enum Item, u8);
 static void BuyMenuRemoveItemIcon(enum Item, u8);
 static void BuyMenuPrint(u8 windowId, const u8 *text, u8 x, u8 y, s8 speed, u8 colorSet);
@@ -576,7 +575,6 @@ static void BuyMenuFreeMemory(void)
 
     Free(sShopData);
     Free(sListMenuItems);
-    Free(sItemNames);
     FreeAllWindowBuffers();
 }
 
@@ -585,12 +583,11 @@ static void BuyMenuBuildListMenuTemplate(void)
     u16 i;
 
     sListMenuItems = Alloc((sMartInfo.itemCount + 1) * sizeof(*sListMenuItems));
-    sItemNames = Alloc((sMartInfo.itemCount + 1) * sizeof(*sItemNames));
+    // The source strings already live in ROM and ListMenuItem uses const names.
     for (i = 0; i < sMartInfo.itemCount; i++)
-        BuyMenuSetListEntry(&sListMenuItems[i], sMartInfo.itemList[i], sItemNames[i]);
+        BuyMenuSetListEntry(&sListMenuItems[i], sMartInfo.itemList[i]);
 
-    StringCopy(sItemNames[i], gText_Cancel2);
-    sListMenuItems[i].name = sItemNames[i];
+    sListMenuItems[i].name = gText_Cancel2;
     sListMenuItems[i].id = LIST_CANCEL;
 
     gMultiuseListMenuTemplate = sShopBuyMenuListTemplate;
@@ -604,18 +601,16 @@ static void BuyMenuBuildListMenuTemplate(void)
     sShopData->itemsShowed = gMultiuseListMenuTemplate.maxShowed;
 }
 
-static void BuyMenuSetListEntry(struct ListMenuItem *menuItem, enum Item item, u8 *name)
+static void BuyMenuSetListEntry(struct ListMenuItem *menuItem, enum Item item)
 {
     if (sMartInfo.martType == MART_TYPE_NORMAL)
     {
         fatal_assertf(item > ITEM_NONE && item < ITEMS_COUNT, "SHOP INVALID ITEM %d", item);
-        fatal_assertf(StringLength(GetItemName(item)) < sizeof(*sItemNames), "SHOP ITEM NAME OVERFLOW %d", item);
-        CopyItemName(item, name);
+        menuItem->name = GetItemName(item);
     }
     else
-        StringCopy(name, gDecorations[item].name);
+        menuItem->name = gDecorations[item].name;
 
-    menuItem->name = name;
     menuItem->id = item;
 }
 
