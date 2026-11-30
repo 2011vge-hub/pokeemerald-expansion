@@ -8057,6 +8057,10 @@ static u32 ComputeCaptureOdds(u32 wildMonBattler, u32 playerBattler)
     else
         catchRate = GetBattleMonCatchRate(battleMon);
 
+    // The tiny dream Snorlax is intentionally easy to catch.
+    if (IsNeoDreamRandomWildBattle() && battleMon->species == SPECIES_SNORLAX && battleMon->level == 5)
+        catchRate = 255;
+
     catchRate += ball.flatBonus;
     if (catchRate <= 0)
         catchRate = catchRate + ball.flatBonus;

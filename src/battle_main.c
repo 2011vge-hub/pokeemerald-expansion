@@ -5051,7 +5051,24 @@ static void RunTurnActionsFunctions(void)
     sTurnActionsFuncsTable[gCurrentActionFuncId]();
 
     if (gCurrentTurnActionNumber >= gBattlersCount) // everyone did their actions, turn finished
+    {
+        // A dream Dunsparce leaves after spending PP on Roar of Time.
+        // Never override a completed capture, knockout or player defeat.
+        if (gBattleOutcome == 0 && !IsDoubleBattle() && IsNeoDreamRandomWildBattle())
+        {
+            enum BattlerId opponent = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+            if (gBattleMons[opponent].species == SPECIES_DUNSPARCE
+             && gBattleMons[opponent].level == 100
+             && gBattleMons[opponent].moves[0] == MOVE_ROAR_OF_TIME
+             && gLastMoves[opponent] == MOVE_ROAR_OF_TIME
+             && IsBattlerAlive(opponent))
+            {
+                gBattlerAttacker = opponent;
+                gBattleOutcome = B_OUTCOME_MON_FLED;
+            }
+        }
         gBattleMainFunc = sEndTurnFuncsTable[gBattleOutcome & 0x7F];
+    }
 }
 
 static void HandleEndTurn_BattleWon(void)

@@ -533,37 +533,83 @@ bool32 IsNeoDreamAnomalyArea(void)
     return FALSE;
 }
 
+// Encounter-specific moves and levels, never global learnset changes.
 static bool32 TryNeoDreamEncounter(bool32 aquatic, u8 flags, enum Species *species)
 {
 #if !IS_FRLG
     u32 roll;
-    if (!IsNeoDreamAnomalyArea())
+    u8 level;
+    enum Move moves[MAX_MON_MOVES] = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE};
+    if (!IsNeoDreamAnomalyArea() || FollowerNPCIsBattlePartner())
         return FALSE;
     roll = Random() % 100;
-    if (aquatic ? roll >= 2 : roll >= 3)
-        return FALSE;
-    if ((flags & WILD_CHECK_REPEL) && !IsWildLevelAllowedByRepel(100))
-        return FALSE;
-    if ((flags & WILD_CHECK_KEEN_EYE) && !IsAbilityAllowingEncounter(100))
-        return FALSE;
     if (aquatic)
     {
+        if (roll >= 2)
+            return FALSE;
         *species = SPECIES_MAGIKARP;
-        CreateWildMon(*species, 100);
-        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_HYDRO_CANNON, 0);
-        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_HYPER_BEAM, 1);
-        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_SPLASH, 2);
-        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_BOUNCE, 3);
+        level = 100;
+        moves[0] = MOVE_HYDRO_CANNON;
+        moves[1] = MOVE_HYPER_BEAM;
+        moves[2] = MOVE_SPLASH;
+        moves[3] = MOVE_BOUNCE;
     }
     else
     {
-        *species = SPECIES_ABRA;
-        CreateWildMon(*species, 100);
-        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_TELEPORT, 0);
-        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_NONE, 1);
-        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_NONE, 2);
-        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_NONE, 3);
+        switch (roll)
+        {
+        case 0:
+        case 1:
+        case 2:
+            *species = SPECIES_ABRA;
+            level = 100;
+            moves[0] = MOVE_TELEPORT;
+            break;
+        case 3:
+            *species = SPECIES_DUNSPARCE;
+            level = 100;
+            moves[0] = MOVE_ROAR_OF_TIME;
+            break;
+        case 4:
+        case 5:
+            *species = SPECIES_SNORLAX;
+            level = 5;
+            moves[0] = MOVE_REST;
+            moves[1] = MOVE_SLEEP_TALK;
+            moves[2] = MOVE_DREAM_EATER;
+            moves[3] = MOVE_YAWN;
+            break;
+        case 6:
+        case 7:
+            *species = SPECIES_DITTO;
+            level = 100;
+            moves[0] = MOVE_TRANSFORM;
+            break;
+        case 8:
+            *species = SPECIES_CATERPIE;
+            level = 100;
+            moves[0] = MOVE_DRAGON_ASCENT;
+            moves[1] = MOVE_TACKLE;
+            break;
+        case 9:
+            *species = SPECIES_JIGGLYPUFF;
+            level = 85;
+            moves[0] = MOVE_DARK_VOID;
+            moves[1] = MOVE_NIGHTMARE;
+            moves[2] = MOVE_DREAM_EATER;
+            moves[3] = MOVE_SING;
+            break;
+        default:
+            return FALSE;
+        }
     }
+    if ((flags & WILD_CHECK_REPEL) && !IsWildLevelAllowedByRepel(level))
+        return FALSE;
+    if ((flags & WILD_CHECK_KEEN_EYE) && !IsAbilityAllowingEncounter(level))
+        return FALSE;
+    CreateWildMon(*species, level);
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], moves[i], i);
     return TRUE;
 #else
     return FALSE;
@@ -1267,6 +1313,9 @@ bool8 TryDoDoubleWildBattle(void)
     if (FollowerNPCIsBattlePartner() && FNPC_FLAG_PARTNER_WILD_BATTLES != 0
      && (FNPC_FLAG_PARTNER_WILD_BATTLES == FNPC_ALWAYS || FlagGet(FNPC_FLAG_PARTNER_WILD_BATTLES)) && FNPC_NPC_FOLLOWER_WILD_BATTLE_VS_2 == TRUE)
         return TRUE;
+    // Keep this surreal encounter corridor single-battle outside partner missions.
+    else if (IsNeoDreamAnomalyArea())
+        return FALSE;
     else if (FlagGet(WE_FLAG_FORCE_DOUBLE_WILD))
         return TRUE;
     else if (RandomPercentage(RNG_NONE, WE_DOUBLE_WILD_CHANCE))
