@@ -240,3 +240,25 @@ DewfordUnderground_ExpeditionText:
 	.string "B3F-B5F - LOWER PASSAGES\p"
 	.string "Search the lower chambers.\n"
 	.string "Return by the northwest ladder.$"
+
+DewfordUnderground_CivicResident::
+	msgbox DewfordUnderground_CivicResidentText, MSGBOX_NPC
+	end
+DewfordUnderground_CivicResidentText:
+	.string "The old town sank, but we stayed.\p"
+	.string "Every family helped build these\n"
+	.string "streets beneath the island.$"
+DewfordUnderground_Lampkeeper::
+	msgbox DewfordUnderground_LampkeeperText, MSGBOX_NPC
+	end
+DewfordUnderground_LampkeeperText:
+	.string "We keep the main streets lit.\p"
+	.string "The deeper rescue tunnels are\n"
+	.string "still dangerous after the tremors.$"
+DewfordUnderground_MarketGuide::
+	msgbox DewfordUnderground_MarketGuideText, MSGBOX_NPC
+	end
+DewfordUnderground_MarketGuideText:
+	.string "Supplies are in this market.\p"
+	.string "The CENTER is north. The refuge\n"
+	.string "is southeast by the workers.$"

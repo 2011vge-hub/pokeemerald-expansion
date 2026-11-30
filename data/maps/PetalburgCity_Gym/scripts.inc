@@ -1598,7 +1598,9 @@ PetalburgCity_Gym_Text_NeoWallyAfter:
 	.string "Then check the old LITTLEROOT lab.$"
 PetalburgCity_Gym_Text_NeoWallyWait:
 	.string "I am WALLY, PETALBURG's LEADER.\p"
-	.string "Come back with five BADGES.$"
+	.string "I award the sixth GYM BADGE.\p"
+	.string "Earn the first five before\n"
+	.string "challenging me, RANGER.$"
 
 PetalburgCity_Gym_NeoWallyBrief:
 	.string "HALE sent me the patrol report.\p"
