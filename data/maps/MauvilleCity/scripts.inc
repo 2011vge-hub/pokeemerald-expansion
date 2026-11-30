@@ -782,6 +782,7 @@ Mauville_NeoIssueStone:
 	giveitem ITEM_LUCARIONITE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_NEO_MAUVILLE_BRIEFED
+	msgbox Mauville_NeoRockBreakerIssuedText, MSGBOX_DEFAULT
 	msgbox Mauville_NeoBriefingText, MSGBOX_DEFAULT
 	release
 	end
@@ -804,11 +805,16 @@ Mauville_NeoHaleWaitText:
 	.string "HALE: I'll be here when you've\n"
 	.string "earned CAYTON's RELIC BADGE.$"
 
+Mauville_NeoRockBreakerIssuedText:
+	.string "{PLAYER} received the\n"
+	.string "RANGER ROCK BREAKER!$"
+
 Mauville_NeoBriefingText:
 	.string "HALE: You're cleared to use\n"
 	.string "Mega Evolution in the field.\p"
-	.string "Your kit can also break through\n"
-	.string "loose rock on ROUTE 111.\p"
+	.string "Your ROCK BREAKER clears loose\n"
+	.string "rocks. No POKéMON move needed.\p"
+	.string "Face a rock and press the A Button.\p"
 	.string "Take those GO-GOGGLES and meet\n"
 	.string "the surveyor in the excavation.\p"
 	.string "They've found something in the\n"
