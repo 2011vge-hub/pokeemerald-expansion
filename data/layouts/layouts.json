@@ -9495,7 +9495,7 @@
       "width": 28,
       "height": 24,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "secondary_tileset": "gTileset_Relicrest",
       "border_filepath": "data/layouts/Relicrest/border.bin",
       "blockdata_filepath": "data/layouts/Relicrest/map.bin",
       "layout_version": "emerald"

@@ -355,7 +355,8 @@
     "Route111_WinstrateFamilysHouse",
     "Route111_OldLadysRestStop",
     "Relicrest_Lab",
-    "Relicrest_Gym"
+    "Relicrest_Gym",
+    "Relicrest_PokemonCenter"
   ],
   "gMapGroup_IndoorRoute112": [
     "Route112_CableCarStation",

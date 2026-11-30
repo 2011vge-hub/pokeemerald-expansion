@@ -1761,6 +1761,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/wild_encounter.inc"
 
 	.include "data/maps/Relicrest/scripts.inc"
+	.include "data/maps/Relicrest_PokemonCenter/scripts.inc"
 	.include "data/maps/Relicrest_Lab/scripts.inc"
 	.include "data/maps/Relicrest_Gym/scripts.inc"
 	.include "data/maps/Relicrest_Excavation/scripts.inc"
