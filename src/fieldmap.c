@@ -235,12 +235,12 @@ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
     const struct MapConnection *connection;
     const struct MapHeader *cMap;
 
+    sMapConnectionFlags = sDummyConnectionFlags;
     if (!mapHeader->connections)
         return;
 
     count = mapHeader->connections->count;
     connection = mapHeader->connections->connections;
-    sMapConnectionFlags = sDummyConnectionFlags;
     for (i = 0; i < count; i++, connection++)
     {
         if (!IsNeoMapConnectionAvailable(connection))
@@ -587,13 +587,9 @@ static bool32 SavedMapViewIsEmpty(void)
     u16 i;
     u32 marker = 0;
 
-#ifndef UBFIX
-    for (i = 0; i < sizeof(gSaveBlock1Ptr->mapView); i++)
-        marker |= gSaveBlock1Ptr->mapView[i];
-#else
+    // mapView is a u16 array, not a byte array. Never inspect adjacent save data.
     for (i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->mapView); i++)
         marker |= gSaveBlock1Ptr->mapView[i];
-#endif
 
 
     if (marker == 0)

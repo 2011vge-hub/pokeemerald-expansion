@@ -2183,8 +2183,8 @@ static u32 LoadDynamicFollowerPalette(enum Species species, bool32 shiny, bool32
     u32 paletteNum;
     // Use standalone palette, unless entry is OOB or NULL (fallback to front-sprite-based)
 #if OW_POKEMON_OBJECT_EVENTS == TRUE && OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-    if ((shiny && gSpeciesInfo[species].overworldPalette)
-    || (!shiny && gSpeciesInfo[species].overworldShinyPalette))
+    if ((shiny && gSpeciesInfo[species].overworldShinyPalette)
+    || (!shiny && gSpeciesInfo[species].overworldPalette))
     {
         struct SpritePalette spritePalette;
         u16 palTag = species + OBJ_EVENT_MON + (shiny ? OBJ_EVENT_MON_SHINY : 0);
@@ -2230,7 +2230,7 @@ static u32 LoadDynamicFollowerPalette(enum Species species, bool32 shiny, bool32
         paletteNum = IndexOfSpritePaletteTag(species); // Tag is always present
     }
 
-    if (gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL) // don't want to weather blend in fog
+    if (paletteNum < 16 && gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL) // don't want to weather blend in fog
         UpdateSpritePaletteWithWeather(paletteNum, FALSE);
     return paletteNum;
 }
@@ -2978,9 +2978,15 @@ void SpawnObjectEventsOnReturnToField(s16 x, s16 y)
     u32 i;
 
     ClearPlayerAvatarInfo();
+    // Reserve player resources before optional NPCs compete for palette/tile space.
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
-        if (gObjectEvents[i].active)
+        if (gObjectEvents[i].active && gObjectEvents[i].movementType == MOVEMENT_TYPE_PLAYER)
+            SpawnObjectEventOnReturnToField(i, x, y);
+    }
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (gObjectEvents[i].active && gObjectEvents[i].movementType != MOVEMENT_TYPE_PLAYER)
             SpawnObjectEventOnReturnToField(i, x, y);
     }
     CreateReflectionEffectSprites();
@@ -3013,14 +3019,21 @@ static void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x, s16 y)
     if (OW_GFX_COMPRESS)
         spriteTemplate.tileTag = LoadSheetGraphicsInfo(graphicsInfo, objectEvent->graphicsId, NULL);
 
+    // A failed sheet load must not create a sprite using the invalid tile index 0xFFFF.
+    if (spriteTemplate.tileTag != TAG_NONE && GetSpriteTileStartByTag(spriteTemplate.tileTag) == TAG_NONE)
+        goto restore_failed;
+
     if (spriteTemplate.paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC)
     {
         u32 paletteNum = LoadDynamicFollowerPalette(OW_SPECIES(objectEvent), OW_SHINY(objectEvent), OW_FEMALE(objectEvent));
+        if (paletteNum >= 16)
+            goto restore_failed;
         spriteTemplate.paletteTag = GetSpritePaletteTagByPaletteNum(paletteNum);
     }
     else if (spriteTemplate.paletteTag != TAG_NONE)
     {
-        LoadObjectEventPalette(spriteTemplate.paletteTag);
+        if (LoadObjectEventPalette(spriteTemplate.paletteTag) >= 16)
+            goto restore_failed;
     }
 
     i = CreateSpriteUnchecked(&spriteTemplate, 0, 0, 0);
@@ -3053,7 +3066,19 @@ static void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x, s16 y)
         ResetObjectEventFldEffData(objectEvent);
         SetObjectSubpriorityByElevation(objectEvent->previousElevation, sprite, 1);
         RestoreSavedOWEBehaviorState(objectEvent, sprite);
+        return;
     }
+
+restore_failed:
+    // Failed NPC recreation used to leave an active object with a stale sprite ID.
+    // Let ordinary map spawning retry its template on a subsequent field update.
+    if (objectEvent->movementType == MOVEMENT_TYPE_PLAYER)
+    {
+        fatalf("Player sprite could not be restored");
+        return;
+    }
+    objectEvent->active = FALSE;
+    objectEvent->spriteId = MAX_SPRITES;
 }
 
 static void ResetObjectEventFldEffData(struct ObjectEvent *objectEvent)

@@ -1724,6 +1724,8 @@ u32 IndexOfSpritePaletteTag(u16 tag)
 
 u16 GetSpritePaletteTagByPaletteNum(u8 paletteNum)
 {
+    if (paletteNum >= ARRAY_COUNT(sSpritePaletteTags))
+        return TAG_NONE;
     return sSpritePaletteTags[paletteNum];
 }
 
