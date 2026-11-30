@@ -11,6 +11,7 @@ on:
       - neo-emerald/build-26-asset-audit
       - neo-emerald/build-26-storage-retirement
       - neo-emerald/build-26-pokedex-optimization
+      - neo-emerald/build-26-2-preview
   workflow_dispatch:
 permissions:
   contents: read
@@ -38,14 +39,15 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Census and species dependency audit
-        if: github.ref_name == 'neo-emerald/build-26-pokedex-optimization'
+        if: github.ref_name == 'neo-emerald/build-26-pokedex-optimization' || github.ref_name == 'neo-emerald/build-26-2-preview'
         run: |
+          python3 -m py_compile neo_emerald/tools/audit_regional_pokedex.py
           python3 neo_emerald/tools/audit_regional_pokedex.py --out pokedex-audit
           git show 84ca890a77b41abd595f26ae080312c0cec59057:include/config/species_enabled.h > pokedex-audit/species_enabled.before.h
           cp include/config/species_enabled.h pokedex-audit/species_enabled.experimental.h
           printf '%s\n' '84ca890a77b41abd595f26ae080312c0cec59057' > pokedex-audit/BASELINE.txt
       - uses: actions/upload-artifact@v4
-        if: github.ref_name == 'neo-emerald/build-26-pokedex-optimization'
+        if: github.ref_name == 'neo-emerald/build-26-pokedex-optimization' || github.ref_name == 'neo-emerald/build-26-2-preview'
         with:
           name: Neo-Emerald-Pokedex-Census
           path: pokedex-audit/
@@ -60,6 +62,9 @@ jobs:
         run: python3 neo_emerald/tools/build_littleroot_forest.py --check
       - name: Validate map buffer capacity
         run: python3 neo_emerald/tools/validate_map_capacity.py
+      - name: Verify retired Kanto ferry references
+        if: github.ref_name == 'neo-emerald/build-26-2-preview'
+        run: python3 neo_emerald/tools/check_frlg_ferry_retirement.py
       - name: Compile preview ROM
         run: make -j$(nproc) -O all
       - name: Enforce EWRAM budget
@@ -77,14 +82,19 @@ jobs:
         run: |
           test -s pokeemerald.gba
           mkdir -p preview-artifact
-          cp pokeemerald.gba preview-artifact/Pokemon-Neo-Emerald-Build-26-Experimental.gba
+          if [ "$GITHUB_REF_NAME" = 'neo-emerald/build-26-2-preview' ]; then
+            rom=Pokemon-Neo-Emerald-Build-26.2-Preview.gba
+          else
+            rom=Pokemon-Neo-Emerald-Build-26-Experimental.gba
+          fi
+          cp pokeemerald.gba "preview-artifact/$rom"
           cp memory-sections.txt ewram-symbols.txt preview-artifact/
           cd preview-artifact
-          sha256sum Pokemon-Neo-Emerald-Build-26-Experimental.gba > SHA256SUMS.txt
+          sha256sum "$rom" > SHA256SUMS.txt
           printf '%s\n' "$GITHUB_SHA" > SOURCE-COMMIT.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ github.ref_name == 'neo-emerald/build-26-pokedex-optimization' && 'Neo-Emerald-Build-26-Pokedex-Experimental' || 'Neo-Emerald-Build-26-Storage-Retirement' }}
+          name: ${{ github.ref_name == 'neo-emerald/build-26-2-preview' && 'Neo-Emerald-Build-26.2-Preview' || github.ref_name == 'neo-emerald/build-26-pokedex-optimization' && 'Neo-Emerald-Build-26-Pokedex-Experimental' || 'Neo-Emerald-Build-26-Storage-Retirement' }}
           path: preview-artifact/
           if-no-files-found: error
           retention-days: 7

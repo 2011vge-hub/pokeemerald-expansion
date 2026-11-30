@@ -328,6 +328,20 @@ Route109_EventScript_SeashoreHouseGirl::
 Route109_EventScript_SandCastleBoy::
 	lock
 	faceplayer
+	goto_if_set FLAG_NEO_ROUTE109_SANDYGAST_CAUGHT, Route109_NeoSandCastleOriginal
+	msgbox Route109_NeoSandygastPrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route109_NeoSandCastleOriginal
+	setwildbattle SPECIES_SANDYGAST, 16
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Route109_NeoSandygastEnd
+	setflag FLAG_NEO_ROUTE109_SANDYGAST_CAUGHT
+	msgbox Route109_NeoSandygastCaught, MSGBOX_DEFAULT
+Route109_NeoSandygastEnd::
+	release
+	end
+
+Route109_NeoSandCastleOriginal::
 	msgbox Route109_Text_SandCastleTakingLongTime, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
@@ -571,3 +585,10 @@ Route109_Text_TrainerTipsSign:
 	.string "always have identical stats.\p"
 	.string "POKéMON raised by TRAINERS are said\n"
 	.string "to grow stronger than wild POKéMON.$"
+
+Route109_NeoSandygastPrompt:
+	.string "My sandcastle moved on its own!\p"
+	.string "Could you investigate it, RANGER?$"
+Route109_NeoSandygastCaught:
+	.string "So it was a POKéMON all along!\n"
+	.string "Thanks, RANGER!$"

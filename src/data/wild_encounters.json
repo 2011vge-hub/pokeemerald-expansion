@@ -2332,9 +2332,9 @@
                 "species": "SPECIES_RELICANTH"
               },
               {
-                "min_level": 30,
+                "min_level": 35,
                 "max_level": 35,
-                "species": "SPECIES_RELICANTH"
+                "species": "SPECIES_DREEPY"
               }
             ]
           }
@@ -3381,9 +3381,9 @@
                 "species": "SPECIES_VOLTORB"
               },
               {
-                "min_level": 22,
-                "max_level": 22,
-                "species": "SPECIES_MAGNEMITE"
+                "min_level": 25,
+                "max_level": 25,
+                "species": "SPECIES_ROTOM"
               },
               {
                 "min_level": 26,
@@ -36719,9 +36719,9 @@
                 "species": "SPECIES_SABLEYE"
               },
               {
-                "min_level": 13,
-                "max_level": 13,
-                "species": "SPECIES_SABLEYE"
+                "min_level": 14,
+                "max_level": 14,
+                "species": "SPECIES_MANKEY"
               },
               {
                 "min_level": 14,
@@ -36828,9 +36828,9 @@
                 "species": "SPECIES_CARBINK"
               },
               {
-                "min_level": 13,
-                "max_level": 13,
-                "species": "SPECIES_SABLEYE"
+                "min_level": 15,
+                "max_level": 15,
+                "species": "SPECIES_MANKEY"
               },
               {
                 "min_level": 15,
@@ -36871,6 +36871,75 @@
                 "min_level": 15,
                 "max_level": 20,
                 "species": "SPECIES_GEODUDE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_LITTLEROOT_TOWN",
+          "base_label": "gLittlerootTown",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 45,
+                "max_level": 45,
+                "species": "SPECIES_SHUPPET"
+              },
+              {
+                "min_level": 45,
+                "max_level": 45,
+                "species": "SPECIES_PHANTUMP"
+              },
+              {
+                "min_level": 46,
+                "max_level": 46,
+                "species": "SPECIES_DUSKULL"
+              },
+              {
+                "min_level": 46,
+                "max_level": 46,
+                "species": "SPECIES_SHUPPET"
+              },
+              {
+                "min_level": 47,
+                "max_level": 47,
+                "species": "SPECIES_GREAVARD"
+              },
+              {
+                "min_level": 47,
+                "max_level": 47,
+                "species": "SPECIES_DUSKULL"
+              },
+              {
+                "min_level": 48,
+                "max_level": 48,
+                "species": "SPECIES_GREAVARD"
+              },
+              {
+                "min_level": 48,
+                "max_level": 48,
+                "species": "SPECIES_ABSOL"
+              },
+              {
+                "min_level": 48,
+                "max_level": 48,
+                "species": "SPECIES_PHANTUMP"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_HOUNDSTONE"
+              },
+              {
+                "min_level": 49,
+                "max_level": 49,
+                "species": "SPECIES_MIMIKYU"
+              },
+              {
+                "min_level": 50,
+                "max_level": 50,
+                "species": "SPECIES_ABSOL"
               }
             ]
           }

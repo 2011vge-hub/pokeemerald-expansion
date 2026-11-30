@@ -669,7 +669,7 @@
 #define FLAG_NEO_ARCHIVE_REPORTED  0x266
 #define FLAG_NEO_CHIMNEY_AUSPICIOUS_ARMOR  0x267 // One-time recovered armor
 #define FLAG_NEO_CHIMNEY_MALICIOUS_ARMOR  0x268 // One-time recovered armor
-#define FLAG_UNUSED_0x269  0x269 // Unused Flag
+#define FLAG_NEO_ROUTE109_SANDYGAST_CAUGHT  0x269 // Optional coastal encounter
 #define FLAG_UNUSED_0x26A  0x26A // Unused Flag
 #define FLAG_UNUSED_0x26B  0x26B // Unused Flag
 #define FLAG_UNUSED_0x26C  0x26C // Unused Flag
