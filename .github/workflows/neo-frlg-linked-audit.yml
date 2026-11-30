@@ -1,0 +1,44 @@
+name: Neo Emerald FireRed linked-data audit
+on:
+  push:
+    branches: [neo-emerald/build-26-frlg-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GAME_VERSION: EMERALD
+      GAME_REVISION: 0
+      GAME_LANGUAGE: ENGLISH
+      COMPARE: 0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ARM toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
+      - name: Inventory and instrument FireRed includes
+        run: python3 neo_emerald/tools/audit_frlg_linked_data.py prepare --out frlg-audit
+      - name: Preserve existing map validations
+        run: |
+          python3 neo_emerald/tools/build_littleroot_forest.py --check
+          python3 neo_emerald/tools/validate_map_capacity.py
+      - name: Compile Emerald audit build
+        run: make -j$(nproc) -O all
+      - name: Measure linked bytes and candidates
+        run: |
+          python3 neo_emerald/tools/audit_frlg_linked_data.py measure --out frlg-audit
+          arm-none-eabi-size -A pokeemerald.elf | tee frlg-audit/memory-sections.txt
+          cp pokeemerald.map frlg-audit/linker.map
+          arm-none-eabi-nm -n -S pokeemerald.elf > frlg-audit/all-symbols.txt
+          sha256sum pokeemerald.gba > frlg-audit/rom-sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Neo-Emerald-FireRed-Linked-Data-Audit
+          path: frlg-audit/
+          if-no-files-found: error
+          retention-days: 30
