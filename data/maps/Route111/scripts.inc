@@ -705,12 +705,11 @@ Route111_Text_RootFossilDisappeared:
 	.string "the sand…$"
 
 Route111_Text_MauvilleUncleToldMeToTakeRockSmash:
-	.string "Oh, no!\p"
-	.string "My uncle in MAUVILLE told me to take\n"
-	.string "ROCK SMASH with me if I was going to\l"
-	.string "ROUTE 111!\p"
-	.string "My uncle? He lives across from\n"
-	.string "the bike shop in MAUVILLE.$"
+	.string "These rocks block the trail!\p"
+	.string "RANGERS can use a ROCK BREAKER\n"
+	.string "to clear the way.\p"
+	.string "Ask Commander HALE in MAUVILLE\n"
+	.string "about the expedition kit.$"
 
 Route111_Text_TrainerHillSign:
 	.string "{RIGHT_ARROW} TRAINER HILL ENTRANCE\p"
@@ -751,7 +750,7 @@ Route111_NeoRockWait:
 	goto Route111_NeoRockDone
 
 Route111_NeoRockPrompt:
-	.string "Clear the rock with Ranger gear?$"
+	.string "Use your RANGER ROCK BREAKER?$"
 
 Route111_NeoRockWaitText:
 	.string "The rock blocks the trail.\n"
