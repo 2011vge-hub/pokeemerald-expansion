@@ -6,3 +6,11 @@
 - Littleroot exterior and Birch lab have Neo Archive / ruined town role. Preserve town, Route 101 connection, lab and legacy identifiers. House interiors still contain live original intro/clock/rival/TV/decoration scripts and should be isolated or repurposed before deleting shared dependencies. Preserve RTC, decoration and postgame systems until replacement paths are verified.
 - Mossdeep Gym physical removal and tileset retirement require handling remaining references and old-save relocation; not included in this change.
 - Runtime tests outstanding. Do not merge production until verified.
+
+## Dewford surface retirement assessment
+- Preserve surface map ID and dimensions (20x20), Route 106/107 connections, Briney's ferry and story arrival/departure, Old Rod reward, underground entrances and existing save/respawn paths. Reconstruct surface as a flooded harbor with remnants rather than delete it.
+- Original surface Gym entrance is gone; original interior and dedicated gym tileset are used by Brawly on underground B2F (incoming warp index 6), and must stay. Preserve badge-seven gate, all rescue floors, merchant, refuge and underground Pokémon Center (its exit returns to Granite Cave 1F warp 5).
+- Surface Hall remains reachable and holds nine NPCs including Sludge Bomb reward NPC; old trendy-phrase feature may affect other gameplay (e.g. Feebas). Consider repurposing as evacuation shelter; migrate rewards and preserve or intentionally replace dependent mechanics before retirement.
+- Surface House1 and House2 still have reachable doorways, share generic house layouts, and House2 grants Silk Scarf. Repurpose as flood-damaged buildings or move useful NPCs/rewards underground, then retire legacy scripts; no unverified deletion.
+- Shared Dewford secondary tileset has six registered layout users: Dewford, Routes 105/106/107, Birth Island and Navel Rock exteriors. Do not remove wholesale. Individual obsolete metatiles require binary cell, border, animation and scripted tile audit.
+- Add Dewford dependency categories to automated read-only audit. No runtime asset removal performed by this checkpoint.
