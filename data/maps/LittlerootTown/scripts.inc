@@ -1,7 +1,12 @@
 LittlerootTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, NeoArchive_TownOnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, NeoArchive_TownFrameTable
 	.byte 0
+
+NeoArchive_TownFrameTable:
+	map_script_2 VAR_TEMP_0, 0, NeoArchive_TownOnFrame
+	.2byte 0
 
 	@ State descriptions for VAR_LITTLEROOT_TOWN_STATE
 	@ 1: Met Rival
@@ -36,6 +41,7 @@ LittlerootTown_MapScripts::
 LittlerootTown_OnTransition:
 	setflag FLAG_VISITED_LITTLEROOT_TOWN
 	setflag FLAG_TEMP_1
+	setvar VAR_TEMP_0, 0
 	end
 
 LittlerootTown_LegacyTransition:
