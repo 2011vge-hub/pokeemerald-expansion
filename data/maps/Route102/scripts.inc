@@ -1,5 +1,13 @@
 Route102_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route102_NeoOnTransition
 	.byte 0
+
+Route102_NeoOnTransition:
+	clearflag FLAG_TEMP_1
+	goto_if_set FLAG_BADGE06_GET, Route102_NeoTrainersReady
+	setflag FLAG_TEMP_1
+Route102_NeoTrainersReady:
+	end
 
 Route102_EventScript_LittleBoy::
 	msgbox Route102_Text_ImNotVeryTall, MSGBOX_NPC
