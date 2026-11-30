@@ -111,7 +111,6 @@ struct ShopData
 static EWRAM_DATA struct MartInfo sMartInfo = {0};
 static EWRAM_DATA struct ShopData *sShopData = NULL;
 static EWRAM_DATA struct ListMenuItem *sListMenuItems = NULL;
-static EWRAM_DATA u8 (*sItemNames)[ITEM_NAME_LENGTH + 2] = {0};
 static EWRAM_DATA u8 sPurchaseHistoryId = 0;
 EWRAM_DATA struct ItemSlot gMartPurchaseHistory[SMARTSHOPPER_NUM_ITEMS] = {0};
 
@@ -129,7 +128,7 @@ static void BuyMenuBuildListMenuTemplate(void);
 static void BuyMenuInitBgs(void);
 static void BuyMenuInitWindows(void);
 static void BuyMenuDecompressBgGraphics(void);
-static void BuyMenuSetListEntry(struct ListMenuItem *, enum Item, u8 *);
+static void BuyMenuSetListEntry(struct ListMenuItem *, enum Item);
 static void BuyMenuAddItemIcon(enum Item, u8);
 static void BuyMenuRemoveItemIcon(enum Item, u8);
 static void BuyMenuPrint(u8 windowId, const u8 *text, u8 x, u8 y, s8 speed, u8 colorSet);
@@ -347,6 +346,7 @@ static u8 CreateShopMenu(u8 martType)
 {
     int numMenuItems;
 
+    NeoUiHeapCheckpoint("SHOP BEFORE");
     LockPlayerFieldControls();
     sMartInfo.martType = martType;
 
@@ -367,6 +367,8 @@ static u8 CreateShopMenu(u8 martType)
         numMenuItems = ARRAY_COUNT(sShopMenuActions_BuyQuit);
     }
 
+    fatal_assertf(sMartInfo.windowId < WINDOWS_MAX, "SHOP WINDOW ALLOCATION FAILED");
+    NeoUiHeapCheckpoint("SHOP ALLOCATED");
     // Outdoor vendors must not depend on a previous dialogue's text palette.
     LoadPalette(GetOverworldTextboxPalettePtr(), BG_PLTT_ID(15), PLTT_SIZE_4BPP);
     SetStandardWindowBorderStyle(sMartInfo.windowId, FALSE);
@@ -375,6 +377,7 @@ static u8 CreateShopMenu(u8 martType)
     PutWindowTilemap(sMartInfo.windowId);
     CopyWindowToVram(sMartInfo.windowId, COPYWIN_FULL);
 
+    NeoUiHeapCheckpoint("SHOP DRAWN");
     return CreateTask(Task_ShopMenu, 8);
 }
 
@@ -528,13 +531,16 @@ static void CB2_InitBuyMenu(void)
         ResetSpriteData();
         ResetTasks();
         ClearScheduledBgCopiesToVram();
+        NeoUiHeapCheckpoint("BUY BEFORE");
         sShopData = AllocZeroed(sizeof(struct ShopData));
         sShopData->scrollIndicatorsTaskId = TASK_NONE;
         sShopData->itemSpriteIds[0] = SPRITE_NONE;
         sShopData->itemSpriteIds[1] = SPRITE_NONE;
         if (sMartInfo.martType == MART_TYPE_NORMAL)
             TryBuildDynamicShopItemList(&sMartInfo.itemList, &sMartInfo.itemCount);
+        NeoUiHeapCheckpoint("BUY STOCK");
         BuyMenuBuildListMenuTemplate();
+        NeoUiHeapCheckpoint("BUY ITEM NAMES");
         BuyMenuInitBgs();
         FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 0x20, 0x20);
         FillBgTilemapBufferRect_Palette0(1, 0, 0, 0, 0x20, 0x20);
@@ -549,11 +555,14 @@ static void CB2_InitBuyMenu(void)
             gMain.state++;
         break;
     default:
+        NeoUiHeapCheckpoint("BUY BEFORE GRAPHICS");
         BuyMenuDrawGraphics();
+        NeoUiHeapCheckpoint("BUY GRAPHICS");
         BuyMenuAddScrollIndicatorArrows();
         taskId = CreateTask(Task_BuyMenu, 8);
         gTasks[taskId].tListTaskId = ListMenuInit(&gMultiuseListMenuTemplate, 0, 0);
-        // Explicitly upload initial text and tilemaps after drawing the map preview.
+        NeoUiHeapCheckpoint("BUY LIST");
+        // Preserve Build 26.2 text rendering corrections.
         CopyWindowToVram(WIN_MONEY, COPYWIN_FULL);
         CopyWindowToVram(WIN_ITEM_LIST, COPYWIN_FULL);
         CopyWindowToVram(WIN_ITEM_DESCRIPTION, COPYWIN_FULL);
@@ -567,13 +576,18 @@ static void CB2_InitBuyMenu(void)
 
 static void BuyMenuFreeMemory(void)
 {
+    NeoUiHeapCheckpoint("BUY BEFORE FREE");
     if (sMartInfo.martType == MART_TYPE_NORMAL)
+    {
         TryFreeDynamicShopItemList(&sMartInfo.itemList);
+        // The filtered count no longer matches the restored ROM inventory.
+        SetShopItemsForSale(sMartInfo.itemList);
+    }
 
-    Free(sShopData);
-    Free(sListMenuItems);
-    Free(sItemNames);
+    TRY_FREE_AND_SET_NULL(sShopData);
+    TRY_FREE_AND_SET_NULL(sListMenuItems);
     FreeAllWindowBuffers();
+    NeoUiHeapCheckpoint("BUY FREED");
 }
 
 static void BuyMenuBuildListMenuTemplate(void)
@@ -581,12 +595,11 @@ static void BuyMenuBuildListMenuTemplate(void)
     u16 i;
 
     sListMenuItems = Alloc((sMartInfo.itemCount + 1) * sizeof(*sListMenuItems));
-    sItemNames = Alloc((sMartInfo.itemCount + 1) * sizeof(*sItemNames));
+    // The source strings already live in ROM and ListMenuItem uses const names.
     for (i = 0; i < sMartInfo.itemCount; i++)
-        BuyMenuSetListEntry(&sListMenuItems[i], sMartInfo.itemList[i], sItemNames[i]);
+        BuyMenuSetListEntry(&sListMenuItems[i], sMartInfo.itemList[i]);
 
-    StringCopy(sItemNames[i], gText_Cancel2);
-    sListMenuItems[i].name = sItemNames[i];
+    sListMenuItems[i].name = gText_Cancel2;
     sListMenuItems[i].id = LIST_CANCEL;
 
     gMultiuseListMenuTemplate = sShopBuyMenuListTemplate;
@@ -600,14 +613,16 @@ static void BuyMenuBuildListMenuTemplate(void)
     sShopData->itemsShowed = gMultiuseListMenuTemplate.maxShowed;
 }
 
-static void BuyMenuSetListEntry(struct ListMenuItem *menuItem, enum Item item, u8 *name)
+static void BuyMenuSetListEntry(struct ListMenuItem *menuItem, enum Item item)
 {
     if (sMartInfo.martType == MART_TYPE_NORMAL)
-        CopyItemName(item, name);
+    {
+        fatal_assertf(item > ITEM_NONE && item < ITEMS_COUNT, "SHOP INVALID ITEM %d", item);
+        menuItem->name = GetItemName(item);
+    }
     else
-        StringCopy(name, gDecorations[item].name);
+        menuItem->name = gDecorations[item].name;
 
-    menuItem->name = name;
     menuItem->id = item;
 }
 
@@ -899,6 +914,7 @@ static void BuyMenuCollectObjectEventData(void)
             // skip if invalid or an overworld Pokémon that is not following the player
             if (objEventId != OBJECT_EVENTS_COUNT && !(gObjectEvents[objEventId].active && gObjectEvents[objEventId].graphicsId & OBJ_EVENT_MON && gObjectEvents[objEventId].localId != OBJ_EVENT_ID_FOLLOWER))
             {
+                fatal_assertf(numObjects < OBJECT_EVENTS_COUNT, "SHOP VIEWPORT OBJECT OVERFLOW");
                 sShopData->viewportObjects[numObjects][OBJ_EVENT_ID] = objEventId;
                 sShopData->viewportObjects[numObjects][X_COORD] = x;
                 sShopData->viewportObjects[numObjects][Y_COORD] = y;
