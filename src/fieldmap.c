@@ -14,6 +14,9 @@
 #include "secret_base.h"
 #include "trainer_hill.h"
 #include "tv.h"
+#include "event_data.h"
+#include "constants/flags.h"
+#include "constants/maps.h"
 #include "constants/rgb.h"
 #include "constants/layouts.h"
 #include "constants/metatile_behaviors.h"
@@ -220,6 +223,19 @@ static void InitBackupMapLayoutData(const u16 *map, u16 width, u16 height)
     }
 }
 
+// Neo Emerald: Fallarbor is a post-League destination. Keep outbound connections
+// available for legacy saves already inside town.
+static bool32 IsNeoMapConnectionAvailable(const struct MapConnection *connection)
+{
+#if !IS_FRLG
+    if (connection->mapGroup == MAP_GROUP(MAP_FALLARBOR_TOWN)
+     && connection->mapNum == MAP_NUM(MAP_FALLARBOR_TOWN)
+     && !FlagGet(FLAG_SYS_GAME_CLEAR))
+        return FALSE;
+#endif
+    return TRUE;
+}
+
 static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
 {
     s32 count, i, offset;
@@ -234,6 +250,8 @@ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
     sMapConnectionFlags = sDummyConnectionFlags;
     for (i = 0; i < count; i++, connection++)
     {
+        if (!IsNeoMapConnectionAvailable(connection))
+            continue;
         cMap = GetMapHeaderFromConnection(connection);
         offset = connection->offset;
         switch (connection->direction)
@@ -823,7 +841,7 @@ static const struct MapConnection *GetIncomingConnection(enum Connection directi
     connection = connections->connections;
     for (i = 0; i < count; i++, connection++)
     {
-        if (connection->direction == direction && IsPosInIncomingConnectingMap(direction, x, y, connection) == TRUE)
+        if (IsNeoMapConnectionAvailable(connection) && connection->direction == direction && IsPosInIncomingConnectingMap(direction, x, y, connection) == TRUE)
             return connection;
     }
     return NULL;
@@ -905,6 +923,8 @@ const struct MapConnection *GetMapConnectionAtPos(s16 x, s16 y)
     connection = gMapHeader.connections->connections;
     for (i = 0; i < count; i++, connection++)
     {
+        if (!IsNeoMapConnectionAvailable(connection))
+            continue;
         direction = connection->direction;
         if (direction == CONNECTION_DIVE || direction == CONNECTION_EMERGE)
             continue;

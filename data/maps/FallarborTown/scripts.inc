@@ -3,10 +3,14 @@ FallarborTown_MapScripts::
 	.byte 0
 
 FallarborTown_OnTransition:
-	setflag FLAG_VISITED_FALLARBOR_TOWN
+	call_if_set FLAG_SYS_GAME_CLEAR, FallarborTown_NeoRegisterVisit
 	setvar VAR_CONTEST_HALL_STATE, 0
 	clearflag FLAG_CONTEST_SKETCH_CREATED
 	end
+
+FallarborTown_NeoRegisterVisit:
+	setflag FLAG_VISITED_FALLARBOR_TOWN
+	return
 
 FallarborTown_EventScript_ExpertM::
 	msgbox Fallarbor_NeoTownResearch, MSGBOX_NPC

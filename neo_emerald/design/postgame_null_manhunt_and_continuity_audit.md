@@ -25,3 +25,6 @@ Source references: current_canon_2026_11_23.md; continuity_2026_11_26.md; story_
 
 ## Postgame rematch integration — 2026-11-30
 User now specifies Roxanne first (no lead), seven other Gym rematches in any order, with victory unlocking specific encounters and clues. Brawly → Nihl below Dewford B6F, Flannery → Vesta atop Mt. Chimney, Coral → Caspian in Sootopolis, Cayton → Meteor Falls/Vex suggested. See postgame_gym_rematch_investigation_network.md for authoritative details and separately marked proposed remaining leads/rosters. This supersedes earlier suggested target locations for Nihl and any strictly linear hunt; Wally's Norman/Slaking testimony remains. All surviving unique Null admins must be resolved for Littleroot finale. No runtime implementation implied.
+
+## Latest postgame unlock correction — 2026-11-30
+Wally's rematch victory explicitly unlocks May (with Hall of Fame and every surviving unique Null administrator resolved); no Nox lead from Wally. Stern's victory reveals both faction double agents together in one location. Proposed Abandoned Ship and coordinated double battle; Wattson-to-Nox at New Mauville is proposed. Rematches remain unordered after Roxanne. See postgame_gym_rematch_investigation_network.md. Earlier conflicting target or optional-Wally proposals superseded.
