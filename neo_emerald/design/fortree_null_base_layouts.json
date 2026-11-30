@@ -8,7 +8,7 @@
     "P": "inspectable prop",
     "E": "encounter anchor",
     "N": "prisoner",
-    "D": "locked door; open for structural test"
+    "D": "locked keycard door; passable only after unlock"
   },
   "propSheet": {
     "path": "neo_emerald/assets/fortree/ranger_gear_props.png",
@@ -130,6 +130,22 @@
           [
             17
           ]
+        ],
+        [
+          "v",
+          25,
+          1,
+          5,
+          []
+        ],
+        [
+          "h",
+          5,
+          25,
+          28,
+          [
+            26
+          ]
         ]
       ],
       "warps": [
@@ -207,11 +223,11 @@
       ],
       "grid": [
         "##############################",
-        "#..........#.........#.......#",
-        "#..........#.........#.......#",
-        "#...P..P...#...PP....#....W..#",
-        "#..........#.........#..P....#",
-        "#..........#.........#.......#",
+        "#..........#.........#...#...#",
+        "#..........#.........#...#...#",
+        "#...P..P...#...PP....#...#W..#",
+        "#..........#.........#..P#...#",
+        "#..........#.........#...#D###",
         "#............................#",
         "#..........#.........#.......#",
         "#..........#......E..#.......#",
@@ -229,7 +245,21 @@
         "#..........#.................#",
         "##############################"
       ],
-      "structuralReachableTiles": 505
+      "structuralReachableTiles": 498,
+      "keycardGate": {
+        "keyItemDisplayName": "Security Keycard",
+        "keyHolderEncounter": "monitor_guard",
+        "lockedDoorTiles": [
+          [
+            26,
+            5
+          ]
+        ],
+        "protectedDestination": "down",
+        "alsoRequired": null,
+        "stairBehindDoor": true,
+        "keyHolderReward": "grant once after victory, recoverable on repeat interaction if not received"
+      }
     },
     {
       "floor": "B2F",
@@ -372,6 +402,22 @@
           [
             22
           ]
+        ],
+        [
+          "v",
+          29,
+          20,
+          24,
+          [
+            22
+          ]
+        ],
+        [
+          "h",
+          20,
+          29,
+          34,
+          []
         ]
       ],
       "warps": [
@@ -473,14 +519,28 @@
         "#..........#...........#...........#",
         "#..........#...........#...........#",
         "#####.###########.###########.######",
-        "#..........#.......................#",
-        "#..........#.......................#",
-        "#...W.....................E....W...#",
-        "#..........#.......................#",
-        "#..........#.......................#",
+        "#..........#.................#######",
+        "#..........#.................#.....#",
+        "#...W.....................E..D.W...#",
+        "#..........#.................#.....#",
+        "#..........#.................#.....#",
         "####################################"
       ],
-      "structuralReachableTiles": 698
+      "structuralReachableTiles": 689,
+      "keycardGate": {
+        "keyItemDisplayName": "Operations Keycard",
+        "keyHolderEncounter": "strategy_guard",
+        "lockedDoorTiles": [
+          [
+            29,
+            22
+          ]
+        ],
+        "protectedDestination": "down",
+        "alsoRequired": null,
+        "stairBehindDoor": true,
+        "keyHolderReward": "grant once after victory, recoverable on repeat interaction if not received"
+      }
     },
     {
       "floor": "B3F",
@@ -697,7 +757,32 @@
         "#..........................#",
         "############################"
       ],
-      "structuralReachableTiles": 455
+      "structuralReachableTiles": 455,
+      "keycardGate": {
+        "keyItemDisplayName": "Detention Keycard",
+        "keyHolderEncounter": "corridor_guard",
+        "lockedDoorTiles": [
+          [
+            7,
+            9
+          ],
+          [
+            20,
+            9
+          ]
+        ],
+        "protectedDestination": "cells",
+        "alsoRequired": "Nox defeated",
+        "stairBehindDoor": false,
+        "keyHolderReward": "grant once after victory, recoverable on repeat interaction if not received"
+      }
     }
-  ]
+  ],
+  "progression": {
+    "style": "floor-specific permanent key items; no key holder behind own locked door",
+    "keyNamesProvisional": true,
+    "returnTravel": "Upstairs never require a new card; unlocked doors persist across reload; key grants retryable if bag insertion fails.",
+    "gateChecks": "Require keycard and matching persistent state before any downward warp or detention access. No walk-around or Fly bypass.",
+    "entrance": "Both surface Null guards defeated before colored warp activates."
+  }
 }
