@@ -18,6 +18,14 @@ FortreeCity_Gym_EventScript_InitRotatingGates::
 	end
 
 FortreeCity_Gym_EventScript_Winona::
+	lock
+	faceplayer
+	msgbox FortreeCity_Gym_NeoPatrolText, MSGBOX_DEFAULT
+	release
+	end
+
+@ Legacy battle kept for reference; no active NPC should call it.
+FortreeCity_Gym_LegacyWinonaBattle::
 	trainerbattle_single TRAINER_WINONA_1, FortreeCity_Gym_Text_WinonaIntro, FortreeCity_Gym_Text_WinonaDefeat, FortreeCity_Gym_EventScript_WinonaDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_WinonaRematch
@@ -102,8 +110,7 @@ FortreeCity_Gym_EventScript_Darius::
 FortreeCity_Gym_EventScript_GymGuide::
 	lock
 	faceplayer
-	goto_if_set FLAG_DEFEATED_FORTREE_GYM, FortreeCity_Gym_EventScript_GymGuidePostVictory
-	msgbox FortreeCity_Gym_Text_GymGuideAdvice, MSGBOX_DEFAULT
+	msgbox FortreeCity_Gym_NeoGuideText, MSGBOX_DEFAULT
 	release
 	end
 
@@ -317,3 +324,14 @@ FortreeCity_Gym_Text_WinonaRematchNeedTwoMons:
 	.string "POKéMON with you?\p"
 	.string "Please return with two POKéMON\n"
 	.string "at the very least.$"
+
+FortreeCity_Gym_NeoPatrolText:
+	.string "WINONA: This is a RANGER post.\p"
+	.string "The missing patrol takes priority.\n"
+	.string "We are not awarding GYM BADGES.$"
+
+FortreeCity_Gym_NeoGuideText:
+	.string "This facility supports WINONA\n"
+	.string "and the forest patrols.\p"
+	.string "Report any unusual activity\n"
+	.string "to the RANGERS.$"
