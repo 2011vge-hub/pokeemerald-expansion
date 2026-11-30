@@ -17211,14 +17211,6 @@ Music: Cool
 Double Battle: No
 AI: Basic Trainer / Risky
 
-Roserade @ Black Sludge
-Level: 76
-Ability: Natural Cure
-- Toxic Spikes
-- Sludge Bomb
-- Giga Drain
-- Sleep Powder
-
 Togekiss @ Leftovers
 Level: 77
 Ability: Serene Grace
@@ -17227,14 +17219,6 @@ Ability: Serene Grace
 - Thunder Wave
 - Roost
 
-Milotic @ Flame Orb
-Level: 78
-Ability: Marvel Scale
-- Scald
-- Ice Beam
-- Recover
-- Haze
-
 Froslass @ Focus Sash
 Level: 79
 Ability: Cursed Body
@@ -17242,6 +17226,22 @@ Ability: Cursed Body
 - Ice Beam
 - Will-O-Wisp
 - Destiny Bond
+
+Roserade @ Black Sludge
+Level: 76
+Ability: Natural Cure
+- Toxic Spikes
+- Sludge Bomb
+- Giga Drain
+- Sleep Powder
+
+Milotic @ Flame Orb
+Level: 78
+Ability: Marvel Scale
+- Scald
+- Ice Beam
+- Recover
+- Haze
 
 Lopunny @ Lopunnite
 Level: 81
