@@ -1,0 +1,19 @@
+name: Neo Emerald Asset Dependency Audit
+on:
+  push:
+    branches:
+      - neo-emerald/build-26-asset-audit
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan tracked runtime references and map data
+        run: python3 neo_emerald/tools/audit_retired_assets.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Neo-Emerald-Asset-Dependency-Audit
+          path: asset-audit.json
