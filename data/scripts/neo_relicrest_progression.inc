@@ -416,7 +416,19 @@ Relicrest_LogPuzzleText:
 	.string "RELICREST GYM.\p"
 	.string "Pass the curator's three tests.$"
 
+@ Diagnostic only: first interaction tests plain dialogue; second uses stock shop.
 Relicrest_BazaarRareBerries::
+	goto_if_set FLAG_TEMP_5, Relicrest_BazaarRareBerries_Normal
+	setflag FLAG_TEMP_5
+	msgbox Relicrest_DiagnosticNahlaText, MSGBOX_NPC
+	end
+
+Relicrest_DiagnosticNahlaText:
+	.string "TEST B1: Dialogue only.\n"
+	.string "Close this and check START.\p"
+	.string "Talk again for the normal shop.$"
+
+Relicrest_BazaarRareBerries_Normal:
 	lock
 	faceplayer
 	message Relicrest_BazaarRareBerriesText
