@@ -56,6 +56,10 @@ DewfordUnderground_Aqua::
 	trainerbattle_no_intro TRAINER_GRUNT_UNUSED, DewfordUnderground_AquaLoseText
 DewfordUnderground_AquaDefeated:
 	msgbox DewfordUnderground_AquaAfterText, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_DEWFORD_B5_RILL
+	fadescreen FADE_FROM_BLACK
 	release
 	end
 DewfordUnderground_AquaText:

@@ -431,7 +431,11 @@ Route119_EventScript_Chris::
 
 Route119_EventScript_Fabian::
 	trainerbattle_double TRAINER_FABIAN, Route119_Neo_FabianIntro, Route119_Neo_FabianLoss, Route119_Neo_FabianNeedTwo
-	msgbox Route119_Neo_FabianAfter, MSGBOX_AUTOCLOSE
+	goto_if_not_defeated TRAINER_FABIAN, Route119_Neo_FabianDepartDone
+	msgbox Route119_Neo_FabianAfter, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_ROUTE119_NEO_NULL_SCOUT
+Route119_Neo_FabianDepartDone:
 	end
 
 Route119_EventScript_Dayton::
