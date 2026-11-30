@@ -7,16 +7,59 @@ NeoArchive_SouthGate::
 	goto_if_unset FLAG_BADGE04_GET, NeoArchive_GateWait
 	goto_if_unset FLAG_BADGE05_GET, NeoArchive_GateWait
 	goto_if_unset FLAG_BADGE06_GET, NeoArchive_GateWait
-	goto_if_unset FLAG_NEO_NORMAN_MEMORIAL, NeoArchive_GateWait
+	goto_if_unset FLAG_NEO_NORMAN_MEMORIAL, NeoArchive_GateMemorialWait
 NeoArchive_GatePass:
 	end
 
 NeoArchive_GateWait:
 	lockall
 	msgbox NeoArchive_GateText, MSGBOX_DEFAULT
+	goto NeoArchive_GateStepBack
+
+NeoArchive_GateMemorialWait:
+	lockall
+	msgbox NeoArchive_GateMemorialText, MSGBOX_DEFAULT
+NeoArchive_GateStepBack:
 	closemessage
 	applymovement LOCALID_PLAYER, Common_Movement_WalkUp
 	waitmovement 0
+	releaseall
+	end
+
+@ A map-entry check also catches approaches that miss the Route 101 triggers.
+@ The temporary latch is reset on transition; the arrival scene is persistent.
+NeoArchive_TownOnFrame::
+	setvar VAR_TEMP_0, 1
+	goto_if_unset FLAG_BADGE01_GET, NeoArchive_TownDenied
+	goto_if_unset FLAG_BADGE02_GET, NeoArchive_TownDenied
+	goto_if_unset FLAG_BADGE03_GET, NeoArchive_TownDenied
+	goto_if_unset FLAG_BADGE04_GET, NeoArchive_TownDenied
+	goto_if_unset FLAG_BADGE05_GET, NeoArchive_TownDenied
+	goto_if_unset FLAG_BADGE06_GET, NeoArchive_TownDenied
+	goto_if_unset FLAG_NEO_NORMAN_MEMORIAL, NeoArchive_TownDenied
+	goto_if_set FLAG_NEO_ARCHIVE_ARRIVAL, NeoArchive_GatePass
+	goto_if_set FLAG_NEO_ARCHIVE_REPORTED, NeoArchive_ArrivalComplete
+	lockall
+	delay 20
+	msgbox NeoArchive_ArrivalText, MSGBOX_DEFAULT
+	closemessage
+	delay 12
+	msgbox NeoArchive_ArrivalLeadText, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_NEO_ARCHIVE_ARRIVAL
+	releaseall
+	end
+
+NeoArchive_ArrivalComplete:
+	setflag FLAG_NEO_ARCHIVE_ARRIVAL
+	end
+
+NeoArchive_TownDenied:
+	lockall
+	msgbox NeoArchive_TownDeniedText, MSGBOX_DEFAULT
+	closemessage
+	warp MAP_OLDALE_TOWN_POKEMON_CENTER_1F, 7, 6
+	waitstate
 	releaseall
 	end
 
@@ -101,9 +144,34 @@ NeoArchive_LogLab:
 	goto NeoLog_Close
 
 NeoArchive_GateText:
-	.string "The trail to LITTLEROOT is closed.\p"
-	.string "Earn six BADGES and check\n"
-	.string "NORMAN's marker in PETALBURG.$"
+	.string "RANGER RESTRICTION:\n"
+	.string "LITTLEROOT is unsafe.\p"
+	.string "Earn six GYM BADGES before\n"
+	.string "entering the abandoned town.$"
+
+NeoArchive_GateMemorialText:
+	.string "Your rank meets the requirement.\p"
+	.string "Check NORMAN's memorial in\n"
+	.string "PETALBURG before proceeding.$"
+
+NeoArchive_TownDeniedText:
+	.string "Restricted RANGER area.\p"
+	.string "Six BADGES and NORMAN's memorial\n"
+	.string "are required for this mission.\p"
+	.string "Return to the OLDALE checkpoint.$"
+
+NeoArchive_ArrivalText:
+	.string "LITTLEROOT…\p"
+	.string "The old settlement is silent.\n"
+	.string "The forest has reclaimed the roads.\p"
+	.string "Fresh cuts in the timber break\n"
+	.string "through years of overgrowth.$"
+
+NeoArchive_ArrivalLeadText:
+	.string "RANGER FIELD OBJECTIVE:\n"
+	.string "Search Professor BIRCH's lab.\p"
+	.string "Inspect the records and recorder.\n"
+	.string "Then investigate the clearing.$"
 NeoArchive_CabinetText:
 	.string "Old RANGER intake forms.\p"
 	.string "MAY is listed as a field trainee\n"
