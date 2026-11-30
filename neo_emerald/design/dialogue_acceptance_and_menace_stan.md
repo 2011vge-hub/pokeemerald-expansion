@@ -26,3 +26,10 @@ User-required refusal message: `{attacker name} refused to obey out of disgust f
 
 ## Integration dependencies
 As of inspected Build 26 branches the Fortree prison map is not registered. Do not put Stan in a random house or override existing map IDs to fake implementation. Build the dedicated prison with Birch and Nox first, append new map/trainer IDs, reconcile with current production branch, and integrate the event and battle-specific hook in one verified batch. This document is a design/QA directive, not proof of runtime implementation.
+
+## Optional cell inspection (added by user)
+After the cell door opens, permit the Ranger to walk inside and inspect the props independently of the battle result. Use tile/sign interactions for the trash can, bed and a Poké Doll lying on the floor. Keep the humor non-explicit, centered on grime and the Ranger's disgust. No items awarded or consumed, no quest flags changed by inspecting, no progress gated behind them. Suggested textbox-ready lines:
+- Trash can: "Old wrappers and spilled soda.\p…Gross. Why is it so sticky?!$"
+- Bed: "The blanket is covered in crumbs.\pI think I'll stand, thanks.$"
+- Poké Doll: "A POKé DOLL lies on the floor.\pIt's caked in dust and grime.\nBetter leave it where it is.$"
+Keep props out of the return-to-cell movement path; inspect from a reachable adjacent tile. Verify before and after battle, door opening, collision, repeat interaction, and save/reload.
