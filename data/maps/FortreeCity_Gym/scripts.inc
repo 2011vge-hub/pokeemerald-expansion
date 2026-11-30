@@ -78,33 +78,27 @@ FortreeCity_Gym_EventScript_WinonaRematch::
 	end
 
 FortreeCity_Gym_EventScript_Jared::
-	trainerbattle_single TRAINER_JARED, FortreeCity_Gym_Text_JaredIntro, FortreeCity_Gym_Text_JaredDefeat
-	msgbox FortreeCity_Gym_Text_JaredPostBattle, MSGBOX_AUTOCLOSE
+	msgbox FortreeCity_Gym_NeoStaffJared, MSGBOX_NPC
 	end
 
 FortreeCity_Gym_EventScript_Edwardo::
-	trainerbattle_single TRAINER_EDWARDO, FortreeCity_Gym_Text_EdwardoIntro, FortreeCity_Gym_Text_EdwardoDefeat
-	msgbox FortreeCity_Gym_Text_EdwardoPostBattle, MSGBOX_AUTOCLOSE
+	msgbox FortreeCity_Gym_NeoStaffEdwardo, MSGBOX_NPC
 	end
 
 FortreeCity_Gym_EventScript_Flint::
-	trainerbattle_single TRAINER_FLINT, FortreeCity_Gym_Text_FlintIntro, FortreeCity_Gym_Text_FlintDefeat
-	msgbox FortreeCity_Gym_Text_FlintPostBattle, MSGBOX_AUTOCLOSE
+	msgbox FortreeCity_Gym_NeoStaffFlint, MSGBOX_NPC
 	end
 
 FortreeCity_Gym_EventScript_Ashley::
-	trainerbattle_single TRAINER_ASHLEY, FortreeCity_Gym_Text_AshleyIntro, FortreeCity_Gym_Text_AshleyDefeat
-	msgbox FortreeCity_Gym_Text_AshleyPostBattle, MSGBOX_AUTOCLOSE
+	msgbox FortreeCity_Gym_NeoStaffAshley, MSGBOX_NPC
 	end
 
 FortreeCity_Gym_EventScript_Humberto::
-	trainerbattle_single TRAINER_HUMBERTO, FortreeCity_Gym_Text_HumbertoIntro, FortreeCity_Gym_Text_HumbertoDefeat
-	msgbox FortreeCity_Gym_Text_HumbertoPostBattle, MSGBOX_AUTOCLOSE
+	msgbox FortreeCity_Gym_NeoStaffHumberto, MSGBOX_NPC
 	end
 
 FortreeCity_Gym_EventScript_Darius::
-	trainerbattle_single TRAINER_DARIUS, FortreeCity_Gym_Text_DariusIntro, FortreeCity_Gym_Text_DariusDefeat
-	msgbox FortreeCity_Gym_Text_DariusPostBattle, MSGBOX_AUTOCLOSE
+	msgbox FortreeCity_Gym_NeoStaffDarius, MSGBOX_NPC
 	end
 
 FortreeCity_Gym_EventScript_GymGuide::
@@ -120,15 +114,11 @@ FortreeCity_Gym_EventScript_GymGuidePostVictory::
 	end
 
 FortreeCity_Gym_EventScript_LeftGymStatue::
-	lockall
-	goto_if_set FLAG_BADGE06_GET, FortreeCity_Gym_EventScript_GymStatueCertified
-	goto FortreeCity_Gym_EventScript_GymStatue
+	msgbox FortreeCity_Gym_NeoMemorialPlaque, MSGBOX_SIGN
 	end
 
 FortreeCity_Gym_EventScript_RightGymStatue::
-	lockall
-	goto_if_set FLAG_BADGE06_GET, FortreeCity_Gym_EventScript_GymStatueCertified
-	goto FortreeCity_Gym_EventScript_GymStatue
+	msgbox FortreeCity_Gym_NeoMemorialPlaque, MSGBOX_SIGN
 	end
 
 FortreeCity_Gym_EventScript_GymStatueCertified::
@@ -335,3 +325,35 @@ FortreeCity_Gym_NeoGuideText:
 	.string "and the forest patrols.\p"
 	.string "Report any unusual activity\n"
 	.string "to the RANGERS.$"
+
+FortreeCity_Gym_NeoStaffJared:
+	.string "I used to train here with WINONA.\p"
+	.string "These days I help maintain the\n"
+	.string "patrol equipment.$"
+
+FortreeCity_Gym_NeoStaffEdwardo:
+	.string "The GYM closed when WINONA left\n"
+	.string "the LEAGUE to join the RANGERS.\p"
+	.string "We still use the building.$"
+
+FortreeCity_Gym_NeoStaffFlint:
+	.string "The forest reclaimed our old\n"
+	.string "training grounds.\p"
+	.string "We keep the paths clear now.$"
+
+FortreeCity_Gym_NeoStaffAshley:
+	.string "Most of my friends moved away.\p"
+	.string "I stayed to help the RANGERS.$"
+
+FortreeCity_Gym_NeoStaffHumberto:
+	.string "Those old gates are a reminder\n"
+	.string "of the GYM's better days.$"
+
+FortreeCity_Gym_NeoStaffDarius:
+	.string "Our patrols have been disappearing.\p"
+	.string "Watch your back out there.$"
+
+FortreeCity_Gym_NeoMemorialPlaque:
+	.string "FORMER FORTREE GYM\p"
+	.string "In recognition of WINONA and all\n"
+	.string "who trained here.$"
