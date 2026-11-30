@@ -6,6 +6,7 @@
 #include "shop_criteria.h"
 
 static EWRAM_DATA const u16 *sDynamicShopItemListRef = NULL;
+static const u16 sEmptyDynamicShopList[] = {ITEM_NONE};
 
 // Remove the UNUSED if you'll use the functions!
 static UNUSED bool32 ShopCriteriaByBadgeCount(u32 count);
@@ -18,6 +19,14 @@ void TryBuildDynamicShopItemList(const u16 **ogItemList, u16 *resultingTotal)
 
     u16 *list = AllocZeroed((*resultingTotal + 1) * sizeof(u16));
     u32 overallIdx = 0, idx = 0;
+
+    // An allocation failure must not dereference NULL or bypass stock criteria.
+    if (list == NULL)
+    {
+        *ogItemList = sEmptyDynamicShopList;
+        *resultingTotal = 0;
+        return;
+    }
 
     while (idx < *resultingTotal)
     {
@@ -40,8 +49,10 @@ void TryBuildDynamicShopItemList(const u16 **ogItemList, u16 *resultingTotal)
 
 void TryFreeDynamicShopItemList(const u16 **ogItemList)
 {
-    Free((u16 *)*ogItemList);
+    if (*ogItemList != sEmptyDynamicShopList && *ogItemList != sDynamicShopItemListRef)
+        Free((u16 *)*ogItemList);
     *ogItemList = sDynamicShopItemListRef;
+    sDynamicShopItemListRef = NULL;
 }
 
 // Add new Criterias below!

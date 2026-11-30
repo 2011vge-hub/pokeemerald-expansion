@@ -280,16 +280,14 @@ Route101_Text_YouSavedMe:
 	.string "by my POKéMON LAB later, okay?$"
 
 Route101_Text_TakeTiredPokemonToPokeCenter:
-	.string "If POKéMON get tired, take them to\n"
-	.string "a POKéMON CENTER.\p"
-	.string "There's a POKéMON CENTER in OLDALE\n"
-	.string "TOWN right close by.$"
+	.string "The old southern trail is quiet.\p"
+	.string "Rest at the OLDALE CENTER before\n"
+	.string "entering the LITTLEROOT ruins.$"
 
 Route101_Text_WildPokemonInTallGrass:
-	.string "Wild POKéMON will jump out at you in\n"
-	.string "tall grass.\p"
-	.string "If you want to catch POKéMON, you have\n"
-	.string "to go into the tall grass and search.$"
+	.string "The grass swallowed the old path.\p"
+	.string "Watch for wild POKéMON and\n"
+	.string "stay clear of unstable timber.$"
 
 Route101_Text_RouteSign:
 	.string "ROUTE 101\n"

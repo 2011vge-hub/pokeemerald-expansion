@@ -4,15 +4,9 @@ GraniteCave_1F_MapScripts::
 GraniteCave_1F_EventScript_Hiker::
 	lock
 	faceplayer
-	goto_if_eq VAR_NEO_CH3_STEP, 9, GraniteCave_NeoSurvey
-	goto_if_set FLAG_NEO_C1_FLIGHT_RUSTBORO, GraniteCave_NeoAwait
-	goto_if_set FLAG_RECEIVED_HM_FLASH, GraniteCave_1F_EventScript_ReceivedFlash
-	msgbox GraniteCave_1F_Text_GetsDarkAheadHereYouGo, MSGBOX_DEFAULT
-	giveitem ITEM_HM_FLASH
-	setflag FLAG_RECEIVED_HM_FLASH
-	msgbox GraniteCave_1F_Text_ExplainFlash, MSGBOX_DEFAULT
-	release
-	end
+	goto_if_set FLAG_NEO_C4_SURVEY, GraniteCave_NeoSurveyReminder
+	goto_if_set FLAG_NEO_C4_BRIEF, GraniteCave_NeoSurvey
+	goto GraniteCave_NeoAwait
 
 GraniteCave_1F_EventScript_ReceivedFlash::
 	msgbox GraniteCave_1F_Text_ExplainFlash, MSGBOX_DEFAULT

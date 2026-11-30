@@ -588,13 +588,10 @@ Route119_Text_DontGoNearWeatherInstitute:
 	.string "WEATHER INSTITUTE.$"
 
 Route119_Text_ThoughtFlyByCatchingBirdMons:
-	.string "I thought you FLY by catching a whole\n"
-	.string "flock of BIRD POKéMON, and then\l"
-	.string "hanging on to them somehow.\p"
-	.string "But it turns out there's an HM move\n"
-	.string "called FLY!\p"
-	.string "I wish I'd known about that a long\n"
-	.string "time ago…$"
+	.string "The canopy is too dense for our\n"
+	.string "survey drones to see through.\p"
+	.string "The RANGERS have to patrol on foot\n"
+	.string "when the rain sets in.$"
 
 Route119_Text_TallGrassSnaresBikeTires:
 	.string "Tch…\n"
@@ -603,9 +600,10 @@ Route119_Text_TallGrassSnaresBikeTires:
 	.string "There's no way you can cycle here.$"
 
 Route119_Text_CanYourMonMakeSecretBase:
-	.string "Can your POKéMON use its SECRET POWER\n"
-	.string "on a big pile of grass and make a\l"
-	.string "SECRET BASE?$"
+	.string "Someone cut a trail through the\n"
+	.string "grass without leaving markers.\p"
+	.string "I told the patrol in FORTREE.\n"
+	.string "I hope they found something.$"
 
 Route119_Text_RouteSignFortree:
 	.string "ROUTE 119\n"

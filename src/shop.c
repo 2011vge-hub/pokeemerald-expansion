@@ -568,7 +568,11 @@ static void CB2_InitBuyMenu(void)
 static void BuyMenuFreeMemory(void)
 {
     if (sMartInfo.martType == MART_TYPE_NORMAL)
+    {
         TryFreeDynamicShopItemList(&sMartInfo.itemList);
+        // Restore the unfiltered count for a second visit to the Buy menu.
+        SetShopItemsForSale(sMartInfo.itemList);
+    }
 
     Free(sShopData);
     Free(sListMenuItems);
