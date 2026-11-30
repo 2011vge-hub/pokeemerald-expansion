@@ -105,6 +105,10 @@ Relicrest_Sable::
 	trainerbattle_no_intro TRAINER_NEO_SABLE, Relicrest_SableDefeatText
 Relicrest_SableAfter:
 	msgbox Relicrest_SableAfterText, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_RELICREST_SABLE
+	fadescreen FADE_FROM_BLACK
 	release
 	end
 Relicrest_SableWait:
