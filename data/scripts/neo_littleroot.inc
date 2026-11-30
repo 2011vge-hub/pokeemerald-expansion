@@ -26,10 +26,8 @@ NeoArchive_GateStepBack:
 	releaseall
 	end
 
-@ A map-entry check also catches approaches that miss the Route 101 triggers.
-@ The temporary latch is reset on transition; the arrival scene is persistent.
+@ Called by north approach coordinate events only, after field load is complete.
 NeoArchive_TownOnFrame::
-	setvar VAR_TEMP_0, 1
 	goto_if_unset FLAG_BADGE01_GET, NeoArchive_TownDenied
 	goto_if_unset FLAG_BADGE02_GET, NeoArchive_TownDenied
 	goto_if_unset FLAG_BADGE03_GET, NeoArchive_TownDenied
@@ -40,10 +38,7 @@ NeoArchive_TownOnFrame::
 	goto_if_set FLAG_NEO_ARCHIVE_ARRIVAL, NeoArchive_GatePass
 	goto_if_set FLAG_NEO_ARCHIVE_REPORTED, NeoArchive_ArrivalComplete
 	lockall
-	delay 20
 	msgbox NeoArchive_ArrivalText, MSGBOX_DEFAULT
-	closemessage
-	delay 12
 	msgbox NeoArchive_ArrivalLeadText, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_NEO_ARCHIVE_ARRIVAL
@@ -63,9 +58,8 @@ NeoArchive_TownDenied:
 	releaseall
 	end
 
+@ House closures are baked into the native layout, not a load script.
 NeoArchive_TownOnLoad:
-	setmetatile 5, 8, METATILE_General_RockWall_RockBase, TRUE
-	setmetatile 14, 8, METATILE_General_RockWall_RockBase, TRUE
 	end
 
 NeoArchive_Cabinet::
@@ -206,3 +200,8 @@ NeoArchive_LogLabText:
 NeoArchive_LogClearingText:
 	.string "Lab evidence collected.\n"
 	.string "Check the clearing east of the lab.$"
+
+NeoArchive_ArrivalMarker::
+	goto_if_unset FLAG_NEO_ARCHIVE_ARRIVAL, NeoArchive_TownOnFrame
+	msgbox NeoArchive_ArrivalLeadText, MSGBOX_SIGN
+	end
