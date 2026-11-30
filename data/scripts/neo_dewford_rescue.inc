@@ -228,9 +228,16 @@ DewfordTrail_B5DoneText:
 	.string "Report to the refuge warden.$"
 
 DewfordTrail_SurfaceExit::
-	msgbox DewfordTrail_SurfaceExitText, MSGBOX_SIGN
+	lock
+	faceplayer
+	msgbox DewfordTrail_SurfaceExitText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, DewfordTrail_SurfaceExitCancel
+	closemessage
+	warp MAP_DEWFORD_TOWN, 10, 11
+	waitstate
+DewfordTrail_SurfaceExitCancel:
+	release
 	end
 DewfordTrail_SurfaceExitText:
 	.string "DEWFORD - SURFACE EXIT\p"
-	.string "One step west, one step south.\n"
-	.string "Head south to the surface.$"
+	.string "Take the access lift to the dock?$"
