@@ -359,7 +359,7 @@ Route120_Neo_LeonelDepartDone:
 	end
 
 Route120_EventScript_Callie::
-	trainerbattle_single TRAINER_CALLIE, Route120_Text_CallieIntro, Route120_Text_CallieDefeat
+	trainerbattle_single TRAINER_CALLIE, Route120_NeoCallieIntro, Route120_NeoCallieDefeat
 	msgbox Route120_NeoEra_CalliePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -469,6 +469,12 @@ Route120_NeoEra_RobertPostBattle:
 	.string "There was a thriving city in those\n"
 	.string "trees once.\p"
 	.string "Now most of the houses are empty.$"
+
+Route120_NeoCallieIntro:
+	.string "The forest paths aren't safe now.\p"
+	.string "I train to escort people home.$"
+Route120_NeoCallieDefeat:
+	.string "You could teach our escorts a lot!$"
 
 Route120_NeoEra_CalliePostBattle:
 	.string "My family moved away from FORTREE.\p"

@@ -21,10 +21,25 @@ jobs:
       - name: Install ARM toolchain
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
+          sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3 python3-pil
           arm-none-eabi-gcc --version
       - name: Compile preview ROM
         run: make -j$(nproc) -O all
+      - name: Run campaign source and ROM regression checks
+        run: python3 neo_emerald/tools/check_build26_stabilization.py --rom pokeemerald.gba
+      - name: Run all existing Neo validators (report legacy expectation failures)
+        shell: bash
+        run: |
+          mkdir -p preview-artifact
+          report=preview-artifact/REGRESSION-RESULTS.txt
+          for script in neo_emerald/tools/check_*.py neo_emerald/tools/validate_design.py neo_emerald/tools/map/verify_landmark_repairs.py; do
+            if python3 "$script" >> "$report" 2>&1; then
+              echo "PASS $script" | tee -a "$report"
+            else
+              echo "FAIL $script" | tee -a "$report"
+              echo "::warning::Validator failed: $script"
+            fi
+          done
       - name: Validate and package ROM
         run: |
           test -s pokeemerald.gba
@@ -39,3 +54,21 @@ jobs:
           path: preview-artifact/
           if-no-files-found: error
           retention-days: 7
+
+  engine-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GAME_VERSION: EMERALD
+      GAME_REVISION: 0
+      GAME_LANGUAGE: ENGLISH
+      COMPARE: 0
+      TEST: 1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ARM toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
+      - name: Run upstream headless engine tests
+        run: make -j$(nproc) check

@@ -444,9 +444,23 @@ Route119_EventScript_Dayton::
 	end
 
 Route119_EventScript_Rachel::
-	trainerbattle_single TRAINER_RACHEL, Route119_Text_RachelIntro, Route119_Text_RachelDefeat
-	msgbox Route119_Text_RachelPostBattle, MSGBOX_AUTOCLOSE
+	trainerbattle_double TRAINER_RACHEL, Route119_NeoRachelIntro, Route119_NeoRachelDefeat, Route119_NeoRachelNeedTwo
+	goto_if_not_defeated TRAINER_RACHEL, Route119_NeoRachelDone
+	msgbox Route119_NeoRachelAfter, MSGBOX_AUTOCLOSE
+Route119_NeoRachelDone:
 	end
+
+Route119_NeoRachelIntro:
+	.string "The institute says the rain is\n"
+	.string "changing. My team has adapted!$"
+Route119_NeoRachelDefeat:
+	.string "Even our rain tactics fell short!$"
+Route119_NeoRachelNeedTwo:
+	.string "Bring two healthy partners.\n"
+	.string "We'll practice working in pairs.$"
+Route119_NeoRachelAfter:
+	.string "I report weather changes to the\n"
+	.string "RANGERS at FORTREE. Stay safe!$"
 
 Route119_EventScript_BridgeAquaGrunt1::
 	lock

@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Non-mutating source and compiled-ROM regression checks for Build 26."""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+def read(path):
+    return (ROOT / path).read_text(encoding="utf-8")
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+def trainer(id):
+    return read("src/data/trainers.party").split("=== " + id + " ===", 1)[1].split("===", 1)[0]
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--rom", type=Path)
+    args = parser.parse_args()
+    for id, name, size, stone in [
+        ("TRAINER_ROXANNE_1", "ROXANNE", 3, None),
+        ("TRAINER_NEO_FLINT", "CAYTON", 6, None),
+        ("TRAINER_MAXIE_MT_CHIMNEY", "VESTA", 4, "Camerupt @ Cameruptite"),
+        ("TRAINER_FLANNERY_1", "FLANNERY", 6, "Houndoom @ Houndoominite"),
+        ("TRAINER_NEO_STERN", "STERN", 6, "Sharpedo @ Sharpedonite"),
+        ("TRAINER_WATTSON_1", "WATTSON", 6, "Manectric @ Manectite"),
+        ("TRAINER_NORMAN_1", "WALLY", 6, "Gallade @ Galladite"),
+    ]:
+        body = trainer(id)
+        require("Name: " + name in body, id + " incorrect identity")
+        require(len(re.findall(r"^Level:", body, re.M)) == size, id + " incorrect party size")
+        require(stone is None or stone in body, id + " missing Mega Stone")
+    require("Double Battle: Yes" in trainer("TRAINER_RACHEL"), "Rachel battle mismatch")
+    require("trainerbattle_double TRAINER_RACHEL" in read("data/maps/Route119/scripts.inc"), "Rachel script mismatch")
+    field = read("src/fieldmap.c")
+    gate = field.split("static bool32 IsNeoMapConnectionAvailable", 1)[1].split("static void InitBackupMapLayoutConnections", 1)[0]
+    require("MAP_FALLARBOR_TOWN" in gate and "!FlagGet(FLAG_SYS_GAME_CLEAR)" in gate, "Fallarbor gate missing")
+    require(field.count("IsNeoMapConnectionAvailable(connection)") >= 3, "Fallarbor gate not applied consistently")
+    equipment = read("data/scripts/field_move_scripts.inc")
+    require("FLAG_NEO_PLAYER_CUTTER" in equipment and "FLAG_NEO_MAUVILLE_BRIEFED, NeoRanger_RockBreaker" in equipment, "Ranger equipment gate missing")
+    archive = json.loads(read("data/maps/LittlerootTown/map.json"))
+    require(not any(e.get("var") == "VAR_LITTLEROOT_TOWN_STATE" for e in archive["coord_events"]), "Legacy Littleroot event reintroduced")
+    shops = read("data/scripts/neo_relicrest_progression.inc")
+    for name in ["Relicrest_BazaarRareBerriesStock", "Relicrest_BazaarBattleGearStock", "Relicrest_BazaarGroundTmsStock", "Relicrest_BazaarGroundTmsLateStock", "Relicrest_BazaarTypeGearStock"]:
+        body = shops.split(name + ":", 1)[1].split("pokemartlistend", 1)[0]
+        items = re.findall(r"^\s*\.2byte (ITEM_\w+)", body, re.M)
+        require(bool(items) and len(set(items)) == len(items), name + " invalid stock")
+    if args.rom:
+        rom = args.rom.read_bytes()
+        require(len(rom) == 32 * 1024 * 1024, "Unexpected ROM size")
+        require(rom[0xBD] == ((-sum(rom[0xA0:0xBD]) - 0x19) & 255), "Invalid GBA header checksum")
+        print("ROM SHA256:", hashlib.sha256(rom).hexdigest())
+    print("Build 26 source invariants passed; continuous campaign gameplay is not covered.")
+
+if __name__ == "__main__":
+    main()

@@ -11156,7 +11156,7 @@ Gender: Female
 Music: Magma
 Items: Super Potion / Super Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Ace Pokemon
 
 Charmeleon
 Level: 23
@@ -11174,9 +11174,13 @@ IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 - Night Shade
 - Leer
 
-Camerupt
+Camerupt @ Cameruptite
 Level: 26
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Lava Plume
+- Earth Power
+- Rock Slide
+- Protect
 
 === TRAINER_TIANA ===
 Name: TIANA
@@ -14182,12 +14186,24 @@ Class: Parasol Lady
 Pic: Parasol Lady
 Gender: Female
 Music: Female
-Double Battle: No
-AI: Check Bad Move
+Double Battle: Yes
+AI: Basic Trainer
 
-Goldeen
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Pelipper
+Level: 38
+Ability: Drizzle
+- Water Pulse
+- Air Slash
+- Tailwind
+- Protect
+
+Lanturn
+Level: 39
+Ability: Volt Absorb
+- Discharge
+- Water Pulse
+- Thunder Wave
+- Protect
 
 === TRAINER_LEONEL ===
 Name: NULL GRUNT
@@ -14221,15 +14237,21 @@ Pic: Battle Girl
 Gender: Female
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Meditite
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Medicham
+Level: 42
+- Drain Punch
+- Psycho Cut
+- Ice Punch
+- Detect
 
-Makuhita
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Hariyama
+Level: 43
+- Force Palm
+- Knock Off
+- Bullet Punch
+- Bulk Up
 
 === TRAINER_CALE ===
 Name: CALE
