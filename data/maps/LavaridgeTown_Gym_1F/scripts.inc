@@ -188,7 +188,7 @@ LavaridgeTown_Gym_1F_EventScript_GymStatue::
 
 LavaridgeTown_Gym_1F_Text_GymGuideAdvice:
 	.string "Welcome, RANGER!\p"
-	.string "FLANNERY has defended LAVARIDGE\l"
+	.string "FLANNERY has defended LAVARIDGE\n"
 	.string "for many years.\p"
 	.string "Her FIRE-type team is formidable.\n"
 	.string "Prepare for MEGA EVOLUTION!$"
@@ -309,7 +309,7 @@ LavaridgeTown_Gym_1F_Text_FlanneryIntro:
 
 LavaridgeTown_Gym_1F_Text_FlanneryDefeat:
 	.string "Well fought, RANGER.\p"
-	.string "I've trained beside this volcano\l"
+	.string "I've trained beside this volcano\n"
 	.string "for more than twenty years.\p"
 	.string "Even now, there is more to learn.\n"
 	.string "Your bond with your team is real.\p"
