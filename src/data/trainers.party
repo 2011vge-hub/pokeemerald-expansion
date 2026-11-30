@@ -4795,24 +4795,24 @@ Pic: Neo Brawly
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Ace Pokemon
 
 Hariyama
-Level: 54
+Level: 65
 - Fake Out
 - Drain Punch
 - Knock Off
 - Bullet Punch
 
 Grapploct
-Level: 55
+Level: 66
 - Octolock
 - Drain Punch
 - Bulk Up
 - Protect
 
 Conkeldurr @ Flame Orb
-Level: 56
+Level: 67
 Ability: Guts
 - Drain Punch
 - Mach Punch
@@ -4820,21 +4820,21 @@ Ability: Guts
 - Knock Off
 
 Kommo-o
-Level: 57
+Level: 68
 - Clanging Scales
 - Close Combat
 - Iron Defense
 - Body Press
 
 Urshifu Rapid Strike
-Level: 58
+Level: 69
 - Surging Strikes
 - Close Combat
 - Aqua Jet
 - U Turn
 
 Lucario @ Lucarionite
-Level: 59
+Level: 70
 - Aura Sphere
 - Flash Cannon
 - Dark Pulse
@@ -4950,27 +4950,47 @@ Pic: Wally
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Ace Pokemon
 
 Roserade
 Level: 48
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Giga Drain
+- Sludge Bomb
+- Toxic Spikes
+- Sleep Powder
 
 Azumarill
 Level: 49
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Aqua Jet
+- Play Rough
+- Waterfall
+- Ice Punch
 
 Magnezone
 Level: 50
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Thunder Wave
 
 Garchomp
 Level: 51
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Dragon Claw
+- Earthquake
+- Rock Slide
+- Swords Dance
 
 Gardevoir
 Level: 52
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Psychic
+- Moonblast
+- Mystical Fire
+- Calm Mind
 
 Gallade @ Galladite
 Level: 53
@@ -17302,45 +17322,45 @@ Pic: Expert F
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Ace Pokemon
 
 Glimmora @ Focus Sash
-Level: 63
+Level: 70
 - Stealth Rock
 - Sludge Wave
 - Power Gem
 - Earth Power
 
 Toxapex @ Black Sludge
-Level: 64
+Level: 71
 - Toxic
 - Recover
 - Haze
 - Scald
 
 Overqwil
-Level: 64
+Level: 72
 - Barb Barrage
 - Crunch
 - Aqua Tail
 - Swords Dance
 
 Dragalge
-Level: 65
+Level: 73
 - Draco Meteor
 - Sludge Bomb
 - Hydro Pump
 - Thunderbolt
 
 Sneasler
-Level: 66
+Level: 74
 - Close Combat
 - Dire Claw
 - Acrobatics
 - Swords Dance
 
 Gengar @ Gengarite
-Level: 68
+Level: 75
 - Shadow Ball
 - Sludge Bomb
 - Focus Blast
