@@ -1,0 +1,28 @@
+# Dialogue acceptance and Fortree optional encounter — user directive, 2026-11-30
+
+## Campaign-wide dialogue release requirement
+Audit every reachable speaking interaction in the full Neo Emerald campaign, not just named story characters. Every NPC, ordinary route trainer, double battle partner, rematch, trainer call, sign, shopkeeper, optional interaction, cutscene, battle intro/defeat/victory and repeat state must have deliberate Neo-era text. Cover alternate gender branches, pre/post badge states, decline/accept paths, quest failure/retry, bag full, reload, and postgame. Preserve correct generic mechanics text; mark deliberately retained lines as reviewed rather than blindly replacing them. Remove obsolete parent/Norman, old Gym order, HMs-as-field-gates, original faction leaders, contradictory time references and vanilla plot assumptions. Maintain a per-map inventory of bound scripts and all reachable text labels, state branches and disposition (rewritten/approved retained/unreachable/blocked). Follow cross-map scripts, trainer rematches, battle strings and Match Call. Never treat the presence of a rewritten intro as approval of an entire NPC. Do not delete shared scripts or renumber IDs to clean up unused text. Preserve approved storyboards and concurrent work. Require compile and fresh/migrated save emulator checks.
+
+## Menace Stan — optional Fortree prison encounter
+Place a Poké Maniac overworld sprite in a cell adjacent to Professor Birch, within the planned Team Null underground prison guarded by Nox. No change to Birch rescue, Nox, badges, or major narrative. Player may decline to open Stan's cell without penalty. On acceptance, allow Stan to exit his cell and initiate a single battle. He returns to his cell after defeat; no repeat battle, no extra progression or reward except ordinary battle payout if desired. On losing or leaving, restore a retryable state; save/reload preserves defeated state. No explicit explanation of his offense; comedy centers on his Pokémon's refusal of his commands.
+
+User-authored pre-battle dialogue:
+> look man I don’t even get why I’m down here their MY Pokemon and last I checked there aren’t technically any rules against them or laws about this sort of thing
+
+User-authored defeat dialogue:
+> I’m just…. Gonna go back to jail.
+
+Use Poké Maniac battle portrait. Display name MENACE STAN (verify name capacity); male trainer. Five Pokémon, levels pending balance against the prison encounter. Preserve exact move sets; unused move slots must be MOVE_NONE rather than auto-populated moves. Kirlia male; Lopunny and Gardevoir female. Other genders not specified.
+
+| Species | Command obedience | Moves |
+| --- | --- | --- |
+| Gardevoir | 10% | Protect |
+| Lopunny | 50% | Bounce, Baby-Doll Eyes, Work Up, Attract |
+| Vaporeon | 100% | Acid Armor, Baby-Doll Eyes, Captivate, Nuzzle |
+| Muk | 100% | Minimize, Growth, Spit Up, Gunk Shot |
+| Kirlia (male) | 50% | Calm Mind |
+
+User-required refusal message: `{attacker name} refused to obey out of disgust for their trainer` (wrap for GBA textbox, preserve wording). Roll independently on attempted commands, not per animation, not repeatedly while a battle script resumes. No PP consumption or executed move on disgust refusal. Kirlia is confused throughout battle including entry and after switching; if an obey roll succeeds, standard confusion handling applies, no silent immunity. Scope entirely to opponent-side battlers owned by the dedicated appended TRAINER_NEO_MENACE_STAN ID in this encounter. Do not use global traded Pokémon obedience logic or alter wild/player/other trainers. Use normal turn termination and move-end cleanup. Ensure no infinite turn loops, protect/Bounce continuation or PP/Struggle regression. Test RNG outcomes deterministically and both loss and victory paths. For the deliberately unconventional moves use explicit trainer moves rather than modifying learnsets.
+
+## Integration dependencies
+As of inspected Build 26 branches the Fortree prison map is not registered. Do not put Stan in a random house or override existing map IDs to fake implementation. Build the dedicated prison with Birch and Nox first, append new map/trainer IDs, reconcile with current production branch, and integrate the event and battle-specific hook in one verified batch. This document is a design/QA directive, not proof of runtime implementation.
