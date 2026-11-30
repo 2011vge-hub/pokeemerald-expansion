@@ -760,10 +760,10 @@ Mauville_NeoOnFrame:
 Mauville_NeoIncomingCall:
 	lockall
 	setvar VAR_TEMP_F, 0
-	setflag FLAG_NEO_HALE_SUMMIT_CALL
 	pokenavcall Mauville_NeoIncomingText
 	waitmessage
 	closemessage
+	setflag FLAG_NEO_HALE_SUMMIT_CALL
 	releaseall
 	end
 
