@@ -41,7 +41,8 @@ struct MemBlock
     u8 data[0];
 };
 
-#define HEAP_SIZE 0x1C500
+// Experimental +16 KiB heap; retain at least 16 KiB unallocated EWRAM in CI.
+#define HEAP_SIZE 0x20500
 extern u8 gHeap[HEAP_SIZE];
 
 #if TESTING || !defined(NDEBUG)

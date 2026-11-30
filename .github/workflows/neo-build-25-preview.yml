@@ -5,6 +5,7 @@ on:
       - neo-emerald/build-25-preview
       - neo-emerald/build-26-production-sprint
       - neo-emerald/build-26-ui-diagnostic
+      - neo-emerald/build-26-heap-expansion
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,17 +27,24 @@ jobs:
           arm-none-eabi-gcc --version
       - name: Compile preview ROM
         run: make -j$(nproc) -O all
+      - name: Enforce EWRAM budget
+        run: |
+          arm-none-eabi-size -A pokeemerald.elf | tee memory-sections.txt
+          used=$(awk '$1 ~ /^\.ewram($|\.)/ {sum += $2; count++} END {if (!count) exit 1; print sum}' memory-sections.txt)
+          echo "EWRAM sections: ${used} bytes; maximum allowed: 245760 bytes"
+          test "$used" -le 245760
       - name: Validate and package ROM
         run: |
           test -s pokeemerald.gba
           mkdir -p preview-artifact
           cp pokeemerald.gba preview-artifact/Pokemon-Neo-Emerald-Build-26-Experimental.gba
+          cp memory-sections.txt preview-artifact/
           cd preview-artifact
           sha256sum Pokemon-Neo-Emerald-Build-26-Experimental.gba > SHA256SUMS.txt
           printf '%s\n' "$GITHUB_SHA" > SOURCE-COMMIT.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Neo-Emerald-Build-26-UI-Diagnostic
+          name: Neo-Emerald-Build-26-Heap-Expansion
           path: preview-artifact/
           if-no-files-found: error
           retention-days: 7
