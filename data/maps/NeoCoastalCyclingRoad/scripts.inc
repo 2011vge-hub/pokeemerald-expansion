@@ -7,6 +7,11 @@ NeoCoastal_SlateportGate::
 	goto_if_unset FLAG_BADGE05_GET, NeoCoastal_GateClosed
 	goto_if_unset FLAG_NEO_FORTREE_REPORT, NeoCoastal_GateClosed
 	goto_if_unset FLAG_VISITED_LILYCOVE_CITY, NeoCoastal_GateClosed
+	checkitem ITEM_MACH_BIKE, 1
+	goto_if_eq VAR_RESULT, TRUE, NeoCoastal_SlateportBikeReady
+	checkitem ITEM_ACRO_BIKE, 1
+	goto_if_ne VAR_RESULT, TRUE, NeoCoastal_NoBike
+NeoCoastal_SlateportBikeReady:
 	msgbox NeoCoastal_EnterQuestion, MSGBOX_YESNO
 	goto_if_ne VAR_RESULT, YES, NeoCoastal_GateCancel
 	warp MAP_NEO_COASTAL_CYCLING_ROAD, 3, 5
@@ -20,6 +25,11 @@ NeoCoastal_LilycoveGate::
 	goto_if_unset FLAG_BADGE05_GET, NeoCoastal_GateClosed
 	goto_if_unset FLAG_NEO_FORTREE_REPORT, NeoCoastal_GateClosed
 	goto_if_unset FLAG_VISITED_LILYCOVE_CITY, NeoCoastal_GateClosed
+	checkitem ITEM_MACH_BIKE, 1
+	goto_if_eq VAR_RESULT, TRUE, NeoCoastal_LilycoveBikeReady
+	checkitem ITEM_ACRO_BIKE, 1
+	goto_if_ne VAR_RESULT, TRUE, NeoCoastal_NoBike
+NeoCoastal_LilycoveBikeReady:
 	msgbox NeoCoastal_EnterQuestion, MSGBOX_YESNO
 	goto_if_ne VAR_RESULT, YES, NeoCoastal_GateCancel
 	warp MAP_NEO_COASTAL_CYCLING_ROAD, 68, 5
@@ -144,3 +154,22 @@ NeoCoastal_RestText:
 
 NeoCoastal_RestDoneText:
 	.string "Your party is ready to ride.$"
+
+NeoCoastal_NoBike:
+	msgbox NeoCoastal_NoBikeText, MSGBOX_DEFAULT
+	release
+	end
+NeoCoastal_NoBikeText:
+	.string "Bring a bicycle from RYDEL's shop\n"
+	.string "in MAUVILLE to use the coastal road.$"
+
+NeoCoastal_BattleIsabel::
+	trainerbattle_single TRAINER_ISABEL_1, NeoCoastal_IsabelIntro, NeoCoastal_IsabelLoss
+	msgbox NeoCoastal_IsabelAfter, MSGBOX_AUTOCLOSE
+	end
+NeoCoastal_IsabelIntro:
+	.string "Let's finish with a strong sprint!$"
+NeoCoastal_IsabelLoss:
+	.string "What a race!$"
+NeoCoastal_IsabelAfter:
+	.string "See you on the coastal road.$"

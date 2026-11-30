@@ -349,6 +349,16 @@
       "y": 12,
       "respawn_map": "MAP_SIX_ISLAND_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SIX_ISLAND_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_RELICREST",
+      "map": "MAP_RELICREST",
+      "x": 4,
+      "y": 18,
+      "respawn_map": "MAP_RELICREST_POKEMON_CENTER",
+      "respawn_npc": "LOCALID_RELICREST_NURSE",
+      "respawn_x": 7,
+      "respawn_y": 3
     }
   ]
 }

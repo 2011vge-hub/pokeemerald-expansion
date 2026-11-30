@@ -881,8 +881,19 @@ DewfordTown_NeoSurveyReturn:
 	.string "Show STERN what you found.$"
 
 DewfordTown_NeoBoardwalkSign::
-	msgbox DewfordTown_NeoBoardwalkText, MSGBOX_SIGN
+	lock
+	msgbox DewfordTown_NeoLiftQuestion, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, DewfordTown_NeoLiftCancel
+	closemessage
+	warp MAP_GRANITE_CAVE_1F, 37, 11
+	waitstate
+DewfordTown_NeoLiftCancel:
+	release
 	end
+
+DewfordTown_NeoLiftQuestion:
+	.string "DEWFORD UNDERGROUND - ACCESS LIFT\p"
+	.string "Descend into the city?$"
 DewfordTown_NeoBoardwalkText:
 	.string "DEWFORD - SURFACE LANDING\p"
 	.string "Follow the boardwalk north to\n"

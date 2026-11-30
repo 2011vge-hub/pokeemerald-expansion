@@ -5717,11 +5717,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Plusle @ Oran Berry
-Level: 14
+Level: 48
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Minun @ Oran Berry
-Level: 14
+Level: 49
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_ISABEL_2 ===
@@ -5734,11 +5734,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Plusle @ Oran Berry
-Level: 26
+Level: 50
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
 Minun @ Oran Berry
-Level: 26
+Level: 51
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
 === TRAINER_ISABEL_3 ===
@@ -5751,11 +5751,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Plusle @ Oran Berry
-Level: 29
+Level: 52
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
 Minun @ Oran Berry
-Level: 29
+Level: 53
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
 === TRAINER_ISABEL_4 ===
@@ -5768,11 +5768,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Plusle @ Oran Berry
-Level: 32
+Level: 54
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 Minun @ Oran Berry
-Level: 32
+Level: 55
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_ISABEL_5 ===
@@ -5785,11 +5785,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Plusle @ Sitrus Berry
-Level: 35
+Level: 56
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 Minun @ Sitrus Berry
-Level: 35
+Level: 57
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 === TRAINER_TIMOTHY_1 ===
@@ -6730,10 +6730,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Magneton
-Level: 39
+Level: 44
 
 Manectric
-Level: 40
+Level: 45
 
 === TRAINER_ANTHONY ===
 Name: ANTHONY
@@ -6745,10 +6745,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Lanturn
-Level: 40
+Level: 45
 
 Electrode
-Level: 42
+Level: 46
 
 === TRAINER_BENJAMIN_1 ===
 Name: BENJAMIN
@@ -6760,10 +6760,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Skarmory
-Level: 42
+Level: 46
 
 Magneton
-Level: 43
+Level: 47
 
 === TRAINER_BENJAMIN_2 ===
 Name: BENJAMIN
@@ -6775,7 +6775,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Magnemite
-Level: 30
+Level: 48
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
 === TRAINER_BENJAMIN_3 ===
@@ -6788,7 +6788,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Magnemite
-Level: 33
+Level: 50
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
 === TRAINER_BENJAMIN_4 ===
@@ -6801,7 +6801,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Magneton
-Level: 36
+Level: 52
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_BENJAMIN_5 ===
@@ -6814,7 +6814,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Magneton
-Level: 39
+Level: 54
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 === TRAINER_ABIGAIL_1 ===
@@ -6827,10 +6827,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Linoone
-Level: 41
+Level: 46
 
 Mightyena
-Level: 42
+Level: 47
 
 === TRAINER_JASMINE ===
 Name: JASMINE
@@ -6842,10 +6842,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Swellow
-Level: 39
+Level: 44
 
 Dodrio
-Level: 41
+Level: 45
 
 === TRAINER_ABIGAIL_2 ===
 Name: ABIGAIL
@@ -6857,7 +6857,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Magnemite
-Level: 28
+Level: 48
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
 === TRAINER_ABIGAIL_3 ===
@@ -6870,7 +6870,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Magnemite
-Level: 31
+Level: 50
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
 === TRAINER_ABIGAIL_4 ===
@@ -6883,7 +6883,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Magneton
-Level: 34
+Level: 52
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_ABIGAIL_5 ===
@@ -6896,7 +6896,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Magneton
-Level: 37
+Level: 54
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 === TRAINER_DYLAN_1 ===
@@ -13275,10 +13275,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Pelipper
-Level: 42
+Level: 47
 
 Flygon
-Level: 44
+Level: 48
 
 === TRAINER_MARCOS ===
 Name: MARCOS

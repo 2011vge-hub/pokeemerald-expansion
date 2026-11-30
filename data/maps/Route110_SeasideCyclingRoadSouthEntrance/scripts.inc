@@ -4,7 +4,9 @@ Route110_SeasideCyclingRoadSouthEntrance_MapScripts::
 Route110_SeasideCyclingRoadSouthEntrance_EventScript_Clerk::
 	lock
 	faceplayer
-	msgbox Route110_SeasideCyclingRoadSouthEntrance_Text_GoAllOutOnCyclingRoad, MSGBOX_DEFAULT
+	clearflag FLAG_SYS_CYCLING_ROAD
+	setvar VAR_CYCLING_CHALLENGE_STATE, 0
+	msgbox Route110_SeasideCyclingRoadSouthEntrance_NeoClosed, MSGBOX_DEFAULT
 	release
 	end
 
@@ -47,3 +49,8 @@ Route110_SeasideCyclingRoadSouthEntrance_Text_TooDangerousToWalk:
 	.string "ROAD. It's too dangerous.\p"
 	.string "Please come back with a BIKE.$"
 
+
+Route110_SeasideCyclingRoadSouthEntrance_NeoClosed:
+	.string "The old bridge is closed.\p"
+	.string "Use the pedestrian route or ask\n"
+	.string "at SLATEPORT for the coastal road.$"
