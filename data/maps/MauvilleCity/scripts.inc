@@ -783,8 +783,11 @@ Mauville_NeoIssueRing:
 	giveitem ITEM_MEGA_RING
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 Mauville_NeoIssueStone:
+	checkitem ITEM_LUCARIONITE
+	goto_if_eq VAR_RESULT, TRUE, Mauville_NeoFinishBriefing
 	giveitem ITEM_LUCARIONITE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+Mauville_NeoFinishBriefing:
 	setflag FLAG_NEO_MAUVILLE_BRIEFED
 	msgbox Mauville_NeoRockBreakerIssuedText, MSGBOX_DEFAULT
 	msgbox Mauville_NeoBriefingText, MSGBOX_DEFAULT
