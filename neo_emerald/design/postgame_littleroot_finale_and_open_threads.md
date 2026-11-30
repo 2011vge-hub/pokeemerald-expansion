@@ -21,3 +21,6 @@ Recheck exact source for Wally rematch and Littleroot map collision before imple
 
 ## Mt. Pyre-to-League bridge — approved 2026-11-30
 May retreats with the other surviving admins after the Water Bell intervention. Hale recognizes survival and prevention of Arceus's full unleashed power as a victory, tasks the Ranger Corps with locating the fugitives and directs the player to defeat the remaining Gym Leaders, Elite Four and Champion Brendan to become strong enough for the later hunt. Postgame admin resolution remains a separate condition for May and Arceus appearing at Norman's Littleroot gravestone. Exact residual control, bell custody and recovery mechanics remain open.
+
+## Postgame rematch integration — 2026-11-30
+User now specifies Roxanne first (no lead), seven other Gym rematches in any order, with victory unlocking specific encounters and clues. Brawly → Nihl below Dewford B6F, Flannery → Vesta atop Mt. Chimney, Coral → Caspian in Sootopolis, Cayton → Meteor Falls/Vex suggested. See postgame_gym_rematch_investigation_network.md for authoritative details and separately marked proposed remaining leads/rosters. This supersedes earlier suggested target locations for Nihl and any strictly linear hunt; Wally's Norman/Slaking testimony remains. All surviving unique Null admins must be resolved for Littleroot finale. No runtime implementation implied.
