@@ -194,8 +194,9 @@ enum {
     PLIST_CONTACTED,
 };
 
-// This buffer can be read by custom Pokémon Centers before InitUnionRoom runs.
-static EWRAM_DATA u8 sUnionRoomPlayerName[12] = {EOS};
+// EWRAM_DATA is a zero-initialized section. The bounded reader below rejects
+// an uninitialized name even before InitUnionRoom installs the EOS marker.
+static EWRAM_DATA u8 sUnionRoomPlayerName[12] = {};
 EWRAM_DATA u8 gPlayerCurrActivity = 0;
 static EWRAM_DATA u8 sPlayerActivityGroupSize = 0;
 static EWRAM_DATA union
