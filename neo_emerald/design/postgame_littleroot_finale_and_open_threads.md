@@ -18,3 +18,6 @@
 
 ## Runtime acceptance
 Recheck exact source for Wally rematch and Littleroot map collision before implementing. Preserve normal Wally badge battle, early marker and archive gate. Postgame grave persistent on revisits, May/Arceus hidden until required flags; no encounter while merely researching Littleroot. Track resolved unique admins rather than count battles; optional Wally rematch supplies narrative context only. May victory flag persists even if player leaves before Arceus; capture Lv100 distinct wild encounter, retryable until caught, no duplicate. Distinct chapter and battle flags, preserve save compatibility; no map/scene implementation or emulator test claimed.
+
+## Mt. Pyre-to-League bridge — approved 2026-11-30
+May retreats with the other surviving admins after the Water Bell intervention. Hale recognizes survival and prevention of Arceus's full unleashed power as a victory, tasks the Ranger Corps with locating the fugitives and directs the player to defeat the remaining Gym Leaders, Elite Four and Champion Brendan to become strong enough for the later hunt. Postgame admin resolution remains a separate condition for May and Arceus appearing at Norman's Littleroot gravestone. Exact residual control, bell custody and recovery mechanics remain open.
