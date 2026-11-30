@@ -448,16 +448,6 @@ const struct Tileset gTileset_SecretBaseYellowCave =
     .callback = NULL,
 };
 
-const struct Tileset gTileset_InsideOfTruck =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_InsideOfTruck,
-    .palettes = gTilesetPalettes_InsideOfTruck,
-    .metatiles = gMetatiles_InsideOfTruck,
-    .metatileAttributes = gMetatileAttributes_InsideOfTruck,
-    .callback = NULL,
-};
 
 const struct Tileset gTileset_Unused2 =
 {
@@ -635,16 +625,6 @@ const struct Tileset gTileset_FortreeGym =
     .callback = NULL,
 };
 
-const struct Tileset gTileset_MossdeepGym =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_MossdeepGym,
-    .palettes = gTilesetPalettes_MossdeepGym,
-    .metatiles = gMetatiles_MossdeepGym,
-    .metatileAttributes = gMetatileAttributes_MossdeepGym,
-    .callback = NULL,
-};
 
 const struct Tileset gTileset_InsideShip =
 {

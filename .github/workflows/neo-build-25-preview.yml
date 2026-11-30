@@ -9,6 +9,7 @@ on:
       - neo-emerald/build-26-memory-budget
       - neo-emerald/build-26-memory-efficiency
       - neo-emerald/build-26-asset-audit
+      - neo-emerald/build-26-storage-retirement
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +24,18 @@ jobs:
       COMPARE: 0
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Archive retired originals
+        if: github.ref_name == 'neo-emerald/build-26-storage-retirement'
+        run: python3 neo_emerald/tools/archive_retired_assets.py
+      - uses: actions/upload-artifact@v4
+        if: github.ref_name == 'neo-emerald/build-26-storage-retirement'
+        with:
+          name: Neo-Emerald-Retired-Assets-Backup
+          path: retired-assets.zip
+          if-no-files-found: error
+          retention-days: 30
       - name: Install ARM toolchain
         run: |
           sudo apt-get update
@@ -56,7 +69,7 @@ jobs:
           printf '%s\n' "$GITHUB_SHA" > SOURCE-COMMIT.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Neo-Emerald-Build-26-Asset-Retirement
+          name: Neo-Emerald-Build-26-Storage-Retirement
           path: preview-artifact/
           if-no-files-found: error
           retention-days: 7

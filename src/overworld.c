@@ -2123,6 +2123,37 @@ void CB2_ContinueSavedGame(void)
     if (gSaveFileStatus == SAVE_STATUS_ERROR)
         ResetWinStreaks();
 
+    // Migrate legacy saves in retired maps before loading their replaced layout.
+    if ((gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MOSSDEEP_CITY_GYM)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MOSSDEEP_CITY_GYM))
+     || (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_INSIDE_OF_TRUCK)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_INSIDE_OF_TRUCK)))
+    {
+        bool32 fromTruck = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_INSIDE_OF_TRUCK)
+                        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_INSIDE_OF_TRUCK);
+        if (fromTruck)
+        {
+            if (VarGet(VAR_NEO_FERRY_DISPATCH) == 0)
+                VarSet(VAR_NEO_FERRY_DISPATCH, 1);
+            SetLastHealLocationWarp(HEAL_LOCATION_MOSSDEEP_CITY);
+            SetWarpDestination(MAP_GROUP(MAP_MOSSDEEP_CITY_RANGER_BRIEFING_ROOM),
+                               MAP_NUM(MAP_MOSSDEEP_CITY_RANGER_BRIEFING_ROOM), WARP_ID_NONE, 7, 6);
+        }
+        else
+            SetWarpDestination(MAP_GROUP(MAP_MOSSDEEP_CITY_RANGER_BASE_1F),
+                               MAP_NUM(MAP_MOSSDEEP_CITY_RANGER_BASE_1F), WARP_ID_NONE, 7, 8);
+        ClearContinueGameWarpStatus();
+        WarpIntoMap();
+        PlayTimeCounter_Start();
+        ScriptContext_Init();
+        UnlockPlayerFieldControls();
+        gExitStairsMovementDisabled = TRUE;
+        InitMatchCallCounters();
+        TryPutTodaysRivalTrainerOnAir();
+        SetMainCallback2(CB2_LoadMap);
+        return;
+    }
+
     LoadSaveblockMapHeader();
     ClearDiveAndHoleWarps();
     trainerHillMapId = GetCurrentTrainerHillMapId();
