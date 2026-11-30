@@ -6,6 +6,7 @@ on:
       - neo-emerald/build-26-production-sprint
       - neo-emerald/build-26-ui-diagnostic
       - neo-emerald/build-26-heap-expansion
+      - neo-emerald/build-26-memory-budget
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,18 +34,23 @@ jobs:
           used=$(awk '$1 ~ /^\.ewram($|\.)/ {sum += $2; count++} END {if (!count) exit 1; print sum}' memory-sections.txt)
           echo "EWRAM sections: ${used} bytes; maximum allowed: 245760 bytes"
           test "$used" -le 245760
+          arm-none-eabi-nm -S --size-sort --radix=d pokeemerald.elf | awk 'NF >= 4 && $1 ~ /^[0-9]+$/ && $2 ~ /^[0-9]+$/ && $1+0 >= 33554432 && $1+0 < 33816576 && $2+0 > 0 {print $2+0, $1+0, $3, $4}' | sort -k1,1nr > ewram-symbols.txt
+          test -s ewram-symbols.txt
+          awk '$4 == "gHeap" && $1 == 134400 {found=1} END {exit !found}' ewram-symbols.txt
+          echo "Largest EWRAM symbols (size in bytes, address in decimal, type, name):"
+          head -40 ewram-symbols.txt
       - name: Validate and package ROM
         run: |
           test -s pokeemerald.gba
           mkdir -p preview-artifact
           cp pokeemerald.gba preview-artifact/Pokemon-Neo-Emerald-Build-26-Experimental.gba
-          cp memory-sections.txt preview-artifact/
+          cp memory-sections.txt ewram-symbols.txt preview-artifact/
           cd preview-artifact
           sha256sum Pokemon-Neo-Emerald-Build-26-Experimental.gba > SHA256SUMS.txt
           printf '%s\n' "$GITHUB_SHA" > SOURCE-COMMIT.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Neo-Emerald-Build-26-Heap-Expansion
+          name: Neo-Emerald-Build-26-Memory-Budget
           path: preview-artifact/
           if-no-files-found: error
           retention-days: 7
