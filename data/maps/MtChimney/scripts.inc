@@ -605,75 +605,62 @@ MtChimney_Text_MaxieYouHaventSeenLastOfMagma:
 	.string "obtain that ORB… Fufufu…$"
 
 MtChimney_Text_TabithaIntro:
-	.string "Hehehe!\p"
-	.string "So you've come all the way here!\p"
-	.string "But you're too late!\n"
-	.string "I've already delivered the METEORITE\l"
-	.string "from METEOR FALLS to the BOSS!$"
+	.string "NEO MAGMA OFFICER: Hold it, RANGER!"
+	.string "\pThe vent readings are finally stable."
+	.string "\nVESTA needs more time at the controls.$"
 
 MtChimney_Text_TabithaDefeat:
-	.string "Hehehe…\p"
-	.string "Even though I've lost, if our leader\n"
-	.string "awakens that thing…$"
+	.string "The pressure charts…"
+	.string "\nProtect them!$"
 
 MtChimney_Text_TabithaPostBattle:
-	.string "BOSS, hurry!\n"
-	.string "Give it the METEORITE's energy!\p"
-	.string "Hehehe…$"
+	.string "You can stop this test, RANGER."
+	.string "\pYou cannot stop what it has revealed.$"
 
 MtChimney_Text_Grunt2Intro:
-	.string "We of TEAM MAGMA are working hard for\n"
-	.string "everyone's sake.\p"
-	.string "Like, if that thing's power made more\n"
-	.string "land, there'd be more places to live.\p"
-	.string "Everyone'd be happy!$"
+	.string "The vent is nearly at full pressure."
+	.string "\pNEO MAGMA will get its readings!$"
 
 MtChimney_Text_Grunt2Defeat:
-	.string "Hunh?\n"
-	.string "What do you mean I lost?$"
+	.string "The sensors are still running…$"
 
 MtChimney_Text_Grunt2PostBattle:
-	.string "Our BOSS says, “It will make everyone\n"
-	.string "happy.”\p"
-	.string "But why does everyone keep getting\n"
-	.string "in our way?$"
+	.string "Our CHARCADET can withstand the heat."
+	.string "\pCan your RANGER gear do the same?$"
 
 MtChimney_Text_Grunt1Intro:
-	.string "If there were more land, I'd be able\n"
-	.string "to get a big house of my own!\p"
-	.string "I'm going to build it on hardened lava!$"
+	.string "NEO AQUA cut our supply line!"
+	.string "\pNo one else gets past this checkpoint.$"
 
 MtChimney_Text_Grunt1Defeat:
-	.string "My dream of a big house…$"
+	.string "I've lost the checkpoint!$"
 
 MtChimney_Text_Grunt1PostBattle:
-	.string "A kid like you, you ought to be\n"
-	.string "splashing about in the waves!$"
+	.string "VESTA is monitoring the main vent."
+	.string "\nYou're too late to stop the readings.$"
 
 MtChimney_Text_TeamAquaAlwaysMessingWithPlans:
-	.string "That annoying TEAM AQUA…\n"
-	.string "They always mess with our plans!$"
+	.string "NEO AQUA wants our pressure charts."
+	.string "\nKeep their crew away from the vents!$"
 
 MtChimney_Text_MeteoritesPackAmazingPower:
-	.string "METEORITES pack amazing power!$"
+	.string "The meteorite amplifies the signal."
+	.string "\nKeep the vent controls protected!$"
 
 MtChimney_Text_YouBetterNotMessWithUs:
-	.string "You'd better not mess with us!\p"
-	.string "We're trying to awaken that thing\n"
-	.string "for the benefit of everyone!$"
+	.string "Stay back, RANGER!"
+	.string "\pThe instruments are under pressure!$"
 
 MtChimney_Text_AquasNameSimilar:
-	.string "We're TEAM MAGMA!\p"
-	.string "They're TEAM AQUA!\p"
-	.string "It totally annoys me that they'd\n"
-	.string "use a name like ours!$"
+	.string "NEO AQUA is after the same signal."
+	.string "\nWe won't hand over our research.$"
 
 MtChimney_Text_DouseThemInFire:
-	.string "Yeah!\n"
-	.string "Douse them in fire!$"
+	.string "Don't let them reach the console!$"
 
 MtChimney_Text_KeepMakingMoreLand:
-	.string "We're going to keep making more land!$"
+	.string "This vent is a restricted test site."
+	.string "\nTurn back, RANGER!$"
 
 MtChimney_Text_Bufoh:
 	.string "Bufoh!$"
@@ -708,18 +695,16 @@ MtChimney_Text_ArchieThankYou:
 	.string "{PLAYER}, we shall meet again!$"
 
 MtChimney_Text_MagmaOutnumbersUs:
-	.string "Darn… TEAM MAGMA outnumbers us!\n"
-	.string "We can't keep up with them!$"
+	.string "NEO MAGMA has the vent surrounded."
+	.string "\nCASPIAN needs us to hold this line.$"
 
 MtChimney_Text_LessHabitatForWaterPokemon:
-	.string "If they expand the land, there'll be\n"
-	.string "less habitats for WATER POKéMON!$"
+	.string "We're tracking a pressure signal."
+	.string "\nNEO MAGMA is blocking the sensors.$"
 
 MtChimney_Text_MagmasNameSimilar:
-	.string "We're TEAM AQUA!\p"
-	.string "They're TEAM MAGMA!\p"
-	.string "It burns me up that they'd use such\n"
-	.string "a confusing name!$"
+	.string "Their readings match our sea charts."
+	.string "\pCASPIAN thinks something is answering.$"
 
 MtChimney_Text_Bushaa:
 	.string "Bushaa!$"
@@ -875,32 +860,44 @@ MtChimney_NeoWaitText:
 	.string "Get the RELICREST survey first.$"
 
 MtChimney_NeoVestaText:
-	.string "VESTA: Open the main vent.\p"
-	.string "If NEO AQUA wants our readings,\n"
-	.string "they can dig them out of the ash.$"
+	.string "VESTA: Open the main vent."
+	.string "\pThat signal is stronger than it was"
+	.string "\nat RELICREST. Record every reading."
+	.string "\pIf NEO AQUA wants our charts,"
+	.string "\nthey can dig them out of the ash.$"
 
 MtChimney_NeoVestaChallengeText:
-	.string "VESTA: A RANGER? Stand clear.\n"
-	.string "I'm done waiting for your HQ.$"
+	.string "VESTA: A RANGER? Stand clear."
+	.string "\pYour HQ had years to study this."
+	.string "\nI will not abandon our work now."
+	.string "\pIf you want the vent shut down,"
+	.string "\nyou'll have to make me do it.$"
 
 MtChimney_NeoVestaDefeatText:
 	.string "Fine. Shut it down.$"
 
 MtChimney_NeoVestaRetreatText:
-	.string "VESTA: Close the vent.\n"
-	.string "We're leaving with the chart.$"
+	.string "VESTA: Close the vent."
+	.string "\nWe're leaving with the chart."
+	.string "\pThe signal was real. Remember that"
+	.string "\nwhen your commander reads your report.$"
 
 MtChimney_NeoCaspianOnApproachText:
-	.string "CASPIAN: I'll hold their crew.\n"
-	.string "Stop VESTA at the vent controls.$"
+	.string "CASPIAN: I'll hold their crew."
+	.string "\nStop VESTA at the vent controls."
+	.string "\pI need those instruments intact.$"
 
 MtChimney_NeoCaspianText:
-	.string "CASPIAN: VESTA wanted pressure.\n"
-	.string "I wanted to see what answered.\p"
-	.string "VOLCANION can turn that pressure\n"
-	.string "into steam and move the sea.\p"
-	.string "Tell your commander we'd rather\n"
-	.string "find it before NEO MAGMA does.$"
+	.string "CASPIAN: VESTA wanted pressure."
+	.string "\nI wanted to see what answered."
+	.string "\pThe readings match disturbances"
+	.string "\nwe've tracked beneath the sea."
+	.string "\pVOLCANION can turn that pressure"
+	.string "\ninto steam and move the sea."
+	.string "\pImagine that power unleashed along"
+	.string "\nHoenn's coast."
+	.string "\pTell your commander we'd rather"
+	.string "\nfind it before NEO MAGMA does.$"
 
 
 @ Optional post-summit salvage; existing machine and vendor remain accessible.
