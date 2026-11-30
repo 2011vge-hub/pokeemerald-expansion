@@ -1341,6 +1341,8 @@
 // See constants/opponents.h. The values there + FLAG_TRAINER_FLAG_START are the flag IDs
 
 #define TRAINER_FLAGS_START                                         0x500
+// Reuse the existing defeat bit so migrated saves also despawn Sable.
+#define FLAG_NEO_HIDE_RELICREST_SABLE (TRAINER_FLAGS_START + TRAINER_NEO_SABLE)
 #define TRAINER_FLAGS_END                                           (TRAINER_FLAGS_START + MAX_TRAINERS_COUNT - 1) // 0x85F
 
 // System Flags

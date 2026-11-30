@@ -49,12 +49,24 @@ MtChimney_EventScript_Maxie::
 	closemessage
 	delay 30
 	fadescreenswapbuffers FADE_TO_BLACK
+	@ Remove every Magma object, not only the ones near the camera.
 	removeobject LOCALID_MT_CHIMNEY_MAXIE
-	removeobject LOCALID_MT_CHIMNEY_VESTA_CERULEDGE
-	removeobject LOCALID_MT_CHIMNEY_CASPIAN_DHELMISE
-	removeobject LOCALID_MT_CHIMNEY_MAGMA_GRUNT_1
 	removeobject LOCALID_MT_CHIMNEY_TABITHA
+	removeobject 4
+	removeobject 5
+	removeobject 10
+	removeobject 12
+	removeobject 13
+	removeobject 14
+	removeobject 15
+	removeobject 16
+	removeobject 17
+	removeobject 19
+	removeobject 21
 	removeobject LOCALID_MT_CHIMNEY_MAGMA_GRUNT_2
+	removeobject 24
+	removeobject LOCALID_MT_CHIMNEY_MAGMA_GRUNT_1
+	removeobject LOCALID_MT_CHIMNEY_VESTA_CERULEDGE
 	setflag FLAG_HIDE_MT_CHIMNEY_TEAM_MAGMA
 	fadescreenswapbuffers FADE_FROM_BLACK
 	setobjectxyperm LOCALID_MT_CHIMNEY_ARCHIE, 10, 12
@@ -68,7 +80,15 @@ MtChimney_EventScript_Maxie::
 	closemessage
 	call_if_eq VAR_FACING, DIR_EAST, MtChimney_EventScript_ArchieExitEast
 	call_if_eq VAR_FACING, DIR_NORTH, MtChimney_EventScript_ArchieExitNorth
+	@ Caspian must remain visible until the Volcanion conversation ends.
 	removeobject LOCALID_MT_CHIMNEY_ARCHIE
+	removeobject 6
+	removeobject 7
+	removeobject 8
+	removeobject LOCALID_MT_CHIMNEY_CASPIAN_DHELMISE
+	removeobject 18
+	removeobject 20
+	removeobject 23
 	setflag FLAG_HIDE_MT_CHIMNEY_TEAM_AQUA
 	setflag FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY
 	clearflag FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO
