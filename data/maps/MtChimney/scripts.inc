@@ -50,6 +50,7 @@ MtChimney_EventScript_Maxie::
 	delay 30
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_MT_CHIMNEY_MAXIE
+	removeobject LOCALID_MT_CHIMNEY_CASPIAN_DHELMISE
 	removeobject LOCALID_MT_CHIMNEY_MAGMA_GRUNT_1
 	removeobject LOCALID_MT_CHIMNEY_TABITHA
 	removeobject LOCALID_MT_CHIMNEY_MAGMA_GRUNT_2
@@ -889,7 +890,7 @@ MtChimney_NeoCaspianOnApproachText:
 	.string "\pI'm CASPIAN, leader of NEO AQUA."
 	.string "\pVESTA is at the vent controls."
 	.string "\nShe's pushing the pressure too high."
-	.string "\pDHELMISE and I will hold them here."
+	.string "\pDHELMISE and I will hold the line."
 	.string "\nKeep those instruments intact.$"
 
 MtChimney_NeoCaspianText:
@@ -956,5 +957,5 @@ MtChimney_EventScript_CaspianDhelmise::
 	end
 
 MtChimney_Text_CaspianDhelmise:
-	.string "DHELMISE sways in the volcanic wind.\n"
+	.string "DHELMISE sways in the ash.\n"
 	.string "Its anchor guards CASPIAN.$"
