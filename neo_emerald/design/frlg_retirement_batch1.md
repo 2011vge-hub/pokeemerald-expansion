@@ -1,0 +1,5 @@
+# FireRed retirement batch 1 (experimental)
+Baseline 84ca890a77b41abd595f26ae080312c0cec59057; ROM 26,888,520 B, EWRAM 242,800 B, IWRAM 28,400 B.
+Correct prior audit: FRLG map scripts are guarded by assembler .if IS_FRLG, not unconditional. Do not claim their full source size as linked ROM bytes.
+Batch 1 excludes the Kanto/Sevii Seagallop scene implementation and its graphics from Emerald compilation, retaining original source in Git and exporting a source archive. Three special entry points remain ABI-compatible with harmless fallback values; no numeric special IDs, map IDs, species IDs, flags or save structures changed. The separate script menu, SS Anne, Trainer Tower, Fame Checker and Kanto map assets are NOT retired yet. Hoenn Mr Briney and all Neo travel remain untouched.
+The CI reference gate rejects references to the three entry points outside verified FRLG-only script includes, declarations and the shared special registry. A successful compile and linker delta do not establish emulator-tested safety; require fresh and copied-save Hoenn ferry, Dewford and progression checks before promotion. Do not merge over newer production work.

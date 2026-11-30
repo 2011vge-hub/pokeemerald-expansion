@@ -19,6 +19,8 @@
 #include "constants/seagallop.h"
 #include "constants/songs.h"
 
+#if IS_FRLG
+
 #define TILESTAG_FERRY 3000
 #define TILESTAG_WAKE  4000
 
@@ -505,3 +507,20 @@ bool8 IsPlayerLeftOfVermilionSailor(void)
 
     return FALSE;
 }
+
+#else
+// Keep the shared special-function ABI and IDs stable. The Kanto ferry
+// is not reachable in the Hoenn campaign. Do not reuse these entry points.
+void DoSeagallopFerryScene(void)
+{
+    gSpecialVar_Result = 127;
+}
+u8 GetSeagallopNumber(void)
+{
+    return 0;
+}
+bool8 IsPlayerLeftOfVermilionSailor(void)
+{
+    return FALSE;
+}
+#endif

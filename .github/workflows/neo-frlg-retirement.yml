@@ -1,0 +1,63 @@
+name: Neo Emerald FireRed retirement batch 1
+on:
+  push:
+    branches: [neo-emerald/build-26-frlg-retirement]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GAME_VERSION: EMERALD
+      GAME_REVISION: 0
+      GAME_LANGUAGE: ENGLISH
+      COMPARE: 0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Archive original ferry source and assets
+        run: |
+          mkdir -p retirement-report
+          git archive --format=zip --output=retirement-report/frlg-ferry-originals.zip 84ca890a77b41abd595f26ae080312c0cec59057 src/seagallop.c graphics/seagallop
+          sha256sum retirement-report/frlg-ferry-originals.zip > retirement-report/backup-sha256.txt
+      - name: Reject unexpected runtime references
+        run: |
+          set -o pipefail
+          python3 neo_emerald/tools/check_frlg_ferry_retirement.py | tee retirement-report/reference-audit.txt
+      - name: Install ARM toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
+      - name: Preserve existing map validations
+        run: |
+          python3 neo_emerald/tools/build_littleroot_forest.py --check
+          python3 neo_emerald/tools/validate_map_capacity.py
+      - name: Compile Hoenn-only ferry experiment
+        run: make -j$(nproc) -O all
+      - name: Validate retained ABI and memory budget
+        run: |
+          arm-none-eabi-size -A pokeemerald.elf | tee retirement-report/memory-sections.txt
+          arm-none-eabi-nm -S --size-sort --radix=d pokeemerald.elf > retirement-report/all-symbols.txt
+          arm-none-eabi-nm -n pokeemerald.elf > retirement-report/addresses.txt
+          for name in DoSeagallopFerryScene GetSeagallopNumber IsPlayerLeftOfVermilionSailor; do
+            grep -E "[[:space:]]SPECIAL_${name}$" retirement-report/addresses.txt
+          done
+          used=$(awk '$1 ~ /^\.ewram($|\.)/ {sum += $2; count++} END {if (!count) exit 1; print sum}' retirement-report/memory-sections.txt)
+          test "$used" -le 245760
+          awk '$4 == "gHeap" && $2 == 132352 {found=1} END {exit !found}' retirement-report/all-symbols.txt
+          cp pokeemerald.map retirement-report/linker.map
+          test -s pokeemerald.gba
+          cp pokeemerald.gba retirement-report/Pokemon-Neo-Emerald-Build-26-FRLG-Retirement.gba
+          cd retirement-report
+          sha256sum *.gba > SHA256SUMS.txt
+          printf '%s\n' "$GITHUB_SHA" > SOURCE-COMMIT.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Neo-Emerald-FRLG-Retirement-Batch-1
+          path: retirement-report/
+          if-no-files-found: error
+          retention-days: 30
