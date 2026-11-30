@@ -4,9 +4,17 @@ MauvilleCity_Mart_MapScripts::
 MauvilleCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	msgbox Mauville_DiagBText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Mauville_DiagB
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart MauvilleCity_Mart_Pokemart
+	goto Mauville_DiagExit
+Mauville_DiagB:
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart Mauville_DiagBStock
+Mauville_DiagExit:
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
 	end
@@ -49,3 +57,16 @@ MauvilleCity_Mart_Text_DecisionsDetermineBattle:
 	.string "The TRAINER's decisions determine how\n"
 	.string "battles turn out, I think.$"
 
+
+Mauville_DiagBText:
+	.string "TEST B: Relicrest gear and TMs?$"
+	.align 2
+Mauville_DiagBStock:
+	.2byte ITEM_FOCUS_SASH
+	.2byte ITEM_FOCUS_BAND
+	.2byte ITEM_QUICK_CLAW
+	.2byte ITEM_SCOPE_LENS
+	.2byte ITEM_EXPERT_BELT
+	.2byte ITEM_TM_DIG
+	.2byte ITEM_TM_EARTHQUAKE
+	pokemartlistend
