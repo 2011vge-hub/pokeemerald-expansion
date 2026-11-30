@@ -1,8 +1,9 @@
-name: Neo Emerald Build 25 Preview
+name: Neo Emerald Build 26 Experimental
 on:
   push:
     branches:
       - neo-emerald/build-25-preview
+      - neo-emerald/build-26-production-sprint
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,13 +29,13 @@ jobs:
         run: |
           test -s pokeemerald.gba
           mkdir -p preview-artifact
-          cp pokeemerald.gba preview-artifact/Pokemon-Neo-Emerald-Build-25-Preview.gba
+          cp pokeemerald.gba preview-artifact/Pokemon-Neo-Emerald-Build-26-Experimental.gba
           cd preview-artifact
-          sha256sum Pokemon-Neo-Emerald-Build-25-Preview.gba > SHA256SUMS.txt
+          sha256sum Pokemon-Neo-Emerald-Build-26-Experimental.gba > SHA256SUMS.txt
           printf '%s\n' "$GITHUB_SHA" > SOURCE-COMMIT.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Neo-Emerald-Build-25-Preview
+          name: Neo-Emerald-Build-26-Experimental
           path: preview-artifact/
           if-no-files-found: error
           retention-days: 7
