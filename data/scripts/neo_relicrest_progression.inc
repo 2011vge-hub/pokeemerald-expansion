@@ -460,8 +460,59 @@ Relicrest_BazaarBattleGear::
 	faceplayer
 	message Relicrest_BazaarBattleGearText
 	waitmessage
+	msgbox Relicrest_DiagAText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Relicrest_DiagA
+	msgbox Relicrest_DiagCText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Relicrest_DiagC
+	msgbox Relicrest_DiagDText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Relicrest_DiagD
+	message Relicrest_BazaarBattleGearText
+	waitmessage
 	pokemart Relicrest_BazaarBattleGearStock
 	goto Relicrest_BazaarBattleGearExit
+
+Relicrest_DiagA:
+	message Relicrest_DiagAText
+	waitmessage
+	pokemart Relicrest_DiagBallStock
+	goto Relicrest_BazaarBattleGearExit
+Relicrest_DiagC:
+	message Relicrest_DiagCText
+	waitmessage
+	pokemart Relicrest_DiagNoNpcStock
+	goto Relicrest_BazaarBattleGearExit
+Relicrest_DiagD:
+	message Relicrest_DiagDText
+	waitmessage
+	pokemart Relicrest_DiagNoIconStock
+	goto Relicrest_BazaarBattleGearExit
+Relicrest_DiagAText:
+	.string "TEST A: Known working BALL stock?$"
+Relicrest_DiagCText:
+	.string "TEST C: Hide background NPCs?$"
+Relicrest_DiagDText:
+	.string "TEST D: Hide item icons?$"
+	.align 2
+Relicrest_DiagBallStock:
+	.2byte ITEM_POKE_BALL
+	.2byte ITEM_GREAT_BALL
+	pokemartlistend
+	.align 2
+Relicrest_DiagNoNpcStock::
+	.2byte ITEM_FOCUS_SASH
+	.2byte ITEM_FOCUS_BAND
+	.2byte ITEM_QUICK_CLAW
+	.2byte ITEM_SCOPE_LENS
+	.2byte ITEM_EXPERT_BELT
+	pokemartlistend
+	.align 2
+Relicrest_DiagNoIconStock::
+	.2byte ITEM_FOCUS_SASH
+	.2byte ITEM_FOCUS_BAND
+	.2byte ITEM_QUICK_CLAW
+	.2byte ITEM_SCOPE_LENS
+	.2byte ITEM_EXPERT_BELT
+	pokemartlistend
 Relicrest_BazaarBattleGearExit:
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
