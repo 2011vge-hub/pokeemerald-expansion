@@ -347,6 +347,7 @@ static u8 CreateShopMenu(u8 martType)
 {
     int numMenuItems;
 
+    NeoUiHeapCheckpoint("SHOP BEFORE");
     LockPlayerFieldControls();
     sMartInfo.martType = martType;
 
@@ -367,12 +368,15 @@ static u8 CreateShopMenu(u8 martType)
         numMenuItems = ARRAY_COUNT(sShopMenuActions_BuyQuit);
     }
 
+    fatal_assertf(sMartInfo.windowId < WINDOWS_MAX, "SHOP WINDOW ALLOCATION FAILED");
+    NeoUiHeapCheckpoint("SHOP ALLOCATED");
     SetStandardWindowBorderStyle(sMartInfo.windowId, FALSE);
     PrintMenuTable(sMartInfo.windowId, numMenuItems, sMartInfo.menuActions);
     InitMenuInUpperLeftCornerNormal(sMartInfo.windowId, numMenuItems, 0);
     PutWindowTilemap(sMartInfo.windowId);
     CopyWindowToVram(sMartInfo.windowId, COPYWIN_MAP);
 
+    NeoUiHeapCheckpoint("SHOP DRAWN");
     return CreateTask(Task_ShopMenu, 8);
 }
 
@@ -526,13 +530,16 @@ static void CB2_InitBuyMenu(void)
         ResetSpriteData();
         ResetTasks();
         ClearScheduledBgCopiesToVram();
+        NeoUiHeapCheckpoint("BUY BEFORE");
         sShopData = AllocZeroed(sizeof(struct ShopData));
         sShopData->scrollIndicatorsTaskId = TASK_NONE;
         sShopData->itemSpriteIds[0] = SPRITE_NONE;
         sShopData->itemSpriteIds[1] = SPRITE_NONE;
         if (sMartInfo.martType == MART_TYPE_NORMAL)
             TryBuildDynamicShopItemList(&sMartInfo.itemList, &sMartInfo.itemCount);
+        NeoUiHeapCheckpoint("BUY STOCK");
         BuyMenuBuildListMenuTemplate();
+        NeoUiHeapCheckpoint("BUY ITEM NAMES");
         BuyMenuInitBgs();
         FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 0x20, 0x20);
         FillBgTilemapBufferRect_Palette0(1, 0, 0, 0, 0x20, 0x20);
@@ -547,10 +554,13 @@ static void CB2_InitBuyMenu(void)
             gMain.state++;
         break;
     default:
+        NeoUiHeapCheckpoint("BUY BEFORE GRAPHICS");
         BuyMenuDrawGraphics();
+        NeoUiHeapCheckpoint("BUY GRAPHICS");
         BuyMenuAddScrollIndicatorArrows();
         taskId = CreateTask(Task_BuyMenu, 8);
         gTasks[taskId].tListTaskId = ListMenuInit(&gMultiuseListMenuTemplate, 0, 0);
+        NeoUiHeapCheckpoint("BUY LIST");
         BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         SetVBlankCallback(VBlankCB_BuyMenu);
@@ -597,7 +607,11 @@ static void BuyMenuBuildListMenuTemplate(void)
 static void BuyMenuSetListEntry(struct ListMenuItem *menuItem, enum Item item, u8 *name)
 {
     if (sMartInfo.martType == MART_TYPE_NORMAL)
+    {
+        fatal_assertf(item > ITEM_NONE && item < ITEMS_COUNT, "SHOP INVALID ITEM %d", item);
+        fatal_assertf(StringLength(GetItemName(item)) < sizeof(*sItemNames), "SHOP ITEM NAME OVERFLOW %d", item);
         CopyItemName(item, name);
+    }
     else
         StringCopy(name, gDecorations[item].name);
 
@@ -891,6 +905,7 @@ static void BuyMenuCollectObjectEventData(void)
             // skip if invalid or an overworld Pokémon that is not following the player
             if (objEventId != OBJECT_EVENTS_COUNT && !(gObjectEvents[objEventId].active && gObjectEvents[objEventId].graphicsId & OBJ_EVENT_MON && gObjectEvents[objEventId].localId != OBJ_EVENT_ID_FOLLOWER))
             {
+                fatal_assertf(numObjects < OBJECT_EVENTS_COUNT, "SHOP VIEWPORT OBJECT OVERFLOW");
                 sShopData->viewportObjects[numObjects][OBJ_EVENT_ID] = objEventId;
                 sShopData->viewportObjects[numObjects][X_COORD] = x;
                 sShopData->viewportObjects[numObjects][Y_COORD] = y;

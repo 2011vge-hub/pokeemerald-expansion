@@ -224,3 +224,38 @@ const char *MemBlockLocation(const struct MemBlock *block)
 
     return (const char *)(ROM_START | (block->locationHi << 14) | block->locationLo);
 }
+
+// Neo Emerald diagnostic: verify the physical heap chain before following pointers.
+void NeoUiHeapCheckpoint(const char *stage)
+{
+    const uintptr_t start = (uintptr_t)sHeapStart;
+    const uintptr_t end = start + sHeapSize;
+    uintptr_t cursor = start;
+    const struct MemBlock *prev = (const struct MemBlock *)start;
+    u32 freeBytes = 0, largest = 0, blocks = 0;
+
+    fatal_assertf(start != 0 && sHeapSize >= sizeof(struct MemBlock), "UI HEAP NOT INITIALIZED %s", stage);
+    for (;;)
+    {
+        fatal_assertf(cursor <= end - sizeof(struct MemBlock) && (cursor & 3) == 0, "UI HEAP RANGE %s", stage);
+        const struct MemBlock *block = (const struct MemBlock *)cursor;
+        fatal_assertf(block->magic == MALLOC_SYSTEM_ID && block->prev == prev, "UI HEAP HEADER %s BLOCK %d", stage, blocks);
+        fatal_assertf(block->size <= end - cursor - sizeof(*block), "UI HEAP SIZE %s BLOCK %d", stage, blocks);
+        uintptr_t next = cursor + sizeof(*block) + block->size;
+        if (!block->allocated)
+        {
+            freeBytes += block->size;
+            largest = max(largest, block->size);
+        }
+        blocks++;
+        if (next == end)
+        {
+            fatal_assertf((uintptr_t)block->next == start, "UI HEAP END %s", stage);
+            break;
+        }
+        fatal_assertf((uintptr_t)block->next == next, "UI HEAP LINK %s BLOCK %d", stage, blocks);
+        prev = block;
+        cursor = next;
+    }
+    DebugPrintf("NEO UI %s: free %d largest %d blocks %d", stage, freeBytes, largest, blocks);
+}

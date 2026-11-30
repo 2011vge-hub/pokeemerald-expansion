@@ -916,7 +916,10 @@ void CreateYesNoMenuAtPos(const struct WindowTemplate *window, u8 fontId, u8 lef
 {
     struct TextPrinterTemplate printer;
 
+    NeoUiHeapCheckpoint("YESNO BEFORE");
     sYesNoWindowId = AddWindow(window);
+    fatal_assertf(sYesNoWindowId < WINDOWS_MAX, "YESNO WINDOW ALLOCATION FAILED");
+    NeoUiHeapCheckpoint("YESNO ALLOCATED");
     DrawStdFrameWithCustomTileAndPalette(sYesNoWindowId, TRUE, baseTileNum, paletteNum);
 
     printer.currentChar = gText_YesNo;
@@ -1362,7 +1365,10 @@ void CreateYesNoMenu(const struct WindowTemplate *window, u16 baseTileNum, u8 pa
 {
     struct TextPrinterTemplate printer;
 
+    NeoUiHeapCheckpoint("YESNO BEFORE");
     sYesNoWindowId = AddWindow(window);
+    fatal_assertf(sYesNoWindowId < WINDOWS_MAX, "YESNO WINDOW ALLOCATION FAILED");
+    NeoUiHeapCheckpoint("YESNO ALLOCATED");
     DrawStdFrameWithCustomTileAndPalette(sYesNoWindowId, TRUE, baseTileNum, paletteNum);
 
     printer.currentChar = gText_YesNo;
