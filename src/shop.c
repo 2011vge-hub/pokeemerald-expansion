@@ -108,6 +108,11 @@ struct ShopData
     s16 viewportObjects[OBJECT_EVENTS_COUNT][5];
 };
 
+// Diagnostic branch only: stock pointers identify identical inventories with different rendering modes.
+extern const u16 Relicrest_DiagNoNpcStock[];
+extern const u16 Relicrest_DiagNoIconStock[];
+enum { NEO_SHOP_DIAG_NORMAL, NEO_SHOP_DIAG_NO_NPCS, NEO_SHOP_DIAG_NO_ICONS };
+static EWRAM_DATA u8 sNeoShopDiagnosticMode = NEO_SHOP_DIAG_NORMAL;
 static EWRAM_DATA struct MartInfo sMartInfo = {0};
 static EWRAM_DATA struct ShopData *sShopData = NULL;
 static EWRAM_DATA struct ListMenuItem *sListMenuItems = NULL;
@@ -722,6 +727,8 @@ static void BuyMenuAddItemIcon(enum Item item, u8 iconSlot)
 {
     u8 spriteId;
     u8 *spriteIdPtr = &sShopData->itemSpriteIds[iconSlot];
+    if (sNeoShopDiagnosticMode == NEO_SHOP_DIAG_NO_ICONS)
+        return;
     if (*spriteIdPtr != SPRITE_NONE)
         return;
 
@@ -823,8 +830,11 @@ static void BuyMenuDrawGraphics(void)
 
 static void BuyMenuDrawMapGraphics(void)
 {
-    BuyMenuCollectObjectEventData();
-    BuyMenuDrawObjectEvents();
+    if (sNeoShopDiagnosticMode != NEO_SHOP_DIAG_NO_NPCS)
+    {
+        BuyMenuCollectObjectEventData();
+        BuyMenuDrawObjectEvents();
+    }
     BuyMenuDrawMapBg();
 }
 
@@ -1339,6 +1349,11 @@ static void RecordItemPurchase(u8 taskId)
 
 void CreatePokemartMenu(const u16 *itemsForSale)
 {
+    sNeoShopDiagnosticMode = NEO_SHOP_DIAG_NORMAL;
+    if (itemsForSale == Relicrest_DiagNoNpcStock)
+        sNeoShopDiagnosticMode = NEO_SHOP_DIAG_NO_NPCS;
+    else if (itemsForSale == Relicrest_DiagNoIconStock)
+        sNeoShopDiagnosticMode = NEO_SHOP_DIAG_NO_ICONS;
     CreateShopMenu(MART_TYPE_NORMAL);
     SetShopItemsForSale(itemsForSale);
     ClearItemPurchases();
@@ -1347,6 +1362,7 @@ void CreatePokemartMenu(const u16 *itemsForSale)
 
 void CreateDecorationShop1Menu(const u16 *itemsForSale)
 {
+    sNeoShopDiagnosticMode = NEO_SHOP_DIAG_NORMAL;
     CreateShopMenu(MART_TYPE_DECOR);
     SetShopItemsForSale(itemsForSale);
     SetShopMenuCallback(ScriptContext_Enable);
@@ -1354,6 +1370,7 @@ void CreateDecorationShop1Menu(const u16 *itemsForSale)
 
 void CreateDecorationShop2Menu(const u16 *itemsForSale)
 {
+    sNeoShopDiagnosticMode = NEO_SHOP_DIAG_NORMAL;
     CreateShopMenu(MART_TYPE_DECOR2);
     SetShopItemsForSale(itemsForSale);
     SetShopMenuCallback(ScriptContext_Enable);
