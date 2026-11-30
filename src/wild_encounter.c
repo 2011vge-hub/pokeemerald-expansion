@@ -30,6 +30,9 @@
 #include "constants/item.h"
 #include "constants/items.h"
 #include "constants/layouts.h"
+#include "constants/flags.h"
+#include "constants/maps.h"
+#include "constants/moves.h"
 #include "constants/weather.h"
 
 extern const u8 EventScript_SprayWoreOff[];
@@ -510,6 +513,63 @@ static u8 PickWildMonNature(enum Species species)
     return GetSynchronizedNature(WILDMON_ORIGIN, species);
 }
 
+// Local post-League anomalies, not changes to global species data.
+bool32 IsNeoDreamAnomalyArea(void)
+{
+#if !IS_FRLG
+    if (!FlagGet(FLAG_SYS_GAME_CLEAR))
+        return FALSE;
+    switch ((gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum)
+    {
+    case MAP_ROUTE114:
+    case MAP_ROUTE115:
+    case MAP_METEOR_FALLS_1F_1R:
+    case MAP_METEOR_FALLS_1F_2R:
+    case MAP_METEOR_FALLS_B1F_1R:
+    case MAP_METEOR_FALLS_B1F_2R:
+        return TRUE;
+    }
+#endif
+    return FALSE;
+}
+
+static bool32 TryNeoDreamEncounter(bool32 aquatic, u8 flags, enum Species *species)
+{
+#if !IS_FRLG
+    u32 roll;
+    if (!IsNeoDreamAnomalyArea())
+        return FALSE;
+    roll = Random() % 100;
+    if (aquatic ? roll >= 2 : roll >= 3)
+        return FALSE;
+    if ((flags & WILD_CHECK_REPEL) && !IsWildLevelAllowedByRepel(100))
+        return FALSE;
+    if ((flags & WILD_CHECK_KEEN_EYE) && !IsAbilityAllowingEncounter(100))
+        return FALSE;
+    if (aquatic)
+    {
+        *species = SPECIES_MAGIKARP;
+        CreateWildMon(*species, 100);
+        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_HYDRO_CANNON, 0);
+        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_HYPER_BEAM, 1);
+        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_SPLASH, 2);
+        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_BOUNCE, 3);
+    }
+    else
+    {
+        *species = SPECIES_ABRA;
+        CreateWildMon(*species, 100);
+        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_TELEPORT, 0);
+        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_NONE, 1);
+        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_NONE, 2);
+        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], MOVE_NONE, 3);
+    }
+    return TRUE;
+#else
+    return FALSE;
+#endif
+}
+
 void CreateWildMon(enum Species species, u8 level)
 {
     ZeroEnemyPartyMons();
@@ -572,6 +632,11 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
         break;
     }
 
+    enum Species anomalySpecies;
+    if ((area == WILD_AREA_LAND || area == WILD_AREA_WATER)
+     && TryNeoDreamEncounter(area == WILD_AREA_WATER, flags, &anomalySpecies))
+        return TRUE;
+
     level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, area);
     if (flags & WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(level))
         return FALSE;
@@ -589,6 +654,8 @@ static u16 GenerateFishingWildMon(const struct WildPokemonInfo *wildMonInfo, u8 
     u8 level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, WILD_AREA_FISHING);
 
     UpdateChainFishingStreak();
+    if (TryNeoDreamEncounter(TRUE, 0, &wildMonSpecies))
+        return wildMonSpecies;
     CreateWildMon(wildMonSpecies, level);
     return wildMonSpecies;
 }

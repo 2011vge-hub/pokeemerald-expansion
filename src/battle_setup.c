@@ -51,6 +51,7 @@
 #include "overworld.h"
 #include "vs_seeker.h"
 #include "wild_encounter_ow.h"
+#include "wild_encounter.h"
 #include "window.h"
 #include "constants/battle_frontier.h"
 #include "constants/battle_special.h"
@@ -393,6 +394,14 @@ void BattleSetup_StartMultiBattle(void)
 void BattleSetup_StartBattlePikeWildBattle(void)
 {
     DoBattlePikeWildBattle();
+}
+
+// Random wild encounters only; scripted legendaries retain normal rewards.
+bool32 IsNeoDreamRandomWildBattle(void)
+{
+    return !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_SAFARI | BATTLE_TYPE_GHOST))
+        && gMain.savedCallback == CB2_EndWildBattle
+        && IsNeoDreamAnomalyArea();
 }
 
 static void DoStandardWildBattle(bool32 isDouble)

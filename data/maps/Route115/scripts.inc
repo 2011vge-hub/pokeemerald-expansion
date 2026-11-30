@@ -116,6 +116,7 @@ Route115_EventScript_Jaiden::
 
 Route115_EventScript_Alix::
 	trainerbattle_single TRAINER_ALIX, Route115_Text_AlixIntro, Route115_Text_AlixDefeat
+	goto_if_set FLAG_SYS_GAME_CLEAR, Route115_NeoDreamAlix
 	msgbox Route115_Text_AlixPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -126,6 +127,7 @@ Route115_EventScript_Helene::
 
 Route115_EventScript_Marlene::
 	trainerbattle_single TRAINER_MARLENE, Route115_Text_MarleneIntro, Route115_Text_MarleneDefeat
+	goto_if_set FLAG_SYS_GAME_CLEAR, Route115_NeoDreamMarlene
 	msgbox Route115_Text_MarlenePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -143,3 +145,15 @@ Route115_Text_MeteorFallsSign:
 	.string "METEOR FALLS\n"
 	.string "FALLARBOR TOWN THROUGH HERE$"
 
+
+Route115_NeoDreamAlix:
+	msgbox Route115_NeoDreamAlixText, MSGBOX_AUTOCLOSE
+	end
+Route115_NeoDreamAlixText:
+	.string "I can't tell if I'm dreaming.\nEven my POKéMON seem unsettled.$"
+
+Route115_NeoDreamMarlene:
+	msgbox Route115_NeoDreamMarleneText, MSGBOX_AUTOCLOSE
+	end
+Route115_NeoDreamMarleneText:
+	.string "I saw an incredibly strong ABRA.\nIt vanished before I could blink.$"

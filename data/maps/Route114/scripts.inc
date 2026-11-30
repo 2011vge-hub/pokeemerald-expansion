@@ -140,11 +140,13 @@ Route114_EventScript_RematchBernie::
 
 Route114_EventScript_Claude::
 	trainerbattle_single TRAINER_CLAUDE, Route114_Text_ClaudeIntro, Route114_Text_ClaudeDefeat
+	goto_if_set FLAG_SYS_GAME_CLEAR, Route114_NeoDreamClaude
 	msgbox Route114_Text_ClaudePostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route114_EventScript_Nolan::
 	trainerbattle_single TRAINER_NOLAN, Route114_Text_NolanIntro, Route114_Text_NolanDefeat
+	goto_if_set FLAG_SYS_GAME_CLEAR, Route114_NeoDreamNolan
 	msgbox Route114_Text_NolanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -197,3 +199,15 @@ Route114_Text_FossilManiacsHouseSign:
 Route114_Text_LanettesHouse:
 	.string "LANETTE'S HOUSE$"
 
+
+Route114_NeoDreamClaude:
+	msgbox Route114_NeoDreamClaudeText, MSGBOX_AUTOCLOSE
+	end
+Route114_NeoDreamClaudeText:
+	.string "A MAGIKARP used HYDRO CANNON!\nI swear I'm not making that up.$"
+
+Route114_NeoDreamNolan:
+	msgbox Route114_NeoDreamNolanText, MSGBOX_AUTOCLOSE
+	end
+Route114_NeoDreamNolanText:
+	.string "The POKéMON here are the stuff\nof dreams and nightmares.$"
