@@ -27,9 +27,15 @@ User-required refusal message: `{attacker name} refused to obey out of disgust f
 ## Integration dependencies
 As of inspected Build 26 branches the Fortree prison map is not registered. Do not put Stan in a random house or override existing map IDs to fake implementation. Build the dedicated prison with Birch and Nox first, append new map/trainer IDs, reconcile with current production branch, and integrate the event and battle-specific hook in one verified batch. This document is a design/QA directive, not proof of runtime implementation.
 
-## Optional cell inspection (added by user)
-After the cell door opens, permit the Ranger to walk inside and inspect the props independently of the battle result. Use tile/sign interactions for the trash can, bed and a Poké Doll lying on the floor. Keep the humor non-explicit, centered on grime and the Ranger's disgust. No items awarded or consumed, no quest flags changed by inspecting, no progress gated behind them. Suggested textbox-ready lines:
-- Trash can: "Old wrappers and spilled soda.\p…Gross. Why is it so sticky?!$"
-- Bed: "The blanket is covered in crumbs.\pI think I'll stand, thanks.$"
-- Poké Doll: "A POKé DOLL lies on the floor.\pIt's caked in dust and grime.\nBetter leave it where it is.$"
-Keep props out of the return-to-cell movement path; inspect from a reachable adjacent tile. Verify before and after battle, door opening, collision, repeat interaction, and save/reload.
+## Optional cell inspection (revised user directive)
+After opening the cell, permit independent inspections before and after the battle. The cause of the stickiness is never explained; the joke is the Ranger's baffled reaction. No explicit content, no items, no quest flags, no progression gates.
+- Trash can: "…Gross. Why is it so sticky?!$"
+- Bed: "…Even the blanket is sticky.$"
+- Poké Doll: "It's sticky, too.\p…Never mind.$"
+- Food tray: "Why is the underside sticky?$"
+- Wall: "…How is the WALL sticky?$"
+Keep props clear of the return-to-cell movement path. Test reachability, collision, repeat interactions, door state and save/reload.
+
+## Fortree's decline — approved clarification
+Winona stepped down from Gym leadership to pursue Ranger work; residents began leaving. Fortree was once respected for its treetop homes, and now the encroaching forest is reclaiming its abandoned structures. Distinguish the Ranger post and former gym from an active badge gym. Wally alone awards badge six; no old Winona badges, gym rewards, Match Call rematches or active gym challenges. Keep compatible IDs and retired scripts safely disconnected. Revamp actual exterior layout, abandoned treehouses, overgrown paths, broken/unused bridges, sparse residents, an accessible Ranger post and dedicated underground Null prison with Birch, Nox and Stan. Preserve Route 119/120 traversal and existing patrol report gates. Do not treat dialogue changes as map reconstruction.
+Nearby non-Null NPCs and route trainers should mention Fortree's former reputation and exodus after Winona resigned. Add an optional double battle with a pair of twins just outside Fortree. Both twins' post-battle text must say: "there used to be a really creepy guy that hung around here with his pokemon but I think he left" (textbox wraps and capitalization may be adjusted). This is a subtle Stan foreshadowing beat, not a required clue.
