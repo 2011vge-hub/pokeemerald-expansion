@@ -664,16 +664,16 @@ Music: Female
 Double Battle: No
 AI: Basic Trainer
 
-Roselia
-Level: 35
+Roserade
+Level: 40
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Breloom
-Level: 36
+Level: 41
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Roselia
-Level: 37
+Bellossom
+Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_FELIX ===
@@ -1800,6 +1800,18 @@ AI: Basic Trainer
 Sableye
 Level: 44
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Azumarill
+Level: 45
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Lucario
+Level: 46
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Gardevoir
+Level: 47
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_HOPE ===
 Name: HOPE
@@ -3489,12 +3501,16 @@ Music: Intense
 Double Battle: No
 AI: Basic Trainer
 
-Magneton
-Level: 36
+Exploud
+Level: 40
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Loudred
-Level: 37
+Magneton
+Level: 41
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Manectric
+Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_DALTON_2 ===
@@ -6586,8 +6602,12 @@ Tentacruel
 Level: 41
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Sharpedo
+Crawdaunt
 Level: 42
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Lanturn
+Level: 43
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_WADE ===
@@ -6599,8 +6619,16 @@ Music: Hiker
 Double Battle: No
 AI: Basic Trainer
 
+Azumarill
+Level: 40
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
 Tentacruel
-Level: 36
+Level: 41
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Whiscash
+Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_CARTER ===
@@ -7571,8 +7599,16 @@ Music: Cool
 Double Battle: No
 AI: Basic Trainer
 
-Pelipper
+Swellow
+Level: 41
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Skarmory
 Level: 42
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Talonflame
+Level: 43
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_HUGH ===
@@ -7585,13 +7621,17 @@ Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
-Level: 38
+Level: 42
 
 Tropius
-Level: 38
+Level: 43
 
 Swellow
-Level: 39
+Level: 44
+
+Skarmory
+Level: 45
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_PHIL ===
 Name: PHIL
@@ -7603,10 +7643,14 @@ Double Battle: No
 AI: Basic Trainer
 
 Ninjask
-Level: 38
+Level: 42
 
 Kecleon
-Level: 39
+Level: 43
+
+Banette
+Level: 44
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_JARED ===
 Name: JARED
@@ -7686,13 +7730,17 @@ Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
-Level: 42
+Level: 44
 
 Xatu
-Level: 42
+Level: 44
 
 Swellow
-Level: 43
+Level: 45
+
+Corviknight
+Level: 46
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_ROBERT_1 ===
 Name: ROBERT
@@ -7703,8 +7751,16 @@ Music: Cool
 Double Battle: No
 AI: Basic Trainer
 
+Skarmory
+Level: 44
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Talonflame
+Level: 45
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
 Altaria
-Level: 43
+Level: 46
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_BENNY ===
@@ -7737,11 +7793,19 @@ Music: Cool
 Double Battle: Yes
 AI: Basic Trainer
 
+Pelipper
+Level: 42
+
 Swellow
 Level: 43
 
-Pelipper
+Skarmory
 Level: 44
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Corviknight
+Level: 44
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_ROBERT_2 ===
 Name: ROBERT
@@ -8268,10 +8332,18 @@ Double Battle: Yes
 AI: Basic Trainer
 
 Ludicolo
-Level: 42
+Level: 44
 
 Lanturn
-Level: 43
+Level: 45
+
+Pelipper
+Level: 46
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Azumarill
+Level: 46
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_ANGELICA ===
 Name: ANGELICA
@@ -8289,6 +8361,14 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Weather Ball
 - Thunder
 - Water Pulse
+
+Politoed
+Level: 45
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Lanturn
+Level: 46
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_MADELINE_2 ===
 Name: MADELINE
@@ -10552,8 +10632,20 @@ Double Battle: No
 AI: Basic Trainer
 
 Breloom
-Level: 42
+Level: 43
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Manectric
+Level: 44
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Crawdaunt
+Level: 45
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Aggron
+Level: 46
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_LORENZO ===
 Name: LORENZO
@@ -10566,16 +10658,20 @@ Double Battle: No
 AI: Basic Trainer
 
 Shiftry
-Level: 43
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Shiftry
 Level: 44
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Ludicolo
 Level: 45
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Manectric
+Level: 46
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Gallade
+Level: 47
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_SEBASTIAN ===
 Name: SEBASTIAN
@@ -10662,12 +10758,20 @@ Double Battle: No
 AI: Basic Trainer / Try To Faint / Force Setup First Turn
 
 Vileplume
-Level: 42
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Roselia
 Level: 43
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+Lanturn
+Level: 44
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Altaria
+Level: 45
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Gardevoir
+Level: 46
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_JENNA ===
 Name: JENNA
@@ -10680,16 +10784,20 @@ Double Battle: No
 AI: Basic Trainer / Try To Faint / Force Setup First Turn
 
 Ludicolo
-Level: 43
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Ludicolo
 Level: 44
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
-Shiftry
+Roserade
 Level: 45
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Azumarill
+Level: 46
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Gardevoir
+Level: 47
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_SOPHIA ===
 Name: SOPHIA
@@ -11706,11 +11814,15 @@ Double Battle: No
 AI: Basic Trainer
 
 Ninjask
-Level: 42
+Level: 43
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Ninjask
-Level: 43
+Shedinja
+Level: 44
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Pinsir
+Level: 45
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_GREG ===
@@ -11723,11 +11835,15 @@ Double Battle: No
 AI: Basic Trainer
 
 Volbeat
-Level: 41
+Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Illumise
-Level: 42
+Level: 43
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Masquerain
+Level: 44
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_KENT ===
@@ -12336,13 +12452,17 @@ Double Battle: Yes
 AI: Basic Trainer
 
 Weezing
-Level: 40
+Level: 44
 
 Ninjask
-Level: 40
+Level: 44
 
 Shedinja
-Level: 41
+Level: 45
+
+Sableye
+Level: 45
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_KEIGO ===
 Name: KEIGO
@@ -13668,15 +13788,15 @@ Double Battle: No
 AI: Basic Trainer
 
 Linoone
-Level: 35
+Level: 39
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Lairon
-Level: 36
+Level: 40
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Manectric
-Level: 37
+Level: 41
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_1 ===
@@ -14377,14 +14497,20 @@ Music: Suspicious
 Double Battle: Yes
 AI: Basic Trainer
 
+Grumpig
+Level: 43
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
 Mightyena
-Level: 40
+Level: 44
 
-Pawniard
-Level: 41
+Banette
+Level: 44
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Sableye
-Level: 42
+Absol
+Level: 45
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_DAYTON ===
 Name: DAYTON
@@ -14396,10 +14522,14 @@ Double Battle: Yes
 AI: Basic Trainer
 
 Torkoal
-Level: 38
+Level: 42
 
 Camerupt
-Level: 39
+Level: 43
+
+Houndoom
+Level: 44
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_RACHEL ===
 Name: RACHEL
@@ -14435,17 +14565,19 @@ Music: Suspicious
 Double Battle: Yes
 AI: Basic Trainer
 
-Golbat
-Level: 43
-
-Mightyena
-Level: 44
-
 Dusclops
-Level: 45
+Level: 46
+
+Grumpig
+Level: 46
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Absol
+Level: 47
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Bisharp
-Level: 45
+Level: 47
 - Iron Head
 - Night Slash
 - Sucker Punch
@@ -14461,18 +14593,22 @@ Double Battle: No
 AI: Basic Trainer
 
 Medicham
-Level: 42
+Level: 44
 - Drain Punch
 - Psycho Cut
 - Ice Punch
 - Detect
 
 Hariyama
-Level: 43
+Level: 45
 - Force Palm
 - Knock Off
 - Bullet Punch
 - Bulk Up
+
+Lucario
+Level: 46
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_CALE ===
 Name: CALE
