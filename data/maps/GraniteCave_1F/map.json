@@ -224,6 +224,14 @@
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "DewfordUnderground_CivicSign"
+    },
+    {
+      "type": "sign",
+      "x": 38,
+      "y": 11,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "DewfordTrail_SurfaceExit"
     }
   ],
   "floor_number": "1"

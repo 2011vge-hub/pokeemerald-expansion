@@ -98,8 +98,15 @@ DewfordUnderground_AnnexResidentIdleSafe:
 	msgbox GraniteCave_AnnexCourierSafeText, MSGBOX_NPC
 	end
 DewfordUnderground_SurveyIdle::
-	msgbox DewfordUnderground_NoBriefText, MSGBOX_NPC
+	goto_if_unset FLAG_NEO_C4_BRIEF, DewfordUnderground_SurveyNotReady
+	goto_if_unset FLAG_NEO_C4_ASSISTANT_SAFE, DewfordUnderground_SurveyNotReady
+	goto GraniteCave_NeoRefugeSurveyor
+DewfordUnderground_SurveyNotReady:
+	msgbox DewfordUnderground_SurveyPendingText, MSGBOX_NPC
 	end
+DewfordUnderground_SurveyPendingText:
+	.string "Check with BRAWLY and locate the\n"
+	.string "assistant in the lower chambers.$"
 
 DewfordUnderground_WorkerActionText:
 	.string "The support brace is loose.\nSecure it with me, RANGER?$"
@@ -241,3 +248,23 @@ DewfordTrail_SurfaceExitCancel:
 DewfordTrail_SurfaceExitText:
 	.string "DEWFORD - SURFACE EXIT\p"
 	.string "Take the access lift to the dock?$"
+
+DewfordTrail_B5Return::
+	goto_if_unset FLAG_NEO_C4_WORKER_SAFE, DewfordTrail_B5
+	goto_if_unset FLAG_NEO_C4_COURIER_SAFE, DewfordTrail_B5
+	goto_if_unset FLAG_NEO_C4_ASSISTANT_SAFE, DewfordTrail_B5
+	goto_if_unset FLAG_NEO_C4_READING_CHECKED, DewfordTrail_B5
+	lock
+	faceplayer
+	msgbox DewfordTrail_B5ReturnText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, DewfordTrail_B5ReturnCancel
+	closemessage
+	warp MAP_GRANITE_CAVE_1F, 36, 10
+	waitstate
+DewfordTrail_B5ReturnCancel:
+	release
+	end
+DewfordTrail_B5ReturnText:
+	.string "All three residents are safe.\p"
+	.string "Take the emergency return lift\n"
+	.string "to the upper refuge?$"

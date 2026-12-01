@@ -14,6 +14,11 @@ TidalGym_DeckWatchText:
 TidalGym_Stern::
 	lock
 	faceplayer
+	goto TidalGym_SternChallenge
+
+TidalGym_SternFallback::
+	lock
+TidalGym_SternChallenge:
 	goto_if_set FLAG_BADGE04_GET, TidalGym_SternReward
 	goto_if_unset FLAG_BADGE03_GET, TidalGym_SternWait
 	msgbox TidalGym_SternChallengeText, MSGBOX_DEFAULT
