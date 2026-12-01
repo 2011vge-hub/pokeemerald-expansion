@@ -4954,7 +4954,7 @@ Pic: Neo Wally
 Gender: Male
 Music: Male
 Double Battle: Yes
-AI: Basic Trainer / Smart Switching / Ace Pokemon
+AI: Basic Trainer / Smart Switching / Ace Pokemon / Prefer Baton Pass
 
 Roserade
 Level: 48
@@ -4964,21 +4964,23 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Toxic Spikes
 - Sleep Powder
 
-Azumarill
+Azumarill @ Sitrus Berry
 Level: 49
+Ability: Huge Power
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Aqua Jet
 - Play Rough
-- Waterfall
+- Belly Drum
 - Ice Punch
 
-Magnezone
+Espeon @ Air Balloon
 Level: 50
+Ability: Magic Bounce
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Thunderbolt
-- Flash Cannon
-- Volt Switch
-- Thunder Wave
+- Calm Mind
+- Baton Pass
+- Psychic
+- Reflect
 
 Garchomp @ Rocky Helmet
 Level: 51
@@ -4989,20 +4991,20 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Rock Slide
 - Swords Dance
 
-Gardevoir
+Gardevoir @ Life Orb
 Level: 52
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Psychic
 - Moonblast
 - Mystical Fire
-- Calm Mind
+- Helping Hand
 
 Gallade @ Galladite
 Level: 53
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Psycho Cut
 - Close Combat
-- Night Slash
+- Leaf Blade
 - Swords Dance
 
 === TRAINER_WINONA_1 ===
