@@ -1565,11 +1565,13 @@ PetalburgCity_Gym_EventScript_NeoWally::
 	goto_if_unset FLAG_NEO_LILYCOVE_REPORT, NeoEast_WallyWait
 	trainerbattle_double TRAINER_NORMAN_1, PetalburgCity_Gym_NeoWallyBrief, PetalburgCity_Gym_Text_NeoWallyDefeat, PetalburgCity_Gym_Text_NeoWallyNeedTwo
 	goto_if_not_defeated TRAINER_NORMAN_1, PetalburgCity_Gym_NeoWallyNoBattle
+	msgbox PetalburgCity_Gym_Text_NeoWallyNorman, MSGBOX_DEFAULT
 	setflag FLAG_BADGE06_GET
 	setflag FLAG_DEFEATED_PETALBURG_GYM
 	message PetalburgCity_Gym_Text_NeoWallyBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	msgbox PetalburgCity_Gym_Text_NeoWallyLittleroot, MSGBOX_DEFAULT
 PetalburgCity_Gym_EventScript_NeoWallyReward:
 	goto_if_set FLAG_NEO_RECEIVED_TM_CALM_MIND, PetalburgCity_Gym_EventScript_NeoWallyAfter
 	giveitem ITEM_TM_CALM_MIND
@@ -1590,18 +1592,48 @@ PetalburgCity_Gym_Text_NeoWallyNeedTwo:
 	.string "Bring two healthy POKéMON, RANGER.\n"
 	.string "We battle in pairs here.$"
 PetalburgCity_Gym_Text_NeoWallyDefeat:
-	.string "You've become quite a RANGER.\p"
-	.string "NORMAN would have been proud.$"
+	.string "What a battle, RANGER...$"
+PetalburgCity_Gym_Text_NeoWallyNorman:
+	.string "NORMAN taught me that strength\n"
+	.string "wasn't something we were born\lwith.\p"
+	.string "It was something we earned,\n"
+	.string "alongside those who believed\lin us.\p"
+	.string "Twenty-five years ago, he helped\n"
+	.string "me catch my very first POKéMON.\p"
+	.string "I never imagined I'd be standing\n"
+	.string "where he once stood.\p"
+	.string "Wherever he is...\p"
+	.string "I hope he's proud of me...\p"
+	.string "Go on, RANGER. Take this BALANCE\n"
+	.string "BADGE. You've earned it!$"
+PetalburgCity_Gym_Text_NeoWallyLittleroot:
+	.string "Oh! If you'd like to visit the\n"
+	.string "memorial for this GYM's true owner...\p"
+	.string "The man who still hasn't\ncome home...\p"
+	.string "Make for LITTLEROOT TOWN.\n"
+	.string "It's just southeast of here.\p"
+	.string "Some serious legends hail from\n"
+	.string "that little town.\p"
+	.string "Our CHAMPION, BRENDAN.\p"
+	.string "Renowned COORDINATOR and\n"
+	.string "RANGER, MAY.\p"
+	.string "PROFESSOR BIRCH...\n"
+	.string "And, of course, NORMAN.\p"
+	.string "Stop by. I'll make sure the path\n"
+	.string "is open for you.\p"
+	.string "Oh, and one more thing!\p"
+	.string "Watch out for the feral forest\n"
+	.string "monster lurking there.\p"
+	.string "It's been hanging around since\n"
+	.string "the town became overgrown.\p"
+	.string "Be careful out there, RANGER!$"
 PetalburgCity_Gym_Text_NeoWallyBadge:
 	.string "Received the BALANCE BADGE!$"
 PetalburgCity_Gym_Text_NeoWallyAfter:
-	.string "I want you to see something.\p"
 	.string "There's a marker for NORMAN\n"
 	.string "on the path outside.\p"
-	.string "He taught me that strength means\n"
-	.string "protecting those who need us.\p"
-	.string "Read the marker before you go.\n"
-	.string "Then check the old LITTLEROOT lab.$"
+	.string "Read it before you head for town.\n"
+	.string "Check the old LITTLEROOT lab, too.$"
 PetalburgCity_Gym_Text_NeoWallyWait:
 	.string "I am WALLY, PETALBURG's LEADER.\p"
 	.string "I award the sixth GYM BADGE.\p"
