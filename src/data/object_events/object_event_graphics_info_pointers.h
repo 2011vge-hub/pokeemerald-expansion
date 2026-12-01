@@ -26,6 +26,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoVesta;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoSable;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoStern;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoWally;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoMay;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoNullM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoCayton;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ExpertF;
@@ -438,6 +439,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_NEO_SABLE] = &gObjectEventGraphicsInfo_NeoSable,
     [OBJ_EVENT_GFX_NEO_STERN] = &gObjectEventGraphicsInfo_NeoStern,
     [OBJ_EVENT_GFX_NEO_WALLY] = &gObjectEventGraphicsInfo_NeoWally,
+    [OBJ_EVENT_GFX_NEO_MAY] = &gObjectEventGraphicsInfo_NeoMay,
     [OBJ_EVENT_GFX_NEO_NULL_M] = &gObjectEventGraphicsInfo_NeoNullM,
     [OBJ_EVENT_GFX_NEO_CAYTON] = &gObjectEventGraphicsInfo_NeoCayton,
     [OBJ_EVENT_GFX_EXPERT_F] =                 &gObjectEventGraphicsInfo_ExpertF,
