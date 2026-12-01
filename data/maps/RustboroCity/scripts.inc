@@ -1035,9 +1035,9 @@ RustboroCity_EventScript_Boy1::
 	end
 
 RustboroCity_Text_WeShortenItToDevon:
-	.string "DEVON has changed since the old"
+	.string "DEVON has changed since the old\n"
 	.string "days. STEVEN leads it now.\p"
-	.string "Half the campus works on sensors"
+	.string "Half the campus works on sensors\n"
 	.string "for the next big storm.$"
 
 RustboroCity_Text_SneakyLookingManWentAroundCorner:
@@ -1046,9 +1046,9 @@ RustboroCity_Text_SneakyLookingManWentAroundCorner:
 	.string "looking guy went around the corner.$"
 
 RustboroCity_Text_HaveYouChallengedGym:
-	.string "Did you come for the UNIVERSITY"
+	.string "Did you come for the UNIVERSITY\n"
 	.string "or ROXANNE's GYM?\p"
-	.string "Both teach a lot about growing"
+	.string "Both teach a lot about growing\n"
 	.string "into a stronger TRAINER.$"
 
 RustboroCity_Text_HeyThatsRustborosGymBadge:
@@ -1058,15 +1058,15 @@ RustboroCity_Text_HeyThatsRustborosGymBadge:
 
 RustboroCity_Text_YoureNewAroundHere:
 	.string "New to RUSTBORO? Welcome!\p"
-	.string "The UNIVERSITY brings students"
+	.string "The UNIVERSITY brings students\n"
 	.string "from all over the region.\p"
-	.string "The RANGER office is helping"
+	.string "The RANGER office is helping\n"
 	.string "families from MOSSDEEP.$"
 
 RustboroCity_Text_GymLeaderIsntEasyWithFire:
-	.string "ROXANNE still teaches classes"
+	.string "ROXANNE still teaches classes\n"
 	.string "between GYM challenges.\p"
-	.string "After 25 years, her exams are"
+	.string "After 25 years, her exams are\n"
 	.string "every bit as tough as her battles!$"
 
 RustboroCity_Text_MrBrineyWalksInTheTunnel:
@@ -1090,7 +1090,7 @@ RustboroCity_Text_WowYouHavePokemon:
 
 RustboroCity_Text_CatchRarePokemonIfIGoToSchool:
 	.string "I want to study field ecology.\p"
-	.string "Rangers go into flooded woods"
+	.string "Rangers go into flooded woods\n"
 	.string "and learn why POKéMON migrate.$"
 
 RustboroCity_Text_PokemonCanChangeLookFromExp:
@@ -1103,9 +1103,9 @@ RustboroCity_Text_PokemonChangeShape:
 	.string "If one did that, I would be shocked!$"
 
 RustboroCity_Text_TradePokemonGrowFast:
-	.string "My ecology professor studies"
+	.string "My ecology professor studies\n"
 	.string "POKéMON from distant regions.\p"
-	.string "New species keep arriving after"
+	.string "New species keep arriving after\n"
 	.string "these strange weather events.$"
 
 RustboroCity_Text_OutOfTheWay:
@@ -1249,7 +1249,7 @@ RustboroCity_Text_TunnelNearingCompletion:
 RustboroCity_Text_DevonCorpSign:
 	.string "DEVON ENTERPRISES\p"
 	.string "President STEVEN STONE\p"
-	.string "Research, technology, and"
+	.string "Research, technology, and\n"
 	.string "regional recovery.$"
 
 RustboroCity_Text_GymSign:
@@ -1264,7 +1264,7 @@ RustboroCity_Text_DevonCorpBranchOfficeSign:
 
 RustboroCity_Text_CitySign:
 	.string "RUSTBORO CITY\p"
-	.string "University and research capital"
+	.string "University and research capital\n"
 	.string "of the Hoenn region.$"
 
 RustboroCity_Text_TrainersSchoolSign:
