@@ -1563,8 +1563,8 @@ PetalburgCity_Gym_EventScript_NeoWally::
 	goto_if_unset FLAG_BADGE04_GET, PetalburgCity_Gym_EventScript_NeoWallyWait
 	goto_if_unset FLAG_BADGE05_GET, PetalburgCity_Gym_EventScript_NeoWallyWait
 	goto_if_unset FLAG_NEO_LILYCOVE_REPORT, NeoEast_WallyWait
-	msgbox PetalburgCity_Gym_NeoWallyBrief, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_NORMAN_1, PetalburgCity_Gym_Text_NeoWallyDefeat
+	trainerbattle_double TRAINER_NORMAN_1, PetalburgCity_Gym_NeoWallyBrief, PetalburgCity_Gym_Text_NeoWallyDefeat, PetalburgCity_Gym_Text_NeoWallyNeedTwo
+	goto_if_not_defeated TRAINER_NORMAN_1, PetalburgCity_Gym_NeoWallyNoBattle
 	setflag FLAG_BADGE06_GET
 	setflag FLAG_DEFEATED_PETALBURG_GYM
 	message PetalburgCity_Gym_Text_NeoWallyBadge
@@ -1583,6 +1583,12 @@ PetalburgCity_Gym_EventScript_NeoWallyWait:
 	msgbox PetalburgCity_Gym_Text_NeoWallyWait, MSGBOX_DEFAULT
 	release
 	end
+PetalburgCity_Gym_NeoWallyNoBattle:
+	release
+	end
+PetalburgCity_Gym_Text_NeoWallyNeedTwo:
+	.string "Bring two healthy POKéMON, RANGER.\n"
+	.string "We battle in pairs here.$"
 PetalburgCity_Gym_Text_NeoWallyDefeat:
 	.string "You've become quite a RANGER.\p"
 	.string "NORMAN would have been proud.$"
