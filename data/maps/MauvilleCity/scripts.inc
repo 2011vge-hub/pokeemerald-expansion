@@ -32,6 +32,7 @@ MauvilleCity_EventScript_Boy::
 MauvilleCity_EventScript_Maniac::
 	lock
 	faceplayer
+	goto_if_set FLAG_BADGE05_GET, Mauville_NeoGridAfterBadge
 	goto_if_unset FLAG_BADGE04_GET, Mauville_NeoGridWait
 	goto_if_set FLAG_NEO_GRID_REPORTED, Mauville_NeoGridDone
 	goto_if_unset FLAG_NEO_GRID_ASSIGNED, Mauville_NeoGridOffer
@@ -708,6 +709,14 @@ Mauville_NeoGridReport:
 	msgbox Mauville_NeoGridReportText, MSGBOX_DEFAULT
 	release
 	end
+Mauville_NeoGridAfterBadge:
+	msgbox Mauville_NeoGridAfterBadgeText, MSGBOX_DEFAULT
+	release
+	end
+Mauville_NeoGridAfterBadgeText:
+	.string "WATTSON cleared you for the east.\p"
+	.string "Our survey team will keep watch\n"
+	.string "over the repaired grid.$"
 Mauville_NeoGridDone:
 	msgbox Mauville_NeoGridReportText, MSGBOX_DEFAULT
 	release
