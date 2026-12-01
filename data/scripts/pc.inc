@@ -95,11 +95,11 @@ Neo_PortablePC_IssueDone:
 	return
 
 Neo_PortablePC_HaleText:
-	.string "HALE: Well done, RANGER.\\p"
-	.string "With your third BADGE, you've\\n"
-	.string "earned remote storage access.\\p"
-	.string "I've upgraded your RANGER NAV.\\n"
-	.string "Hold R and press START on foot\\l"
-	.string "to access your POKéMON boxes.\\p"
-	.string "Use it wisely in the field.\\n"
+	.string "HALE: Well done, RANGER.\p"
+	.string "With your third BADGE, you've\n"
+	.string "earned remote storage access.\p"
+	.string "I've upgraded your RANGER NAV.\n"
+	.string "Hold R and press START on foot\l"
+	.string "to access your POKéMON boxes.\p"
+	.string "Use it wisely in the field.\n"
 	.string "HALE out.$"
