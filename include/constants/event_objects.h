@@ -419,6 +419,8 @@ enum
     OBJ_EVENT_GFX_NEO_VESTA,
     OBJ_EVENT_GFX_NEO_CASPIAN,
     OBJ_EVENT_GFX_NEO_SABLE,
+    OBJ_EVENT_GFX_NEO_STERN,
+    OBJ_EVENT_GFX_NEO_WALLY,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -627,6 +629,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_NEO_VESTA               0x11E7
 #define OBJ_EVENT_PAL_TAG_NEO_CASPIAN             0x11E8
 #define OBJ_EVENT_PAL_TAG_NEO_SABLE               0x11E9
+#define OBJ_EVENT_PAL_TAG_NEO_STERN               0x11EA
+#define OBJ_EVENT_PAL_TAG_NEO_WALLY               0x11EB
 // Not a real OW palette tag; used for the white flash applied to followers
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF

@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_PETALBURG_GYM_NORMAN",
-      "graphics_id": "OBJ_EVENT_GFX_WALLY",
+      "graphics_id": "OBJ_EVENT_GFX_NEO_WALLY",
       "x": 4,
       "y": 107,
       "elevation": 3,

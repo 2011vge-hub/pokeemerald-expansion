@@ -16,6 +16,12 @@ static const struct SpriteFrameImage sPicTable_NeoHale[] = {
 static const struct SpriteFrameImage sPicTable_NeoCayton[] = {
     overworld_ascending_frames(gObjectEventPic_NeoCaytonWalk, 2, 4),
 };
+static const struct SpriteFrameImage sPicTable_NeoStern[] = {
+    overworld_ascending_frames(gObjectEventPic_NeoSternWalk, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_NeoWally[] = {
+    overworld_ascending_frames(gObjectEventPic_NeoWallyWalk, 2, 4),
+};
 static const struct SpriteFrameImage sPicTable_NeoVern[] = {
     overworld_ascending_frames(gObjectEventPic_NeoVernWalk, 2, 4),
 };
