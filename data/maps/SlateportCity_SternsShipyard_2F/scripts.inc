@@ -111,3 +111,19 @@ NeoSlateport_HaleOrdersText:
 NeoSlateport_HaleWaitText:
 	.string "HALE: Speak with CAPT. STERN.\n"
 	.string "We need his comparison first.$"
+
+NeoSlateport_TidalDoor::
+	lock
+	goto_if_unset FLAG_BADGE03_GET, NeoSlateport_TidalDoorLocked
+	msgbox NeoSlateport_TidalDeckQuestion, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, NeoSlateport_TidalDoorDone
+	closemessage
+	warp MAP_SLATEPORT_CITY_TIDAL_GYM, 7, 11
+	waitstate
+NeoSlateport_TidalDoorDone:
+	release
+	end
+NeoSlateport_TidalDoorLocked:
+	msgbox TidalGym_SternWaitText, MSGBOX_DEFAULT
+	release
+	end

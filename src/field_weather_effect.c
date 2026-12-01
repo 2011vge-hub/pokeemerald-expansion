@@ -8,6 +8,7 @@
 #include "script.h"
 #include "constants/region_map_sections.h"
 #include "constants/weather.h"
+#include "constants/maps.h"
 #include "constants/songs.h"
 #include "constants/rgb.h"
 #include "sound.h"
@@ -166,12 +167,106 @@ void Sunny_InitAll(void)
     Sunny_InitVars();
 }
 
+// Lavaridge's ambient petals share the sunny weather lifecycle, without
+// changing weather IDs, map saves, or battle weather.
+#define GFXTAG_NEO_SAKURA 0x12F0
+#define PALTAG_NEO_SAKURA 0x12F0
+#define NEO_SAKURA_MAX 4
+
+static const u8 ALIGNED(4) sNeoSakuraTile[32] = {
+    0,0,0,0, 0,0x10,0,0, 0,0x21,0x01,0, 0,0x32,0x12,0,
+    0,0x21,0x02,0, 0,0x10,0x01,0, 0,0,0,0, 0,0,0,0,
+};
+static const u16 sNeoSakuraPalette[16] = {
+    RGB(0,0,0), RGB(31,26,28), RGB(31,19,24), RGB(25,11,19),
+};
+static const struct SpriteSheet sNeoSakuraSheet = {
+    .data = sNeoSakuraTile, .size = sizeof(sNeoSakuraTile), .tag = GFXTAG_NEO_SAKURA,
+};
+static const struct SpritePalette sNeoSakuraPal = {
+    .data = sNeoSakuraPalette, .tag = PALTAG_NEO_SAKURA,
+};
+static const struct OamData sNeoSakuraOam = {
+    .affineMode = ST_OAM_AFFINE_OFF, .objMode = ST_OAM_OBJ_NORMAL,
+    .bpp = ST_OAM_4BPP, .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8), .priority = 0,
+};
+static u16 sNeoSakuraClock;
+
+static bool32 NeoSakura_InTown(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LAVARIDGE_TOWN)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LAVARIDGE_TOWN);
+}
+
+static void NeoSakura_Update(struct Sprite *sprite)
+{
+    if (!NeoSakura_InTown() || sprite->y > 168)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    sprite->data[0]++;
+    if ((sprite->data[0] & 3) == 0)
+        sprite->y++;
+    if ((sprite->data[0] & 7) == 0)
+        sprite->x += ((sprite->data[0] & 64) == 0) ? 1 : -1;
+}
+
+static const struct SpriteTemplate sNeoSakuraTemplate = {
+    .tileTag = GFXTAG_NEO_SAKURA, .paletteTag = PALTAG_NEO_SAKURA,
+    .oam = &sNeoSakuraOam, .anims = gDummySpriteAnimTable,
+    .affineAnims = gDummySpriteAffineAnimTable, .callback = NeoSakura_Update,
+};
+
+static void NeoSakura_Clear(void)
+{
+    u32 i;
+    for (i = 0; i < MAX_SPRITES; i++)
+        if (gSprites[i].inUse && gSprites[i].callback == NeoSakura_Update)
+            DestroySprite(&gSprites[i]);
+    if (GetSpriteTileStartByTag(GFXTAG_NEO_SAKURA) != 0xFFFF)
+        FreeSpriteTilesByTag(GFXTAG_NEO_SAKURA);
+    if (IndexOfSpritePaletteTag(PALTAG_NEO_SAKURA) != 0xFF)
+        FreeSpritePaletteByTag(PALTAG_NEO_SAKURA);
+    sNeoSakuraClock = 0;
+}
+
 void Sunny_Main(void)
 {
+    u32 i, count = 0;
+    if (!NeoSakura_InTown())
+    {
+        if (sNeoSakuraClock != 0)
+            NeoSakura_Clear();
+        return;
+    }
+    if (gPaletteFade.active)
+        return;
+    sNeoSakuraClock++;
+    // One gentle drift every 2 seconds; no RNG or save-state mutations.
+    if (sNeoSakuraClock % 120 != 0)
+        return;
+    for (i = 0; i < MAX_SPRITES; i++)
+        if (gSprites[i].inUse && gSprites[i].callback == NeoSakura_Update)
+            count++;
+    if (count >= NEO_SAKURA_MAX)
+        return;
+    if (GetSpriteTileStartByTag(GFXTAG_NEO_SAKURA) == 0xFFFF)
+        LoadSpriteSheet(&sNeoSakuraSheet);
+    if (GetSpriteTileStartByTag(GFXTAG_NEO_SAKURA) == 0xFFFF)
+        return;
+    if (IndexOfSpritePaletteTag(PALTAG_NEO_SAKURA) == 0xFF)
+        LoadSpritePalette(&sNeoSakuraPal);
+    if (IndexOfSpritePaletteTag(PALTAG_NEO_SAKURA) == 0xFF)
+        return;
+    // CreateSprite handles an exhausted sprite pool without affecting gameplay.
+    CreateSprite(&sNeoSakuraTemplate, 12 + (sNeoSakuraClock * 37u / 120u) % 216, -6, 0);
 }
 
 bool8 Sunny_Finish(void)
 {
+    NeoSakura_Clear();
     return FALSE;
 }
 

@@ -1,0 +1,20 @@
+{
+  "dojo": [
+    2,
+    11,
+    6,
+    5
+  ],
+  "sakura": [
+    9,
+    8,
+    3,
+    3
+  ],
+  "new_tiles": 105,
+  "new_metatiles": 37,
+  "gym_warp_preserved": true,
+  "all_event_cells_preserved": true,
+  "source_blob_verified": true,
+  "notes": "Native source assets installed; original door and Gym sign retained, existing collision preserved except central tree trunk."
+}
