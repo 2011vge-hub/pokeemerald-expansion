@@ -887,9 +887,9 @@
                 "species": "SPECIES_SILICOBRA"
               },
               {
-                "min_level": 19,
-                "max_level": 19,
-                "species": "SPECIES_SANDSHREW"
+                "min_level": 22,
+                "max_level": 22,
+                "species": "SPECIES_GIBLE"
               },
               {
                 "min_level": 19,
@@ -907,9 +907,9 @@
                 "species": "SPECIES_CACNEA"
               },
               {
-                "min_level": 22,
-                "max_level": 22,
-                "species": "SPECIES_GIBLE"
+                "min_level": 19,
+                "max_level": 19,
+                "species": "SPECIES_SANDSHREW"
               },
               {
                 "min_level": 22,
