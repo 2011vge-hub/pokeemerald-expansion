@@ -1,5 +1,8 @@
 #include "global.h"
 #include "battle_setup.h"
+#include "battle_pike.h"
+#include "battle_pyramid.h"
+#include "frontier_util.h"
 #include "bike.h"
 #include "coord_event_weather.h"
 #include "daycare.h"
@@ -150,13 +153,22 @@ void FieldGetPlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
     else if (heldKeys & DPAD_RIGHT)
         input->dpadDirection = DIR_EAST;
 
-    if (DEBUG_OVERWORLD_MENU && !DEBUG_OVERWORLD_IN_MENU)
+    // R + Start is the Ranger Nav storage shortcut, not a debug trigger.
+    if ((heldKeys & R_BUTTON) && input->pressedStartButton
+        && FlagGet(FLAG_BADGE03_GET)
+        && !forcedMove
+        && (gMapHeader.mapType == MAP_TYPE_TOWN || gMapHeader.mapType == MAP_TYPE_CITY
+            || gMapHeader.mapType == MAP_TYPE_ROUTE || gMapHeader.mapType == MAP_TYPE_UNDERGROUND
+            || gMapHeader.mapType == MAP_TYPE_OCEAN_ROUTE)
+        && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_ON_FOOT)
+        && !IsOverworldLinkActive() && !InUnionRoom()
+        && !GetSafariZoneFlag() && !InBattlePike() && !InBattlePyramid()
+        && !InTrainerHill() && !InMultiPartnerRoom()
+        && !FlagGet(FLAG_SYS_CRUISE_MODE))
     {
-        if ((heldKeys & DEBUG_OVERWORLD_HELD_KEYS) && input->DEBUG_OVERWORLD_TRIGGER_EVENT)
-        {
-            input->input_field_1_2 = TRUE;
-            input->DEBUG_OVERWORLD_TRIGGER_EVENT = FALSE;
-        }
+        input->input_field_1_2 = TRUE;
+        input->pressedStartButton = FALSE;
+        input->pressedRButton = FALSE;
     }
 }
 
@@ -225,6 +237,11 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     }
     if (input->pressedAButton && TrySetupDiveDownScript() == TRUE)
         return TRUE;
+    if (input->input_field_1_2)
+    {
+        ScriptContext_SetupScript(Neo_EventScript_PortablePC);
+        return TRUE;
+    }
     if (input->pressedStartButton)
     {
         FlagSet(FLAG_OPENED_START_MENU);
@@ -241,14 +258,6 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
 
     if (input->pressedRButton && TryStartDexNavSearch())
         return TRUE;
-
-    if (input->input_field_1_2 && DEBUG_OVERWORLD_MENU && !DEBUG_OVERWORLD_IN_MENU)
-    {
-        PlaySE(SE_WIN_OPEN);
-        FreezeObjectEvents();
-        Debug_ShowMainMenu();
-        return TRUE;
-    }
 
     if (CanTriggerSpinEvolution())
     {

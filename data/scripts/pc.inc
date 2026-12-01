@@ -71,3 +71,35 @@ EventScript_AccessPokemonBoxLink::
 	special ShowPokemonStorageSystemPC
 	goto EventScript_TurnOffPC
 	end
+
+@ Ranger Nav storage: reuse the normal PC task and its return-to-field path.
+@ Do not run the physical PC metatile effects or expose the debug menu.
+Neo_EventScript_PortablePC::
+	lockall
+	goto_if_unset FLAG_BADGE03_GET, Neo_PortablePC_Close
+	call Neo_PortablePC_Issue
+	playse SE_PC_LOGIN
+	special ShowPokemonStorageSystemPC
+Neo_PortablePC_Close:
+	releaseall
+	end
+
+Neo_PortablePC_Issue::
+	goto_if_unset FLAG_BADGE03_GET, Neo_PortablePC_IssueDone
+	goto_if_set FLAG_NEO_PORTABLE_PC_ISSUED, Neo_PortablePC_IssueDone
+	pokenavcall Neo_PortablePC_HaleText
+	waitmessage
+	closemessage
+	setflag FLAG_NEO_PORTABLE_PC_ISSUED
+Neo_PortablePC_IssueDone:
+	return
+
+Neo_PortablePC_HaleText:
+	.string "HALE: Well done, RANGER.\\p"
+	.string "With your third BADGE, you've\\n"
+	.string "earned remote storage access.\\p"
+	.string "I've upgraded your RANGER NAV.\\n"
+	.string "Hold R and press START on foot\\l"
+	.string "to access your POKéMON boxes.\\p"
+	.string "Use it wisely in the field.\\n"
+	.string "HALE out.$"
