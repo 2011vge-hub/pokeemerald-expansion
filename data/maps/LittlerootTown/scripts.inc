@@ -33,6 +33,7 @@ LittlerootTown_MapScripts::
 
 
 LittlerootTown_OnTransition:
+	setvar VAR_TEMP_4, 0
 	setflag FLAG_VISITED_LITTLEROOT_TOWN
 	setflag FLAG_TEMP_1
 	end

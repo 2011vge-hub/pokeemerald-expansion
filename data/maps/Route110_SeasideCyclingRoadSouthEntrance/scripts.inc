@@ -6,8 +6,8 @@ Route110_SeasideCyclingRoadSouthEntrance_EventScript_Clerk::
 	faceplayer
 	clearflag FLAG_SYS_CYCLING_ROAD
 	setvar VAR_CYCLING_CHALLENGE_STATE, 0
-	msgbox Route110_SeasideCyclingRoadSouthEntrance_NeoClosed, MSGBOX_DEFAULT
 	release
+	goto NeoCoastal_SlateportGate
 	end
 
 Route110_SeasideCyclingRoadSouthEntrance_EventScript_BikeCheck::

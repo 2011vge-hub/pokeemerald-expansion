@@ -67,6 +67,6 @@ Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk:
 
 
 Route110_SeasideCyclingRoadNorthEntrance_NeoClosed:
-	.string "The old bridge is closed.\p"
-	.string "Use the pedestrian route or ask\n"
-	.string "at SLATEPORT for the coastal road.$"
+	.string "The coastal extension is separate.\p"
+	.string "Ask at the south cycling gate\n"
+	.string "or in SLATEPORT for the coastal road.$"

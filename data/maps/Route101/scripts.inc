@@ -3,10 +3,17 @@ Route101_MapScripts::
 	.byte 0
 
 Route101_OnTransition:
+	setvar VAR_TEMP_4, 0
+	clearflag FLAG_TEMP_2
+	call_if_set FLAG_BADGE06_GET, Route101_NeoHideCheckpointRocks
 	setflag FLAG_TEMP_1
 	setflag FLAG_HIDE_ROUTE_101_BIRCH_ZIGZAGOON_BATTLE
 	setflag FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG
 	end
+
+Route101_NeoHideCheckpointRocks:
+	setflag FLAG_TEMP_2
+	return
 
 Route101_OnFrame:
 	map_script_2 VAR_ROUTE101_STATE, 0, Route101_EventScript_HideMapNamePopup

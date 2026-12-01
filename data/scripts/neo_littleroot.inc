@@ -1,3 +1,8 @@
+@ Interactive coordinate events must use a real variable, never TRIGGER_RUN_IMMEDIATELY.
+NeoArchive_RockBarrier::
+	msgbox NeoArchive_GateText, MSGBOX_NPC
+	end
+
 NeoArchive_SouthGate::
 	specialvar VAR_RESULT, GetPlayerFacingDirection
 	goto_if_eq VAR_RESULT, DIR_NORTH, NeoArchive_GatePass
