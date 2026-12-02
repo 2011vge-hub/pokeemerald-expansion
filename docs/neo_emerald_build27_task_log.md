@@ -34,10 +34,10 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | ID | Status | Task |
 | --- | --- | --- |
 | 3.1 | YELLOW | Verify Route 117 twelve advanced trainer encounters |
-| 3.2 | RED | Increase Route 117 wild levels and diversity |
+| 3.2 | YELLOW | Increase Route 117 wild levels and diversity |
 | 3.3 | RED | Increase Route 101/102 trainer density |
 | 3.4 | YELLOW | Improve Route 110–118 parties |
-| 3.5 | RED | Expand accessible Electric types |
+| 3.5 | YELLOW | Expand accessible Electric types |
 | 3.6 | YELLOW | Verify Gible at least 5% desert encounter rate |
 | 3.7 | YELLOW | Increase double battles |
 | 3.8 | YELLOW | Reduce single-Pokémon teams |
@@ -189,3 +189,8 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 - Houses 1–5, Mart and decoration shop now hide all evacuated NPCs using map-local temporary flag; existing event indices, local IDs, scripts and warp indices retained. 10 residents hidden in houses 1–4; 11 more in House5/Mart/DecorationShop. Center 1F retains Nurse; Center 2F and former Gym guard scripts unchanged. Optional legacy tutor/trade/shop services are inaccessible in evacuated buildings and require a later relocation decision. 6.8 yellow pending playtest.
 - Static audit of nine outward city warp definitions and corresponding indoor return warps found reciprocal destinations (all original indices retained); Route 119/120 connections checked reciprocal. Native map edit left warp tiles and bridge/collision/elevation bits unchanged. No new underground entrance activated; map movement, healing, re-entry and existing save behavior not emulator-tested. 6.7, 6.9, 6.10 remain yellow.
 - Current task counts: 1 green, 56 yellow, 38 red, 10 white (105 total). Full damaged architecture/boardwalk visual pass and all runtime QA remain pending. Next round: Route 117 wild encounter diversification and levels, early Electric type access and Gible encounter-rate audit; then trainer teams and Stern rebalance. Preserve ongoing branch work.
+
+### Round 3A — Wild encounter balance
+
+- Updated 15 route encounter tables: 101, 102, 103, 104, 110, 111, 112, 115, 116, 117, 118, 105, 106, 107, 108. Kept original encounter slot counts, global rates, all original species per edited route and encounter method, other maps, IDs and save structure. All added land species are already in the regional Pokédex. Route 117 land levels now 24–31 (12 distinct species); Electric-type slots total 35%. Route 110 adds Magnemite, Yamper, Voltorb; Chinchou added to Super Rod slots on 105–108. Gible on 111 now 15% of normal land slots, up from 5%; preserve desert access gates. Route 113/114 postgame approach and already curated 109/119/120 left unchanged this pass. 3.2 and 3.5 yellow; 3.6 source slot audit passed, runtime still yellow. Static checks only, no compilation.
+- Counts: 1 green, 58 yellow, 36 red, 10 white. Next: trainer parties and retired trainer-ID reuse, preserving Route 102 badge-six gate.
