@@ -106,9 +106,9 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 8.4 | YELLOW | Remove inaccessible/inappropriate vanilla interior warps |
 | 8.5 | YELLOW | Complete abandoned laboratory appearance |
 | 8.6 | YELLOW | Verify cabinet, journal and recorder |
-| 8.7 | RED | Implement May encounter with dedicated sprite |
+| 8.7 | YELLOW | Implement May encounter with dedicated sprite |
 | 8.8 | RED | Add Null grunt battles |
-| 8.9 | RED | Replace Kleavor marker with visible encounter |
+| 8.9 | YELLOW | Replace Kleavor marker with visible encounter |
 | 8.10 | YELLOW | Verify level 55 Kleavor battle/capture |
 | 8.11 | YELLOW | Verify Hale report and subsequent progression |
 
@@ -220,3 +220,11 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 - Opened CI-only draft PR #10 on pinned snapshot 02b13ccc02770a0240e595aa60ee1a908f0f996b against an isolated prior-revision base; no production merge required. CI run 46811343026. build-leafgreen: in_progress; build-firered: in_progress; test: in_progress; release: in_progress; build-emerald: in_progress; docs_validate: success.
 - No emulator verification or ROM artifact retrieval yet. Build/test statuses are recorded against the pinned code revision, not future commits. Next round: inspect CI results and fix compile failures, audit existing progression blockers (Mauville bridge, Dewford exits, Slateport shoreline, Littleroot border) before remaining Littleroot story and Fortree base construction.
 - Current counts: 1 green, 65 yellow, 31 red, 8 white.
+
+### Round 6A — CI diagnostics and Littleroot progression
+
+- CI run 46811343026: FireRed/LeafGreen fail on five Bram stock flags in shared shop.c; docs passed; Emerald/release/test still running at last query. Guarded the vendor-specific function with !IS_FRLG; no Emerald behavior changed. Fresh compile required.
+- Native bytes verified against original Git blob SHA for Littleroot 20x20, Mauville 40x20, Route118 80x20 and Slateport 40x60. Littleroot border, Route101 and Granite Cave raw binaries could not be hash-verified through the connector; no edits to their existing map blocks. Replaced Littleroot border with an 8-byte 2x2 tree pattern sampled from verified compatible town map, collision bits intact. Entrance freeze root cause unconfirmed; test fresh entry and save reload.
+- Route103 legacy level-five rival hidden on transition; removed obsolete Route118 Steven trigger coordinates and hide Steven on entry. Intended Rustboro rival unchanged. Littleroot house warps 0/1 blocked in engine, preserving indices and reciprocal lab warp 2. Slateport harbor alternate return now uses valid main harbor entrance 8 instead of out-of-bounds warp 9; old source index retained, shoreline texture/physical collision QA pending.
+- Added visible Kleavor via existing species graphics macro at the original marker position (14,14), remove on capture or defeat, retained Lv55 and lab checks. Dedicated Neo May sprite at (12,12) on verified plain walkable grass; optional one-time non-revealing dialogue, no battle or changes to later reveal. Reserved unused flag 0x272; no save layout changes. May dialogue is an implementation proposal, not additional canon. Species graphics availability and runtime sprite palette still need compilation/playtest. 8.7 and 8.9 yellow. Null trainers not yet added: existing trainer ID 568 is Rill despite UNUSED name, and retired rival slots need full reference audit before reuse.
+- Route118 native bridge rows 7/8 have elevation 3, collision 0; tile behavior and traversal still unverified. Dewford 1F/B1F–B5F/refuge/annex/survey/Center reciprocal JSON warps checked; raw cave layout not verified. New Mauville return points to Mauville warp 5 (Game Corner), needs a dedicated safe exit solution. No claim these are fixed. Counts: 1 green, 67 yellow, 29 red, 8 white, pending CI update.

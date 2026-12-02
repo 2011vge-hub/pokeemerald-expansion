@@ -103,6 +103,7 @@ NeoArchive_Kleavor::
 
 NeoArchive_KleavorResolved:
 	setflag FLAG_NEO_KLEAVOR_RESOLVED
+	removeobject LOCALID_NEO_ARCHIVE_KLEAVOR
 NeoArchive_ClearingSettled:
 	msgbox NeoArchive_KleavorResolvedText, MSGBOX_DEFAULT
 	goto NeoArchive_ClearEnd
@@ -210,3 +211,25 @@ NeoArchive_ArrivalMarker::
 	goto_if_unset FLAG_NEO_ARCHIVE_ARRIVAL, NeoArchive_TownOnFrame
 	msgbox NeoArchive_ArrivalLeadText, MSGBOX_SIGN
 	end
+
+@ A brief, non-revealing encounter. May's allegiance remains secret.
+NeoArchive_May::
+	lockall
+	faceplayer
+	goto_if_set FLAG_NEO_ARCHIVE_MAY_MET, NeoArchive_MayEnd
+	msgbox NeoArchive_MayText, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_NEO_ARCHIVE_MAY_MET
+	removeobject LOCALID_NEO_ARCHIVE_MAY
+NeoArchive_MayEnd:
+	releaseall
+	end
+
+NeoArchive_MayText:
+	.string "MAY: So HALE sent you here.\p"
+	.string "I remember these streets before\n"
+	.string "the forest took them back.\p"
+	.string "Some things are worth protecting.\n"
+	.string "Even when nobody else understands.\p"
+	.string "Be careful around the old lab.\n"
+	.string "Not everything here is abandoned.$"

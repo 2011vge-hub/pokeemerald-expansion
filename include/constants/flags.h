@@ -680,7 +680,7 @@
 #define FLAG_NEO_PORTABLE_PC_ISSUED 0x26F // Hale authorizes Ranger Nav storage after Heat Badge
 #define FLAG_NEO_VS_SEEKER_RECEIVED 0x270 // Rival's one-time Heat Badge gift
 #define FLAG_NEO_VS_SEEKER_CHARGING 0x271 // Vs. Seeker active rematch window
-#define FLAG_UNUSED_0x272  0x272 // Unused Flag
+#define FLAG_NEO_ARCHIVE_MAY_MET 0x272 // One-time optional Littleroot encounter
 #define FLAG_UNUSED_0x273  0x273 // Unused Flag
 #define FLAG_UNUSED_0x274  0x274 // Unused Flag
 #define FLAG_UNUSED_0x275  0x275 // Unused Flag

@@ -353,6 +353,7 @@ extern const u16 Relicrest_BazaarBattleGearStock[];
 // Flags are per vendor, not global item importance or current bag contents.
 static u16 BramStockFlag(enum Item item)
 {
+#if !IS_FRLG
     if (!sMartInfo.bramLimitedStock || sMartInfo.martType != MART_TYPE_NORMAL)
         return 0;
 
@@ -365,6 +366,10 @@ static u16 BramStockFlag(enum Item item)
     case ITEM_EXPERT_BELT: return FLAG_NEO_BRAM_SOLD_EXPERT_BELT;
     default: return 0;
     }
+#else
+    (void)item;
+    return 0;
+#endif
 }
 
 static bool32 ShopItemIsSoldOut(enum Item item)
