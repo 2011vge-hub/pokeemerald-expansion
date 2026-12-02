@@ -168,6 +168,13 @@ Route103_EventScript_RouteSign::
 
 Route103_EventScript_Daisy::
 	trainerbattle_single TRAINER_DAISY, Route103_Text_DaisyIntro, Route103_Text_DaisyDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route103_EventScript_DaisyVsRematch
+	msgbox Route103_Text_DaisyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route103_EventScript_DaisyVsRematch::
+	trainerbattle_rematch TRAINER_DAISY, Route103_Text_DaisyIntro, Route103_Text_DaisyDefeated
 	msgbox Route103_Text_DaisyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -209,6 +216,13 @@ Route102_EventScript_LivRematch::
 
 Route103_EventScript_Andrew::
 	trainerbattle_single TRAINER_ANDREW, Route103_Text_AndrewIntro, Route103_Text_AndrewDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route103_EventScript_AndrewVsRematch
+	msgbox Route103_Text_AndrewPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route103_EventScript_AndrewVsRematch::
+	trainerbattle_rematch TRAINER_ANDREW, Route103_Text_AndrewIntro, Route103_Text_AndrewDefeated
 	msgbox Route103_Text_AndrewPostBattle, MSGBOX_AUTOCLOSE
 	end
 

@@ -80,10 +80,17 @@ enum {
     REMATCH_GLACIA,
     REMATCH_DRAKE,
     REMATCH_WALLACE,
-    REMATCH_TABLE_ENTRIES // The total number of rematch entries. Must be last in enum
+    REMATCH_TABLE_ENTRIES, // Legacy Match Call count AND sentinel; never renumber.
+    // Leave the legacy sentinel unused: phone callers may use it as a non-entry.
+    REMATCH_VS_DAISY = REMATCH_TABLE_ENTRIES + 1,
+    REMATCH_VS_ANDREW,
+    REMATCH_TOTAL_ENTRIES
 };
 
 #define REMATCH_SPECIAL_TRAINER_START   REMATCH_WALLY_VR
 #define REMATCH_ELITE_FOUR_ENTRIES      REMATCH_SIDNEY
+#define REMATCH_VS_ONLY_START           REMATCH_VS_DAISY
+#define IS_VS_ONLY_REMATCH(id) ((unsigned)(id) >= REMATCH_VS_ONLY_START && (unsigned)(id) < REMATCH_TOTAL_ENTRIES)
+#define IS_VS_SEEKER_REMATCH(id) ((unsigned)(id) < REMATCH_SPECIAL_TRAINER_START || IS_VS_ONLY_REMATCH(id))
 
 #endif // GUARD_REMATCHES_H

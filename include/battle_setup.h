@@ -52,7 +52,7 @@ typedef union PACKED TrainerBattleParameter
     u8 data[sizeof(struct _TrainerBattleParameter)];
 } TrainerBattleParameter;
 
-extern const struct RematchTrainer gRematchTable[REMATCH_TABLE_ENTRIES];
+extern const struct RematchTrainer gRematchTable[REMATCH_TOTAL_ENTRIES];
 
 extern TrainerBattleParameter gTrainerBattleParameter;
 extern u16 gPartnerTrainerId;

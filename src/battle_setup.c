@@ -161,7 +161,9 @@ static const u8 sBattleTransitionTable_BattleDome[] =
     .mapNum = MAP_NUM(map),                                             \
 }
 
-const struct RematchTrainer gRematchTable[REMATCH_TABLE_ENTRIES] =
+_Static_assert(REMATCH_TABLE_ENTRIES == 78, "Legacy Match Call indices changed");
+_Static_assert(REMATCH_TOTAL_ENTRIES <= MAX_REMATCH_ENTRIES, "Rematches exceed saved array");
+const struct RematchTrainer gRematchTable[REMATCH_TOTAL_ENTRIES] =
 {
     [REMATCH_ROSE] = REMATCH(TRAINER_ROSE_1, TRAINER_ROSE_2, TRAINER_ROSE_3, TRAINER_ROSE_4, TRAINER_ROSE_5, MAP_ROUTE118),
     [REMATCH_ANDRES] = REMATCH(TRAINER_ANDRES_1, TRAINER_ANDRES_2, TRAINER_ANDRES_3, TRAINER_ANDRES_4, TRAINER_ANDRES_5, MAP_ROUTE105),
@@ -241,6 +243,9 @@ const struct RematchTrainer gRematchTable[REMATCH_TABLE_ENTRIES] =
     [REMATCH_GLACIA] = REMATCH(TRAINER_GLACIA, TRAINER_GLACIA, TRAINER_GLACIA, TRAINER_GLACIA, TRAINER_GLACIA, MAP_EVER_GRANDE_CITY),
     [REMATCH_DRAKE] = REMATCH(TRAINER_DRAKE, TRAINER_DRAKE, TRAINER_DRAKE, TRAINER_DRAKE, TRAINER_DRAKE, MAP_EVER_GRANDE_CITY),
     [REMATCH_WALLACE] = REMATCH(TRAINER_WALLACE, TRAINER_WALLACE, TRAINER_WALLACE, TRAINER_WALLACE, TRAINER_WALLACE, MAP_EVER_GRANDE_CITY),
+    // Repeat existing parties in this pilot: no new trainer defeat flags or IDs.
+    [REMATCH_VS_DAISY] = REMATCH(TRAINER_DAISY, TRAINER_DAISY, 0, 0, 0, MAP_ROUTE103),
+    [REMATCH_VS_ANDREW] = REMATCH(TRAINER_ANDREW, TRAINER_ANDREW, 0, 0, 0, MAP_ROUTE103),
 };
 
 #define tState data[0]
@@ -1852,7 +1857,9 @@ s32 FirstBattleTrainerIdToRematchTableId(const struct RematchTrainer *table, u16
 {
     s32 i;
 
-    for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
+    if (trainerId == TRAINER_NONE)
+        return -1;
+    for (i = 0; i < REMATCH_TOTAL_ENTRIES; i++)
     {
         if (table[i].trainerIds[0] == trainerId)
             return i;
@@ -1865,7 +1872,7 @@ s32 TrainerIdToRematchTableId(const struct RematchTrainer *table, u16 trainerId)
 {
     s32 i, j;
 
-    for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
+    for (i = 0; i < REMATCH_TOTAL_ENTRIES; i++)
     {
         for (j = 0; j < REMATCHES_COUNT; j++)
         {
@@ -1887,6 +1894,8 @@ static inline bool32 IsRematchForbidden(s32 rematchTableId)
       || rematchTableId == REMATCH_MARIA || rematchTableId == REMATCH_LYDIA
       || rematchTableId == REMATCH_ISAAC) && !FlagGet(FLAG_BADGE05_GET))
         return TRUE;
+    if (IS_VS_ONLY_REMATCH(rematchTableId))
+        return TRUE; // Never eligible through phone scheduling.
     if (rematchTableId >= REMATCH_ELITE_FOUR_ENTRIES)
         return TRUE;
     else if (rematchTableId == REMATCH_WALLY_VR)
@@ -1921,7 +1930,7 @@ static inline bool32 DoesCurrentMapMatchRematchTrainerMap(s32 i, const struct Re
 
 bool32 TrainerIsMatchCallRegistered(s32 i)
 {
-    return FlagGet(TRAINER_REGISTERED_FLAGS_START + i);
+    return i >= 0 && i < REMATCH_TABLE_ENTRIES && FlagGet(TRAINER_REGISTERED_FLAGS_START + i);
 }
 
 #if FREE_MATCH_CALL == FALSE
@@ -1956,6 +1965,8 @@ static bool32 UpdateRandomTrainerRematches(const struct RematchTrainer *table, u
 
 void UpdateRematchIfDefeated(s32 rematchTableId)
 {
+    if (rematchTableId < 0 || rematchTableId >= REMATCH_TABLE_ENTRIES)
+        return;
     if (HasTrainerBeenFought(gRematchTable[rematchTableId].trainerIds[0]) == TRUE)
         SetRematchIdForTrainer(gRematchTable, rematchTableId);
 }
@@ -2050,7 +2061,7 @@ void ClearCurrentTrainerWantRematchVsSeeker(void)
     if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && FlagGet(I_VS_SEEKER_CHARGING) && (I_VS_SEEKER_CHARGING != 0))
     {
         s32 tableId = TrainerIdToRematchTableId(gRematchTable, TRAINER_BATTLE_PARAM.opponentA);
-        if (tableId >= 0 && tableId < REMATCH_SPECIAL_TRAINER_START && tableId < ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches))
+        if (IS_VS_SEEKER_REMATCH(tableId) && tableId < ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches))
             gSaveBlock1Ptr->trainerRematches[tableId] = 0;
     }
 #endif //FREE_MATCH_CALL
@@ -2153,7 +2164,7 @@ void TryUpdateRandomTrainerRematches(u16 mapGroup, u16 mapNum)
 static u16 GetRematchTrainerId(u16 trainerId)
 {
     if (FlagGet(I_VS_SEEKER_CHARGING) && (I_VS_SEEKER_CHARGING != 0)
-        && (u32)FirstBattleTrainerIdToRematchTableId(gRematchTable, trainerId) < REMATCH_SPECIAL_TRAINER_START)
+        && IS_VS_SEEKER_REMATCH(FirstBattleTrainerIdToRematchTableId(gRematchTable, trainerId)))
         return GetRematchTrainerIdVSSeeker(trainerId);
     else
         return GetRematchTrainerIdFromTable(gRematchTable, trainerId);
@@ -2172,6 +2183,18 @@ bool8 ShouldTryRematchBattle(void)
 
 bool8 ShouldTryRematchBattleForTrainerId(u16 trainerId)
 {
+    s32 tableId = FirstBattleTrainerIdToRematchTableId(gRematchTable, trainerId);
+    if (IS_VS_ONLY_REMATCH(tableId))
+    {
+#if FREE_MATCH_CALL == FALSE
+        // Appended entries must never be activated by phone or an old readiness bit alone.
+        return IsVsSeekerEnabled() && FlagGet(I_VS_SEEKER_CHARGING)
+            && GetRematchTrainerIdVSSeeker(trainerId) != TRAINER_NONE
+            && gSaveBlock1Ptr->trainerRematches[tableId] != 0;
+#else
+        return FALSE;
+#endif
+    }
     if (IsFirstTrainerIdReadyForRematch(gRematchTable, trainerId))
         return TRUE;
 

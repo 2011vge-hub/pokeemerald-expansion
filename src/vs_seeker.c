@@ -487,7 +487,7 @@ static u8 GetVsSeekerResponseInArea(void)
 
         // The saved rematch array is u8; store readiness, not the full trainer ID.
         u16 tableId = VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[vsSeekerIdx].localId);
-        if (tableId >= REMATCH_SPECIAL_TRAINER_START || tableId >= ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches))
+        if (!IS_VS_SEEKER_REMATCH(tableId) || tableId >= ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches))
             continue;
         gSaveBlock1Ptr->trainerRematches[tableId] = 1;
         ShiftStillObjectEventCoords(&gObjectEvents[sVsSeeker->trainerInfo[vsSeekerIdx].objectEventId]);
@@ -579,7 +579,9 @@ u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
 
     if (!I_VS_SEEKER_CHARGING || !FlagGet(FLAG_BADGE03_GET) || !HasTrainerBeenFought(trainerId))
         return 0;
-    if (tableId >= REMATCH_SPECIAL_TRAINER_START)
+    if (!IS_VS_SEEKER_REMATCH(tableId))
+        return 0;
+    if (IS_VS_ONLY_REMATCH(tableId) && !IsVsSeekerEnabled())
         return 0;
     // Preserve the existing Route 117 badge gate.
     if ((tableId == REMATCH_ANNA_AND_MEG || tableId == REMATCH_DYLAN
@@ -768,8 +770,9 @@ static void ClearAllTrainerRematchStates(void)
     if (!CheckBagHasItem(ITEM_VS_SEEKER, 1))
         return;
 
-    for (i = 0; i < REMATCH_SPECIAL_TRAINER_START && i < ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches); i++)
-        gSaveBlock1Ptr->trainerRematches[i] = 0;
+    for (i = 0; i < REMATCH_TOTAL_ENTRIES && i < ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches); i++)
+        if (IS_VS_SEEKER_REMATCH(i))
+            gSaveBlock1Ptr->trainerRematches[i] = 0;
 #endif //FREE_MATCH_CALL
 }
 

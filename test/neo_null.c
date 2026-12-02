@@ -1,4 +1,8 @@
 #include "global.h"
+#include "battle_setup.h"
+#include "match_call.h"
+#include "vs_seeker.h"
+#include "constants/trainers.h"
 #include "event_data.h"
 #include "fieldmap.h"
 #include "overworld.h"
@@ -464,5 +468,25 @@ TEST("Neo Route109 Briney dry causeway preserves boat water")
     EXPECT(!Blocked(12, 9));
     EXPECT(!Blocked(26, 9));
     EXPECT(!Blocked(17, 9));
+}
+#endif
+
+#if !IS_FRLG
+TEST("Neo Vs Seeker appended slots preserve legacy Match Call indices")
+{
+    EXPECT_EQ(REMATCH_TABLE_ENTRIES, 78);
+    EXPECT_EQ(REMATCH_VS_DAISY, 79);
+    EXPECT_EQ(REMATCH_VS_ANDREW, 80);
+    EXPECT_EQ(FirstBattleTrainerIdToRematchTableId(gRematchTable, TRAINER_DAISY), REMATCH_VS_DAISY);
+    EXPECT_EQ(TrainerIdToRematchTableId(gRematchTable, TRAINER_ANDREW), REMATCH_VS_ANDREW);
+    EXPECT_EQ(GetRematchIdxByTrainerIdx(TRAINER_DAISY), -1);
+    EXPECT_EQ(GetRematchIdxByTrainerIdx(TRAINER_ANDREW), -1);
+    EXPECT(!IS_VS_SEEKER_REMATCH(REMATCH_WALLY_VR));
+    EXPECT(!IS_VS_SEEKER_REMATCH(REMATCH_SIDNEY));
+    EXPECT(!IS_VS_SEEKER_REMATCH(REMATCH_TABLE_ENTRIES));
+    EXPECT_EQ(FirstBattleTrainerIdToRematchTableId(gRematchTable, TRAINER_NONE), -1);
+    FlagClear(FLAG_BADGE03_GET);
+    EXPECT_EQ(GetRematchTrainerIdVSSeeker(TRAINER_DAISY), TRAINER_NONE);
+    EXPECT(!ShouldTryRematchBattleForTrainerId(TRAINER_DAISY));
 }
 #endif
