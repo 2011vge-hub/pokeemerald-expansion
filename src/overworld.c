@@ -786,6 +786,26 @@ void SetEscapeWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
 
 void SetWarpDestinationToEscapeWarp(void)
 {
+#if !IS_FRLG
+    // Dewford Underground is one connected settlement, including its annexes.
+    // Older saves and interior transitions can retain an unrelated escapeWarp.
+    // Resolve its outdoor exit at use time without changing saved warp data.
+    switch ((gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum)
+    {
+    case MAP_GRANITE_CAVE_1F:
+    case MAP_GRANITE_CAVE_B1F:
+    case MAP_GRANITE_CAVE_B2F:
+    case MAP_GRANITE_CAVE_B3F:
+    case MAP_GRANITE_CAVE_B4F:
+    case MAP_GRANITE_CAVE_B5F:
+    case MAP_GRANITE_CAVE_STEVENS_ROOM:
+    case MAP_GRANITE_CAVE_REFUGE_HALL:
+    case MAP_GRANITE_CAVE_SURVEY_STATION:
+    case MAP_GRANITE_CAVE_RESIDENTIAL_ANNEX:
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE106), MAP_NUM(MAP_ROUTE106), WARP_ID_NONE, 48, 17);
+        return;
+    }
+#endif
     sWarpDestination = gSaveBlock1Ptr->escapeWarp;
 }
 

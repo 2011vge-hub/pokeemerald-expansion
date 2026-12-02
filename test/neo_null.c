@@ -224,3 +224,44 @@ TEST("Neo retired Route103 cast stays hidden on map reload")
     EXPECT(FlagGet(FLAG_HIDE_ROUTE_103_BIRCH));
 }
 #endif
+
+#if !IS_FRLG
+TEST("Neo Dewford escape destination ignores stale saved warp on every floor")
+{
+    static const u16 maps[] = {
+        MAP_GRANITE_CAVE_1F, MAP_GRANITE_CAVE_B1F, MAP_GRANITE_CAVE_B2F,
+        MAP_GRANITE_CAVE_B3F, MAP_GRANITE_CAVE_B4F, MAP_GRANITE_CAVE_B5F,
+        MAP_GRANITE_CAVE_STEVENS_ROOM, MAP_GRANITE_CAVE_REFUGE_HALL,
+        MAP_GRANITE_CAVE_SURVEY_STATION, MAP_GRANITE_CAVE_RESIDENTIAL_ANNEX,
+    };
+    for (u32 i = 0; i < ARRAY_COUNT(maps); i++)
+    {
+        SetWarpDestinationToMapWarp(MAP_GROUP(maps[i]), MAP_NUM(maps[i]), 0);
+        WarpIntoMap();
+        EXPECT(gMapHeader.allowEscaping);
+        SetEscapeWarp(MAP_GROUP(MAP_ROUTE104), MAP_NUM(MAP_ROUTE104), WARP_ID_NONE, 5, 5);
+        SetWarpDestinationToEscapeWarp();
+        WarpIntoMap();
+        EXPECT_EQ(gSaveBlock1Ptr->location.mapGroup, MAP_GROUP(MAP_ROUTE106));
+        EXPECT_EQ(gSaveBlock1Ptr->location.mapNum, MAP_NUM(MAP_ROUTE106));
+        EXPECT_EQ(gSaveBlock1Ptr->pos.x, 48);
+        EXPECT_EQ(gSaveBlock1Ptr->pos.y, 17);
+        const struct MapLayout *layout = gMapHeader.mapLayout;
+        EXPECT(layout->width > 48 && layout->height > 17);
+        EXPECT_EQ(layout->map[17 * layout->width + 48] & 0xC00, 0);
+    }
+}
+
+TEST("Neo escape destination retains ordinary cave behavior")
+{
+    SetWarpDestinationToMapWarp(MAP_GROUP(MAP_PETALBURG_WOODS), MAP_NUM(MAP_PETALBURG_WOODS), 0);
+    WarpIntoMap();
+    SetEscapeWarp(MAP_GROUP(MAP_ROUTE104), MAP_NUM(MAP_ROUTE104), WARP_ID_NONE, 5, 5);
+    SetWarpDestinationToEscapeWarp();
+    WarpIntoMap();
+    EXPECT_EQ(gSaveBlock1Ptr->location.mapGroup, MAP_GROUP(MAP_ROUTE104));
+    EXPECT_EQ(gSaveBlock1Ptr->location.mapNum, MAP_NUM(MAP_ROUTE104));
+    EXPECT_EQ(gSaveBlock1Ptr->pos.x, 5);
+    EXPECT_EQ(gSaveBlock1Ptr->pos.y, 5);
+}
+#endif
