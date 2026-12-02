@@ -1,10 +1,22 @@
 Route119_WeatherInstitute_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route119_WeatherInstitute_1F_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, NeoWeatherInstitute_QuietResearch
 	.byte 0
 
 Route119_WeatherInstitute_1F_OnTransition:
-	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 0, Route119_WeatherInstitute_1F_EventScript_SetLittleBoyPos
+	call NeoWeatherInstitute_QuietResearchFlags
 	end
+
+NeoWeatherInstitute_QuietResearch::
+	call NeoWeatherInstitute_QuietResearchFlags
+	end
+
+NeoWeatherInstitute_QuietResearchFlags::
+	setflag FLAG_HIDE_ROUTE_119_TEAM_AQUA
+	setflag FLAG_HIDE_WEATHER_INSTITUTE_2F_AQUA_GRUNT_M
+	setflag FLAG_HIDE_WEATHER_INSTITUTE_2F_WORKERS
+	clearflag FLAG_HIDE_WEATHER_INSTITUTE_1F_WORKERS
+	return
 
 Route119_WeatherInstitute_1F_EventScript_SetLittleBoyPos::
 	setobjectxyperm LOCALID_WEATHER_INSTITUTE_LITTLE_BOY, 0, 5
@@ -15,7 +27,6 @@ Route119_WeatherInstitute_1F_EventScript_LittleBoy::
 	lock
 	faceplayer
 	special GetPlayerBigGuyGirlString
-	goto_if_eq VAR_WEATHER_INSTITUTE_STATE, 0, Route119_WeatherInstitute_1F_EventScript_LittleBoyTeamAquaHere
 	msgbox Route119_WeatherInstitute_1F_Text_WowYoureStrong, MSGBOX_DEFAULT
 	release
 	end
@@ -101,9 +112,9 @@ Route119_WeatherInstitute_1F_Text_EveryoneWentUpstairs:
 	.string "upstairs!$"
 
 Route119_WeatherInstitute_1F_Text_WowYoureStrong:
-	.string "Wow, you're really strong!\p"
-	.string "I wish I could be a POKéMON TRAINER\n"
-	.string "like you!$"
+	.string "The researchers study the rain.\p"
+	.string "I want to study the weather\n"
+	.string "when I grow up!$"
 
 Route119_WeatherInstitute_1F_Text_ProfStudyingRain:
 	.string "The PROFESSOR loves rain.\n"
@@ -123,9 +134,9 @@ Route119_WeatherInstitute_1F_Text_NoticingAbnormalWeather:
 
 Route119_WeatherInstitute_1F_Text_WhatWereAquasUpTo:
 	.string "Hello!\n"
-	.string "We've been saved by your actions!\p"
-	.string "What I don't understand is what on\n"
-	.string "earth the AQUAS were up to.$"
+	.string "We keep a record of local storms.\p"
+	.string "The RANGERS use our reports to\n"
+	.string "plan safe patrol routes.$"
 
 Route119_WeatherInstitute_1F_Text_TakeRestInBed:
 	.string "There's a bed…\n"

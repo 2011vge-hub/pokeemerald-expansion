@@ -22,7 +22,7 @@ NeoCoastal_SlateportBikeReady:
 NeoCoastal_LilycoveGate::
 	lock
 	faceplayer
-	goto_if_unset FLAG_BADGE06_GET, NeoCoastal_GateClosed
+	goto_if_unset FLAG_BADGE06_GET, NeoCoastal_LegacyRetreat
 	goto_if_unset FLAG_NEO_FORTREE_REPORT, NeoCoastal_GateClosed
 	goto_if_unset FLAG_VISITED_LILYCOVE_CITY, NeoCoastal_GateClosed
 	checkitem ITEM_MACH_BIKE, 1
@@ -36,6 +36,18 @@ NeoCoastal_LilycoveBikeReady:
 	waitstate
 	release
 	end
+
+NeoCoastal_LegacyRetreat:
+	msgbox NeoCoastal_LegacyRetreatText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, NeoCoastal_GateCancel
+	warp MAP_SLATEPORT_CITY, 23, 10
+	waitstate
+	release
+	end
+
+NeoCoastal_LegacyRetreatText:
+	.string "The east is closed to RANGERS.\n"
+	.string "Need a ride back to SLATEPORT?$"
 
 NeoCoastal_GateClosed::
 	msgbox NeoCoastal_GateClosedText, MSGBOX_DEFAULT

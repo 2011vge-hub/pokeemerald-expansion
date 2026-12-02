@@ -2167,6 +2167,8 @@ void CB2_ContinueSavedGame(void)
           || gMapHeader.mapLayoutId == LAYOUT_FORTREE_CITY_GYM
           || gMapHeader.mapLayoutId == LAYOUT_MOSSDEEP_CITY_RANGER_BASE_2F
           || gMapHeader.mapLayoutId == LAYOUT_ROUTE101
+          || gMapHeader.mapLayoutId == LAYOUT_ROUTE119_WEATHER_INSTITUTE_1F
+          || gMapHeader.mapLayoutId == LAYOUT_ROUTE119_WEATHER_INSTITUTE_2F
 #endif
     )
         LoadObjEventTemplatesFromHeader();

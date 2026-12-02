@@ -1427,7 +1427,7 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
     case MAPSEC_NONE:
         return MAPSECTYPE_NONE;
     case MAPSEC_LITTLEROOT_TOWN:
-        return FlagGet(FLAG_VISITED_LITTLEROOT_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+        return (FlagGet(FLAG_BADGE06_GET) && FlagGet(FLAG_NEO_NORMAN_MEMORIAL) && FlagGet(FLAG_VISITED_LITTLEROOT_TOWN)) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_OLDALE_TOWN:
         return FlagGet(FLAG_VISITED_OLDALE_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_DEWFORD_TOWN:
@@ -2361,6 +2361,7 @@ static void CreateFlyDestIcons(void)
             if (FlagGet(sFlyLocations[i].flag)
 #if !IS_FRLG
              && (sFlyLocations[i].mapsec != MAPSEC_FALLARBOR_TOWN || FlagGet(FLAG_SYS_GAME_CLEAR))
+             && (sFlyLocations[i].mapsec != MAPSEC_LITTLEROOT_TOWN || (FlagGet(FLAG_BADGE06_GET) && FlagGet(FLAG_NEO_NORMAN_MEMORIAL)))
              && ((sFlyLocations[i].mapsec != MAPSEC_FORTREE_CITY && sFlyLocations[i].mapsec != MAPSEC_LILYCOVE_CITY) || FlagGet(FLAG_BADGE06_GET))
 #endif
             )

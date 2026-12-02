@@ -343,3 +343,64 @@ TEST("Neo saved object script repair handles maps without objects")
         EXPECT(gSaveBlock1Ptr->objectEventTemplates[i].script == NULL);
 }
 #endif
+
+#if !IS_FRLG
+// Inspect actual compiled map connections at their border, not just script text.
+static bool32 NeoHasBorderConnection(u16 fromMap, u16 toMap, enum Connection direction)
+{
+    LoadNullMap(fromMap);
+    s32 width = gMapHeader.mapLayout->width;
+    s32 height = gMapHeader.mapLayout->height;
+    s32 length = (direction == CONNECTION_NORTH || direction == CONNECTION_SOUTH) ? width : height;
+    for (s32 i = 0; i < length; i++)
+    {
+        s32 x = direction == CONNECTION_WEST ? MAP_OFFSET - 1 :
+                direction == CONNECTION_EAST ? width + MAP_OFFSET : i + MAP_OFFSET;
+        s32 y = direction == CONNECTION_NORTH ? MAP_OFFSET - 1 :
+                direction == CONNECTION_SOUTH ? height + MAP_OFFSET : i + MAP_OFFSET;
+        const struct MapConnection *c = GetMapConnectionAtPos(x, y);
+        if (c && c->mapGroup == MAP_GROUP(toMap) && c->mapNum == MAP_NUM(toMap))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+TEST("Neo eastern map boundaries require badge six and retain inland retreat")
+{
+    FlagClear(FLAG_BADGE05_GET);
+    FlagClear(FLAG_BADGE06_GET);
+    EXPECT(!NeoHasBorderConnection(MAP_ROUTE119, MAP_FORTREE_CITY, CONNECTION_EAST));
+    EXPECT(!NeoHasBorderConnection(MAP_ROUTE123, MAP_ROUTE122, CONNECTION_NORTH));
+    EXPECT(!NeoHasBorderConnection(MAP_ROUTE124, MAP_LILYCOVE_CITY, CONNECTION_WEST));
+    FlagSet(FLAG_BADGE05_GET);
+    EXPECT(!NeoHasBorderConnection(MAP_ROUTE119, MAP_FORTREE_CITY, CONNECTION_EAST));
+    EXPECT(!NeoHasBorderConnection(MAP_ROUTE123, MAP_ROUTE122, CONNECTION_NORTH));
+    EXPECT(!NeoHasBorderConnection(MAP_ROUTE121, MAP_LILYCOVE_CITY, CONNECTION_EAST));
+    EXPECT(NeoHasBorderConnection(MAP_FORTREE_CITY, MAP_ROUTE119, CONNECTION_WEST));
+    EXPECT(NeoHasBorderConnection(MAP_ROUTE122, MAP_ROUTE123, CONNECTION_SOUTH));
+    EXPECT(NeoHasBorderConnection(MAP_LILYCOVE_CITY, MAP_ROUTE121, CONNECTION_WEST));
+    FlagSet(FLAG_BADGE06_GET);
+    EXPECT(NeoHasBorderConnection(MAP_ROUTE119, MAP_FORTREE_CITY, CONNECTION_EAST));
+    EXPECT(NeoHasBorderConnection(MAP_ROUTE123, MAP_ROUTE122, CONNECTION_NORTH));
+    EXPECT(NeoHasBorderConnection(MAP_ROUTE124, MAP_LILYCOVE_CITY, CONNECTION_WEST));
+    EXPECT(NeoHasBorderConnection(MAP_ROUTE121, MAP_LILYCOVE_CITY, CONNECTION_EAST));
+    FlagClear(FLAG_BADGE06_GET);
+    FlagClear(FLAG_BADGE05_GET);
+}
+
+TEST("Neo Weather Institute remains a quiet research stop without awarding victories")
+{
+    FlagClear(FLAG_HIDE_ROUTE_119_TEAM_AQUA);
+    FlagClear(FLAG_RECEIVED_CASTFORM);
+    VarSet(VAR_WEATHER_INSTITUTE_STATE, 0);
+    LoadNullMap(MAP_ROUTE119_WEATHER_INSTITUTE_1F);
+    EXPECT(FlagGet(FLAG_HIDE_ROUTE_119_TEAM_AQUA));
+    EXPECT(!FlagGet(FLAG_HIDE_WEATHER_INSTITUTE_1F_WORKERS));
+    EXPECT(!FlagGet(FLAG_RECEIVED_CASTFORM));
+    EXPECT_EQ(VarGet(VAR_WEATHER_INSTITUTE_STATE), 0);
+    LoadNullMap(MAP_ROUTE119_WEATHER_INSTITUTE_2F);
+    EXPECT(FlagGet(FLAG_HIDE_WEATHER_INSTITUTE_2F_AQUA_GRUNT_M));
+    EXPECT(!FlagGet(FLAG_RECEIVED_CASTFORM));
+    EXPECT_EQ(VarGet(VAR_WEATHER_INSTITUTE_STATE), 0);
+}
+#endif

@@ -53,7 +53,14 @@ def main():
     require("goto_if_set FLAG_NEO_EAST_DISPATCH, Common_EventScript_NopReturn" in east and "Earn WALLY's sixth GYM BADGE" in east, "Dispatch repeat or incorrect objective")
     require("goto NeoEast_LogAfterArchive" in read("data/scripts/neo_littleroot.inc"), "Archive eastern handoff missing")
     cycling = read("data/maps/NeoCoastalCyclingRoad/scripts.inc")
-    require(cycling.count("goto_if_unset FLAG_BADGE06_GET, NeoCoastal_GateClosed") == 3, "Cycling bypass or exit regression")
+    require(cycling.count("goto_if_unset FLAG_BADGE06_GET, NeoCoastal_GateClosed") == 2, "Cycling bypass or exit regression")
+    retreat = cycling.split("NeoCoastal_LegacyRetreat:", 1)[1].split("NeoCoastal_LegacyRetreatText:", 1)[0]
+    require("goto_if_unset FLAG_BADGE06_GET, NeoCoastal_LegacyRetreat" in cycling and "warp MAP_SLATEPORT_CITY, 23, 10" in retreat, "Legacy cycling retreat missing")
+    require("MAP_LILYCOVE_CITY" not in retreat, "Legacy retreat must not grant eastern access")
+    institute = read("data/maps/Route119_WeatherInstitute_1F/scripts.inc")
+    quiet = institute.split("NeoWeatherInstitute_QuietResearchFlags::", 1)[1].split("Route119_WeatherInstitute_1F_EventScript_SetLittleBoyPos::", 1)[0]
+    require("setflag FLAG_HIDE_ROUTE_119_TEAM_AQUA" in quiet and "clearflag FLAG_HIDE_WEATHER_INSTITUTE_1F_WORKERS" in quiet, "Legacy siege visible")
+    require("TRAINER_" not in quiet and "VAR_WEATHER_INSTITUTE_STATE" not in quiet and "FLAG_RECEIVED_CASTFORM" not in quiet, "Quiet research grants unearned progress")
     fly = read("src/region_map.c")
     for city in ("FORTREE", "LILYCOVE"):
         require(f"FlagGet(FLAG_BADGE06_GET) && FlagGet(FLAG_VISITED_{city}_CITY)" in fly, "Premature Fly destination")
