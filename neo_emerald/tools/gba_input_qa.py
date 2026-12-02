@@ -35,7 +35,18 @@ def main():
     p.add_argument("--out",required=True,type=Path)
     p.add_argument("--steps",default="180:NONE,1:START,60:NONE,1:A,120:NONE")
     p.add_argument("--require-changing-video",action="store_true")
+    p.add_argument("--steps-file",type=Path,help="Text file with comma-separated frame:button steps")
+    p.add_argument("--checkpoint-every",type=int,default=0,help="Write private emulator state every N steps (0 disables)")
+    p.add_argument("--resume",type=Path,help="Checkpoint JSON from the same ROM and core")
+    p.add_argument("--inspect-memory",action="store_true",help="Report read-only memory sizes and SHA-256 at each step")
     a=p.parse_args()
+    if a.checkpoint_every < 0: p.error("checkpoint interval must be nonnegative")
+    if a.resume and a.save: p.error("resume and battery save are mutually exclusive")
+    steps=a.steps_file.read_text().strip() if a.steps_file else a.steps
+    core_hash=digest(a.core)
+    resume_data=json.loads(a.resume.read_text()) if a.resume else None
+    if resume_data and (resume_data.get("version")!=1 or resume_data.get("core_sha256")!=core_hash or resume_data.get("rom_sha256")!=digest(a.rom)):
+        p.error("checkpoint ROM/core mismatch")
     a.out.mkdir(parents=True,exist_ok=False)
     rom=a.rom.resolve()
     save=a.save.resolve() if a.save else None
@@ -112,8 +123,28 @@ def main():
                 raise RuntimeError(f"save RAM mismatch: core {n} bytes, file {len(save_data)} bytes; no forced conversion")
             C.memmove(addr,save_data,n)
             if C.string_at(addr,n)!=save_data:raise RuntimeError("save copy verification failed")
+        serialize_size=bind("retro_serialize_size",C.c_size_t)
+        serialize=bind("retro_serialize",C.c_bool,P,C.c_size_t)
+        unserialize=bind("retro_unserialize",C.c_bool,P,C.c_size_t)
+        if resume_data:
+            # Companion state is fixed to the metadata stem, not a path from JSON.
+            state_path=a.resume.with_suffix(".state")
+            state=state_path.read_bytes()
+            if digest(state_path)!=resume_data.get("state_sha256") or len(state)!=resume_data.get("size"):
+                raise RuntimeError("checkpoint integrity mismatch")
+            if len(state)!=serialize_size() or not unserialize(C.create_string_buffer(state),len(state)):
+                raise RuntimeError("checkpoint rejected by core")
+            # mGBA state serialization does not preserve cartridge battery RAM.
+            if resume_data.get("save_size"):
+                battery=a.resume.with_suffix(".sav")
+                raw_save=battery.read_bytes()
+                n=memsize(0); addr=memdata(0)
+                if not addr or len(raw_save)!=n or n!=resume_data["save_size"] or digest(battery)!=resume_data["save_sha256"]:
+                    raise RuntimeError("checkpoint battery integrity mismatch")
+                C.memmove(addr,raw_save,n)
+                if C.string_at(addr,n)!=raw_save: raise RuntimeError("checkpoint battery restore failed")
         run=bind("retro_run",None)
-        for i,step in enumerate(a.steps.split(",")):
+        for i,step in enumerate(steps.split(",")):
             number,buttons=step.split(":",1)
             frames=int(number)
             if not 1<=frames<=36000:raise ValueError("invalid frame count")
@@ -133,9 +164,30 @@ def main():
             snap=work/f"frame-{i:03d}.ppm"
             snap.write_bytes(f"P6\n{w} {h}\n255\n".encode()+rgb)
             results.append({"step":step,"frames":frames,"video_callbacks":count,"screenshot":snap.name,"sha256":digest(snap)})
+            if a.inspect_memory:
+                results[-1]["memory"]={}
+                for ident,name in ((0,"save"),(2,"system"),(3,"video")):
+                    n=memsize(ident); addr=memdata(ident)
+                    if n and addr:
+                        results[-1]["memory"][name]={"size":n,"sha256":hashlib.sha256(C.string_at(addr,n)).hexdigest()}
+            if a.checkpoint_every and (i+1)%a.checkpoint_every==0:
+                n=serialize_size()
+                if not n: raise RuntimeError("core does not support checkpoints")
+                state=C.create_string_buffer(n)
+                if not serialize(state,n): raise RuntimeError("checkpoint serialization failed")
+                state_path=work/f"checkpoint-{i:03d}.state"
+                state_path.write_bytes(state.raw)
+                meta={"version":1,"core_sha256":core_hash,"rom_sha256":rom_hash,"size":n,"state_sha256":digest(state_path)}
+                n=memsize(0); addr=memdata(0)
+                if n and addr:
+                    battery=state_path.with_suffix(".sav")
+                    battery.write_bytes(C.string_at(addr,n))
+                    meta.update(save_size=n,save_sha256=digest(battery))
+                state_path.with_suffix(".json").write_text(json.dumps(meta,indent=2)+"\n")
+                results[-1]["checkpoint"]=state_path.with_suffix(".json").name
         if a.require_changing_video and len({r["sha256"] for r in results})<2:
             raise RuntimeError("video never changed")
-        if save_data is not None:
+        if save_data is not None or resume_data:
             n=memsize(0)
             addr=memdata(0)
             if n and addr:(work/"post-run.sav").write_bytes(C.string_at(addr,n))
