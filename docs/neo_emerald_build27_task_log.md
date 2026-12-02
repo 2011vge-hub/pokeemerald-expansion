@@ -417,3 +417,31 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 ### Round 15 follow-up — Wattson successful retry
 
 - Player retried Wattson in Delta and reports the earlier app crash was an emulator issue. Screenshots confirm completion of custom defeat dialogue with Lv31 Floatzel at 7/101 HP, successful battle-to-field transition and Dynamo Badge receipt message. Earlier crash did not recur; root cause not independently established. Downgrade suspected reproducible progression blocker to monitored intermittent issue, no speculative code patch. Thunderbolt reward, persisted badge flag, puzzle deactivation, incoming Hale dispatch and east bridge traversal remain to be confirmed. No tracker status change until broader criteria are verified.
+
+
+## Build 27.1 — approved progression and release checklist
+
+Scope: targeted playability/polish candidate, preserve completed Wattson/grid and earlier campaign; user approved Wally-first eastern progression. Planning intake only; no gameplay changes in this commit. 105 objective denominator unchanged. P0 required for candidate; P1 target if safely integrated, otherwise disclose deferral; Fortree public entrance remains sealed until legitimate battle progression and retreat proven.
+
+### P0 — story and traversal (implement atomically)
+- [ ] Move post-Wattson Hale dispatch to outdoor Gym exit (one-shot, including already-badge-five saves); direct to Petalburg/Wally; update Ranger Nav log and Call Hale for every relevant stage. Preserve earned badges and existing mission credit.
+- [ ] Remove Wally's current FLAG_NEO_LILYCOVE_REPORT prerequisite while retaining first five badges. Fifth badge opens Route118 footbridge; sixth badge clears eastern Fortree/Lilycove blockade. Place stationary, non-battling Neo Aqua and Neo Magma grunts at user-indicated progression choke point; exact native coordinates to be verified. No mandatory Weather Institute siege or Steven/Wallace battle. Prevent bypass through Route123, other land connections, ferry, cycling and Fly; preserve retreat for legacy saves already east of blockade.
+- [ ] Reconcile post-Wally objective order: memorial, Littleroot archive, Fortree/Lilycove investigation, later infiltration; preserve six badges + Fortree report + Littleroot archive prerequisite. Audit all scripts/validators using old pre-Wally Lilycove ordering and suppress conflicting vanilla Weather Institute/rival events without prematurely introducing new story arcs. Do not delete prior earned evidence.
+- [ ] Fix native Route118 footbridge deck/approach elevation, behavior and collision in both directions, walking/bike; verify pre-/post-badge gating. Delta screenshots show inaccessible-looking deck and grid-crew closure text; actual collision root cause not yet established.
+- [ ] Relocate Relicrest entrance to user-approved approach beside utility entrance shown in prior screenshot; inspect exact map/coordinates, retain New Mauville grid access, reciprocal destination/return warp, old-save safe exit and clear NPC/sign/Hale directions. Remove obsolete entrance only after migration test.
+- [ ] Rebuild Dewford underground environmental metatiles/structures and validate all ladders, NPC visibility, seventh-badge Gym gate, retreat and Escape Rope destination.
+- [ ] Submerge Route109 beach with ocean, preserve safe dry Briney dock/landing and passage into Slateport, remove obsolete beach facilities/trainers. Reskin/redeploy displaced trainers on suitable dry maps with stable IDs where feasible; verify boat scripts both directions.
+- [ ] Verify HM-forgetting fix 6d97aec (level-up and TM; field gear remains authorized independently), Lv35–39 Mauville trainee rebalance 50311a8, prior healing fix, portable PC reward/shortcut, existing post-Flannery Vs. Seeker reward, rematch and recharge, save compatibility, Wattson post-battle reward/dispatch, Wally double battle and badge.
+
+### P1 — content and polish targets
+- [ ] Rebalance Route103 parties and wild encounters against actual access stage; audit Route110 Trick House, optional Ranger training concept remains proposal, preserve original puzzle/reward state pending design approval.
+- [ ] Expand ordinary overworld Vs. Seeker roster eligibility and badge-scaled rematches; preserve one-time story/faction bosses and independent Gym rematches. Preserve approved Route117 opening matchup and Flannery/Wattson teams.
+- [ ] Validate coastal cycling road after new gates; improve specific denial messages; retain existing inland first-arrival restriction for Lilycove.
+- [ ] Extend Briney ferry after dock fixes, Lilycove only after natural first arrival and sixth-badge progression, Pacifidlog after seventh badge. Safe reciprocal travel and persistent NPC/boat state; no premature access. Can defer if not safe.
+- [ ] Verify Fortree abandoned surface and Littleroot native art, archive, May, Kleavor; retain underground entrance seal until combat QA. Audit Route119/120 and remaining vanilla dialogue, Rustboro University, Stern entrance/sprite/reward. No unapproved major lore changes.
+
+### Candidate qualification
+- [ ] Retrieve concurrent production head and CI, merge non-conflicting changes, compile and run full engine suite and campaign validators; verify updated gates in tests (four/five/six badge and legacy east-side retreat). Inspect screenshots and executable inputs rather than source alone.
+- [ ] Privately replay current five-badge player save if supplied, plus synthetic fixtures and fresh progression checkpoints. Verify Continue, badges/party/inventory, earned story flags, saving/restarting, no forced repeat battles or stranded players. Never upload private saves/frames.
+- [ ] Execute actual Wally battle/reward, memorial access, eastern gate opening, route crossing and retreat, all modified docks/warps and menus. Report untested scopes explicitly. Do not expose Fortree base until earned security/combat, retreat, Stan and extraction/debrief tests pass.
+- [ ] Produce checksum-verified .gba named Build 27.1 QA, changelog, exact commit and focused Delta playtest checklist only after P0 qualification. Not final release certification. Current tracker 10 GREEN / 92 YELLOW / 1 RED / 2 WHITE; no completion credit for planning.
