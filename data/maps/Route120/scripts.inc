@@ -264,6 +264,13 @@ Route120_EventScript_RouteSign121::
 
 Route120_EventScript_Colin::
 	trainerbattle_double TRAINER_COLIN, Route120_Text_ColinIntro, Route120_Text_ColinDefeat, Route120_Neo_ColinNeedTwo
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_ColinRematch
+	msgbox Route120_Text_ColinPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route120_EventScript_ColinRematch:
+	trainerbattle_rematch_double TRAINER_COLIN, Route120_Text_ColinIntro, Route120_Text_ColinDefeat, Route120_Neo_ColinNeedTwo
 	msgbox Route120_Text_ColinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -290,11 +297,25 @@ Route120_EventScript_RematchRobert::
 
 Route120_EventScript_Lorenzo::
 	trainerbattle_single TRAINER_LORENZO, Route120_Text_LorenzoIntro, Route120_Text_LorenzoDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_LorenzoRematch
+	msgbox Route120_Text_LorenzoPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route120_EventScript_LorenzoRematch:
+	trainerbattle_rematch TRAINER_LORENZO, Route120_Text_LorenzoIntro, Route120_Text_LorenzoDefeat
 	msgbox Route120_Text_LorenzoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route120_EventScript_Jenna::
 	trainerbattle_single TRAINER_JENNA, Route120_Text_JennaIntro, Route120_Text_JennaDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_JennaRematch
+	msgbox Route120_Text_JennaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route120_EventScript_JennaRematch:
+	trainerbattle_rematch TRAINER_JENNA, Route120_Text_JennaIntro, Route120_Text_JennaDefeat
 	msgbox Route120_Text_JennaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -321,31 +342,73 @@ Route120_EventScript_RematchJeffrey::
 
 Route120_EventScript_Jennifer::
 	trainerbattle_single TRAINER_JENNIFER, Route120_Text_JenniferIntro, Route120_Text_JenniferDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_JenniferRematch
+	msgbox Route120_Text_JenniferPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route120_EventScript_JenniferRematch:
+	trainerbattle_rematch TRAINER_JENNIFER, Route120_Text_JenniferIntro, Route120_Text_JenniferDefeat
 	msgbox Route120_Text_JenniferPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route120_EventScript_Chip::
 	trainerbattle_single TRAINER_CHIP, Route120_Text_ChipIntro, Route120_Text_ChipDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_ChipRematch
+	msgbox Route120_Text_ChipPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route120_EventScript_ChipRematch:
+	trainerbattle_rematch TRAINER_CHIP, Route120_Text_ChipIntro, Route120_Text_ChipDefeat
 	msgbox Route120_Text_ChipPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route120_EventScript_Clarissa::
 	trainerbattle_double TRAINER_CLARISSA, Route120_NeoEra_ClarissaIntro, Route120_NeoEra_ClarissaDefeat, Route120_Neo_ClarissaNeedTwo
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_ClarissaRematch
+	msgbox Route120_NeoEra_ClarissaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route120_EventScript_ClarissaRematch:
+	trainerbattle_rematch_double TRAINER_CLARISSA, Route120_NeoEra_ClarissaIntro, Route120_NeoEra_ClarissaDefeat, Route120_Neo_ClarissaNeedTwo
 	msgbox Route120_NeoEra_ClarissaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route120_EventScript_Angelica::
 	trainerbattle_single TRAINER_ANGELICA, Route120_Text_AngelicaIntro, Route120_Text_AngelicaDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_AngelicaRematch
+	msgbox Route120_Text_AngelicaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route120_EventScript_AngelicaRematch:
+	trainerbattle_rematch TRAINER_ANGELICA, Route120_Text_AngelicaIntro, Route120_Text_AngelicaDefeat
 	msgbox Route120_Text_AngelicaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route120_EventScript_Keigo::
 	trainerbattle_single TRAINER_KEIGO, Route120_Text_KeigoIntro, Route120_Text_KeigoDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_KeigoRematch
+	msgbox Route120_Text_KeigoPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route120_EventScript_KeigoRematch:
+	trainerbattle_rematch TRAINER_KEIGO, Route120_Text_KeigoIntro, Route120_Text_KeigoDefeat
 	msgbox Route120_Text_KeigoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route120_EventScript_Riley::
 	trainerbattle_double TRAINER_RILEY, Route120_Text_RileyIntro, Route120_Text_RileyDefeat, Route120_Neo_RileyNeedTwo
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_RileyRematch
+	msgbox Route120_Text_RileyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route120_EventScript_RileyRematch:
+	trainerbattle_rematch_double TRAINER_RILEY, Route120_Text_RileyIntro, Route120_Text_RileyDefeat, Route120_Neo_RileyNeedTwo
 	msgbox Route120_Text_RileyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -360,6 +423,13 @@ Route120_Neo_LeonelDepartDone:
 
 Route120_EventScript_Callie::
 	trainerbattle_single TRAINER_CALLIE, Route120_NeoCallieIntro, Route120_NeoCallieDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route120_EventScript_CallieRematch
+	msgbox Route120_NeoEra_CalliePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route120_EventScript_CallieRematch:
+	trainerbattle_rematch TRAINER_CALLIE, Route120_NeoCallieIntro, Route120_NeoCallieDefeat
 	msgbox Route120_NeoEra_CalliePostBattle, MSGBOX_AUTOCLOSE
 	end
 

@@ -192,6 +192,36 @@ def main():
     require("goto restore_failed;" in objects and "objectEvent->spriteId = MAX_SPRITES;" in objects, "Object restoration failure guard missing")
     require("Reserve player resources before optional NPCs" in objects, "Player-first restoration missing")
     require("i < ARRAY_COUNT(gSaveBlock1Ptr->mapView)" in field and "i < sizeof(gSaveBlock1Ptr->mapView)" not in field, "Saved map view overread")
+    # All native ordinary trainer object scripts on Routes101–120 must have
+    # a direct table entry and rematch opcode. Exclude retired pre-Heat cast
+    # and one-time eastern Null scouts; never turn story battles into rematches.
+    rematch_code = read("src/battle_setup.c")
+    route_entries = {(trainer_id, map_id) for trainer_id, map_id in re.findall(
+        r"\[\s*REMATCH_\w+\s*\]\s*=\s*REMATCH\(\s*(TRAINER_\w+)\s*,[^\n]*?,\s*(MAP_ROUTE\d+)\s*\)",
+        rematch_code)}
+    ordinary_ids = set()
+    for number in range(101, 121):
+        route = f"Route{number}"
+        objects = json.loads(read(f"data/maps/{route}/map.json"))["object_events"]
+        scripts = read(f"data/maps/{route}/scripts.inc")
+        for obj in objects:
+            if obj["trainer_type"] not in ("TRAINER_TYPE_NORMAL", "TRAINER_TYPE_BURIED"):
+                continue
+            if number == 117 and obj["flag"] == "FLAG_TEMP_3":
+                continue
+            if obj["flag"] in ("FLAG_NEO_HIDE_ROUTE119_NULL", "FLAG_NEO_HIDE_ROUTE120_NULL"):
+                continue
+            label = obj["script"]
+            match = re.search(r"^" + re.escape(label) + r"::?\s*\n\s*trainerbattle_(single|double)\s+(TRAINER_\w+),", scripts, re.M)
+            require(match is not None, f"{route}: ordinary trainer script needs explicit audit: {label}")
+            battle_kind, trainer_id = match.groups()
+            require((trainer_id, f"MAP_ROUTE{number}") in route_entries, f"{route}: missing Vs Seeker entry {trainer_id}")
+            rematch_command = "trainerbattle_rematch_double" if battle_kind == "double" else "trainerbattle_rematch"
+            require(re.search(r"^\s*" + rematch_command + r"\s+" + trainer_id + r",", scripts, re.M) is not None, f"{route}: missing native rematch opcode {trainer_id}")
+            ordinary_ids.add(trainer_id)
+    require(len(ordinary_ids) >= 177, "Ordinary route rematch coverage regressed")
+    require(not any(trainer_id in ("TRAINER_FABIAN", "TRAINER_LEONEL") for trainer_id, _ in route_entries), "One-time Null scout became repeatable")
+    print(f"Native ordinary route rematch identities: {len(ordinary_ids)}")
     if args.rom:
         rom = args.rom.read_bytes()
         require(len(rom) == 32 * 1024 * 1024, "Unexpected ROM size")

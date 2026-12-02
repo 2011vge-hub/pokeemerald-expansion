@@ -48,11 +48,25 @@ Route113_EventScript_TrainerTipsRegisterKeyItems::
 
 Route113_EventScript_Jaylen::
 	trainerbattle_single TRAINER_JAYLEN, Route113_Text_JaylenIntro, Route113_Text_JaylenDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route113_EventScript_JaylenRematch
+	msgbox Route113_Text_JaylenPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route113_EventScript_JaylenRematch:
+	trainerbattle_rematch TRAINER_JAYLEN, Route113_Text_JaylenIntro, Route113_Text_JaylenDefeat
 	msgbox Route113_Text_JaylenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route113_EventScript_Dillon::
 	trainerbattle_single TRAINER_DILLON, Route113_Text_DillonIntro, Route113_Text_DillonDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route113_EventScript_DillonRematch
+	msgbox Route113_Text_DillonPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route113_EventScript_DillonRematch:
+	trainerbattle_rematch TRAINER_DILLON, Route113_Text_DillonIntro, Route113_Text_DillonDefeat
 	msgbox Route113_Text_DillonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -100,36 +114,85 @@ Route113_EventScript_RematchLao::
 
 Route113_EventScript_Lung::
 	trainerbattle_single TRAINER_LUNG, Route113_Text_LungIntro, Route113_Text_LungDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route113_EventScript_LungRematch
+	msgbox Route113_Text_LungPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route113_EventScript_LungRematch:
+	trainerbattle_rematch TRAINER_LUNG, Route113_Text_LungIntro, Route113_Text_LungDefeat
 	msgbox Route113_Text_LungPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route113_EventScript_Tori::
 	trainerbattle_double TRAINER_TORI_AND_TIA, Route113_Text_ToriIntro, Route113_Text_ToriDefeat, Route113_Text_ToriNotEnoughMons
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route113_EventScript_ToriRematch
+	msgbox Route113_Text_ToriPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route113_EventScript_ToriRematch:
+	trainerbattle_rematch_double TRAINER_TORI_AND_TIA, Route113_Text_ToriIntro, Route113_Text_ToriDefeat, Route113_Text_ToriNotEnoughMons
 	msgbox Route113_Text_ToriPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route113_EventScript_Tia::
 	trainerbattle_double TRAINER_TORI_AND_TIA, Route113_Text_TiaIntro, Route113_Text_TiaDefeat, Route113_Text_TiaNotEnoughMons
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route113_EventScript_TiaRematch
+	msgbox Route113_Text_TiaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route113_EventScript_TiaRematch:
+	trainerbattle_rematch_double TRAINER_TORI_AND_TIA, Route113_Text_TiaIntro, Route113_Text_TiaDefeat, Route113_Text_TiaNotEnoughMons
 	msgbox Route113_Text_TiaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route113_EventScript_Sophie::
 	trainerbattle_single TRAINER_SOPHIE, Route113_Text_SophieIntro, Route113_Text_SophieDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route113_EventScript_SophieRematch
+	msgbox Route113_Text_SophiePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route113_EventScript_SophieRematch:
+	trainerbattle_rematch TRAINER_SOPHIE, Route113_Text_SophieIntro, Route113_Text_SophieDefeat
 	msgbox Route113_Text_SophiePostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route113_EventScript_Coby::
 	trainerbattle_single TRAINER_COBY, Route113_Text_CobyIntro, Route113_Text_CobyDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route113_EventScript_CobyRematch
+	msgbox Route113_Text_CobyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route113_EventScript_CobyRematch:
+	trainerbattle_rematch TRAINER_COBY, Route113_Text_CobyIntro, Route113_Text_CobyDefeat
 	msgbox Route113_Text_CobyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route113_EventScript_Lawrence::
 	trainerbattle_single TRAINER_LAWRENCE, Route113_Text_LawrenceIntro, Route113_Text_LawrenceDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route113_EventScript_LawrenceRematch
+	msgbox Route113_Text_LawrencePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route113_EventScript_LawrenceRematch:
+	trainerbattle_rematch TRAINER_LAWRENCE, Route113_Text_LawrenceIntro, Route113_Text_LawrenceDefeat
 	msgbox Route113_Text_LawrencePostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route113_EventScript_Wyatt::
 	trainerbattle_single TRAINER_WYATT, Route113_Text_WyattIntro, Route113_Text_WyattDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route113_EventScript_WyattRematch
+	msgbox Route113_Text_WyattPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route113_EventScript_WyattRematch:
+	trainerbattle_rematch TRAINER_WYATT, Route113_Text_WyattIntro, Route113_Text_WyattDefeat
 	msgbox Route113_Text_WyattPostBattle, MSGBOX_AUTOCLOSE
 	end
 

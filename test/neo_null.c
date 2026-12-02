@@ -580,7 +580,7 @@ TEST("Neo Route103 and Route110 ordinary rematch indices remain save bounded")
     EXPECT_EQ(REMATCH_VS_ROUTE103_RHETT, 88);
     EXPECT_EQ(REMATCH_VS_ROUTE110_JOSEPH, 97);
     EXPECT_EQ(REMATCH_TRANSIENT_START, 98);
-    EXPECT_EQ(REMATCH_TOTAL_ENTRIES, 151);
+    EXPECT_EQ(REMATCH_TOTAL_ENTRIES, 219);
     EXPECT_EQ(ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches), 100);
     for (u32 i = 0; i < ARRAY_COUNT(trainers); i++)
     {
@@ -671,5 +671,36 @@ TEST("Neo southwestern ordinary route rematches share identities only within int
         EXPECT_EQ(GetRematchIdxByTrainerIdx(trainers[i]), -1);
         EXPECT_EQ(gRematchTable[slot].trainerIds[1], trainers[i]);
     }
+}
+#endif
+
+#if !IS_FRLG && FREE_MATCH_CALL == FALSE
+TEST("Neo all transient ordinary route rematches retain unique trainer identities")
+{
+    EXPECT_EQ(REMATCH_TRANSIENT_START, 98);
+    EXPECT_EQ(REMATCH_VS_ROUTE111_HEIDI, 151);
+    EXPECT_EQ(REMATCH_VS_ROUTE120_CALLIE, 218);
+    EXPECT_EQ(REMATCH_TOTAL_ENTRIES, 219);
+    EXPECT_EQ(ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches), 100);
+    for (u32 i = REMATCH_TRANSIENT_START; i < REMATCH_TOTAL_ENTRIES; i++)
+    {
+        u16 trainer = gRematchTable[i].trainerIds[0];
+        EXPECT(trainer != TRAINER_NONE);
+        EXPECT_EQ(FirstBattleTrainerIdToRematchTableId(gRematchTable, trainer), i);
+        EXPECT_EQ(TrainerIdToRematchTableId(gRematchTable, trainer), i);
+        EXPECT_EQ(gRematchTable[i].trainerIds[1], trainer);
+        EXPECT_EQ(GetRematchIdxByTrainerIdx(trainer), -1);
+    }
+    EXPECT_EQ(FirstBattleTrainerIdToRematchTableId(gRematchTable, TRAINER_FABIAN), -1);
+    EXPECT_EQ(FirstBattleTrainerIdToRematchTableId(gRematchTable, TRAINER_LEONEL), -1);
+    LoadNullMap(MAP_ROUTE120);
+    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_ROUTE120);
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_ROUTE120);
+    FlagSet(FLAG_NEO_VS_SEEKER_CHARGING);
+    VsSeekerSetRematchReady(REMATCH_VS_ROUTE120_CALLIE, TRUE);
+    EXPECT(VsSeekerGetRematchReady(REMATCH_VS_ROUTE120_CALLIE));
+    EXPECT(!VsSeekerGetRematchReady(REMATCH_TOTAL_ENTRIES));
+    VsSeekerResetTransientOnContinue();
+    EXPECT(!VsSeekerGetRematchReady(REMATCH_VS_ROUTE120_CALLIE));
 }
 #endif

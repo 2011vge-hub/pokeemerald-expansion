@@ -54,6 +54,13 @@ Route115_EventScript_RematchTimothy::
 
 Route115_EventScript_Koichi::
 	trainerbattle_single TRAINER_KOICHI, Route115_Text_KoichiIntro, Route115_Text_KoichiDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route115_EventScript_KoichiRematch
+	msgbox Route115_Text_KoichiPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route115_EventScript_KoichiRematch:
+	trainerbattle_rematch TRAINER_KOICHI, Route115_Text_KoichiIntro, Route115_Text_KoichiDefeat
 	msgbox Route115_Text_KoichiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -101,31 +108,73 @@ Route115_EventScript_RematchCyndy::
 
 Route115_EventScript_Hector::
 	trainerbattle_single TRAINER_HECTOR, Route115_Text_HectorIntro, Route115_Text_HectorDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route115_EventScript_HectorRematch
+	msgbox Route115_Text_HectorPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route115_EventScript_HectorRematch:
+	trainerbattle_rematch TRAINER_HECTOR, Route115_Text_HectorIntro, Route115_Text_HectorDefeat
 	msgbox Route115_Text_HectorPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route115_EventScript_Kyra::
 	trainerbattle_single TRAINER_KYRA, Route115_Text_KyraIntro, Route115_Text_KyraDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route115_EventScript_KyraRematch
+	msgbox Route115_Text_KyraPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route115_EventScript_KyraRematch:
+	trainerbattle_rematch TRAINER_KYRA, Route115_Text_KyraIntro, Route115_Text_KyraDefeat
 	msgbox Route115_Text_KyraPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route115_EventScript_Jaiden::
 	trainerbattle_single TRAINER_JAIDEN, Route115_Text_JaidenIntro, Route115_Text_JaidenDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route115_EventScript_JaidenRematch
+	msgbox Route115_Text_JaidenPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route115_EventScript_JaidenRematch:
+	trainerbattle_rematch TRAINER_JAIDEN, Route115_Text_JaidenIntro, Route115_Text_JaidenDefeat
 	msgbox Route115_Text_JaidenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route115_EventScript_Alix::
 	trainerbattle_single TRAINER_ALIX, Route115_Text_AlixIntro, Route115_Text_AlixDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route115_EventScript_AlixRematch
+	msgbox Route115_Text_AlixPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route115_EventScript_AlixRematch:
+	trainerbattle_rematch TRAINER_ALIX, Route115_Text_AlixIntro, Route115_Text_AlixDefeat
 	msgbox Route115_Text_AlixPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route115_EventScript_Helene::
 	trainerbattle_single TRAINER_HELENE, Route115_Text_HeleneIntro, Route115_Text_HeleneDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route115_EventScript_HeleneRematch
+	msgbox Route115_Text_HelenePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route115_EventScript_HeleneRematch:
+	trainerbattle_rematch TRAINER_HELENE, Route115_Text_HeleneIntro, Route115_Text_HeleneDefeat
 	msgbox Route115_Text_HelenePostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route115_EventScript_Marlene::
 	trainerbattle_single TRAINER_MARLENE, Route115_Text_MarleneIntro, Route115_Text_MarleneDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route115_EventScript_MarleneRematch
+	msgbox Route115_Text_MarlenePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route115_EventScript_MarleneRematch:
+	trainerbattle_rematch TRAINER_MARLENE, Route115_Text_MarleneIntro, Route115_Text_MarleneDefeat
 	msgbox Route115_Text_MarlenePostBattle, MSGBOX_AUTOCLOSE
 	end
 

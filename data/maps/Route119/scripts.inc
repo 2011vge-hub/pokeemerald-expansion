@@ -329,31 +329,73 @@ Route119_EventScript_WeatherInstituteSign::
 
 Route119_EventScript_Brent::
 	trainerbattle_single TRAINER_BRENT, Route119_Text_BrentIntro, Route119_Text_BrentDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route119_EventScript_BrentRematch
+	msgbox Route119_Text_BrentPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route119_EventScript_BrentRematch:
+	trainerbattle_rematch TRAINER_BRENT, Route119_Text_BrentIntro, Route119_Text_BrentDefeat
 	msgbox Route119_Text_BrentPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route119_EventScript_Donald::
 	trainerbattle_single TRAINER_DONALD, Route119_Text_DonaldIntro, Route119_Text_DonaldDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route119_EventScript_DonaldRematch
+	msgbox Route119_Text_DonaldPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route119_EventScript_DonaldRematch:
+	trainerbattle_rematch TRAINER_DONALD, Route119_Text_DonaldIntro, Route119_Text_DonaldDefeat
 	msgbox Route119_Text_DonaldPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route119_EventScript_Taylor::
 	trainerbattle_single TRAINER_TAYLOR, Route119_Text_TaylorIntro, Route119_Text_TaylorDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route119_EventScript_TaylorRematch
+	msgbox Route119_Text_TaylorPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route119_EventScript_TaylorRematch:
+	trainerbattle_rematch TRAINER_TAYLOR, Route119_Text_TaylorIntro, Route119_Text_TaylorDefeat
 	msgbox Route119_Text_TaylorPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route119_EventScript_Doug::
 	trainerbattle_single TRAINER_DOUG, Route119_Text_DougIntro, Route119_Text_DougDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route119_EventScript_DougRematch
+	msgbox Route119_Text_DougPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route119_EventScript_DougRematch:
+	trainerbattle_rematch TRAINER_DOUG, Route119_Text_DougIntro, Route119_Text_DougDefeat
 	msgbox Route119_Text_DougPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route119_EventScript_Greg::
 	trainerbattle_single TRAINER_GREG, Route119_Text_GregIntro, Route119_Text_GregDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route119_EventScript_GregRematch
+	msgbox Route119_Text_GregPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route119_EventScript_GregRematch:
+	trainerbattle_rematch TRAINER_GREG, Route119_Text_GregIntro, Route119_Text_GregDefeat
 	msgbox Route119_Text_GregPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route119_EventScript_Kent::
 	trainerbattle_single TRAINER_KENT, Route119_Text_KentIntro, Route119_Text_KentDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route119_EventScript_KentRematch
+	msgbox Route119_Text_KentPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route119_EventScript_KentRematch:
+	trainerbattle_rematch TRAINER_KENT, Route119_Text_KentIntro, Route119_Text_KentDefeat
 	msgbox Route119_Text_KentPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -401,31 +443,73 @@ Route119_EventScript_RematchCatherine::
 
 Route119_EventScript_Hugh::
 	trainerbattle_double TRAINER_HUGH, Route119_Text_HughIntro, Route119_Text_HughDefeat, Route119_Neo_HughNeedTwo
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route119_EventScript_HughRematch
+	msgbox Route119_Text_HughPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route119_EventScript_HughRematch:
+	trainerbattle_rematch_double TRAINER_HUGH, Route119_Text_HughIntro, Route119_Text_HughDefeat, Route119_Neo_HughNeedTwo
 	msgbox Route119_Text_HughPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route119_EventScript_Phil::
 	trainerbattle_single TRAINER_PHIL, Route119_Neo_PhilIntro, Route119_Neo_PhilLoss
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route119_EventScript_PhilRematch
+	msgbox Route119_Neo_PhilAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route119_EventScript_PhilRematch:
+	trainerbattle_rematch TRAINER_PHIL, Route119_Neo_PhilIntro, Route119_Neo_PhilLoss
 	msgbox Route119_Neo_PhilAfter, MSGBOX_AUTOCLOSE
 	end
 
 Route119_EventScript_Yasu::
 	trainerbattle_single TRAINER_YASU, Route119_Text_YasuIntro, Route119_Text_YasuDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route119_EventScript_YasuRematch
+	msgbox Route119_NeoEra_YasuPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route119_EventScript_YasuRematch:
+	trainerbattle_rematch TRAINER_YASU, Route119_Text_YasuIntro, Route119_Text_YasuDefeat
 	msgbox Route119_NeoEra_YasuPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route119_EventScript_Takashi::
 	trainerbattle_single TRAINER_TAKASHI, Route119_Text_TakashiIntro, Route119_Text_TakashiDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route119_EventScript_TakashiRematch
+	msgbox Route119_Text_TakashiPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route119_EventScript_TakashiRematch:
+	trainerbattle_rematch TRAINER_TAKASHI, Route119_Text_TakashiIntro, Route119_Text_TakashiDefeat
 	msgbox Route119_Text_TakashiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route119_EventScript_Hideo::
 	trainerbattle_double TRAINER_HIDEO, Route119_NeoEra_HideoIntro, Route119_NeoEra_HideoDefeat, Route119_Neo_HideoNeedTwo
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route119_EventScript_HideoRematch
+	msgbox Route119_NeoEra_HideoPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route119_EventScript_HideoRematch:
+	trainerbattle_rematch_double TRAINER_HIDEO, Route119_NeoEra_HideoIntro, Route119_NeoEra_HideoDefeat, Route119_Neo_HideoNeedTwo
 	msgbox Route119_NeoEra_HideoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route119_EventScript_Chris::
 	trainerbattle_single TRAINER_CHRIS, Route119_Text_ChrisIntro, Route119_Text_ChrisDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route119_EventScript_ChrisRematch
+	msgbox Route119_Text_ChrisPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route119_EventScript_ChrisRematch:
+	trainerbattle_rematch TRAINER_CHRIS, Route119_Text_ChrisIntro, Route119_Text_ChrisDefeat
 	msgbox Route119_Text_ChrisPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -440,11 +524,25 @@ Route119_Neo_FabianDepartDone:
 
 Route119_EventScript_Dayton::
 	trainerbattle_double TRAINER_DAYTON, Route119_Text_DaytonIntro, Route119_Text_DaytonDefeat, Route119_Neo_DaytonNeedTwo
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route119_EventScript_DaytonRematch
+	msgbox Route119_Text_DaytonPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route119_EventScript_DaytonRematch:
+	trainerbattle_rematch_double TRAINER_DAYTON, Route119_Text_DaytonIntro, Route119_Text_DaytonDefeat, Route119_Neo_DaytonNeedTwo
 	msgbox Route119_Text_DaytonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route119_EventScript_Rachel::
 	trainerbattle_double TRAINER_RACHEL, Route119_NeoRachelIntro, Route119_NeoRachelDefeat, Route119_NeoRachelNeedTwo
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route119_EventScript_RachelRematch
+	goto Route119_NeoRachelPost
+
+Route119_EventScript_RachelRematch:
+	trainerbattle_rematch_double TRAINER_RACHEL, Route119_NeoRachelIntro, Route119_NeoRachelDefeat, Route119_NeoRachelNeedTwo
+Route119_NeoRachelPost:
 	goto_if_not_defeated TRAINER_RACHEL, Route119_NeoRachelDone
 	msgbox Route119_NeoRachelAfter, MSGBOX_AUTOCLOSE
 Route119_NeoRachelDone:

@@ -62,6 +62,13 @@ Route112_EventScript_Hiker::
 
 Route112_EventScript_Brice::
 	trainerbattle_single TRAINER_BRICE, Route112_Text_BriceIntro, Route112_Text_BriceDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route112_EventScript_BriceRematch
+	msgbox Route112_Text_BricePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route112_EventScript_BriceRematch:
+	trainerbattle_rematch TRAINER_BRICE, Route112_Text_BriceIntro, Route112_Text_BriceDefeat
 	msgbox Route112_Text_BricePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -88,21 +95,49 @@ Route112_EventScript_RematchTrent::
 
 Route112_EventScript_Larry::
 	trainerbattle_single TRAINER_LARRY, Route112_Text_LarryIntro, Route112_Text_LarryDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route112_EventScript_LarryRematch
+	msgbox Route112_Text_LarryPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route112_EventScript_LarryRematch:
+	trainerbattle_rematch TRAINER_LARRY, Route112_Text_LarryIntro, Route112_Text_LarryDefeat
 	msgbox Route112_Text_LarryPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route112_EventScript_Carol::
 	trainerbattle_single TRAINER_CAROL, Route112_Text_CarolIntro, Route112_Text_CarolDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route112_EventScript_CarolRematch
+	msgbox Route112_Text_CarolPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route112_EventScript_CarolRematch:
+	trainerbattle_rematch TRAINER_CAROL, Route112_Text_CarolIntro, Route112_Text_CarolDefeat
 	msgbox Route112_Text_CarolPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route112_EventScript_Bryant::
 	trainerbattle_single TRAINER_BRYANT, Route112_Text_BryantIntro, Route112_Text_BryantDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route112_EventScript_BryantRematch
+	msgbox Route112_Text_BryantPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route112_EventScript_BryantRematch:
+	trainerbattle_rematch TRAINER_BRYANT, Route112_Text_BryantIntro, Route112_Text_BryantDefeat
 	msgbox Route112_Text_BryantPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route112_EventScript_Shayla::
 	trainerbattle_double TRAINER_SHAYLA, Route112_Text_ShaylaIntro, Route112_Text_ShaylaDefeat, Route112_NeoShaylaNeedTwo
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route112_EventScript_ShaylaRematch
+	msgbox Route112_Text_ShaylaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route112_EventScript_ShaylaRematch:
+	trainerbattle_rematch_double TRAINER_SHAYLA, Route112_Text_ShaylaIntro, Route112_Text_ShaylaDefeat, Route112_NeoShaylaNeedTwo
 	msgbox Route112_Text_ShaylaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
