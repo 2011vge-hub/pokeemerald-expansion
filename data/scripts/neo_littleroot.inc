@@ -123,7 +123,7 @@ NeoArchive_Report::
 	setflag FLAG_NEO_ARCHIVE_REPORTED
 	call NeoOffice_MissionCredit
 	msgbox NeoArchive_ReportText, MSGBOX_DEFAULT
-	goto NeoLog_Close
+	goto NeoEast_LogAfterArchive
 
 NeoArchive_Log::
 	goto_if_set FLAG_NEO_ARCHIVE_REPORTED, NeoArchive_LogFiled
@@ -136,8 +136,7 @@ NeoArchive_Log::
 NeoArchive_LogFiled:
 	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, NeoArchive_NullDebriefLog
 	goto_if_set FLAG_NEO_NULL_BIRCH_RESCUED, NeoArchive_NullHQLog
-	msgbox NeoArchive_ReportText, MSGBOX_DEFAULT
-	goto NeoLog_Close
+	goto NeoEast_LogAfterArchive
 NeoArchive_LogReport:
 	msgbox NeoArchive_KleavorResolvedText, MSGBOX_DEFAULT
 	goto NeoLog_Close
@@ -201,7 +200,7 @@ NeoArchive_KleavorResolvedText:
 NeoArchive_ReportText:
 	.string "HALE: I've logged BIRCH's records.\p"
 	.string "We can trace the harbor shipment.\p"
-	.string "Investigate the former FORTREE GYM.$"
+	.string "Head east and check in with WINONA.$"
 NeoArchive_LogLabText:
 	.string "Search BIRCH's abandoned lab in\n"
 	.string "LITTLEROOT. Follow ROUTE 101.$"

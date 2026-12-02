@@ -1449,9 +1449,9 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
     case MAPSEC_RUSTBORO_CITY:
         return FlagGet(FLAG_VISITED_RUSTBORO_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_FORTREE_CITY:
-        return FlagGet(FLAG_VISITED_FORTREE_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+        return (FlagGet(FLAG_BADGE06_GET) && FlagGet(FLAG_VISITED_FORTREE_CITY)) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_LILYCOVE_CITY:
-        return FlagGet(FLAG_VISITED_LILYCOVE_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+        return (FlagGet(FLAG_BADGE06_GET) && FlagGet(FLAG_VISITED_LILYCOVE_CITY)) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_MOSSDEEP_CITY:
         return FlagGet(FLAG_VISITED_MOSSDEEP_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_SOOTOPOLIS_CITY:
@@ -2361,6 +2361,7 @@ static void CreateFlyDestIcons(void)
             if (FlagGet(sFlyLocations[i].flag)
 #if !IS_FRLG
              && (sFlyLocations[i].mapsec != MAPSEC_FALLARBOR_TOWN || FlagGet(FLAG_SYS_GAME_CLEAR))
+             && ((sFlyLocations[i].mapsec != MAPSEC_FORTREE_CITY && sFlyLocations[i].mapsec != MAPSEC_LILYCOVE_CITY) || FlagGet(FLAG_BADGE06_GET))
 #endif
             )
                 gSprites[spriteId].callback = SpriteCB_FlyDestIcon;

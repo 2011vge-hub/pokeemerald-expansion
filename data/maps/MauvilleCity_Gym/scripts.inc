@@ -117,7 +117,6 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
 	closemessage
 	delay 30
 	setflag FLAG_ENABLE_WATTSON_MATCH_CALL
-	call NeoEast_IncomingDispatch
 	release
 	end
 
@@ -386,7 +385,7 @@ MauvilleCity_Gym_Text_WattsonPostBattle:
 	.string "Wahahahah! Now where did I put\n"
 	.string "my glasses?\p"
 	.string "Oh! You're still here!\n"
-	.string "HALE needs you out east.$"
+	.string "HALE needs you in PETALBURG.$"
 
 MauvilleCity_Gym_Text_WattsonGoForthAndEndeavor:
 	.string "Wahahahah!\n"

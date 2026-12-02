@@ -6,6 +6,7 @@ MauvilleCity_MapScripts::
 
 MauvilleCity_OnTransition:
 	call_if_set FLAG_NEO_RELIC_BADGE, Mauville_NeoQueueCall
+	call_if_set FLAG_BADGE05_GET, Mauville_NeoQueueEastCall
 	setflag FLAG_VISITED_MAUVILLE_CITY
 	clearflag FLAG_FORCE_MIRAGE_TOWER_VISIBLE
 	clearflag FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION
@@ -755,9 +756,23 @@ Mauville_NeoQueueCall:
 Mauville_NeoNoCall:
 	return
 
+Mauville_NeoQueueEastCall:
+	goto_if_set FLAG_NEO_EAST_DISPATCH, Mauville_NeoNoCall
+	goto_if_set FLAG_BADGE06_GET, Mauville_NeoNoCall
+	setvar VAR_TEMP_F, 2
+	return
+
 Mauville_NeoOnFrame:
+	map_script_2 VAR_TEMP_F, 2, Mauville_NeoIncomingEastCall
 	map_script_2 VAR_TEMP_F, 1, Mauville_NeoIncomingCall
 	.2byte 0
+
+Mauville_NeoIncomingEastCall:
+	lockall
+	setvar VAR_TEMP_F, 0
+	call NeoEast_IncomingDispatch
+	releaseall
+	end
 
 Mauville_NeoIncomingCall:
 	lockall

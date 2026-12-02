@@ -1,13 +1,15 @@
 NeoEast_IncomingDispatch::
 	goto_if_set FLAG_NEO_EAST_DISPATCH, Common_EventScript_NopReturn
 	setflag FLAG_NEO_EAST_DISPATCH
-	playse SE_PIN
-	msgbox NeoEast_DispatchText, MSGBOX_DEFAULT
+	pokenavcall NeoEast_DispatchText
+	waitmessage
+	closemessage
 	return
 
 NeoEast_FortreeWitness::
 	lock
 	faceplayer
+	goto_if_unset FLAG_BADGE06_GET, NeoEast_WallyWait
 	goto_if_set FLAG_NEO_FORTREE_REPORT, NeoEast_FortreeRepeat
 	goto_if_not_defeated TRAINER_FABIAN, NeoEast_FortreeScoutPending
 	msgbox NeoEast_FortreeEvidence, MSGBOX_DEFAULT
@@ -26,6 +28,7 @@ NeoEast_FortreeScout:
 NeoEast_LilycoveWitness::
 	lock
 	faceplayer
+	goto_if_unset FLAG_BADGE06_GET, NeoEast_WallyWait
 	goto_if_set FLAG_NEO_LILYCOVE_REPORT, NeoEast_LilycoveRepeat
 	goto_if_unset FLAG_NEO_FORTREE_REPORT, NeoEast_LilycovePatrolPending
 	goto_if_not_defeated TRAINER_LEONEL, NeoEast_LilycoveScoutPending
@@ -78,11 +81,16 @@ NeoEast_BridgeSign::
 	end
 
 NeoEast_Log:
+	goto_if_set FLAG_BADGE06_GET, NeoEast_LogAfterWally
+	msgbox NeoEast_DispatchText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoEast_LogAfterWally:
 	goto_if_set FLAG_NEO_NORMAN_MEMORIAL, NeoEast_LogMemorial
-	goto_if_set FLAG_BADGE06_GET, NeoEast_LogWallyWon
+	goto NeoEast_LogWallyWon
+NeoEast_LogAfterArchive::
 	goto_if_set FLAG_NEO_LILYCOVE_REPORT, NeoEast_LogWally
 	goto_if_set FLAG_NEO_FORTREE_REPORT, NeoEast_LogLilycove
-	msgbox NeoEast_DispatchText, MSGBOX_DEFAULT
+	msgbox NeoEast_FortreeDispatchText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoEast_LogLilycove:
 	msgbox NeoEast_FortreeNext, MSGBOX_DEFAULT
@@ -97,7 +105,12 @@ NeoEast_LogMemorial:
 	goto NeoArchive_Log
 
 NeoEast_DispatchText:
-	.string "HALE: Fortree's patrol is overdue.\p"
+	.string "HALE: Well done at MAUVILLE.\p"
+	.string "Your next assignment: PETALBURG.\n"
+	.string "Earn WALLY's sixth GYM BADGE.$"
+
+NeoEast_FortreeDispatchText:
+	.string "HALE: FORTREE's patrol is overdue.\p"
 	.string "Use the bridge east of MAUVILLE.\n"
 	.string "Find WINONA in the evacuated town.$"
 
@@ -136,8 +149,8 @@ NeoEast_LilycoveEvidence:
 	.string "The patrol hid a message here.\p"
 	.string "Someone was tracking their calls.\n"
 	.string "They stopped using the radio.\p"
-	.string "Their last note says to tell WALLY\n"
-	.string "the crew were taken inland.\p"
+	.string "Their last note says the missing\n"
+	.string "crew were taken inland.\p"
 	.string "I'll send a copy to HALE.\n"
 	.string "Please find out what happened.$"
 
@@ -146,12 +159,12 @@ NeoEast_RelayText:
 	.string "to seize this relay.$"
 
 NeoEast_LilycoveNext:
-	.string "Report to WALLY at PETALBURG GYM.\n"
-	.string "He may recognize the patrol's lead.$"
+	.string "Report to the former FORTREE GYM.\n"
+	.string "Keep your RANGER gear ready.$"
 
 NeoEast_WallyWaitText:
-	.string "WALLY: Find the missing patrol's\n"
-	.string "relay contact in LILYCOVE first.$"
+	.string "HALE: Earn WALLY's sixth BADGE\n"
+	.string "in PETALBURG before heading east.$"
 
 NeoEast_MemorialWallyText:
 	.string "A note in WALLY's handwriting…\p"

@@ -236,6 +236,20 @@ static bool32 IsNeoMapConnectionAvailable(const struct MapConnection *connection
      && connection->mapNum == MAP_NUM(MAP_FALLARBOR_TOWN)
      && !FlagGet(FLAG_SYS_GAME_CLEAR))
         return FALSE;
+    // Wally's badge opens eastern investigation. Keep westward retreat
+    // from the existing eastern land routes.
+    if (!FlagGet(FLAG_BADGE06_GET))
+    {
+        if ((connection->mapGroup == MAP_GROUP(MAP_FORTREE_CITY)
+          && connection->mapNum == MAP_NUM(MAP_FORTREE_CITY)
+          && connection->direction == CONNECTION_EAST)
+         || (connection->mapGroup == MAP_GROUP(MAP_ROUTE122)
+          && connection->mapNum == MAP_NUM(MAP_ROUTE122)
+          && connection->direction == CONNECTION_NORTH)
+         || (connection->mapGroup == MAP_GROUP(MAP_LILYCOVE_CITY)
+          && connection->mapNum == MAP_NUM(MAP_LILYCOVE_CITY)))
+            return FALSE;
+    }
     // The Route101 checkpoint rocks are visual guidance; enforce the actual
     // southward connection gate too. Old saves already in Littleroot can exit.
     if (connection->mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN)

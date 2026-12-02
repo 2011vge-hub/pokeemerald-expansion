@@ -1562,7 +1562,6 @@ PetalburgCity_Gym_EventScript_NeoWally::
 	goto_if_unset FLAG_BADGE03_GET, PetalburgCity_Gym_EventScript_NeoWallyWait
 	goto_if_unset FLAG_BADGE04_GET, PetalburgCity_Gym_EventScript_NeoWallyWait
 	goto_if_unset FLAG_BADGE05_GET, PetalburgCity_Gym_EventScript_NeoWallyWait
-	goto_if_unset FLAG_NEO_LILYCOVE_REPORT, NeoEast_WallyWait
 	trainerbattle_double TRAINER_NORMAN_1, PetalburgCity_Gym_NeoWallyBrief, PetalburgCity_Gym_Text_NeoWallyDefeat, PetalburgCity_Gym_Text_NeoWallyNeedTwo
 	goto_if_not_defeated TRAINER_NORMAN_1, PetalburgCity_Gym_NeoWallyNoBattle
 	msgbox PetalburgCity_Gym_Text_NeoWallyNorman, MSGBOX_DEFAULT
@@ -1645,9 +1644,9 @@ PetalburgCity_Gym_Text_NeoWallyWait:
 	.string "challenging me, RANGER.$"
 
 PetalburgCity_Gym_NeoWallyBrief:
-	.string "HALE sent me the patrol report.\p"
-	.string "I recognize the old trail. NORMAN\n"
-	.string "used to follow it to LITTLEROOT.\p"
+	.string "HALE told me you'd be coming.\p"
+	.string "Before you head east, NORMAN\n"
+	.string "may have left clues in LITTLEROOT.\p"
 	.string "There may still be records there.\p"
 	.string "But first, let me see what you\n"
 	.string "and your POKéMON can do.$"
