@@ -4,7 +4,7 @@ NeoCoastalCyclingRoad_MapScripts::
 NeoCoastal_SlateportGate::
 	lock
 	faceplayer
-	goto_if_unset FLAG_BADGE05_GET, NeoCoastal_GateClosed
+	goto_if_unset FLAG_BADGE06_GET, NeoCoastal_GateClosed
 	goto_if_unset FLAG_NEO_FORTREE_REPORT, NeoCoastal_GateClosed
 	goto_if_unset FLAG_VISITED_LILYCOVE_CITY, NeoCoastal_GateClosed
 	checkitem ITEM_MACH_BIKE, 1
@@ -22,7 +22,7 @@ NeoCoastal_SlateportBikeReady:
 NeoCoastal_LilycoveGate::
 	lock
 	faceplayer
-	goto_if_unset FLAG_BADGE05_GET, NeoCoastal_GateClosed
+	goto_if_unset FLAG_BADGE06_GET, NeoCoastal_GateClosed
 	goto_if_unset FLAG_NEO_FORTREE_REPORT, NeoCoastal_GateClosed
 	goto_if_unset FLAG_VISITED_LILYCOVE_CITY, NeoCoastal_GateClosed
 	checkitem ITEM_MACH_BIKE, 1
@@ -45,8 +45,8 @@ NeoCoastal_GateCancel::
 	release
 	end
 NeoCoastal_GateClosedText:
-	.string "Use the inland route to LILYCOVE\n"
-	.string "and check in at FORTREE first.$"
+	.string "Earn WALLY's BADGE, then visit\n"
+	.string "FORTREE and LILYCOVE on foot.$"
 NeoCoastal_EnterQuestion:
 	.string "Enter the coastal cycling road?$"
 NeoCoastal_ExitSlateport::
@@ -59,6 +59,7 @@ NeoCoastal_ExitSlateport::
 NeoCoastal_ExitLilycove::
 	lock
 	faceplayer
+	goto_if_unset FLAG_BADGE06_GET, NeoCoastal_GateClosed
 	warp MAP_LILYCOVE_CITY, 18, 15
 	waitstate
 	release
