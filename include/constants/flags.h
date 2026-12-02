@@ -697,9 +697,9 @@
 #define FLAG_NEO_NULL_B2F_WAVE2 0x280 // Fortree Null lower-floor state
 #define FLAG_NEO_NULL_B2F_DOOR 0x281 // Fortree Null lower-floor state
 #define FLAG_NEO_NULL_B3F_GUARD 0x282 // Fortree Null lower-floor state
-#define FLAG_UNUSED_0x283  0x283 // Unused Flag
-#define FLAG_UNUSED_0x284  0x284 // Unused Flag
-#define FLAG_UNUSED_0x285  0x285 // Unused Flag
+#define FLAG_NEO_NULL_STAN_CLEAR 0x283 // Fortree rescue progression
+#define FLAG_NEO_NULL_BIRCH_SAFE 0x284 // Fortree rescue progression
+#define FLAG_NEO_NULL_DEBRIEF_DONE 0x285 // Fortree rescue progression
 #define FLAG_UNUSED_0x286  0x286 // Unused Flag
 #define FLAG_UNUSED_0x287  0x287 // Unused Flag
 #define FLAG_UNUSED_0x288  0x288 // Unused Flag

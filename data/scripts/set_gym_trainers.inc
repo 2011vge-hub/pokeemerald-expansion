@@ -76,7 +76,6 @@ MossdeepCity_Gym_SetGymTrainers::
 	settrainerflag TRAINER_BLAKE
 	settrainerflag TRAINER_HANNAH
 	settrainerflag TRAINER_MACEY
-	settrainerflag TRAINER_NICHOLAS
 	return
 
 SootopolisCity_Gym_SetGymTrainers::
