@@ -235,3 +235,10 @@ gate=script_body(gym_src,"FortreeCity_Gym_NeoNullPrerequisites")
 for flag in ("FLAG_BADGE06_GET","FLAG_NEO_FORTREE_REPORT","FLAG_NEO_ARCHIVE_REPORTED"):
     assert "goto_if_unset "+flag in gate
 print("Detention, rescue, HQ visibility/credit and sealed entrance prerequisite contracts passed (static).")
+
+# Stan's defeated position must survive map-template reload and preserve the retreat corridor.
+assert "call_if_set FLAG_NEO_NULL_STAN_CLEAR, "+p3+"StanRestorePosition" in script_body(s3,p3+"Transition")
+assert "setobjectxyperm LOCALID_FORTREE_NULL_B3F_STAN, 12, 10" in script_body(s3,p3+"StanRestorePosition")
+assert "copyobjectxytoperm LOCALID_FORTREE_NULL_B3F_STAN" in script_body(s3,p3+"StanReturn")
+assert (8,1) in flood(v,17,(12,8),[o3[1],(12,10),o3[-1]])
+print("Stan cleared-position persistence contract passed (static).")

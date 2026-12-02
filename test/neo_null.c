@@ -1,0 +1,189 @@
+#include "global.h"
+#include "event_data.h"
+#include "fieldmap.h"
+#include "overworld.h"
+#include "script.h"
+#include "constants/flags.h"
+#include "constants/maps.h"
+#include "constants/metatile_behaviors.h"
+#include "constants/vars.h"
+#include "test/test.h"
+
+#if !IS_FRLG
+// These tests exercise compiled map data, actual event bytecode and engine
+// collision/warp APIs in the mGBA ROM test runner. They do not simulate player
+// inputs, battle victories, a battery save/load, or the full overworld UI.
+static void LoadNullMap(u16 map)
+{
+    gMapHeader = *Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(map), MAP_NUM(map));
+    LoadObjEventTemplatesFromHeader();
+    ClearTempFieldEventData();
+    RunOnTransitionMapScript();
+    InitMap();
+}
+
+static bool32 Blocked(s32 x, s32 y)
+{
+    return MapGridGetCollisionAt(x + MAP_OFFSET, y + MAP_OFFSET) != 0;
+}
+
+static u32 Behavior(s32 x, s32 y)
+{
+    return MapGridGetMetatileBehaviorAt(x + MAP_OFFSET, y + MAP_OFFSET);
+}
+
+static void ClearNullFlags(void)
+{
+    for (u16 flag = FLAG_NEO_NULL_B1F_SCOUT_CLEAR; flag <= FLAG_NEO_NULL_DEBRIEF_DONE; flag++)
+        FlagClear(flag);
+}
+
+TEST("Neo Null B1F native map load and persistent circuits")
+{
+    ClearNullFlags();
+    LoadNullMap(MAP_FORTREE_NULL_BASE_B1F);
+    EXPECT(Blocked(23, 36));
+    EXPECT(Blocked(28, 24));
+    EXPECT(Blocked(30, 5));
+    EXPECT(Blocked(38, 4));
+    EXPECT_EQ(Behavior(38, 4), MB_LADDER);
+
+    FlagSet(FLAG_NEO_NULL_B1F_BLUE);
+    LoadNullMap(MAP_FORTREE_NULL_BASE_B1F);
+    EXPECT(!Blocked(23, 36));
+    EXPECT(Blocked(28, 24));
+    EXPECT_EQ(VarGet(VAR_TEMP_1), 1);
+
+    FlagSet(FLAG_NEO_NULL_B1F_GREEN);
+    FlagSet(FLAG_NEO_NULL_B1F_KEY);
+    LoadNullMap(MAP_FORTREE_NULL_BASE_B1F);
+    EXPECT(!Blocked(23, 36));
+    EXPECT(!Blocked(28, 24));
+    EXPECT(Blocked(30, 5)); // key alone does not open the door
+    EXPECT(Blocked(38, 4));
+
+    FlagSet(FLAG_NEO_NULL_B1F_DOOR);
+    FlagSet(FLAG_NEO_NULL_B1F_WAVE1);
+    LoadNullMap(MAP_FORTREE_NULL_BASE_B1F);
+    EXPECT(!Blocked(30, 5));
+    EXPECT(Blocked(38, 4)); // both waves are mandatory
+
+    FlagSet(FLAG_NEO_NULL_B1F_WAVE2);
+    LoadNullMap(MAP_FORTREE_NULL_BASE_B1F);
+    EXPECT(!Blocked(38, 4));
+    EXPECT_EQ(Behavior(38, 4), MB_LADDER);
+    EXPECT_EQ(VarGet(VAR_TEMP_4), 1);
+    EXPECT_EQ(VarGet(VAR_TEMP_5), 1);
+    RunOnResumeMapScript();
+    EXPECT(!Blocked(38, 4));
+    ClearNullFlags();
+}
+
+TEST("Neo Null B2F gate and staircase restore from saved flags")
+{
+    ClearNullFlags();
+    LoadNullMap(MAP_FORTREE_NULL_BASE_B2F);
+    EXPECT(!Blocked(8, 1));
+    EXPECT_EQ(Behavior(8, 1), MB_LADDER);
+    EXPECT(Blocked(8, 5));
+    EXPECT(Blocked(8, 10));
+
+    FlagSet(FLAG_NEO_NULL_B2F_KEY);
+    LoadNullMap(MAP_FORTREE_NULL_BASE_B2F);
+    EXPECT(Blocked(8, 5));
+    FlagSet(FLAG_NEO_NULL_B2F_DOOR);
+    FlagSet(FLAG_NEO_NULL_B2F_WAVE1);
+    LoadNullMap(MAP_FORTREE_NULL_BASE_B2F);
+    EXPECT(!Blocked(8, 5));
+    EXPECT(Blocked(8, 10));
+    FlagSet(FLAG_NEO_NULL_B2F_WAVE2);
+    LoadNullMap(MAP_FORTREE_NULL_BASE_B2F);
+    EXPECT(!Blocked(8, 10));
+    EXPECT_EQ(Behavior(8, 10), MB_LADDER);
+    RunOnResumeMapScript();
+    EXPECT(!Blocked(8, 1));
+    EXPECT(!Blocked(8, 10));
+    ClearNullFlags();
+}
+
+TEST("Neo Null B3F cell restoration and Stan cleared position")
+{
+    ClearNullFlags();
+    LoadNullMap(MAP_FORTREE_NULL_BASE_B3F);
+    EXPECT(Blocked(4, 7));
+    EXPECT(Blocked(12, 7));
+    EXPECT_EQ(gSaveBlock1Ptr->objectEventTemplates[2].x, 12);
+    EXPECT_EQ(gSaveBlock1Ptr->objectEventTemplates[2].y, 9);
+
+    FlagSet(FLAG_NEO_NULL_B3F_GUARD);
+    LoadNullMap(MAP_FORTREE_NULL_BASE_B3F);
+    EXPECT(!Blocked(4, 7));
+    EXPECT(!Blocked(12, 7));
+    EXPECT(!Blocked(8, 1));
+    EXPECT_EQ(Behavior(8, 1), MB_LADDER);
+    FlagSet(FLAG_NEO_NULL_STAN_CLEAR);
+    LoadNullMap(MAP_FORTREE_NULL_BASE_B3F);
+    EXPECT_EQ(gSaveBlock1Ptr->objectEventTemplates[2].x, 12);
+    EXPECT_EQ(gSaveBlock1Ptr->objectEventTemplates[2].y, 10);
+    EXPECT(!Blocked(12, 10));
+    ClearNullFlags();
+}
+
+static void CheckWarp(u16 fromMap, u8 index, u16 expectedMap, u8 expectedIndex, s16 x, s16 y)
+{
+    const struct MapHeader *from = Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(fromMap), MAP_NUM(fromMap));
+    EXPECT(index < from->events->warpCount);
+    const struct WarpEvent *warp = &from->events->warps[index];
+    EXPECT_EQ(warp->mapGroup, MAP_GROUP(expectedMap));
+    EXPECT_EQ(warp->mapNum, MAP_NUM(expectedMap));
+    EXPECT_EQ(warp->warpId, expectedIndex);
+    SetWarpDestinationToMapWarp(warp->mapGroup, warp->mapNum, warp->warpId);
+    WarpIntoMap();
+    EXPECT_EQ(gSaveBlock1Ptr->location.mapGroup, MAP_GROUP(expectedMap));
+    EXPECT_EQ(gSaveBlock1Ptr->location.mapNum, MAP_NUM(expectedMap));
+    EXPECT_EQ(gSaveBlock1Ptr->pos.x, x);
+    EXPECT_EQ(gSaveBlock1Ptr->pos.y, y);
+}
+
+TEST("Neo Null compiled internal warp destinations resolve reciprocally")
+{
+    CheckWarp(MAP_FORTREE_NULL_BASE_B1F, 1, MAP_FORTREE_NULL_BASE_B2F, 0, 8, 1);
+    CheckWarp(MAP_FORTREE_NULL_BASE_B2F, 1, MAP_FORTREE_NULL_BASE_B3F, 0, 8, 1);
+    CheckWarp(MAP_FORTREE_NULL_BASE_B3F, 0, MAP_FORTREE_NULL_BASE_B2F, 1, 8, 10);
+    CheckWarp(MAP_FORTREE_NULL_BASE_B2F, 0, MAP_FORTREE_NULL_BASE_B1F, 1, 38, 4);
+}
+
+TEST("Neo Null HQ transition selects only the opposite gender rival")
+{
+    u8 originalGender = gSaveBlock2Ptr->playerGender;
+    ClearNullFlags();
+    gMapHeader = *Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_MOSSDEEP_CITY_RANGER_BASE_2F), MAP_NUM(MAP_MOSSDEEP_CITY_RANGER_BASE_2F));
+    RunOnTransitionMapScript();
+    EXPECT(FlagGet(FLAG_TEMP_1));
+    EXPECT(FlagGet(FLAG_TEMP_2));
+    EXPECT(FlagGet(FLAG_TEMP_3));
+    EXPECT_EQ(VarGet(VAR_TEMP_1), 0);
+
+    FlagSet(FLAG_NEO_NULL_BIRCH_RESCUED);
+    gSaveBlock2Ptr->playerGender = MALE;
+    RunOnTransitionMapScript();
+    EXPECT(!FlagGet(FLAG_TEMP_1));
+    EXPECT(FlagGet(FLAG_TEMP_2));
+    EXPECT(!FlagGet(FLAG_TEMP_3));
+    EXPECT_EQ(VarGet(VAR_TEMP_1), 1);
+    gSaveBlock2Ptr->playerGender = FEMALE;
+    RunOnTransitionMapScript();
+    EXPECT(!FlagGet(FLAG_TEMP_1));
+    EXPECT(!FlagGet(FLAG_TEMP_2));
+    EXPECT(FlagGet(FLAG_TEMP_3));
+
+    FlagSet(FLAG_NEO_NULL_DEBRIEF_DONE);
+    RunOnTransitionMapScript();
+    EXPECT(FlagGet(FLAG_TEMP_1));
+    EXPECT(FlagGet(FLAG_TEMP_2));
+    EXPECT(FlagGet(FLAG_TEMP_3));
+    EXPECT_EQ(VarGet(VAR_TEMP_1), 0);
+    gSaveBlock2Ptr->playerGender = originalGender;
+    ClearNullFlags();
+}
+#endif
