@@ -246,8 +246,8 @@ Route117_Text_DayCareSign:
 
 Route117_Neo_Dylan::
 	trainerbattle_single TRAINER_DYLAN_2, Route117_Neo_DylanIntro, Route117_Neo_DylanDefeat
-	goto_if_unset FLAG_BADGE05_GET, Route117_Neo_DylanPost
-	goto_if_defeated TRAINER_DYLAN_2, Route117_Neo_DylanRematch
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route117_Neo_DylanRematch
 Route117_Neo_DylanPost:
 	msgbox Route117_Neo_DylanAfter, MSGBOX_AUTOCLOSE
 	end
@@ -268,8 +268,8 @@ Route117_Neo_DylanAfter:
 
 Route117_Neo_Lydia::
 	trainerbattle_single TRAINER_LYDIA_2, Route117_Neo_LydiaIntro, Route117_Neo_LydiaDefeat
-	goto_if_unset FLAG_BADGE05_GET, Route117_Neo_LydiaPost
-	goto_if_defeated TRAINER_LYDIA_2, Route117_Neo_LydiaRematch
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route117_Neo_LydiaRematch
 Route117_Neo_LydiaPost:
 	msgbox Route117_Neo_LydiaAfter, MSGBOX_AUTOCLOSE
 	end
@@ -290,8 +290,8 @@ Route117_Neo_LydiaAfter:
 
 Route117_Neo_Isaac::
 	trainerbattle_single TRAINER_ISAAC_2, Route117_Neo_IsaacIntro, Route117_Neo_IsaacDefeat
-	goto_if_unset FLAG_BADGE05_GET, Route117_Neo_IsaacPost
-	goto_if_defeated TRAINER_ISAAC_2, Route117_Neo_IsaacRematch
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route117_Neo_IsaacRematch
 Route117_Neo_IsaacPost:
 	msgbox Route117_Neo_IsaacAfter, MSGBOX_AUTOCLOSE
 	end
@@ -312,8 +312,8 @@ Route117_Neo_IsaacAfter:
 
 Route117_Neo_Maria::
 	trainerbattle_single TRAINER_MARIA_2, Route117_Neo_MariaIntro, Route117_Neo_MariaDefeat
-	goto_if_unset FLAG_BADGE05_GET, Route117_Neo_MariaPost
-	goto_if_defeated TRAINER_MARIA_2, Route117_Neo_MariaRematch
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route117_Neo_MariaRematch
 Route117_Neo_MariaPost:
 	msgbox Route117_Neo_MariaAfter, MSGBOX_AUTOCLOSE
 	end
@@ -334,6 +334,13 @@ Route117_Neo_MariaAfter:
 
 Route117_Neo_Derek::
 	trainerbattle_double TRAINER_DYLAN_3, Route117_Neo_DerekIntro, Route117_Neo_DerekDefeat, Route117_Neo_NeedTwo
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route117_Neo_DerekRematch
+	msgbox Route117_Neo_DerekAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route117_Neo_DerekRematch:
+	trainerbattle_rematch_double TRAINER_DYLAN_3, Route117_Neo_DerekIntro, Route117_Neo_DerekDefeat, Route117_Neo_NeedTwo
 	msgbox Route117_Neo_DerekAfter, MSGBOX_AUTOCLOSE
 	end
 
@@ -348,8 +355,8 @@ Route117_Neo_DerekAfter:
 
 Route117_Neo_Anna::
 	trainerbattle_double TRAINER_ANNA_AND_MEG_2, Route117_Neo_AnnaIntro, Route117_Neo_AnnaDefeat, Route117_Neo_NeedTwo
-	goto_if_unset FLAG_BADGE05_GET, Route117_Neo_AnnaPost
-	goto_if_defeated TRAINER_ANNA_AND_MEG_2, Route117_Neo_AnnaRematch
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route117_Neo_AnnaRematch
 Route117_Neo_AnnaPost:
 	msgbox Route117_Neo_AnnaAfter, MSGBOX_AUTOCLOSE
 	end
@@ -370,6 +377,13 @@ Route117_Neo_AnnaAfter:
 
 Route117_Neo_Melina::
 	trainerbattle_single TRAINER_MARIA_3, Route117_Neo_MelinaIntro, Route117_Neo_MelinaDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route117_Neo_MelinaRematch
+	msgbox Route117_Neo_MelinaAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route117_Neo_MelinaRematch:
+	trainerbattle_rematch TRAINER_MARIA_3, Route117_Neo_MelinaIntro, Route117_Neo_MelinaDefeat
 	msgbox Route117_Neo_MelinaAfter, MSGBOX_AUTOCLOSE
 	end
 
@@ -384,6 +398,13 @@ Route117_Neo_MelinaAfter:
 
 Route117_Neo_Brandi::
 	trainerbattle_single TRAINER_LYDIA_3, Route117_Neo_BrandiIntro, Route117_Neo_BrandiDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route117_Neo_BrandiRematch
+	msgbox Route117_Neo_BrandiAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route117_Neo_BrandiRematch:
+	trainerbattle_rematch TRAINER_LYDIA_3, Route117_Neo_BrandiIntro, Route117_Neo_BrandiDefeat
 	msgbox Route117_Neo_BrandiAfter, MSGBOX_AUTOCLOSE
 	end
 
@@ -398,6 +419,13 @@ Route117_Neo_BrandiAfter:
 
 Route117_Neo_Aisha::
 	trainerbattle_double TRAINER_ISAAC_3, Route117_Neo_AishaIntro, Route117_Neo_AishaDefeat, Route117_Neo_NeedTwo
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route117_Neo_AishaRematch
+	msgbox Route117_Neo_AishaAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route117_Neo_AishaRematch:
+	trainerbattle_rematch_double TRAINER_ISAAC_3, Route117_Neo_AishaIntro, Route117_Neo_AishaDefeat, Route117_Neo_NeedTwo
 	msgbox Route117_Neo_AishaAfter, MSGBOX_AUTOCLOSE
 	end
 
@@ -412,6 +440,13 @@ Route117_Neo_AishaAfter:
 
 Route117_Neo_Mira::
 	trainerbattle_single TRAINER_ANNA_AND_MEG_3, Route117_Neo_MiraIntro, Route117_Neo_MiraDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route117_Neo_MiraRematch
+	msgbox Route117_Neo_MiraAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route117_Neo_MiraRematch:
+	trainerbattle_rematch TRAINER_ANNA_AND_MEG_3, Route117_Neo_MiraIntro, Route117_Neo_MiraDefeat
 	msgbox Route117_Neo_MiraAfter, MSGBOX_AUTOCLOSE
 	end
 
@@ -426,6 +461,13 @@ Route117_Neo_MiraAfter:
 
 Route117_Neo_Finn::
 	trainerbattle_single TRAINER_DYLAN_4, Route117_Neo_FinnIntro, Route117_Neo_FinnDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route117_Neo_FinnRematch
+	msgbox Route117_Neo_FinnAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route117_Neo_FinnRematch:
+	trainerbattle_rematch TRAINER_DYLAN_4, Route117_Neo_FinnIntro, Route117_Neo_FinnDefeat
 	msgbox Route117_Neo_FinnAfter, MSGBOX_AUTOCLOSE
 	end
 
@@ -440,6 +482,13 @@ Route117_Neo_FinnAfter:
 
 Route117_Neo_Tess::
 	trainerbattle_double TRAINER_MARIA_4, Route117_Neo_TessIntro, Route117_Neo_TessDefeat, Route117_Neo_NeedTwo
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route117_Neo_TessRematch
+	msgbox Route117_Neo_TessAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route117_Neo_TessRematch:
+	trainerbattle_rematch_double TRAINER_MARIA_4, Route117_Neo_TessIntro, Route117_Neo_TessDefeat, Route117_Neo_NeedTwo
 	msgbox Route117_Neo_TessAfter, MSGBOX_AUTOCLOSE
 	end
 

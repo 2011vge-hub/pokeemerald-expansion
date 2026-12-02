@@ -583,11 +583,10 @@ u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
         return 0;
     if (IS_VS_ONLY_REMATCH(tableId) && !IsVsSeekerEnabled())
         return 0;
-    // Preserve the existing Route 117 badge gate.
-    if ((tableId == REMATCH_ANNA_AND_MEG || tableId == REMATCH_DYLAN
-      || tableId == REMATCH_MARIA || tableId == REMATCH_LYDIA
-      || tableId == REMATCH_ISAAC) && !FlagGet(FLAG_BADGE05_GET))
-        return 0;
+    // Route117 is a pre-Wattson training circuit. Repeat the existing party
+    // before badge five; its stronger legacy rematch tier remains badge-gated.
+    if (IS_ROUTE117_LEGACY_REMATCH(tableId) && !FlagGet(FLAG_BADGE05_GET))
+        return gRematchTable[tableId].trainerIds[0];
     while (rematchTrainerIdx > 0
         && (gRematchTable[tableId].trainerIds[rematchTrainerIdx] == 0
         || !HasTrainerBeenFought(gRematchTable[tableId].trainerIds[rematchTrainerIdx - 1])))

@@ -490,3 +490,31 @@ TEST("Neo Vs Seeker appended slots preserve legacy Match Call indices")
     EXPECT(!ShouldTryRematchBattleForTrainerId(TRAINER_DAISY));
 }
 #endif
+
+#if !IS_FRLG
+TEST("Neo Route117 all advanced trainers have distinct rematch slots")
+{
+    static const u16 trainers[] = {TRAINER_DYLAN_2, TRAINER_LYDIA_2, TRAINER_ISAAC_2, TRAINER_MARIA_2, TRAINER_ANNA_AND_MEG_2, TRAINER_DYLAN_3, TRAINER_MARIA_3, TRAINER_LYDIA_3, TRAINER_ISAAC_3, TRAINER_ANNA_AND_MEG_3, TRAINER_DYLAN_4, TRAINER_MARIA_4};
+    for (u32 i = 0; i < ARRAY_COUNT(trainers); i++)
+    {
+        s32 slot = FirstBattleTrainerIdToRematchTableId(gRematchTable, trainers[i]);
+        EXPECT(IS_VS_SEEKER_REMATCH(slot));
+        EXPECT_EQ(gRematchTable[slot].mapGroup, MAP_GROUP(MAP_ROUTE117));
+        EXPECT_EQ(gRematchTable[slot].mapNum, MAP_NUM(MAP_ROUTE117));
+        for (u32 j = 0; j < i; j++)
+            EXPECT(slot != FirstBattleTrainerIdToRematchTableId(gRematchTable, trainers[j]));
+        if (i >= 5)
+            EXPECT_EQ(GetRematchIdxByTrainerIdx(trainers[i]), -1);
+    }
+    EXPECT_EQ(REMATCH_VS_ROUTE117_DEREK, 81);
+    EXPECT_EQ(REMATCH_VS_ROUTE117_TESS, 87);
+    FlagSet(FLAG_BADGE03_GET);
+    FlagClear(FLAG_BADGE05_GET);
+    SetTrainerFlag(TRAINER_DYLAN_2);
+    EXPECT_EQ(GetRematchTrainerIdVSSeeker(TRAINER_DYLAN_2), TRAINER_DYLAN_2);
+    FlagSet(FLAG_BADGE05_GET);
+    EXPECT_EQ(GetRematchTrainerIdVSSeeker(TRAINER_DYLAN_2), TRAINER_DYLAN_5);
+    ClearTrainerFlag(TRAINER_DYLAN_2);
+    EXPECT_EQ(GetRematchTrainerIdVSSeeker(TRAINER_DYLAN_2), TRAINER_NONE);
+}
+#endif

@@ -246,6 +246,13 @@ const struct RematchTrainer gRematchTable[REMATCH_TOTAL_ENTRIES] =
     // Repeat existing parties in this pilot: no new trainer defeat flags or IDs.
     [REMATCH_VS_DAISY] = REMATCH(TRAINER_DAISY, TRAINER_DAISY, 0, 0, 0, MAP_ROUTE103),
     [REMATCH_VS_ANDREW] = REMATCH(TRAINER_ANDREW, TRAINER_ANDREW, 0, 0, 0, MAP_ROUTE103),
+    [REMATCH_VS_ROUTE117_DEREK] = REMATCH(TRAINER_DYLAN_3, TRAINER_DYLAN_3, 0, 0, 0, MAP_ROUTE117),
+    [REMATCH_VS_ROUTE117_MELINA] = REMATCH(TRAINER_MARIA_3, TRAINER_MARIA_3, 0, 0, 0, MAP_ROUTE117),
+    [REMATCH_VS_ROUTE117_BRANDI] = REMATCH(TRAINER_LYDIA_3, TRAINER_LYDIA_3, 0, 0, 0, MAP_ROUTE117),
+    [REMATCH_VS_ROUTE117_AISHA] = REMATCH(TRAINER_ISAAC_3, TRAINER_ISAAC_3, 0, 0, 0, MAP_ROUTE117),
+    [REMATCH_VS_ROUTE117_MIRA] = REMATCH(TRAINER_ANNA_AND_MEG_3, TRAINER_ANNA_AND_MEG_3, 0, 0, 0, MAP_ROUTE117),
+    [REMATCH_VS_ROUTE117_FINN] = REMATCH(TRAINER_DYLAN_4, TRAINER_DYLAN_4, 0, 0, 0, MAP_ROUTE117),
+    [REMATCH_VS_ROUTE117_TESS] = REMATCH(TRAINER_MARIA_4, TRAINER_MARIA_4, 0, 0, 0, MAP_ROUTE117),
 };
 
 #define tState data[0]
@@ -2184,10 +2191,10 @@ bool8 ShouldTryRematchBattle(void)
 bool8 ShouldTryRematchBattleForTrainerId(u16 trainerId)
 {
     s32 tableId = FirstBattleTrainerIdToRematchTableId(gRematchTable, trainerId);
-    if (IS_VS_ONLY_REMATCH(tableId))
+    if (IS_VS_ONLY_REMATCH(tableId) || IS_ROUTE117_LEGACY_REMATCH(tableId))
     {
 #if FREE_MATCH_CALL == FALSE
-        // Appended entries must never be activated by phone or an old readiness bit alone.
+        // Route117 training and appended entries require an actual device activation.
         return IsVsSeekerEnabled() && FlagGet(I_VS_SEEKER_CHARGING)
             && GetRematchTrainerIdVSSeeker(trainerId) != TRAINER_NONE
             && gSaveBlock1Ptr->trainerRematches[tableId] != 0;
