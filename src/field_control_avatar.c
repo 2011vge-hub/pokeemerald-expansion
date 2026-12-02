@@ -1159,6 +1159,7 @@ static s8 GetWarpEventAtPosition(struct MapHeader *mapHeader, u16 x, u16 y, u8 e
                     || !FlagGet(FLAG_BADGE05_GET) || !FlagGet(FLAG_BADGE06_GET)))
                 return WARP_ID_NONE;
 
+#if !IS_FRLG
             // The Route 111 entrance must not bypass Hale's Slateport clearance.
             if (mapHeader == &gMapHeader
                 && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE111)
@@ -1174,6 +1175,7 @@ static s8 GetWarpEventAtPosition(struct MapHeader *mapHeader, u16 x, u16 y, u8 e
                 && warpEvent->mapNum == MAP_NUM(MAP_RELICREST_GYM)
                 && !FlagGet(FLAG_NEO_RELICREST_GYM_READY))
                 return WARP_ID_NONE;
+#endif
 
             return i;
         }

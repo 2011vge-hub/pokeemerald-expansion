@@ -1,0 +1,178 @@
+# Neo Emerald Build 27 — Master production and QA task log
+
+Target: continuous playable campaign through Fortree Null installation, Birch rescue and Mossdeep debrief, including Wally and Littleroot as approved. Preserve all approved lore and concurrent changes. Update individual rows in each round; never replace this log with a shortened checklist. Green requires relevant test evidence; integration tasks can be green on confirmed merge, but gameplay tasks require runtime verification. Yellow means partial or unverified implementation, red means known gap or failure, white means not started or not audited. Status labels are conservative estimates where no specific test evidence exists.
+
+Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
+
+## 1. Existing Build 26 bugs
+
+| ID | Status | Task |
+| --- | --- | --- |
+| 1.1 | RED | Correct reusable Escape Rope destination |
+| 1.2 | RED | Resolve Relicrest Center first-heal graphical corruption |
+| 1.3 | YELLOW | Verify Slateport beach textures and collision |
+| 1.4 | YELLOW | Verify Dewford Underground textures, NPC visibility and exit warps |
+| 1.5 | YELLOW | Remove unintended vanilla rival encounters |
+| 1.6 | YELLOW | Verify walkable Mauville east bridge |
+| 1.7 | YELLOW | Verify Slateport–Lilycove Cycling Highway and progression gates |
+| 1.8 | WHITE | Audit remaining vanilla dialogue |
+
+## 2. Lavaridge and post-Flannery
+
+| ID | Status | Task |
+| --- | --- | --- |
+| 2.1 | GREEN | Merge Vs. Seeker PR #9 |
+| 2.2 | YELLOW | Verify rival outside Lavaridge Gym |
+| 2.3 | YELLOW | Verify existing post-Flannery saves receive Vs. Seeker |
+| 2.4 | YELLOW | Verify recharge and rematches |
+| 2.5 | RED | Expand eligible rematch rosters |
+| 2.6 | YELLOW | Verify Hale Portable PC reward and shortcut |
+| 2.7 | YELLOW | Preserve Flannery challenging team |
+
+## 3. Trainer and wild Pokémon overhaul
+
+| ID | Status | Task |
+| --- | --- | --- |
+| 3.1 | YELLOW | Verify Route 117 twelve advanced trainer encounters |
+| 3.2 | RED | Increase Route 117 wild levels and diversity |
+| 3.3 | RED | Increase Route 101/102 trainer density |
+| 3.4 | YELLOW | Improve Route 110–118 parties |
+| 3.5 | RED | Expand accessible Electric types |
+| 3.6 | YELLOW | Verify Gible at least 5% desert encounter rate |
+| 3.7 | YELLOW | Increase double battles |
+| 3.8 | YELLOW | Reduce single-Pokémon teams |
+| 3.9 | YELLOW | Expand Neo Magma Fire/Dark rosters |
+| 3.10 | YELLOW | Expand Neo Aqua Water/Dark rosters |
+| 3.11 | YELLOW | Expand Null Ghost/Dark/Psychic rosters |
+| 3.12 | WHITE | Audit regional Pokédex and Mega Evolutions |
+
+## 4. Stern and Wattson
+
+| ID | Status | Task |
+| --- | --- | --- |
+| 4.1 | RED | Reduce Stern level disparity moderately |
+| 4.2 | RED | Give Stern ocean-themed strategy |
+| 4.3 | YELLOW | Verify Stern Gym entrance, sprite and badge |
+| 4.4 | YELLOW | Refine Wattson characterization |
+| 4.5 | YELLOW | Preserve Wattson challenging battle strategy |
+| 4.6 | YELLOW | Verify New Mauville electrical crisis |
+| 4.7 | YELLOW | Verify fifth badge and Ranger mission activation |
+
+## 5. Eastern Hoenn
+
+| ID | Status | Task |
+| --- | --- | --- |
+| 5.1 | YELLOW | Verify Route 118 bridge and access |
+| 5.2 | YELLOW | Improve Route 119 trainer teams and wild encounters |
+| 5.3 | YELLOW | Verify Route 119 Null scout |
+| 5.4 | YELLOW | Improve Route 120 trainers and faction encounters |
+| 5.5 | YELLOW | Verify Weather Institute story and remove conflicting vanilla events |
+| 5.6 | YELLOW | Verify Hale Fortree briefing |
+| 5.7 | YELLOW | Verify Lilycove investigation and story connection |
+
+## 6. Fortree City reconstruction
+
+| ID | Status | Task |
+| --- | --- | --- |
+| 6.1 | RED | Remove civilian overworld NPCs |
+| 6.2 | RED | Remove vanilla Kecleon encounter |
+| 6.3 | RED | Implement Winona as sole outdoor resident |
+| 6.4 | RED | Transfer investigation dialogue to Winona |
+| 6.5 | YELLOW | Reconstruct abandoned buildings |
+| 6.6 | YELLOW | Add overgrowth, damaged walkways and environmental storytelling |
+| 6.7 | YELLOW | Keep Pokémon Center operational |
+| 6.8 | RED | Remove inappropriate civilian interior dialogue |
+| 6.9 | YELLOW | Verify entrances, exits and collision |
+| 6.10 | YELLOW | Verify two Null guards inside former Gym |
+
+## 7. Wally and Petalburg
+
+| ID | Status | Task |
+| --- | --- | --- |
+| 7.1 | YELLOW | Verify adult Wally overworld/battle sprites |
+| 7.2 | YELLOW | Verify Psychic/Fairy double battle |
+| 7.3 | YELLOW | Verify sixth badge reward |
+| 7.4 | YELLOW | Complete Norman memorial dialogue and trigger |
+| 7.5 | YELLOW | Verify Route 101 rocks disappear after badge six |
+| 7.6 | YELLOW | Verify Littleroot investigation activation |
+
+## 8. Ruined Littleroot
+
+| ID | Status | Task |
+| --- | --- | --- |
+| 8.1 | YELLOW | Verify borders and entrance freeze fix |
+| 8.2 | YELLOW | Complete forest overgrowth with compatible tilesets |
+| 8.3 | YELLOW | Make ruined buildings convincing |
+| 8.4 | YELLOW | Remove inaccessible/inappropriate vanilla interior warps |
+| 8.5 | YELLOW | Complete abandoned laboratory appearance |
+| 8.6 | YELLOW | Verify cabinet, journal and recorder |
+| 8.7 | RED | Implement May encounter with dedicated sprite |
+| 8.8 | RED | Add Null grunt battles |
+| 8.9 | RED | Replace Kleavor marker with visible encounter |
+| 8.10 | YELLOW | Verify level 55 Kleavor battle/capture |
+| 8.11 | YELLOW | Verify Hale report and subsequent progression |
+
+## 9. Fortree Null B1F
+
+| ID | Status | Task |
+| --- | --- | --- |
+| 9.1 | RED | Register independent map |
+| 9.2 | RED | Duplicate New Mauville native interior layout |
+| 9.3 | RED | Implement blue/green security switches |
+| 9.4 | RED | Remove generator, Voltorb and wild encounters |
+| 9.5 | RED | Place Null grunts |
+| 9.6 | RED | Implement keycard carrier |
+| 9.7 | RED | Implement locked security door |
+| 9.8 | RED | Construct first mandatory double checkpoint |
+| 9.9 | RED | Construct second mandatory double checkpoint |
+| 9.10 | RED | Replace generator with descending stairs |
+| 9.11 | RED | Verify puzzle and persistent battle completion |
+
+## 10. Fortree Null B2F
+
+| ID | Status | Task |
+| --- | --- | --- |
+| 10.1 | RED | Construct physical layout |
+| 10.2 | RED | Establish combat-focused security challenge |
+| 10.3 | RED | Place stronger Null trainers and double battles |
+| 10.4 | RED | Implement B2F keycard |
+| 10.5 | RED | Implement locked staircase to B3F |
+| 10.6 | RED | Verify reciprocal warps and retreat |
+
+## 11. Fortree Null B3F
+
+| ID | Status | Task |
+| --- | --- | --- |
+| 11.1 | RED | Construct detention facility |
+| 11.2 | RED | Implement final security encounters |
+| 11.3 | RED | Construct Birch cell |
+| 11.4 | RED | Construct Menace Stan adjacent cell |
+| 11.5 | RED | Implement approved Stan team and dialogue |
+| 11.6 | RED | Implement approved cell interactions |
+| 11.7 | RED | Implement Birch rescue |
+| 11.8 | RED | Implement Hale emergency extraction |
+| 11.9 | RED | Implement Mossdeep debrief |
+| 11.10 | RED | Reveal approved Null backstory without premature twists |
+
+## 12. Build integration and technical QA
+
+| ID | Status | Task |
+| --- | --- | --- |
+| 12.1 | YELLOW | Consolidate feature branches |
+| 12.2 | YELLOW | Resolve merge conflicts and preserve concurrent changes |
+| 12.3 | WHITE | Audit trainer IDs, flags and map registrations |
+| 12.4 | WHITE | Verify reciprocal warps and story gates |
+| 12.5 | WHITE | Audit ROM and RAM |
+| 12.6 | WHITE | Verify Build 26 save compatibility |
+| 12.7 | WHITE | Compile consolidated Emerald ROM |
+| 12.8 | WHITE | Run automated regression checks |
+| 12.9 | WHITE | Complete targeted emulator verification |
+| 12.10 | WHITE | Prepare downloadable Build 27 ROM and checklist |
+
+## Round history
+
+### Round 1 — Dec 1, 2026
+
+- PR #9 merged: e80cfef4c0575c9069e75051721331161cf6e478. Verified main sprint branch contains Vs. Seeker flag definitions and rival script, plus Fortree B1F design and Escape Rope regression documents. No emulator validation yet. Previous separate PR CI run 46794564570 passed build-emerald, test and release; FireRed/LeafGreen failed on Relicrest flags, docs failed missing SUMMARY entry.
+- This task-log commit indexes the three new project documents and this log in SUMMARY.md and guards Relicrest-only checks against FRLG builds. These CI fixes require a new build; do not mark verified.
+- Next round: Fortree overworld NPC cleanup and Winona story transfer, keep working Pokémon Center and preserve map warp indices. Verify source and record changed files; do not activate invalid underground warp. Follow with encounter balance and P0 runtime regressions.
