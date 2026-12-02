@@ -203,11 +203,25 @@ Route118_EventScript_RematchRose::
 
 Route118_EventScript_Barny::
 	trainerbattle_single TRAINER_BARNY, Route118_Text_BarnyIntro, Route118_Text_BarnyDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route118_EventScript_BarnyRematch
+	msgbox Route118_Text_BarnyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route118_EventScript_BarnyRematch:
+	trainerbattle_rematch TRAINER_BARNY, Route118_Text_BarnyIntro, Route118_Text_BarnyDefeat
 	msgbox Route118_Text_BarnyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route118_EventScript_Wade::
 	trainerbattle_single TRAINER_WADE, Route118_Text_WadeIntro, Route118_Text_WadeDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route118_EventScript_WadeRematch
+	msgbox Route118_Text_WadePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route118_EventScript_WadeRematch:
+	trainerbattle_rematch TRAINER_WADE, Route118_Text_WadeIntro, Route118_Text_WadeDefeat
 	msgbox Route118_Text_WadePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -234,16 +248,37 @@ Route118_EventScript_RematchDalton::
 
 Route118_EventScript_Perry::
 	trainerbattle_single TRAINER_PERRY, Route118_Text_PerryIntro, Route118_Text_PerryDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route118_EventScript_PerryRematch
+	msgbox Route118_Text_PerryPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route118_EventScript_PerryRematch:
+	trainerbattle_rematch TRAINER_PERRY, Route118_Text_PerryIntro, Route118_Text_PerryDefeat
 	msgbox Route118_Text_PerryPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route118_EventScript_Chester::
 	trainerbattle_double TRAINER_CHESTER, Route118_Text_ChesterIntro, Route118_Text_ChesterDefeat, Route118_Neo_ChesterNeedTwo
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route118_EventScript_ChesterRematch
+	msgbox Route118_Text_ChesterPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route118_EventScript_ChesterRematch:
+	trainerbattle_rematch_double TRAINER_CHESTER, Route118_Text_ChesterIntro, Route118_Text_ChesterDefeat, Route118_Neo_ChesterNeedTwo
 	msgbox Route118_Text_ChesterPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route118_EventScript_Deandre::
 	trainerbattle_single TRAINER_DEANDRE, Route118_Text_DeandreIntro, Route118_Text_DeandreDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route118_EventScript_DeandreRematch
+	msgbox Route118_Text_DeandrePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route118_EventScript_DeandreRematch:
+	trainerbattle_rematch TRAINER_DEANDRE, Route118_Text_DeandreIntro, Route118_Text_DeandreDefeat
 	msgbox Route118_Text_DeandrePostBattle, MSGBOX_AUTOCLOSE
 	end
 

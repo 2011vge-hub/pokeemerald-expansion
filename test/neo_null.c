@@ -579,7 +579,8 @@ TEST("Neo Route103 and Route110 ordinary rematch indices remain save bounded")
     static const u16 trainers[] = {TRAINER_RHETT, TRAINER_MARCOS, TRAINER_ISABELLE, TRAINER_PETE, TRAINER_EDWARD, TRAINER_JACLYN, TRAINER_DALE, TRAINER_TIMMY, TRAINER_KALEB, TRAINER_JOSEPH};
     EXPECT_EQ(REMATCH_VS_ROUTE103_RHETT, 88);
     EXPECT_EQ(REMATCH_VS_ROUTE110_JOSEPH, 97);
-    EXPECT_EQ(REMATCH_TOTAL_ENTRIES, 98);
+    EXPECT_EQ(REMATCH_TRANSIENT_START, 98);
+    EXPECT_EQ(REMATCH_TOTAL_ENTRIES, 116);
     EXPECT_EQ(ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches), 100);
     for (u32 i = 0; i < ARRAY_COUNT(trainers); i++)
     {
@@ -590,5 +591,67 @@ TEST("Neo Route103 and Route110 ordinary rematch indices remain save bounded")
         EXPECT_EQ(gRematchTable[slot].trainerIds[1], trainers[i]);
         EXPECT_EQ(gRematchTable[slot].mapNum, i < 4 ? MAP_NUM(MAP_ROUTE103) : MAP_NUM(MAP_ROUTE110));
     }
+}
+#endif
+
+#if !IS_FRLG && FREE_MATCH_CALL == FALSE
+TEST("Neo overflow Vs Seeker readiness preserves all legacy SRAM indices")
+{
+    LoadNullMap(MAP_ROUTE116);
+    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_ROUTE116);
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_ROUTE116);
+    SetBagItemsPointers();
+    ClearBag();
+    EXPECT(AddBagItem(ITEM_VS_SEEKER, 1));
+    FlagSet(FLAG_BADGE03_GET);
+    FlagSet(FLAG_NEO_VS_SEEKER_CHARGING);
+    SetTrainerFlag(TRAINER_JOEY);
+    SetTrainerFlag(TRAINER_JOSE);
+    u8 saved[100];
+    for (u32 i = 0; i < ARRAY_COUNT(saved); i++)
+        saved[i] = gSaveBlock1Ptr->trainerRematches[i];
+    gSaveBlock1Ptr->trainerRematches[98] = 0xA5;
+    gSaveBlock1Ptr->trainerRematches[99] = 0x5A;
+    saved[98] = 0xA5;
+    saved[99] = 0x5A;
+    VsSeekerResetTransientOnContinue();
+    EXPECT_EQ(REMATCH_VS_ROUTE102_RICK, 98);
+    EXPECT_EQ(REMATCH_VS_ROUTE118_DEANDRE, 115);
+    EXPECT_EQ(GetRematchIdxByTrainerIdx(TRAINER_JOEY), -1);
+    EXPECT_EQ(GetRematchTrainerIdVSSeeker(TRAINER_JOEY), TRAINER_JOEY);
+    EXPECT(!ShouldTryRematchBattleForTrainerId(TRAINER_JOEY));
+    VsSeekerSetRematchReady(REMATCH_VS_ROUTE116_JOEY, TRUE);
+    VsSeekerSetRematchReady(REMATCH_VS_ROUTE116_JOSE, TRUE);
+    EXPECT(ShouldTryRematchBattleForTrainerId(TRAINER_JOEY));
+    EXPECT(ShouldTryRematchBattleForTrainerId(TRAINER_JOSE));
+    VsSeekerSetRematchReady(REMATCH_VS_ROUTE116_JOEY, FALSE);
+    EXPECT(!ShouldTryRematchBattleForTrainerId(TRAINER_JOEY));
+    EXPECT(ShouldTryRematchBattleForTrainerId(TRAINER_JOSE));
+    VsSeekerSetRematchReady(-1, TRUE);
+    VsSeekerSetRematchReady(REMATCH_TOTAL_ENTRIES, TRUE);
+    VsSeekerSetRematchReady(REMATCH_WALLY_VR, TRUE);
+    VsSeekerSetRematchReady(REMATCH_TABLE_ENTRIES, TRUE);
+    EXPECT(!VsSeekerGetRematchReady(REMATCH_WALLY_VR));
+    EXPECT(!VsSeekerGetRematchReady(REMATCH_TABLE_ENTRIES));
+    EXPECT(!VsSeekerGetRematchReady(REMATCH_TOTAL_ENTRIES));
+    for (u32 i = 0; i < ARRAY_COUNT(saved); i++)
+        EXPECT_EQ(gSaveBlock1Ptr->trainerRematches[i], saved[i]);
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_ROUTE118);
+    EXPECT(!VsSeekerGetRematchReady(REMATCH_VS_ROUTE116_JOSE));
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_ROUTE116);
+    VsSeekerResetTransientOnContinue();
+    EXPECT(!VsSeekerGetRematchReady(REMATCH_VS_ROUTE116_JOSE));
+    EXPECT(HasTrainerBeenFought(TRAINER_JOSE));
+    VsSeekerSetRematchReady(REMATCH_VS_ROUTE116_JOEY, TRUE);
+    gSaveBlock1Ptr->trainerRematchStepCounter = (VSSEEKER_RECHARGE_STEPS - 1) << 8;
+    EXPECT(UpdateVsSeekerStepCounter());
+    EXPECT(!VsSeekerGetRematchReady(REMATCH_VS_ROUTE116_JOEY));
+    EXPECT_EQ(gSaveBlock1Ptr->trainerRematches[98], 0xA5);
+    EXPECT_EQ(gSaveBlock1Ptr->trainerRematches[99], 0x5A);
+    FlagSet(FLAG_NEO_VS_SEEKER_CHARGING);
+    VsSeekerSetRematchReady(REMATCH_VS_ROUTE116_JOSE, TRUE);
+    MapResetTrainerRematches(MAP_GROUP(MAP_ROUTE118), MAP_NUM(MAP_ROUTE118));
+    EXPECT(!VsSeekerGetRematchReady(REMATCH_VS_ROUTE116_JOSE));
+    EXPECT(HasTrainerBeenFought(TRAINER_JOSE));
 }
 #endif

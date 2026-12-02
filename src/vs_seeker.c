@@ -78,6 +78,9 @@ struct VsSeekerStruct
 #define END_TRAINER_INFO 0xFF
 // static declarations
 static EWRAM_DATA struct VsSeekerStruct *sVsSeeker = NULL;
+#if FREE_MATCH_CALL == FALSE
+static EWRAM_DATA u8 sTransientRematchReady[(REMATCH_TOTAL_ENTRIES - REMATCH_TRANSIENT_START + 7) / 8] = {0};
+#endif
 
 static void VsSeekerResetInBagStepCounter(void);
 static void VsSeekerResetChargingStepCounter(void);
@@ -94,6 +97,7 @@ static u8 GetResponseMovementTypeFromTrainerGraphicsId(u8 graphicsId);
 #endif //FREE_MATCH_CALL
 static u16 GetTrainerFlagFromScript(const u8 * script);
 static void ClearAllTrainerRematchStates(void);
+static void ClearTransientRematchStates(void);
 #if FREE_MATCH_CALL == FALSE
 static bool8 IsTrainerVisibleOnScreen(struct VsSeekerTrainerInfo * trainerInfo);
 static bool32 HasFightableTrainers(void);
@@ -265,6 +269,7 @@ bool8 UpdateVsSeekerStepCounter(void)
 
 void MapResetTrainerRematches(u16 mapGroup, u16 mapNum)
 {
+    ClearTransientRematchStates();
     if (!IsVsSeekerEnabled()) return;
 
     FlagClear(I_VS_SEEKER_CHARGING);
@@ -459,6 +464,7 @@ static u8 GetVsSeekerResponseInArea(void)
     s32 vsSeekerIdx = 0;
     bool32 trainerHasNotYetBeenFought = FALSE;
     bool32 trainerWantsRematch = FALSE;
+    ClearTransientRematchStates();
     for (vsSeekerIdx = 0; sVsSeeker->trainerInfo[vsSeekerIdx].localId != END_TRAINER_INFO; vsSeekerIdx++)
     {
         if (!IsTrainerVisibleOnScreen(&sVsSeeker->trainerInfo[vsSeekerIdx]))
@@ -485,11 +491,11 @@ static u8 GetVsSeekerResponseInArea(void)
             continue;
         }
 
-        // The saved rematch array is u8; store readiness, not the full trainer ID.
+        // Preserve historical SRAM slots; overflow entries use transient bits.
         u16 tableId = VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[vsSeekerIdx].localId);
-        if (!IS_VS_SEEKER_REMATCH(tableId) || tableId >= ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches))
+        if (!IS_VS_SEEKER_REMATCH(tableId))
             continue;
-        gSaveBlock1Ptr->trainerRematches[tableId] = 1;
+        VsSeekerSetRematchReady(tableId, TRUE);
         ShiftStillObjectEventCoords(&gObjectEvents[sVsSeeker->trainerInfo[vsSeekerIdx].objectEventId]);
         StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerRematch);
         sVsSeeker->trainerIdxArray[sVsSeeker->numRematchableTrainers] = vsSeekerIdx;
@@ -761,18 +767,103 @@ static u16 GetTrainerFlagFromScript(const u8 *script)
     return trainerFlag;
 }
 
-static void ClearAllTrainerRematchStates(void)
+bool32 VsSeekerGetRematchReady(s32 tableId)
 {
 #if FREE_MATCH_CALL == FALSE
-    u32 i;
+    if (!IS_VS_SEEKER_REMATCH(tableId))
+        return FALSE;
+    if (tableId < REMATCH_TRANSIENT_START)
+        return gSaveBlock1Ptr->trainerRematches[tableId] != 0;
+    if (!FlagGet(I_VS_SEEKER_CHARGING)
+     || gRematchTable[tableId].mapGroup != gSaveBlock1Ptr->location.mapGroup
+     || gRematchTable[tableId].mapNum != gSaveBlock1Ptr->location.mapNum)
+        return FALSE;
+    u32 bit = tableId - REMATCH_TRANSIENT_START;
+    return (sTransientRematchReady[bit / 8] & (1 << (bit % 8))) != 0;
+#else
+    return FALSE;
+#endif
+}
 
+void VsSeekerSetRematchReady(s32 tableId, bool32 ready)
+{
+#if FREE_MATCH_CALL == FALSE
+    if (!IS_VS_SEEKER_REMATCH(tableId))
+        return;
+    if (tableId < REMATCH_TRANSIENT_START)
+    {
+        gSaveBlock1Ptr->trainerRematches[tableId] = ready ? 1 : 0;
+        return;
+    }
+    u32 bit = tableId - REMATCH_TRANSIENT_START;
+    if (ready)
+        sTransientRematchReady[bit / 8] |= 1 << (bit % 8);
+    else
+        sTransientRematchReady[bit / 8] &= ~(1 << (bit % 8));
+#endif
+}
+
+static void ClearTransientRematchStates(void)
+{
+#if FREE_MATCH_CALL == FALSE
+    for (u32 i = 0; i < ARRAY_COUNT(sTransientRematchReady); i++)
+        sTransientRematchReady[i] = 0;
+#endif
+}
+
+void VsSeekerResetTransientOnContinue(void)
+{
+    ClearTransientRematchStates();
+#if FREE_MATCH_CALL == FALSE
+    // A cold Continue cancels only the new session-only invitations. Restore
+    // native trainer movement without calling sprite routines before field init.
+    // Existing SRAM readiness, device charge and all defeat flags are retained.
+    if (!I_VS_SEEKER_CHARGING || !FlagGet(I_VS_SEEKER_CHARGING) || gMapHeader.events == NULL)
+        return;
+
+    for (u32 i = 0; i < gMapHeader.events->objectEventCount && i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+    {
+        const struct ObjectEventTemplate *native = &gMapHeader.events->objectEvents[i];
+        struct ObjectEventTemplate *saved = &gSaveBlock1Ptr->objectEventTemplates[i];
+        if (native->trainerType != TRAINER_TYPE_NORMAL && native->trainerType != TRAINER_TYPE_BURIED)
+            continue;
+        s32 tableId = FirstBattleTrainerIdToRematchTableId(gRematchTable, GetTrainerFlagFromScript(native->script));
+        if (tableId < REMATCH_TRANSIENT_START || tableId >= REMATCH_TOTAL_ENTRIES)
+            continue;
+        if (saved->localId == native->localId && saved->movementType == MOVEMENT_TYPE_ROTATE_CLOCKWISE)
+            saved->movementType = native->movementType;
+        for (u32 j = 0; j < OBJECT_EVENTS_COUNT; j++)
+        {
+            struct ObjectEvent *objects[] = {&gObjectEvents[j], &gSaveBlock1Ptr->objectEvents[j]};
+            for (u32 k = 0; k < ARRAY_COUNT(objects); k++)
+            {
+                struct ObjectEvent *obj = objects[k];
+                if (obj->active && obj->localId == native->localId
+                 && obj->mapGroup == gSaveBlock1Ptr->location.mapGroup
+                 && obj->mapNum == gSaveBlock1Ptr->location.mapNum
+                 && obj->movementType == MOVEMENT_TYPE_ROTATE_CLOCKWISE)
+                {
+                    obj->movementType = native->movementType;
+                    obj->directionSequenceIndex = 0;
+                    obj->playerCopyableMovement = 0;
+                }
+            }
+        }
+    }
+#endif
+}
+
+static void ClearAllTrainerRematchStates(void)
+{
+    ClearTransientRematchStates();
+#if FREE_MATCH_CALL == FALSE
     if (!CheckBagHasItem(ITEM_VS_SEEKER, 1))
         return;
 
-    for (i = 0; i < REMATCH_TOTAL_ENTRIES && i < ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches); i++)
+    for (u32 i = 0; i < REMATCH_TRANSIENT_START; i++)
         if (IS_VS_SEEKER_REMATCH(i))
-            gSaveBlock1Ptr->trainerRematches[i] = 0;
-#endif //FREE_MATCH_CALL
+            VsSeekerSetRematchReady(i, FALSE);
+#endif
 }
 
 #if FREE_MATCH_CALL == FALSE

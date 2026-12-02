@@ -162,7 +162,10 @@ static const u8 sBattleTransitionTable_BattleDome[] =
 }
 
 _Static_assert(REMATCH_TABLE_ENTRIES == 78, "Legacy Match Call indices changed");
-_Static_assert(REMATCH_TOTAL_ENTRIES <= MAX_REMATCH_ENTRIES, "Rematches exceed saved array");
+_Static_assert(MAX_REMATCH_ENTRIES == 100, "Legacy rematch save layout changed");
+_Static_assert(REMATCH_TRANSIENT_START == 98, "Historical saved slots moved");
+_Static_assert(REMATCH_TRANSIENT_START <= MAX_REMATCH_ENTRIES, "Saved rematches exceed array");
+_Static_assert(REMATCH_TOTAL_ENTRIES <= 255, "Rematch index exceeds supported range");
 const struct RematchTrainer gRematchTable[REMATCH_TOTAL_ENTRIES] =
 {
     [REMATCH_ROSE] = REMATCH(TRAINER_ROSE_1, TRAINER_ROSE_2, TRAINER_ROSE_3, TRAINER_ROSE_4, TRAINER_ROSE_5, MAP_ROUTE118),
@@ -263,6 +266,24 @@ const struct RematchTrainer gRematchTable[REMATCH_TOTAL_ENTRIES] =
     [REMATCH_VS_ROUTE110_TIMMY] = REMATCH(TRAINER_TIMMY, TRAINER_TIMMY, 0, 0, 0, MAP_ROUTE110),
     [REMATCH_VS_ROUTE110_KALEB] = REMATCH(TRAINER_KALEB, TRAINER_KALEB, 0, 0, 0, MAP_ROUTE110),
     [REMATCH_VS_ROUTE110_JOSEPH] = REMATCH(TRAINER_JOSEPH, TRAINER_JOSEPH, 0, 0, 0, MAP_ROUTE110),
+    [REMATCH_VS_ROUTE102_RICK] = REMATCH(TRAINER_RICK, TRAINER_RICK, 0, 0, 0, MAP_ROUTE102),
+    [REMATCH_VS_ROUTE102_TIANA] = REMATCH(TRAINER_TIANA, TRAINER_TIANA, 0, 0, 0, MAP_ROUTE102),
+    [REMATCH_VS_ROUTE102_ALLEN] = REMATCH(TRAINER_ALLEN, TRAINER_ALLEN, 0, 0, 0, MAP_ROUTE102),
+    [REMATCH_VS_ROUTE102_BLAKE] = REMATCH(TRAINER_BLAKE, TRAINER_BLAKE, 0, 0, 0, MAP_ROUTE102),
+    [REMATCH_VS_ROUTE102_HANNAH] = REMATCH(TRAINER_HANNAH, TRAINER_HANNAH, 0, 0, 0, MAP_ROUTE102),
+    [REMATCH_VS_ROUTE116_JOEY] = REMATCH(TRAINER_JOEY, TRAINER_JOEY, 0, 0, 0, MAP_ROUTE116),
+    [REMATCH_VS_ROUTE116_JOSE] = REMATCH(TRAINER_JOSE, TRAINER_JOSE, 0, 0, 0, MAP_ROUTE116),
+    [REMATCH_VS_ROUTE116_CLARK] = REMATCH(TRAINER_CLARK, TRAINER_CLARK, 0, 0, 0, MAP_ROUTE116),
+    [REMATCH_VS_ROUTE116_JANICE] = REMATCH(TRAINER_JANICE, TRAINER_JANICE, 0, 0, 0, MAP_ROUTE116),
+    [REMATCH_VS_ROUTE116_SARAH] = REMATCH(TRAINER_SARAH, TRAINER_SARAH, 0, 0, 0, MAP_ROUTE116),
+    [REMATCH_VS_ROUTE116_DAWSON] = REMATCH(TRAINER_DAWSON, TRAINER_DAWSON, 0, 0, 0, MAP_ROUTE116),
+    [REMATCH_VS_ROUTE116_JOHNSON] = REMATCH(TRAINER_JOHNSON, TRAINER_JOHNSON, 0, 0, 0, MAP_ROUTE116),
+    [REMATCH_VS_ROUTE116_DEVAN] = REMATCH(TRAINER_DEVAN, TRAINER_DEVAN, 0, 0, 0, MAP_ROUTE116),
+    [REMATCH_VS_ROUTE118_PERRY] = REMATCH(TRAINER_PERRY, TRAINER_PERRY, 0, 0, 0, MAP_ROUTE118),
+    [REMATCH_VS_ROUTE118_WADE] = REMATCH(TRAINER_WADE, TRAINER_WADE, 0, 0, 0, MAP_ROUTE118),
+    [REMATCH_VS_ROUTE118_CHESTER] = REMATCH(TRAINER_CHESTER, TRAINER_CHESTER, 0, 0, 0, MAP_ROUTE118),
+    [REMATCH_VS_ROUTE118_BARNY] = REMATCH(TRAINER_BARNY, TRAINER_BARNY, 0, 0, 0, MAP_ROUTE118),
+    [REMATCH_VS_ROUTE118_DEANDRE] = REMATCH(TRAINER_DEANDRE, TRAINER_DEANDRE, 0, 0, 0, MAP_ROUTE118),
 };
 
 #define tState data[0]
@@ -1926,6 +1947,9 @@ static void SetRematchIdForTrainer(const struct RematchTrainer *table, u32 table
 #if FREE_MATCH_CALL == FALSE
     s32 i;
 
+    // Phone tiers are only defined for the original Match Call table.
+    if (tableId >= REMATCH_TABLE_ENTRIES)
+        return;
     for (i = 1; i < REMATCHES_COUNT; i++)
     {
         u16 trainerId = table[tableId].trainerIds[i];
@@ -1994,8 +2018,8 @@ static bool8 IsFirstTrainerIdReadyForRematch(const struct RematchTrainer *table,
 
     if (tableId == -1)
         return FALSE;
-    if (tableId >= MAX_REMATCH_ENTRIES)
-        return FALSE;
+    if (tableId >= REMATCH_TRANSIENT_START)
+        return VsSeekerGetRematchReady(tableId);
 #if FREE_MATCH_CALL == FALSE
     if (gSaveBlock1Ptr->trainerRematches[tableId] == 0)
         return FALSE;
@@ -2010,8 +2034,8 @@ static bool8 IsTrainerReadyForRematch_(const struct RematchTrainer *table, u16 t
 
     if (tableId == -1)
         return FALSE;
-    if (tableId >= MAX_REMATCH_ENTRIES)
-        return FALSE;
+    if (tableId >= REMATCH_TRANSIENT_START)
+        return VsSeekerGetRematchReady(tableId);
 #if FREE_MATCH_CALL == FALSE
     if (gSaveBlock1Ptr->trainerRematches[tableId] == 0)
         return FALSE;
@@ -2067,7 +2091,9 @@ static void ClearTrainerWantRematchState(const struct RematchTrainer *table, u16
 #if FREE_MATCH_CALL == FALSE
     s32 tableId = TrainerIdToRematchTableId(table, firstBattleTrainerId);
 
-    if (tableId != -1)
+    if (tableId >= REMATCH_TRANSIENT_START)
+        VsSeekerSetRematchReady(tableId, FALSE);
+    else if (tableId >= 0 && tableId < MAX_REMATCH_ENTRIES)
         gSaveBlock1Ptr->trainerRematches[tableId] = 0;
 #endif //FREE_MATCH_CALL
 }
@@ -2078,8 +2104,7 @@ void ClearCurrentTrainerWantRematchVsSeeker(void)
     if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && FlagGet(I_VS_SEEKER_CHARGING) && (I_VS_SEEKER_CHARGING != 0))
     {
         s32 tableId = TrainerIdToRematchTableId(gRematchTable, TRAINER_BATTLE_PARAM.opponentA);
-        if (IS_VS_SEEKER_REMATCH(tableId) && tableId < ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches))
-            gSaveBlock1Ptr->trainerRematches[tableId] = 0;
+        VsSeekerSetRematchReady(tableId, FALSE);
     }
 #endif //FREE_MATCH_CALL
 }
@@ -2111,7 +2136,7 @@ static bool8 WasSecondRematchWon(const struct RematchTrainer *table, u16 firstBa
 {
     s32 tableId = FirstBattleTrainerIdToRematchTableId(table, firstBattleTrainerId);
 
-    if (tableId == -1)
+    if (tableId < 0 || tableId >= REMATCH_TRANSIENT_START)
         return FALSE;
     if (!HasTrainerBeenFought(table[tableId].trainerIds[1]))
         return FALSE;
@@ -2207,7 +2232,7 @@ bool8 ShouldTryRematchBattleForTrainerId(u16 trainerId)
         // Route117 training and appended entries require an actual device activation.
         return IsVsSeekerEnabled() && FlagGet(I_VS_SEEKER_CHARGING)
             && GetRematchTrainerIdVSSeeker(trainerId) != TRAINER_NONE
-            && gSaveBlock1Ptr->trainerRematches[tableId] != 0;
+            && VsSeekerGetRematchReady(tableId);
 #else
         return FALSE;
 #endif

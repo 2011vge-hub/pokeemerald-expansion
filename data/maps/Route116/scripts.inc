@@ -229,11 +229,25 @@ Route116_Movement_GlassesManExitEast:
 
 Route116_EventScript_Joey::
 	trainerbattle_single TRAINER_JOEY, Route116_Text_JoeyIntro, Route116_Text_JoeyDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route116_EventScript_JoeyRematch
+	msgbox Route116_Text_JoeyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route116_EventScript_JoeyRematch:
+	trainerbattle_rematch TRAINER_JOEY, Route116_Text_JoeyIntro, Route116_Text_JoeyDefeat
 	msgbox Route116_Text_JoeyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route116_EventScript_Jose::
 	trainerbattle_single TRAINER_JOSE, Route116_Text_JoseIntro, Route116_Text_JoseDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route116_EventScript_JoseRematch
+	msgbox Route116_Text_JosePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route116_EventScript_JoseRematch:
+	trainerbattle_rematch TRAINER_JOSE, Route116_Text_JoseIntro, Route116_Text_JoseDefeat
 	msgbox Route116_Text_JosePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -280,11 +294,25 @@ Route116_EventScript_RematchJerry::
 
 Route116_EventScript_Clark::
 	trainerbattle_single TRAINER_CLARK, Route116_Text_ClarkIntro, Route116_Text_ClarkDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route116_EventScript_ClarkRematch
+	msgbox Route116_Text_ClarkPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route116_EventScript_ClarkRematch:
+	trainerbattle_rematch TRAINER_CLARK, Route116_Text_ClarkIntro, Route116_Text_ClarkDefeat
 	msgbox Route116_Text_ClarkPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route116_EventScript_Janice::
 	trainerbattle_single TRAINER_JANICE, Route116_Text_JaniceIntro, Route116_Text_JaniceDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route116_EventScript_JaniceRematch
+	msgbox Route116_Text_JanicePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route116_EventScript_JaniceRematch:
+	trainerbattle_rematch TRAINER_JANICE, Route116_Text_JaniceIntro, Route116_Text_JaniceDefeat
 	msgbox Route116_Text_JanicePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -331,21 +359,49 @@ Route116_EventScript_RematchKaren::
 
 Route116_EventScript_Sarah::
 	trainerbattle_single TRAINER_SARAH, Route116_Text_SarahIntro, Route116_Text_SarahDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route116_EventScript_SarahRematch
+	msgbox Route116_Text_SarahPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route116_EventScript_SarahRematch:
+	trainerbattle_rematch TRAINER_SARAH, Route116_Text_SarahIntro, Route116_Text_SarahDefeat
 	msgbox Route116_Text_SarahPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route116_EventScript_Dawson::
 	trainerbattle_single TRAINER_DAWSON, Route116_Text_DawsonIntro, Route116_Text_DawsonDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route116_EventScript_DawsonRematch
+	msgbox Route116_Text_DawsonPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route116_EventScript_DawsonRematch:
+	trainerbattle_rematch TRAINER_DAWSON, Route116_Text_DawsonIntro, Route116_Text_DawsonDefeat
 	msgbox Route116_Text_DawsonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route116_EventScript_Devan::
 	trainerbattle_single TRAINER_DEVAN, Route116_Text_DevanIntro, Route116_Text_DevanDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route116_EventScript_DevanRematch
+	msgbox Route116_Text_DevanPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route116_EventScript_DevanRematch:
+	trainerbattle_rematch TRAINER_DEVAN, Route116_Text_DevanIntro, Route116_Text_DevanDefeat
 	msgbox Route116_Text_DevanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route116_EventScript_Johnson::
 	trainerbattle_single TRAINER_JOHNSON, Route116_Text_JohnsonIntro, Route116_Text_JohnsonDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route116_EventScript_JohnsonRematch
+	msgbox Route116_Text_JohnsonPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route116_EventScript_JohnsonRematch:
+	trainerbattle_rematch TRAINER_JOHNSON, Route116_Text_JohnsonIntro, Route116_Text_JohnsonDefeat
 	msgbox Route116_Text_JohnsonPostBattle, MSGBOX_AUTOCLOSE
 	end
 

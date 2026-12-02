@@ -71,16 +71,37 @@ Route102_EventScript_CalvinRematch::
 
 Route102_EventScript_Rick::
 	trainerbattle_single TRAINER_RICK, Route102_Text_RickIntro, Route102_Text_RickDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route102_EventScript_RickRematch
+	msgbox Route102_Text_RickPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route102_EventScript_RickRematch:
+	trainerbattle_rematch TRAINER_RICK, Route102_Text_RickIntro, Route102_Text_RickDefeated
 	msgbox Route102_Text_RickPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route102_EventScript_Tiana::
 	trainerbattle_single TRAINER_TIANA, Route102_Text_TianaIntro, Route102_Text_TianaDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route102_EventScript_TianaRematch
+	msgbox Route102_Text_TianaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route102_EventScript_TianaRematch:
+	trainerbattle_rematch TRAINER_TIANA, Route102_Text_TianaIntro, Route102_Text_TianaDefeated
 	msgbox Route102_Text_TianaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route102_EventScript_Allen::
 	trainerbattle_single TRAINER_ALLEN, Route102_Text_AllenIntro, Route102_Text_AllenDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route102_EventScript_AllenRematch
+	msgbox Route102_Text_AllenPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route102_EventScript_AllenRematch:
+	trainerbattle_rematch TRAINER_ALLEN, Route102_Text_AllenIntro, Route102_Text_AllenDefeated
 	msgbox Route102_Text_AllenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -121,6 +142,13 @@ Route102_Text_RouteSignPetalburg:
 
 Route102_NeoBlake::
 	trainerbattle_single TRAINER_BLAKE, Route102_NeoBlakeIntro, Route102_NeoBlakeDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route102_NeoBlakeRematch
+	msgbox Route102_NeoBlakeAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route102_NeoBlakeRematch:
+	trainerbattle_rematch TRAINER_BLAKE, Route102_NeoBlakeIntro, Route102_NeoBlakeDefeat
 	msgbox Route102_NeoBlakeAfter, MSGBOX_AUTOCLOSE
 	end
 Route102_NeoBlakeIntro:
@@ -132,6 +160,13 @@ Route102_NeoBlakeAfter:
 
 Route102_NeoHannah::
 	trainerbattle_double TRAINER_HANNAH, Route102_NeoHannahIntro, Route102_NeoHannahDefeat, Route102_NeoHannahNeedTwo
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route102_NeoHannahRematch
+	msgbox Route102_NeoHannahAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route102_NeoHannahRematch:
+	trainerbattle_rematch_double TRAINER_HANNAH, Route102_NeoHannahIntro, Route102_NeoHannahDefeat, Route102_NeoHannahNeedTwo
 	msgbox Route102_NeoHannahAfter, MSGBOX_AUTOCLOSE
 	end
 Route102_NeoHannahIntro:
