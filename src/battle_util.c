@@ -581,9 +581,10 @@ void HandleAction_UseMove(void)
     }
 #if !IS_FRLG
     else if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-             && !(gBattleTypeFlags & BATTLE_TYPE_LINK)
+             && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
              && TRAINER_BATTLE_PARAM.opponentA == TRAINER_NEO_MENACE_STAN
              && GetBattlerSide(gBattlerAttacker) == B_SIDE_OPPONENT
+             && IsBattlerAlive(gBattlerAttacker)
              && (gBattleMons[gBattlerAttacker].species == SPECIES_GARDEVOIR
                  || gBattleMons[gBattlerAttacker].species == SPECIES_LOPUNNY))
     {

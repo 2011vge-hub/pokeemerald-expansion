@@ -3,6 +3,8 @@
 
 MossdeepCity_RangerBase_2F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, MossdeepCity_RangerBase_2F_NullTransition
+	map_script MAP_SCRIPT_ON_LOAD, MossdeepCity_RangerBase_2F_NullTransition
+	map_script MAP_SCRIPT_ON_RESUME, MossdeepCity_RangerBase_2F_NullResume
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, MossdeepCity_RangerBase_2F_NullFrame
 	.byte 0
 
@@ -23,6 +25,25 @@ MossdeepCity_RangerBase_2F_NullFemaleRival:
 MossdeepCity_RangerBase_2F_NullPending:
 	setvar VAR_TEMP_1, 1
 MossdeepCity_RangerBase_2F_NullTransitionEnd:
+	end
+
+MossdeepCity_RangerBase_2F_NullResume:
+	@ Existing saves may load this map without a fresh transition.
+	goto_if_unset FLAG_NEO_NULL_BIRCH_RESCUED, MossdeepCity_RangerBase_2F_NullHideGuests
+	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MossdeepCity_RangerBase_2F_NullHideGuests
+	end
+
+MossdeepCity_RangerBase_2F_NullHideGuests:
+	setvar VAR_TEMP_1, 0
+	setflag FLAG_TEMP_1
+	setflag FLAG_TEMP_2
+	setflag FLAG_TEMP_3
+	removeobject LOCALID_NULL_DEBRIEF_BIRCH
+	removeobject LOCALID_NULL_DEBRIEF_ROXANNE
+	removeobject LOCALID_NULL_DEBRIEF_STEVEN
+	removeobject LOCALID_NULL_DEBRIEF_WALLACE
+	removeobject LOCALID_NULL_DEBRIEF_RIVAL_M
+	removeobject LOCALID_NULL_DEBRIEF_RIVAL_F
 	end
 
 MossdeepCity_RangerBase_2F_NullFrame:
@@ -290,6 +311,7 @@ MossdeepCity_RangerBase_2F_NullGuestText:
 
 MossdeepCity_RangerBase_2F_NullDebrief:
 	lockall
+	goto_if_unset FLAG_NEO_NULL_BIRCH_RESCUED, MossdeepCity_RangerBase_2F_NullDebriefEnd
 	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MossdeepCity_RangerBase_2F_NullDebriefEnd
 	setvar VAR_TEMP_1, 0
 	msgbox MossdeepCity_RangerBase_2F_NullOpening, MSGBOX_DEFAULT
@@ -331,7 +353,9 @@ MossdeepCity_RangerBase_2F_NullBirch:
 	.string "BIRCH: Years ago I recruited RANGERS\n"
 	.string "to investigate HOENN's ancient power.\p"
 	.string "A group of them broke away.\n"
-	.string "They became TEAM NULL.$"
+	.string "They became TEAM NULL.\p"
+	.string "When I would not cooperate, they\n"
+	.string "locked me away beneath FORTREE.$"
 
 MossdeepCity_RangerBase_2F_NullNorman:
 	.string "BIRCH: MAY was among them.\n"

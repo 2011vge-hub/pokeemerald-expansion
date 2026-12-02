@@ -30,7 +30,7 @@ FortreeNullBase_B3F_BIRCH::
 	msgbox FortreeNullBase_B3F_Emergency, MSGBOX_DEFAULT
 	msgbox FortreeNullBase_B3F_HaleReply, MSGBOX_DEFAULT
 	msgbox FortreeNullBase_B3F_ExtractAsk, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, FortreeNullBase_B3F_Release
+	goto_if_ne VAR_RESULT, YES, FortreeNullBase_B3F_Release
 	closemessage
 	setflag FLAG_NEO_NULL_BIRCH_RESCUED
 	removeobject LOCALID_FORTREE_NULL_B3F_BIRCH
@@ -46,7 +46,7 @@ FortreeNullBase_B3F_STAN::
 	goto_if_unset FLAG_NEO_NULL_B3F_GUARD, FortreeNullBase_B3F_Release
 	goto_if_set FLAG_NEO_NULL_STAN_CLEAR, FortreeNullBase_B3F_StanAfter
 	msgbox FortreeNullBase_B3F_StanOffer, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, FortreeNullBase_B3F_Release
+	goto_if_ne VAR_RESULT, YES, FortreeNullBase_B3F_Release
 	cleartrainerflag TRAINER_NEO_MENACE_STAN
 	trainerbattle LOCALID_FORTREE_NULL_B3F_STAN, TRAINER_NEO_MENACE_STAN, FortreeNullBase_B3F_StanText, FortreeNullBase_B3F_StanLoss, FortreeNullBase_B3F_StanVictory, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
 	goto FortreeNullBase_B3F_Release
