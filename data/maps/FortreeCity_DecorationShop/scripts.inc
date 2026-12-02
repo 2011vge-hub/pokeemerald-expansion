@@ -1,5 +1,10 @@
 FortreeCity_DecorationShop_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_DecorationShop_NeoEvacuated
 	.byte 0
+
+FortreeCity_DecorationShop_NeoEvacuated:
+	setflag FLAG_TEMP_1
+	end
 
 FortreeCity_DecorationShop_EventScript_PokefanM::
 	msgbox FortreeCity_DecorationShop_Text_MerchandiseSentToPC, MSGBOX_NPC

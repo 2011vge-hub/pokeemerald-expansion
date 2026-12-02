@@ -81,7 +81,7 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 6.5 | YELLOW | Reconstruct abandoned buildings |
 | 6.6 | YELLOW | Add overgrowth, damaged walkways and environmental storytelling |
 | 6.7 | YELLOW | Keep Pokémon Center operational |
-| 6.8 | RED | Remove inappropriate civilian interior dialogue |
+| 6.8 | YELLOW | Remove inappropriate civilian interior dialogue |
 | 6.9 | YELLOW | Verify entrances, exits and collision |
 | 6.10 | YELLOW | Verify two Null guards inside former Gym |
 
@@ -183,3 +183,9 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 - Center 1F hides three evacuated civilians, retains Nurse, healing, respawn and all warp indices. 2F unchanged. Updated town/Gym/shop signage.
 - Verified original native 40x20 layout against Git blob SHA a2aa40e985e487d0694d11777ae53cd225853ef1; replaced 13 existing walkable plain-grass metatiles with long grass preserving collision and elevation. No city land encounters. No outdoor warp or connection edits. Full ruined buildings and bridge artwork remain pending.
 - Current counts: 1 green, 55 yellow, 39 red, 10 white (105). No consolidated compilation or emulator QA. Continue interior evacuation and warp audit in Round 2B.
+
+### Round 2B — Fortree interior evacuation and route/warp audit
+
+- Houses 1–5, Mart and decoration shop now hide all evacuated NPCs using map-local temporary flag; existing event indices, local IDs, scripts and warp indices retained. 10 residents hidden in houses 1–4; 11 more in House5/Mart/DecorationShop. Center 1F retains Nurse; Center 2F and former Gym guard scripts unchanged. Optional legacy tutor/trade/shop services are inaccessible in evacuated buildings and require a later relocation decision. 6.8 yellow pending playtest.
+- Static audit of nine outward city warp definitions and corresponding indoor return warps found reciprocal destinations (all original indices retained); Route 119/120 connections checked reciprocal. Native map edit left warp tiles and bridge/collision/elevation bits unchanged. No new underground entrance activated; map movement, healing, re-entry and existing save behavior not emulator-tested. 6.7, 6.9, 6.10 remain yellow.
+- Current task counts: 1 green, 56 yellow, 38 red, 10 white (105 total). Full damaged architecture/boardwalk visual pass and all runtime QA remain pending. Next round: Route 117 wild encounter diversification and levels, early Electric type access and Gible encounter-rate audit; then trainer teams and Stern rebalance. Preserve ongoing branch work.

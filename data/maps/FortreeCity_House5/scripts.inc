@@ -1,5 +1,10 @@
 FortreeCity_House5_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_House5_NeoEvacuated
 	.byte 0
+
+FortreeCity_House5_NeoEvacuated:
+	setflag FLAG_TEMP_1
+	end
 
 FortreeCity_House5_EventScript_PokefanF::
 	msgbox FortreeCity_House5_Text_TreeHousesAreGreat, MSGBOX_NPC

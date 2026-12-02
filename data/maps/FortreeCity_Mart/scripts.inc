@@ -1,5 +1,10 @@
 FortreeCity_Mart_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_Mart_NeoEvacuated
 	.byte 0
+
+FortreeCity_Mart_NeoEvacuated:
+	setflag FLAG_TEMP_1
+	end
 
 FortreeCity_Mart_EventScript_Clerk::
 	lock
