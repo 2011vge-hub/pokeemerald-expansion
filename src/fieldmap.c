@@ -562,19 +562,24 @@ u32 MapGridGetMetatileBehaviorAt(s32 x, s32 y)
     return MapGridGetMetatileAttributeAt(x, y, METATILE_ATTRIBUTE_BEHAVIOR);
 }
 
-u8 MapGridGetMetatileLayerTypeAt(s32 x, s32 y)
+bool32 MapGridIsNeoRoute118DeckAt(s32 x, s32 y)
 {
 #if !IS_FRLG
-    // This fixed-elevation Route118 deck has an opaque duplicate top layer.
-    // Draw it behind sprites without changing shared cycling-road underpasses.
     if (gMapHeader.mapLayoutId == LAYOUT_ROUTE118
      && MapGridGetElevationAt(x, y) == 3)
     {
         u16 metatile = MapGridGetMetatileIdAt(x, y);
-        if (metatile == 0x2FA || metatile == 0x302)
-            return METATILE_LAYER_TYPE_COVERED;
+        return metatile == 0x2FA || metatile == 0x302;
     }
 #endif
+    return FALSE;
+}
+
+u8 MapGridGetMetatileLayerTypeAt(s32 x, s32 y)
+{
+    // Keep ordinary bridge underpasses and shared tileset attributes unchanged.
+    if (MapGridIsNeoRoute118DeckAt(x, y))
+        return METATILE_LAYER_TYPE_COVERED;
     return MapGridGetMetatileAttributeAt(x, y, METATILE_ATTRIBUTE_LAYER_TYPE);
 }
 

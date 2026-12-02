@@ -413,11 +413,19 @@ TEST("Neo Weather Institute remains a quiet research stop without awarding victo
 TEST("Neo Route118 both bridge lanes retain elevation three and clear landings")
 {
     LoadNullMap(MAP_ROUTE118);
+    bool32 foundDalton = FALSE;
     for (u32 i = 0; i < gMapHeader.events->objectEventCount; i++)
     {
         const struct ObjectEventTemplate *obj = &gMapHeader.events->objectEvents[i];
         EXPECT(!((obj->y == 7 || obj->y == 8) && obj->x >= 13 && obj->x <= 35));
+        if (obj->x == 17 && obj->y == 11)
+        {
+            foundDalton = TRUE;
+            EXPECT_EQ(obj->trainerRange_berryTreeId, 2);
+        }
     }
+    EXPECT(foundDalton);
+    EXPECT(!MapGridIsNeoRoute118DeckAt(12 + MAP_OFFSET, 8 + MAP_OFFSET));
     for (s32 y = 7; y <= 8; y++)
     {
         for (s32 x = 12; x <= 38; x++)
@@ -428,7 +436,13 @@ TEST("Neo Route118 both bridge lanes retain elevation three and clear landings")
         for (s32 x = 13; x <= 35; x++)
         {
             EXPECT_EQ(Behavior(x, y), MB_BRIDGE_OVER_OCEAN);
+            EXPECT(MapGridIsNeoRoute118DeckAt(x + MAP_OFFSET, y + MAP_OFFSET));
             EXPECT_EQ(MapGridGetMetatileLayerTypeAt(x + MAP_OFFSET, y + MAP_OFFSET), METATILE_LAYER_TYPE_COVERED);
+            u32 id = MapGridGetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET);
+            const u16 *tiles = gMapHeader.mapLayout->secondaryTileset->metatiles
+                + (id - GetNumMetatilesInPrimary(gMapHeader.mapLayout)) * 8;
+            for (u32 i = 0; i < 4; i++)
+                EXPECT_EQ(tiles[i], tiles[i + 4]);
         }
     }
 }

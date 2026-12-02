@@ -239,7 +239,23 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
         metatiles = mapLayout->secondaryTileset->metatiles;
         metatileId -= GetNumMetatilesInPrimary(mapLayout);
     }
-    DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
+    const u16 *tiles = metatiles + metatileId * NUM_TILES_PER_METATILE;
+    // These fixed-elevation Route118 deck metatiles contain identical quadrants.
+    // The duplicate on BG2 masks part of the player sprite. Flatten only
+    // verified duplicates and keep all other bridge art on the normal path.
+    if (MapGridIsNeoRoute118DeckAt(x, y)
+     && tiles[0] == tiles[4] && tiles[1] == tiles[5]
+     && tiles[2] == tiles[6] && tiles[3] == tiles[7])
+    {
+        const u16 deckTiles[NUM_TILES_PER_METATILE] =
+        {
+            tiles[0], tiles[1], tiles[2], tiles[3],
+            0, 0, 0, 0
+        };
+        DrawMetatile(METATILE_LAYER_TYPE_COVERED, deckTiles, offset);
+        return;
+    }
+    DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), tiles, offset);
 }
 
 static void DrawMetatile(s32 metatileLayerType, const u16 *tiles, u16 offset)

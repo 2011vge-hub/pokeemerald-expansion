@@ -45,6 +45,7 @@ void GetCameraFocusCoords(u16 *x, u16 *y);
 u32 ExtractMetatileAttribute(u32 attributes, u8 attributeType, bool32 isFrlg);
 u32 MapGridGetMetatileAttributeAt(s16 x, s16 y, u8 attributeType);
 u8 MapGridGetMetatileLayerTypeAt(s32 x, s32 y);
+bool32 MapGridIsNeoRoute118DeckAt(s32 x, s32 y);
 u8 MapGridGetElevationAt(s32 x, s32 y);
 bool8 CameraMove(s32 x, s32 y);
 void SaveMapView(void);
