@@ -2361,6 +2361,7 @@ static void CreateFlyDestIcons(void)
             if (FlagGet(sFlyLocations[i].flag)
 #if !IS_FRLG
              && (sFlyLocations[i].mapsec != MAPSEC_FALLARBOR_TOWN || FlagGet(FLAG_SYS_GAME_CLEAR))
+             && ((sFlyLocations[i].mapsec != MAPSEC_FORTREE_CITY && sFlyLocations[i].mapsec != MAPSEC_LILYCOVE_CITY) || FlagGet(FLAG_BADGE06_GET))
 #endif
             )
                 gSprites[spriteId].callback = SpriteCB_FlyDestIcon;

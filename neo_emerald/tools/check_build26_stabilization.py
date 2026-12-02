@@ -38,6 +38,29 @@ def main():
     wally_script = read("data/maps/PetalburgCity_Gym/scripts.inc")
     require("trainerbattle_double TRAINER_NORMAN_1" in wally_script, "Wally double battle script missing")
     require("goto_if_not_defeated TRAINER_NORMAN_1, PetalburgCity_Gym_NeoWallyNoBattle" in wally_script, "Wally badge guard missing")
+    # Build 27.1 Wally-first campaign contract. These are source checks, not
+    # evidence of actual battle execution, movement, or old-save compatibility.
+    wally = wally_script.split("PetalburgCity_Gym_EventScript_NeoWally::", 1)[1].split("PetalburgCity_Gym_EventScript_NeoWallyReward:", 1)[0]
+    for badge in range(1, 6):
+        require(f"goto_if_unset FLAG_BADGE{badge:02d}_GET" in wally, "Wally badge prerequisite missing")
+    require("FLAG_NEO_LILYCOVE_REPORT" not in wally, "Old pre-Wally Lilycove dependency restored")
+    require(wally.index("goto_if_not_defeated TRAINER_NORMAN_1") < wally.index("setflag FLAG_BADGE06_GET"), "Wally reward before victory check")
+    mauville = read("data/maps/MauvilleCity/scripts.inc")
+    wattson = read("data/maps/MauvilleCity_Gym/scripts.inc")
+    east = read("data/scripts/neo_east_campaign.inc")
+    require("call NeoEast_IncomingDispatch" not in wattson, "Dispatch incorrectly inside Gym")
+    require("call_if_set FLAG_BADGE05_GET, Mauville_NeoQueueEastCall" in mauville and "map_script_2 VAR_TEMP_F, 2, Mauville_NeoIncomingEastCall" in mauville, "Outdoor dispatch missing")
+    require("goto_if_set FLAG_NEO_EAST_DISPATCH, Common_EventScript_NopReturn" in east and "Earn WALLY's sixth GYM BADGE" in east, "Dispatch repeat or incorrect objective")
+    require("goto NeoEast_LogAfterArchive" in read("data/scripts/neo_littleroot.inc"), "Archive eastern handoff missing")
+    cycling = read("data/maps/NeoCoastalCyclingRoad/scripts.inc")
+    require(cycling.count("goto_if_unset FLAG_BADGE06_GET, NeoCoastal_GateClosed") == 3, "Cycling bypass or exit regression")
+    fly = read("src/region_map.c")
+    for city in ("FORTREE", "LILYCOVE"):
+        require(f"FlagGet(FLAG_BADGE06_GET) && FlagGet(FLAG_VISITED_{city}_CITY)" in fly, "Premature Fly destination")
+    require("sFlyLocations[i].mapsec != MAPSEC_LILYCOVE_CITY) || FlagGet(FLAG_BADGE06_GET)" in fly, "Fly icon gate inconsistent")
+    fortree = read("data/maps/FortreeCity_Gym/scripts.inc")
+    for flag in ("FLAG_BADGE06_GET", "FLAG_NEO_FORTREE_REPORT", "FLAG_NEO_ARCHIVE_REPORTED"):
+        require("goto_if_unset " + flag in fortree, "Fortree prerequisite missing")
     require("Double Battle: Yes" in trainer("TRAINER_RACHEL"), "Rachel battle mismatch")
     require("trainerbattle_double TRAINER_RACHEL" in read("data/maps/Route119/scripts.inc"), "Rachel script mismatch")
     field = read("src/fieldmap.c")
