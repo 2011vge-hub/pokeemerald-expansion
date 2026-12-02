@@ -786,6 +786,26 @@ void SetEscapeWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
 
 void SetWarpDestinationToEscapeWarp(void)
 {
+#if !IS_FRLG
+    // Dewford Underground is one connected settlement, including its annexes.
+    // Older saves and interior transitions can retain an unrelated escapeWarp.
+    // Resolve its outdoor exit at use time without changing saved warp data.
+    switch ((gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum)
+    {
+    case MAP_GRANITE_CAVE_1F:
+    case MAP_GRANITE_CAVE_B1F:
+    case MAP_GRANITE_CAVE_B2F:
+    case MAP_GRANITE_CAVE_B3F:
+    case MAP_GRANITE_CAVE_B4F:
+    case MAP_GRANITE_CAVE_B5F:
+    case MAP_GRANITE_CAVE_STEVENS_ROOM:
+    case MAP_GRANITE_CAVE_REFUGE_HALL:
+    case MAP_GRANITE_CAVE_SURVEY_STATION:
+    case MAP_GRANITE_CAVE_RESIDENTIAL_ANNEX:
+        SetWarpDestination(MAP_GROUP(MAP_ROUTE106), MAP_NUM(MAP_ROUTE106), WARP_ID_NONE, 48, 17);
+        return;
+    }
+#endif
     sWarpDestination = gSaveBlock1Ptr->escapeWarp;
 }
 
@@ -2130,7 +2150,15 @@ void CB2_ContinueSavedGame(void)
         LoadBattlePyramidFloorObjectEventScripts();
     else if (trainerHillMapId != 0 && trainerHillMapId != TRAINER_HILL_ENTRANCE)
         LoadTrainerHillFloorObjectEventScripts();
-    else if (gMapHeader.mapLayoutId == LAYOUT_RELICREST || gMapHeader.mapLayoutId == LAYOUT_MAUVILLE_CITY)
+    else if (gMapHeader.mapLayoutId == LAYOUT_RELICREST || gMapHeader.mapLayoutId == LAYOUT_MAUVILLE_CITY
+#if !IS_FRLG
+          || gMapHeader.mapLayoutId == LAYOUT_LITTLEROOT_TOWN
+          || gMapHeader.mapLayoutId == LAYOUT_FORTREE_CITY
+          || gMapHeader.mapLayoutId == LAYOUT_FORTREE_CITY_GYM
+          || gMapHeader.mapLayoutId == LAYOUT_MOSSDEEP_CITY_RANGER_BASE_2F
+          || gMapHeader.mapLayoutId == LAYOUT_ROUTE101
+#endif
+    )
         LoadObjEventTemplatesFromHeader();
     else
         LoadSaveblockObjEventScripts();

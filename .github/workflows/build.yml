@@ -211,7 +211,14 @@ jobs:
             tools/mgba-rom-test-hydra/mgba-rom-test-hydra
           key: tools-check-${{ runner.os }}-${{ hashFiles('tools/*/Makefile', 'tools/**/*.c', 'tools/**/*.cpp', 'tools/**/*.h') }}
 
+      - name: Targeted Neo engine tests
+        env:
+          GAME_VERSION: EMERALD
+          TEST: 1
+        run: make -j$(nproc) check TESTS='Neo'
+
       - name: Test
+        if: ${{ !cancelled() }}
         env:
           GAME_VERSION: EMERALD
           TEST: 1

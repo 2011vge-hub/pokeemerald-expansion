@@ -182,3 +182,63 @@ for name in ("DUSTY","ROSE","EDWIN"):
         party=parties.split(f"=== TRAINER_{name}_{tier} ===",1)[1].split("=== TRAINER_",1)[0]
         assert 3<=len(re.findall(r"^Level: ",party,re.M))<=6
 print("Rematch identity and roster regression checks passed (static).")
+
+
+# Detention interactions and rescue/debrief state contracts. These are source assertions,
+# not a substitute for native warp, save-reload, or battle execution tests.
+assert len(re.findall(r"^(?:Gardevoir|Lopunny|Vaporeon|Muk|Kirlia) \([FM]\)$",stan,re.M))==5
+assert "Class: Pokemaniac" in stan and "Double Battle: No" in stan
+assert "- Minimize" in stan.split("Muk (F)",1)[1].split("Kirlia (M)",1)[0]
+util=read("src/battle_util.c")
+refusal=util.split("TRAINER_BATTLE_PARAM.opponentA == TRAINER_NEO_MENACE_STAN",1)[1].split("#endif",1)[0]
+assert all(x in refusal for x in ("B_SIDE_OPPONENT","IsBattlerAlive(gBattlerAttacker)","SPECIES_GARDEVOIR","SPECIES_LOPUNNY","BattleScript_NeoStanRefusal"))
+assert "SPECIES_VAPOREON" not in refusal and "SPECIES_MUK" not in refusal and "SPECIES_KIRLIA" not in refusal
+assert "BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK" in util.split("TRAINER_BATTLE_PARAM.opponentA == TRAINER_NEO_MENACE_STAN",1)[0][-300:]
+assert "goto BattleScript_MoveEnd" in read("data/battle_scripts_1.s").split("BattleScript_NeoStanRefusal::",1)[1].split("::",1)[0]
+assert {e["script"] for e in b3["bg_events"]}=={p3+x for x in ("Trash","Bed","Tray","Wall")}
+doll=next(o for o in b3["object_events"] if o["local_id"].endswith("_DOLL"))
+assert doll["graphics_id"]=="OBJ_EVENT_GFX_PIKACHU_DOLL" and doll["script"]==p3+"Doll"
+stan_obj=next(o for o in b3["object_events"] if o["local_id"].endswith("_STAN"))
+assert (stan_obj["x"],stan_obj["y"])==(12,9)
+assert "walk_down" in script_body(s3,p3+"StanBack")
+assert "goto_if_eq VAR_0x8005, 10," in script_body(s3,p3+"StanVictory")
+assert adjacent(a,stan_obj["x"],stan_obj["y"])
+rescue=s3.split(p3+"BIRCH::",1)[1].split(p3+"STAN::",1)[0]
+assert rescue.index("goto_if_unset FLAG_NEO_NULL_B3F_GUARD") < rescue.index("MSGBOX_YESNO")
+assert rescue.index("goto_if_ne VAR_RESULT, YES") < rescue.index("setflag FLAG_NEO_NULL_BIRCH_RESCUED") < rescue.index("warp MAP_MOSSDEEP_CITY_RANGER_BASE_2F, 7, 7")
+hq_src=read("data/maps/MossdeepCity_RangerBase_2F/scripts.inc")
+hp="MossdeepCity_RangerBase_2F_"
+guests={o["local_id"]:o for o in hq["object_events"] if o["local_id"].startswith("LOCALID_NULL_DEBRIEF_")}
+assert len(guests)==6
+assert all(guests["LOCALID_NULL_DEBRIEF_"+name]["flag"]=="FLAG_TEMP_1" for name in ("BIRCH","ROXANNE","STEVEN","WALLACE"))
+assert guests["LOCALID_NULL_DEBRIEF_RIVAL_M"]["flag"]=="FLAG_TEMP_2"
+assert guests["LOCALID_NULL_DEBRIEF_RIVAL_F"]["flag"]=="FLAG_TEMP_3"
+assert "goto_if_eq VAR_RESULT, MALE, "+hp+"NullFemaleRival" in hq_src
+assert "clearflag FLAG_TEMP_3" in script_body(hq_src,hp+"NullFemaleRival")
+transition=script_body(hq_src,hp+"NullTransition")
+assert transition.index("goto_if_unset FLAG_NEO_NULL_BIRCH_RESCUED") < transition.index("clearflag FLAG_TEMP_1")
+assert transition.index("goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE") < transition.index("clearflag FLAG_TEMP_1")
+assert "clearflag FLAG_TEMP_2" in transition
+debrief=script_body(hq_src,hp+"NullDebrief")
+assert debrief.index("goto_if_unset FLAG_NEO_NULL_BIRCH_RESCUED") < debrief.index("setflag FLAG_NEO_NULL_DEBRIEF_DONE")
+assert debrief.index("goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE") < debrief.index("setflag FLAG_NEO_NULL_DEBRIEF_DONE") < debrief.index("call NeoOffice_MissionCredit")
+assert debrief.count("call NeoOffice_MissionCredit")==1
+assert "MT. PYRE" in script_body(hq_src,hp+"NullOrders")
+archive=read("data/scripts/neo_littleroot.inc")
+assert "goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, NeoArchive_NullDebriefLog" in archive
+assert "goto_if_set FLAG_NEO_NULL_BIRCH_RESCUED, NeoArchive_NullHQLog" in archive
+# Entrance is deliberately sealed while runtime QA is outstanding; guards report prerequisites.
+gym_src=read("data/maps/FortreeCity_Gym/scripts.inc")
+for guard in ("FortreeCity_Gym_NeoNullGuard1","FortreeCity_Gym_NeoNullGuard2"):
+    assert "call FortreeCity_Gym_NeoNullPrerequisites" in gym_src.split(guard+"::",1)[1].split("\n\tend",1)[0]
+gate=script_body(gym_src,"FortreeCity_Gym_NeoNullPrerequisites")
+for flag in ("FLAG_BADGE06_GET","FLAG_NEO_FORTREE_REPORT","FLAG_NEO_ARCHIVE_REPORTED"):
+    assert "goto_if_unset "+flag in gate
+print("Detention, rescue, HQ visibility/credit and sealed entrance prerequisite contracts passed (static).")
+
+# Stan's defeated position must survive map-template reload and preserve the retreat corridor.
+assert "call_if_set FLAG_NEO_NULL_STAN_CLEAR, "+p3+"StanRestorePosition" in script_body(s3,p3+"Transition")
+assert "setobjectxyperm LOCALID_FORTREE_NULL_B3F_STAN, 12, 10" in script_body(s3,p3+"StanRestorePosition")
+assert "copyobjectxytoperm LOCALID_FORTREE_NULL_B3F_STAN" in script_body(s3,p3+"StanReturn")
+assert (8,1) in flood(v,17,(12,8),[o3[1],(12,10),o3[-1]])
+print("Stan cleared-position persistence contract passed (static).")

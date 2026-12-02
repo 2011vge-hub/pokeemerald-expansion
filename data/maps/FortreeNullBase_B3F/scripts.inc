@@ -8,7 +8,13 @@ FortreeNullBase_B3F_MapScripts::
 FortreeNullBase_B3F_Transition:
 	setvar VAR_TEMP_1, 0
 	setflag FLAG_TEMP_HIDE_FOLLOWER
+	call_if_set FLAG_NEO_NULL_STAN_CLEAR, FortreeNullBase_B3F_StanRestorePosition
 	end
+
+@ A new entry reloads map templates, so restore Stan's cleared position.
+FortreeNullBase_B3F_StanRestorePosition:
+	setobjectxyperm LOCALID_FORTREE_NULL_B3F_STAN, 12, 10
+	return
 
 FortreeNullBase_B3F_Restore:
 	call_if_set FLAG_NEO_NULL_B3F_GUARD, FortreeNullBase_B3F_OpenCells
@@ -62,6 +68,7 @@ FortreeNullBase_B3F_StanVictory:
 FortreeNullBase_B3F_StanReturn:
 	applymovement LOCALID_FORTREE_NULL_B3F_STAN, FortreeNullBase_B3F_StanBack
 	waitmovement 0
+	copyobjectxytoperm LOCALID_FORTREE_NULL_B3F_STAN
 	goto FortreeNullBase_B3F_Release
 
 FortreeNullBase_B3F_StanAfter:

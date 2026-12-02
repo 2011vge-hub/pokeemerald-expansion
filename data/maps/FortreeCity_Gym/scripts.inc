@@ -324,12 +324,37 @@ FortreeCity_Gym_NeoMemorialPlaque:
 
 @ Entrance staging only: do not enable warp until the three destination maps and guard battles are implemented.
 FortreeCity_Gym_NeoNullGuard1::
-	msgbox FortreeCity_Gym_NeoNullGuard1Text, MSGBOX_NPC
+	call FortreeCity_Gym_NeoNullPrerequisites
 	end
 
 FortreeCity_Gym_NeoNullGuard2::
-	msgbox FortreeCity_Gym_NeoNullGuard2Text, MSGBOX_NPC
+	call FortreeCity_Gym_NeoNullPrerequisites
 	end
+
+@ Staging only. No entrance warp until native runtime QA is complete.
+FortreeCity_Gym_NeoNullPrerequisites:
+	goto_if_unset FLAG_BADGE06_GET, FortreeCity_Gym_NeoNullNeedBadge
+	goto_if_unset FLAG_NEO_FORTREE_REPORT, FortreeCity_Gym_NeoNullNeedReport
+	goto_if_unset FLAG_NEO_ARCHIVE_REPORTED, FortreeCity_Gym_NeoNullNeedArchive
+	msgbox FortreeCity_Gym_NeoNullGuard2Text, MSGBOX_NPC
+	return
+
+FortreeCity_Gym_NeoNullNeedBadge:
+	msgbox FortreeCity_Gym_NeoNullNeedBadgeText, MSGBOX_NPC
+	return
+FortreeCity_Gym_NeoNullNeedReport:
+	msgbox FortreeCity_Gym_NeoNullNeedReportText, MSGBOX_NPC
+	return
+FortreeCity_Gym_NeoNullNeedArchive:
+	msgbox FortreeCity_Gym_NeoNullNeedArchiveText, MSGBOX_NPC
+	return
+
+FortreeCity_Gym_NeoNullNeedBadgeText:
+	.string "You're not ready to enter.\nTurn back, RANGER.$"
+FortreeCity_Gym_NeoNullNeedReportText:
+	.string "Still looking for the patrol?\nYou're wasting your time here.$"
+FortreeCity_Gym_NeoNullNeedArchiveText:
+	.string "You won't find your answers here.\nMove along.$"
 
 FortreeCity_Gym_NeoNullGuard1Text:
 	.string "This GYM closed years ago.\n"
