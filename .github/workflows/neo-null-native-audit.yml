@@ -1,0 +1,15 @@
+name: Neo Null native audit
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/neo-null-native-audit.yml'
+      - 'dev_scripts/neo_null_native_audit.py'
+      - 'data/maps/FortreeNullBase_*/**'
+      - 'data/layouts/FortreeNullBase_*/**'
+jobs:
+  native-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lossless map data and retired trainer reference audit
+        run: python3 dev_scripts/neo_null_native_audit.py
