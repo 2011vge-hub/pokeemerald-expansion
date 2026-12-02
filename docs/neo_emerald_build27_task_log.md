@@ -107,7 +107,7 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 8.5 | YELLOW | Complete abandoned laboratory appearance |
 | 8.6 | YELLOW | Verify cabinet, journal and recorder |
 | 8.7 | YELLOW | Implement May encounter with dedicated sprite |
-| 8.8 | RED | Add Null grunt battles |
+| 8.8 | YELLOW | Add Null grunt battles |
 | 8.9 | YELLOW | Replace Kleavor marker with visible encounter |
 | 8.10 | YELLOW | Verify level 55 Kleavor battle/capture |
 | 8.11 | YELLOW | Verify Hale report and subsequent progression |
@@ -239,3 +239,9 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 ### Round 6C — fresh consolidated build initiated
 
 - CI-only draft PR #11 pins b94dd5becb2965dd9e8a0b4fb7d0c2d4bea0b732; workflow run 46812293420 queued at last query. This is not a successful ROM build. Historical failed run 46811343026 remains recorded above. No new code in this log-only commit. Next round must retrieve new CI and test results, fix remaining failures, audit retired trainer IDs before adding Null grunts, and begin Fortree B1F native layout integration. Do not mark runtime tasks green without emulator evidence.
+
+### Round 6D — follow-up CI and Littleroot patrols
+
+- CI 46812293420 on b94dd5b: Emerald, release, docs passed; test in progress at last query. Old run 46811343026 also failed tests at the missing text labels since restored. FRLG still fails at link on 67 Emerald-only story flags. Do not alias these to Kanto save flags; full FRLG port is outside this milestone. Updated code requires a new compilation, so 12.7 stays yellow.
+- Two optional Littleroot Null patrols at (10,6) and (6,10), clear grass on the previously verified native map. Scout single Lv49–51; guard double Lv50–52 with two-ready-Pokémon fallback. Reused retired Route103 slots 523 and 532 with aliases; disabled old entry and corresponding battle paths; no trainer ordering or save structure changes. Inspected rematch code for references; full branch-wide code search unavailable. Old saves with prior vanilla defeat flags may skip a patrol, which is intentionally optional. All seven party entries belong to existing regional species; Sableye chosen rather than out-of-dex Bisharp. May/Kleavor scripts unchanged. 8.8 yellow.
+- Rechecked reciprocal New Mauville return, Dewford Gym exit, Route118 connection and retired rival scripts. No new native map edits. Shoreline visuals, bridge traversal, Dewford collision and Littleroot freeze still require emulator QA. Counts: 1 green, 68 yellow, 28 red, 8 white. Next: fresh CI and Fortree B1F map construction.

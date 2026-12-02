@@ -233,3 +233,29 @@ NeoArchive_MayText:
 	.string "Even when nobody else understands.\p"
 	.string "Be careful around the old lab.\n"
 	.string "Not everything here is abandoned.$"
+
+NeoArchive_ArchiveScout::
+	trainerbattle_single TRAINER_NEO_ARCHIVE_SCOUT, NeoArchive_ArchiveScoutIntro, NeoArchive_ArchiveScoutDefeat
+	msgbox NeoArchive_ArchiveScoutAfter, MSGBOX_AUTOCLOSE
+	end
+NeoArchive_ArchiveScoutIntro:
+	.string "You don't belong in the archive.\p"
+	.string "Turn back while you still can!$"
+NeoArchive_ArchiveScoutDefeat:
+	.string "You got past my patrol...$"
+NeoArchive_ArchiveScoutAfter:
+	.string "The records are not yours to take.$"
+
+NeoArchive_ArchiveGuard::
+	trainerbattle_double TRAINER_NEO_ARCHIVE_GUARD, NeoArchive_ArchiveGuardIntro, NeoArchive_ArchiveGuardDefeat, NeoArchive_ArchiveGuardNeedTwo
+	msgbox NeoArchive_ArchiveGuardAfter, MSGBOX_AUTOCLOSE
+	end
+NeoArchive_ArchiveGuardIntro:
+	.string "A RANGER? You're persistent.\p"
+	.string "Let's see how well you coordinate.$"
+NeoArchive_ArchiveGuardDefeat:
+	.string "Your partners worked well together.$"
+NeoArchive_ArchiveGuardAfter:
+	.string "We won't abandon our objective.$"
+NeoArchive_ArchiveGuardNeedTwo:
+	.string "Bring two POKéMON that can battle.$"
