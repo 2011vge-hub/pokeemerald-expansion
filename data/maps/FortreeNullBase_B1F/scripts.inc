@@ -6,6 +6,7 @@ FortreeNullBase_B1F_MapScripts::
 	.byte 0
 
 FortreeNullBase_B1F_OnTransition:
+	setflag FLAG_TEMP_HIDE_FOLLOWER
 	setvar VAR_TEMP_1, 0
 	setvar VAR_TEMP_2, 0
 	setvar VAR_TEMP_3, 0
@@ -169,11 +170,11 @@ FortreeNullBase_B1F_UpdateStair:
 	goto_if_unset FLAG_NEO_NULL_B1F_DOOR, FortreeNullBase_B1F_CloseStair
 	goto_if_unset FLAG_NEO_NULL_B1F_WAVE1, FortreeNullBase_B1F_CloseStair
 	goto_if_unset FLAG_NEO_NULL_B1F_WAVE2, FortreeNullBase_B1F_CloseStair
-	setmetatile 38, 4, 0x276, FALSE
+	setmetatile 38, 4, 0x2F8, FALSE
 	return
 
 FortreeNullBase_B1F_CloseStair:
-	setmetatile 38, 4, 0x276, TRUE
+	setmetatile 38, 4, 0x2F8, TRUE
 	return
 
 FortreeNullBase_B1F_Release:
@@ -201,7 +202,10 @@ FortreeNullBase_B1F_SCOUT::
 	goto_if_set FLAG_NEO_NULL_B1F_SCOUT_CLEAR, FortreeNullBase_B1F_Release
 	@ Independent clear flag defeats stale legacy Gym trainer flags.
 	cleartrainerflag TRAINER_NEO_NULL_B1F_SCOUT
-	trainerbattle LOCALID_FORTREE_NULL_B1F_SCOUT, TRAINER_NEO_NULL_B1F_SCOUT, FortreeNullBase_B1F_SCOUTIntro, FortreeNullBase_B1F_SCOUTLoss, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	trainerbattle LOCALID_FORTREE_NULL_B1F_SCOUT, TRAINER_NEO_NULL_B1F_SCOUT, FortreeNullBase_B1F_SCOUTIntro, FortreeNullBase_B1F_SCOUTLoss, FortreeNullBase_B1F_SCOUTVictory, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	goto FortreeNullBase_B1F_Release
+
+FortreeNullBase_B1F_SCOUTVictory:
 	goto_if_not_defeated TRAINER_NEO_NULL_B1F_SCOUT, FortreeNullBase_B1F_Release
 	setflag FLAG_NEO_NULL_B1F_SCOUT_CLEAR
 	removeobject LOCALID_FORTREE_NULL_B1F_SCOUT
@@ -218,7 +222,10 @@ FortreeNullBase_B1F_PATROL::
 	goto_if_set FLAG_NEO_NULL_B1F_PATROL_CLEAR, FortreeNullBase_B1F_Release
 	@ Independent clear flag defeats stale legacy Gym trainer flags.
 	cleartrainerflag TRAINER_NEO_NULL_B1F_PATROL
-	trainerbattle LOCALID_FORTREE_NULL_B1F_PATROL, TRAINER_NEO_NULL_B1F_PATROL, FortreeNullBase_B1F_PATROLIntro, FortreeNullBase_B1F_PATROLLoss, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	trainerbattle LOCALID_FORTREE_NULL_B1F_PATROL, TRAINER_NEO_NULL_B1F_PATROL, FortreeNullBase_B1F_PATROLIntro, FortreeNullBase_B1F_PATROLLoss, FortreeNullBase_B1F_PATROLVictory, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	goto FortreeNullBase_B1F_Release
+
+FortreeNullBase_B1F_PATROLVictory:
 	goto_if_not_defeated TRAINER_NEO_NULL_B1F_PATROL, FortreeNullBase_B1F_Release
 	setflag FLAG_NEO_NULL_B1F_PATROL_CLEAR
 	removeobject LOCALID_FORTREE_NULL_B1F_PATROL
@@ -235,7 +242,10 @@ FortreeNullBase_B1F_TECH::
 	goto_if_set FLAG_NEO_NULL_B1F_TECH_CLEAR, FortreeNullBase_B1F_Release
 	@ Independent clear flag defeats stale legacy Gym trainer flags.
 	cleartrainerflag TRAINER_NEO_NULL_B1F_TECH
-	trainerbattle LOCALID_FORTREE_NULL_B1F_TECH, TRAINER_NEO_NULL_B1F_TECH, FortreeNullBase_B1F_TECHIntro, FortreeNullBase_B1F_TECHLoss, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	trainerbattle LOCALID_FORTREE_NULL_B1F_TECH, TRAINER_NEO_NULL_B1F_TECH, FortreeNullBase_B1F_TECHIntro, FortreeNullBase_B1F_TECHLoss, FortreeNullBase_B1F_TECHVictory, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	goto FortreeNullBase_B1F_Release
+
+FortreeNullBase_B1F_TECHVictory:
 	goto_if_not_defeated TRAINER_NEO_NULL_B1F_TECH, FortreeNullBase_B1F_Release
 	setflag FLAG_NEO_NULL_B1F_TECH_CLEAR
 	removeobject LOCALID_FORTREE_NULL_B1F_TECH
@@ -252,7 +262,10 @@ FortreeNullBase_B1F_KEY::
 	goto_if_set FLAG_NEO_NULL_B1F_KEY, FortreeNullBase_B1F_Release
 	@ Independent clear flag defeats stale legacy Gym trainer flags.
 	cleartrainerflag TRAINER_NEO_NULL_B1F_KEY
-	trainerbattle LOCALID_FORTREE_NULL_B1F_KEY, TRAINER_NEO_NULL_B1F_KEY, FortreeNullBase_B1F_KEYIntro, FortreeNullBase_B1F_KEYLoss, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	trainerbattle LOCALID_FORTREE_NULL_B1F_KEY, TRAINER_NEO_NULL_B1F_KEY, FortreeNullBase_B1F_KEYIntro, FortreeNullBase_B1F_KEYLoss, FortreeNullBase_B1F_KEYVictory, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	goto FortreeNullBase_B1F_Release
+
+FortreeNullBase_B1F_KEYVictory:
 	goto_if_not_defeated TRAINER_NEO_NULL_B1F_KEY, FortreeNullBase_B1F_Release
 	setflag FLAG_NEO_NULL_B1F_KEY
 	msgbox FortreeNullBase_B1F_CardText, MSGBOX_DEFAULT
@@ -270,8 +283,13 @@ FortreeNullBase_B1F_WAVE1::
 	goto_if_set FLAG_NEO_NULL_B1F_WAVE1, FortreeNullBase_B1F_Release
 	goto_if_unset FLAG_NEO_NULL_B1F_DOOR, FortreeNullBase_B1F_Release
 	@ Independent clear flag defeats stale legacy Gym trainer flags.
+	special HasEnoughMonsForDoubleBattle
+	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, FortreeNullBase_B1F_TooFew
 	cleartrainerflag TRAINER_NEO_NULL_B1F_WAVE1
-	trainerbattle LOCALID_FORTREE_NULL_B1F_WAVE1, TRAINER_NEO_NULL_B1F_WAVE1, FortreeNullBase_B1F_WAVE1Intro, FortreeNullBase_B1F_WAVE1Loss, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, FortreeNullBase_B1F_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	trainerbattle LOCALID_FORTREE_NULL_B1F_WAVE1, TRAINER_NEO_NULL_B1F_WAVE1, FortreeNullBase_B1F_WAVE1Intro, FortreeNullBase_B1F_WAVE1Loss, FortreeNullBase_B1F_WAVE1Victory, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, FortreeNullBase_B1F_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	goto FortreeNullBase_B1F_Release
+
+FortreeNullBase_B1F_WAVE1Victory:
 	goto_if_not_defeated TRAINER_NEO_NULL_B1F_WAVE1, FortreeNullBase_B1F_Release
 	setflag FLAG_NEO_NULL_B1F_WAVE1
 	call FortreeNullBase_B1F_Wave1Done
@@ -290,8 +308,13 @@ FortreeNullBase_B1F_WAVE2::
 	goto_if_unset FLAG_NEO_NULL_B1F_DOOR, FortreeNullBase_B1F_Release
 	goto_if_unset FLAG_NEO_NULL_B1F_WAVE1, FortreeNullBase_B1F_Release
 	@ Independent clear flag defeats stale legacy Gym trainer flags.
+	special HasEnoughMonsForDoubleBattle
+	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, FortreeNullBase_B1F_TooFew
 	cleartrainerflag TRAINER_NEO_NULL_B1F_WAVE2
-	trainerbattle LOCALID_FORTREE_NULL_B1F_WAVE2, TRAINER_NEO_NULL_B1F_WAVE2, FortreeNullBase_B1F_WAVE2Intro, FortreeNullBase_B1F_WAVE2Loss, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, FortreeNullBase_B1F_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	trainerbattle LOCALID_FORTREE_NULL_B1F_WAVE2, TRAINER_NEO_NULL_B1F_WAVE2, FortreeNullBase_B1F_WAVE2Intro, FortreeNullBase_B1F_WAVE2Loss, FortreeNullBase_B1F_WAVE2Victory, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, FortreeNullBase_B1F_NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	goto FortreeNullBase_B1F_Release
+
+FortreeNullBase_B1F_WAVE2Victory:
 	goto_if_not_defeated TRAINER_NEO_NULL_B1F_WAVE2, FortreeNullBase_B1F_Release
 	setflag FLAG_NEO_NULL_B1F_WAVE2
 	call FortreeNullBase_B1F_Wave2Done
@@ -308,3 +331,7 @@ FortreeNullBase_B1F_WAVE2Loss:
 
 FortreeNullBase_B1F_CardText:
 	.string "The grunt dropped a B1F KEYCARD.\pAccess registered in the RANGER NAV.$"
+
+FortreeNullBase_B1F_TooFew:
+	msgbox FortreeNullBase_B1F_NeedTwo, MSGBOX_DEFAULT
+	goto FortreeNullBase_B1F_Release

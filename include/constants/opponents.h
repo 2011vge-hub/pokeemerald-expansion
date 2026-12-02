@@ -250,7 +250,9 @@
 #define TRAINER_JACLYN                      243
 #define TRAINER_HANNAH                      244
 #define TRAINER_SAMANTHA                    245
+#define TRAINER_NEO_NULL_B2F_SCOUT TRAINER_SAMANTHA
 #define TRAINER_MAURA                       246
+#define TRAINER_NEO_NULL_B2F_PATROL TRAINER_MAURA
 #define TRAINER_KAYLA                       247
 #define TRAINER_ALEXIS                      248
 #define TRAINER_JACKI_1                     249
@@ -586,6 +588,7 @@
 #define TRAINER_LILITH                      573
 #define TRAINER_CRISTIAN                    574
 #define TRAINER_SYLVIA                      575
+#define TRAINER_NEO_NULL_B2F_KEY TRAINER_SYLVIA
 #define TRAINER_LEONARDO                    576
 #define TRAINER_ATHENA                      577
 #define TRAINER_HARRISON                    578
@@ -593,8 +596,11 @@
 #define TRAINER_CLARENCE                    580
 #define TRAINER_TERRY                       581
 #define TRAINER_NATE                        582
+#define TRAINER_NEO_NULL_B2F_WAVE1 TRAINER_NATE
 #define TRAINER_KATHLEEN                    583
+#define TRAINER_NEO_NULL_B2F_WAVE2 TRAINER_KATHLEEN
 #define TRAINER_CLIFFORD                    584
+#define TRAINER_NEO_NULL_B3F_GUARD TRAINER_CLIFFORD
 #define TRAINER_NICHOLAS                    585
 #define TRAINER_GRUNT_SPACE_CENTER_3        586
 #define TRAINER_GRUNT_SPACE_CENTER_4        587

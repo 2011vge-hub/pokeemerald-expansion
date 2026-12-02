@@ -20,7 +20,7 @@ b2 = obj("data/maps/FortreeNullBase_B2F/map.json")
 g = blocks("data/layouts/FortreeNullBase_B1F/map.bin", 41, 41)
 h = blocks("data/layouts/FortreeNullBase_B2F/map.bin", 17, 13)
 assert g[5*41+30] & 0xc00 and g[4*41+38] & 0xc00
-assert g[4*41+38] & 0x3ff == 0x276 and h[17+8] == 0x3276
+assert g[4*41+38] & 0x3ff == 0x2f8 and h[17+8] == 0x32f9
 assert all(g[o["y"]*41+o["x"]] & 0xc00 == 0 for o in b1["object_events"])
 assert len(b1["object_events"]) == 6
 assert b1["warp_events"][1]["dest_map"] == b2["id"] and b1["warp_events"][1]["dest_warp_id"] == "0"
@@ -29,6 +29,16 @@ assert not any(w["dest_map"] == b1["id"] for w in obj("data/maps/FortreeCity_Gym
 assert len(re.findall(r"^=== TRAINER_.* ===$", read("src/data/trainers.party"), re.M)) == 864
 old_gym = read("data/scripts/set_gym_trainers.inc").split("FortreeCity_Gym_SetGymTrainers::", 1)[1].split("\treturn", 1)[0]
 assert "settrainerflag" not in old_gym
-for map_id in [b1["id"], b2["id"]]:
+b3 = obj("data/maps/FortreeNullBase_B3F/map.json")
+k = blocks("data/layouts/FortreeNullBase_B3F/map.bin", 17, 13)
+assert len(b2["object_events"]) == 5 and len(b3["object_events"]) == 3
+assert h[5*17+8] & 0xc00 and h[10*17+8] & 0xc00
+assert b2["warp_events"][1]["dest_map"] == b3["id"] and b2["warp_events"][1]["dest_warp_id"] == "0"
+assert b3["warp_events"][0]["dest_map"] == b2["id"] and b3["warp_events"][0]["dest_warp_id"] == "1"
+assert k[7*17+4] & 0xc00 and k[7*17+12] & 0xc00
+assert all(h[o["y"]*17+o["x"]] & 0xc00 == 0 for o in b2["object_events"])
+assert all(k[o["y"]*17+o["x"]] & 0xc00 == 0 for o in b3["object_events"])
+assert (root / "data/tilesets/secondary/neo_null_facility/metatile_attributes.bin").read_bytes()[-4:] == bytes([0x61, 0x10, 0x61, 0x10])
+for map_id in [b1["id"], b2["id"], b3["id"]]:
     assert map_id not in read("src/data/wild_encounters.json")
 print("Fortree Null structural checks passed; runtime gameplay not tested.")

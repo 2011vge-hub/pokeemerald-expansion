@@ -269,7 +269,8 @@
     "FortreeCity_House5",
     "FortreeCity_DecorationShop",
     "FortreeNullBase_B1F",
-    "FortreeNullBase_B2F"
+    "FortreeNullBase_B2F",
+    "FortreeNullBase_B3F"
   ],
   "gMapGroup_IndoorLilycove": [
     "LilycoveCity_CoveLilyMotel_1F",
