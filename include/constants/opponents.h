@@ -406,9 +406,12 @@
 #define TRAINER_HUGH                        399
 #define TRAINER_PHIL                        400
 #define TRAINER_JARED                       401
+#define TRAINER_NEO_NULL_B1F_SCOUT TRAINER_JARED
 #define TRAINER_HUMBERTO                    402
+#define TRAINER_NEO_NULL_B1F_PATROL TRAINER_HUMBERTO
 #define TRAINER_PRESLEY                     403
 #define TRAINER_EDWARDO                     404
+#define TRAINER_NEO_NULL_B1F_TECH TRAINER_EDWARDO
 #define TRAINER_COLIN                       405
 #define TRAINER_ROBERT_1                    406
 #define TRAINER_BENNY                       407
@@ -662,7 +665,9 @@
 #define TRAINER_KEIGO                       652
 #define TRAINER_RILEY                       653
 #define TRAINER_FLINT                       654
+#define TRAINER_NEO_NULL_B1F_KEY TRAINER_FLINT
 #define TRAINER_ASHLEY                      655
+#define TRAINER_NEO_NULL_B1F_WAVE1 TRAINER_ASHLEY
 #define TRAINER_WALLY_MAUVILLE              656
 #define TRAINER_WALLY_VR_2                  657
 #define TRAINER_WALLY_VR_3                  658
@@ -811,6 +816,7 @@
 #define TRAINER_JUAN_5                      801
 #define TRAINER_ANGELO                      802
 #define TRAINER_DARIUS                      803
+#define TRAINER_NEO_NULL_B1F_WAVE2 TRAINER_DARIUS
 #define TRAINER_STEVEN                      804
 #define TRAINER_ANABEL                      805
 #define TRAINER_TUCKER                      806

@@ -67,12 +67,7 @@ PetalburgCity_Gym_SetGymTrainers::
 	return
 
 FortreeCity_Gym_SetGymTrainers::
-	settrainerflag TRAINER_JARED
-	settrainerflag TRAINER_FLINT
-	settrainerflag TRAINER_ASHLEY
-	settrainerflag TRAINER_EDWARDO
-	settrainerflag TRAINER_HUMBERTO
-	settrainerflag TRAINER_DARIUS
+	@ Retired Gym slots now belong to Fortree Null B1F.
 	return
 
 MossdeepCity_Gym_SetGymTrainers::

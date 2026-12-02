@@ -120,24 +120,24 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 9.2 | YELLOW | Duplicate New Mauville native interior layout |
 | 9.3 | YELLOW | Implement blue/green security switches |
 | 9.4 | YELLOW | Remove generator, Voltorb and wild encounters |
-| 9.5 | RED | Place Null grunts |
-| 9.6 | RED | Implement keycard carrier |
-| 9.7 | RED | Implement locked security door |
-| 9.8 | RED | Construct first mandatory double checkpoint |
-| 9.9 | RED | Construct second mandatory double checkpoint |
-| 9.10 | RED | Replace generator with descending stairs |
+| 9.5 | YELLOW | Place Null grunts |
+| 9.6 | YELLOW | Implement keycard carrier |
+| 9.7 | YELLOW | Implement locked security door |
+| 9.8 | YELLOW | Construct first mandatory double checkpoint |
+| 9.9 | YELLOW | Construct second mandatory double checkpoint |
+| 9.10 | YELLOW | Replace generator with descending stairs |
 | 9.11 | RED | Verify puzzle and persistent battle completion |
 
 ## 10. Fortree Null B2F
 
 | ID | Status | Task |
 | --- | --- | --- |
-| 10.1 | RED | Construct physical layout |
+| 10.1 | YELLOW | Construct physical layout |
 | 10.2 | RED | Establish combat-focused security challenge |
 | 10.3 | RED | Place stronger Null trainers and double battles |
 | 10.4 | RED | Implement B2F keycard |
 | 10.5 | RED | Implement locked staircase to B3F |
-| 10.6 | RED | Verify reciprocal warps and retreat |
+| 10.6 | YELLOW | Verify reciprocal warps and retreat |
 
 ## 11. Fortree Null B3F
 
@@ -160,8 +160,8 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | --- | --- | --- |
 | 12.1 | YELLOW | Consolidate feature branches |
 | 12.2 | YELLOW | Resolve merge conflicts and preserve concurrent changes |
-| 12.3 | WHITE | Audit trainer IDs, flags and map registrations |
-| 12.4 | WHITE | Verify reciprocal warps and story gates |
+| 12.3 | YELLOW | Audit trainer IDs, flags and map registrations |
+| 12.4 | YELLOW | Verify reciprocal warps and story gates |
 | 12.5 | WHITE | Audit ROM and RAM |
 | 12.6 | WHITE | Verify Build 26 save compatibility |
 | 12.7 | YELLOW | Compile consolidated Emerald ROM |
@@ -255,3 +255,10 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 - One staged return warp uses the original native entrance coordinate (32,33) and valid Fortree Gym warp 0. The Gym entrance is deliberately not activated; the return is not yet reciprocal. No B2F destination or invalid warp added. Binary connector cannot supply the original bytes losslessly for collision inspection, so no guessed staircase, door or guard positions were committed.
 - Trainer table has all 864 Emerald slots occupied; former Fortree trainer slots 401,402,404,654,655,803 are candidates only. Former Gym scripts no longer battle, and inspected match-call/Vs. Seeker files showed no direct references, but branch-wide reference search was inconclusive. Unused flag candidates 0x273–0x276 likewise require complete reference and save audit. No trainer IDs, flags or save structures changed. Mandatory guard waves, keycard and locked door remain red; do not reuse retired IDs until audited and handle old defeat flags before mandatory battles.
 - Counts: 1 green, 72 yellow, 24 red, 8 white (105 total). Source-only implementation; compile and emulator tests pending. Next: verify native map collision via lossless checkout, audit retired IDs/flags, build door/keycard and two sequential mandatory double battles, then B2F landing/reciprocal warps. Keep entrance sealed until all three floors and return paths exist.
+
+### Round 7B — Fortree B1F security and B2F landing
+
+- CI 46814579757 (d45a7c8): Emerald, release, docs passed; FireRed/LeafGreen failed; automated test still running. Previous 46813402865 Emerald/release/docs passed; test still running. No new Emerald compiler failure identified. Audit-only PR #14 and workflow 46815076592 passed; read actual Git checkout bytes, matching New Mauville native 3362-byte SHA 78d1e39ce9fbbc08b4863afc9775788a92f7deb1 and exact grid. Connector binary issue resolved via lossless base64 CI logs.
+- Native collision and elevation simulation established solvable blue-then-green path (58/173/410/648 reachable tiles for four switch states before NPC/geometry edits). Modified only generator alcove x30–39 y1–8; original New Mauville data untouched. B1F independent circuit activation now persists using 0x27A/0x27B for safe retreat and reentry. Door at (30,5) opens with keycard flag; carrier at (27,6) accessible before the door. One-tile corridor, automatic waves at (32,5)/(35,5), blocking guards at (33,5)/(36,5), gated native stairwell doorway at (38,4). No actual stair-art metatile exists in inspected BikeShop attributes; native doorway is a functional placeholder for the stairwell, not final descending-stair artwork. Static flood-fill with six NPC collision positions confirmed key accessibility, each wave order, final doorway and retreat. Native behavior 0x60 nonanimated door verified; emulator traversal remains untested.
+- Repository-wide git grep on candidate symbols found only original constants, party headers and six legacy settrainerflag calls in FortreeCity_Gym_SetGymTrainers; removed those six calls while retaining label. Reused IDs 401,402,404,654,655,803 as six Null guards, 21 Pokémon Lv50–57 including two four-Pokémon doubles. Party order and MAX_TRAINERS_COUNT unchanged. Audited unused 0x273–0x27B before allocation; separate persistent clear/key/door/wave flags; clear stale original trainer flag immediately before a not-yet-cleared encounter, mark independent flag only after confirmed victory, no clearing completed fights. Keycard is a persistent mission credential (no inventory ID added). All NPCs hide on defeat; two-conscious-Pokémon fallback, no automatic healing. No save struct changes; old saves and battle scripts require emulator QA.
+- Appended B2F to Fortree group/layout list; built 17x13 native BikeShop combat hall foundation with valid native door tile, return warp 0 -> B1F warp 1, B1F warp 1 -> B2F warp 0. No B3F warp or combat on B2F yet. Former Gym remains sealed; original B1F exit warp 0 is staged and not reciprocal until entrance enabled. Added structural audit step before Emerald compile. No random or static wild encounters on either floor. New map scripts Emerald-only guard added to avoid new FRLG script-link references. Counts: 1 green, 82 yellow, 16 red, 6 white (105 total); no gameplay task green without emulator proof. Next: compile, fix failures, verify corridor and battle execution, finish stairwell art and B2F combat/keycard/B3F; preserve sealed entrance until all retreat paths are tested.

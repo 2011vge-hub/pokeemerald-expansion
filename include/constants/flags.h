@@ -681,15 +681,15 @@
 #define FLAG_NEO_VS_SEEKER_RECEIVED 0x270 // Rival's one-time Heat Badge gift
 #define FLAG_NEO_VS_SEEKER_CHARGING 0x271 // Vs. Seeker active rematch window
 #define FLAG_NEO_ARCHIVE_MAY_MET 0x272 // One-time optional Littleroot encounter
-#define FLAG_UNUSED_0x273  0x273 // Unused Flag
-#define FLAG_UNUSED_0x274  0x274 // Unused Flag
-#define FLAG_UNUSED_0x275  0x275 // Unused Flag
-#define FLAG_UNUSED_0x276  0x276 // Unused Flag
-#define FLAG_UNUSED_0x277  0x277 // Unused Flag
-#define FLAG_UNUSED_0x278  0x278 // Unused Flag
-#define FLAG_UNUSED_0x279  0x279 // Unused Flag
-#define FLAG_UNUSED_0x27A  0x27A // Unused Flag
-#define FLAG_UNUSED_0x27B  0x27B // Unused Flag
+#define FLAG_NEO_NULL_B1F_SCOUT_CLEAR 0x273 // Fortree Null B1F persistent state
+#define FLAG_NEO_NULL_B1F_PATROL_CLEAR 0x274 // Fortree Null B1F persistent state
+#define FLAG_NEO_NULL_B1F_TECH_CLEAR 0x275 // Fortree Null B1F persistent state
+#define FLAG_NEO_NULL_B1F_KEY 0x276 // Fortree Null B1F persistent state
+#define FLAG_NEO_NULL_B1F_DOOR 0x277 // Fortree Null B1F persistent state
+#define FLAG_NEO_NULL_B1F_WAVE1 0x278 // Fortree Null B1F persistent state
+#define FLAG_NEO_NULL_B1F_WAVE2 0x279 // Fortree Null B1F persistent state
+#define FLAG_NEO_NULL_B1F_BLUE 0x27A // Fortree Null B1F persistent state
+#define FLAG_NEO_NULL_B1F_GREEN 0x27B // Fortree Null B1F persistent state
 #define FLAG_UNUSED_0x27C  0x27C // Unused Flag
 #define FLAG_UNUSED_0x27D  0x27D // Unused Flag
 #define FLAG_UNUSED_0x27E  0x27E // Unused Flag

@@ -7778,38 +7778,40 @@ Level: 44
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_JARED ===
-Name: JARED
-Class: Bird Keeper
-Pic: Bird Keeper
+Name: NULL GRUNT
+Class: Pkmn Trainer 1
+Pic: Neo Null M
 Gender: Male
-Music: Cool
+Music: Suspicious
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Doduo
-Level: 27
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Mightyena
+Level: 50
 
-Skarmory
-Level: 27
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Sableye
+Level: 51
 
-Tropius
-Level: 27
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Grumpig
+Level: 52
 
 === TRAINER_HUMBERTO ===
-Name: HUMBERTO
-Class: Bird Keeper
-Pic: Bird Keeper
+Name: NULL GRUNT
+Class: Pkmn Trainer 1
+Pic: Neo Null M
 Gender: Male
-Music: Cool
+Music: Suspicious
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Skarmory
-Level: 30
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Banette
+Level: 51
+
+Absol
+Level: 52
+
+Xatu
+Level: 53
 
 === TRAINER_PRESLEY ===
 Name: PRESLEY
@@ -7829,21 +7831,22 @@ Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_EDWARDO ===
-Name: EDWARDO
-Class: Bird Keeper
-Pic: Bird Keeper
+Name: NULL GRUNT
+Class: Pkmn Trainer 1
+Pic: Neo Null M
 Gender: Male
-Music: Cool
+Music: Suspicious
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Doduo
-Level: 29
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Dusclops
+Level: 52
 
-Pelipper
-Level: 29
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Mightyena
+Level: 53
+
+Gardevoir
+Level: 54
 
 === TRAINER_COLIN ===
 Name: COLIN
@@ -12670,42 +12673,46 @@ Sableye
 Level: 44
 
 === TRAINER_FLINT ===
-Name: FLINT
-Class: Camper
-Pic: Camper
+Name: NULL GRUNT
+Class: Pkmn Trainer 1
+Pic: Neo Null M
 Gender: Male
-Music: Male
+Music: Suspicious
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Swellow
-Level: 29
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Sableye
+Level: 52
 
-Xatu
-Level: 29
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Banette
+Level: 53
+
+Absol
+Level: 54
+
+Grumpig
+Level: 55
 
 === TRAINER_ASHLEY ===
-Name: ASHLEY
-Class: Picnicker
-Pic: Picnicker
-Gender: Female
-Music: Girl
-Double Battle: No
-AI: Check Bad Move
+Name: NULL GRUNT
+Class: Pkmn Trainer 1
+Pic: Neo Null M
+Gender: Male
+Music: Suspicious
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching
 
-Swablu
-Level: 27
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Dusclops
+Level: 54
 
-Swablu
-Level: 27
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Mightyena
+Level: 55
 
-Swablu
-Level: 27
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Absol
+Level: 55
+
+Banette
+Level: 56
 
 === TRAINER_WALLY_MAUVILLE ===
 Name: WALLY
@@ -16646,17 +16653,25 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Confuse Ray
 
 === TRAINER_DARIUS ===
-Name: DARIUS
-Class: Bird Keeper
-Pic: Bird Keeper
+Name: NULL GRUNT
+Class: Pkmn Trainer 1
+Pic: Neo Null M
 Gender: Male
-Music: Cool
-Double Battle: No
-AI: Basic Trainer
+Music: Suspicious
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching
 
-Tropius
-Level: 30
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Xatu
+Level: 55
+
+Gardevoir
+Level: 56
+
+Grumpig
+Level: 56
+
+Sableye
+Level: 57
 
 === TRAINER_STEVEN ===
 Name: STEVEN

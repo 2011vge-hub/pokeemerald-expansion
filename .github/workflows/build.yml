@@ -22,6 +22,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Verify Fortree Null structural invariants
+        run: python3 dev_scripts/neo_null_runtime_audit.py
+
       - name: Install binutils
         run: |
           sudo apt-get update
