@@ -163,11 +163,11 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 12.3 | YELLOW | Audit trainer IDs, flags and map registrations |
 | 12.4 | YELLOW | Verify reciprocal warps and story gates |
 | 12.5 | YELLOW | Audit ROM and RAM |
-| 12.6 | WHITE | Verify Build 26 save compatibility |
+| 12.6 | YELLOW | Verify Build 26 save compatibility |
 | 12.7 | YELLOW | Compile consolidated Emerald ROM |
 | 12.8 | YELLOW | Run automated regression checks |
 | 12.9 | WHITE | Complete targeted emulator verification |
-| 12.10 | WHITE | Prepare downloadable Build 27 ROM and checklist |
+| 12.10 | YELLOW | Prepare downloadable Build 27 ROM and checklist |
 
 ## Round history
 
@@ -321,3 +321,11 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 - 46826925756 Emerald/docs/structural and QA artifact passed, test/release pending on retrieval. 46824868428 Emerald/release/docs/structural passed, individual five new engine test results pending on retrieval. Actual ZIP 15577209578 independently verified SHA-256 9b30b82020ec66dcc32a120c36805d721c471528fd6871f77ac4cd98ffd7ea28; GBA f98f3534e877eb94082a108ad955b75e79eb427159f72fb36548c2c905afeef4 matches manifest; 33554432 bytes, checkout c18c5cc539e3bb46784187f4c0d8c4baab090eeb. Linker ROM 26942124, EWRAM 226424, IWRAM 28392 bytes. No new final release designation.
 - Dewford 1F sets escape anchor only on transition. At escape use, now force the registered outdoor Route106 (48,17) for all ten existing GraniteCave maps (including refuge and annexes); ordinary maps retain their existing saved escape warp. Actual Route106 layout decoded to expected 3200 bytes, landing block 0x3124 (collision bits zero, elevation 3), adjacent to reciprocal cave entrance at (48,16). Two engine-level tests cover stale escape warp on every registered floor and unaffected ordinary warp. No new IDs, save layout, or maps. Tests pending. CI runs targeted Neo prefix separately before full suite, with full suite still running on targeted failure.
 - Playtest screenshot shows Lv31 female Gabite facing Lv42 Electrode, consistent with Wattson lead; trainer identity, battle outcome, and exact ROM not established. No badge credit inferred. Native B3F and Littleroot map connector binary responses did not match declared dimensions; no unsafe binary changes made, no artwork completion claim. No actual Build26 battery save or input-driven emulator available this round. Public Gym entry still sealed. All 105 rows preserved; counts remain 1 GREEN, 98 YELLOW, 1 RED, 5 WHITE.
+
+### Round 10 — production CI reconciliation, battery-save intake and entry-gate hardening
+
+- CI 46828105519 (production ancestry 93896ca): Emerald build/structural checks/artifact upload and dedicated Neo 9/9 passed; full engine 5467 passed, 23 known failing, 9 expected failing, 419 TODO (5918 total). FRLG failed. Production workflow 46828076873 compiled but campaign validator rejected the flag-only Littleroot load hook. Commit 1ff4d54 narrows the allowlist to the exact registration, transition operations, and two-instruction flag-only body. Production CI 46901691316 still in progress at inspection; no success claim.
+- Independently downloaded archive 15578387941; ZIP SHA-256 b5573208e0e92765ead16ee46b7756a9c286873b7fcc3ff097726e094fcb4696 matches provider digest. Extracted 33554432-byte GBA SHA-256 936804d7e759609595a7a521f9d9e7b684891179669c79f1d7cd0baf87574c02 matches manifest. Manifest revision 82b9106ea7779da45999fa9f733034d0c4e2d438 (not identical to workflow head); internal diagnostic candidate only. No release approval. Rows 12.7, 12.8 remain yellow pending latest head, 12.10 moves white to yellow.
+- Actual user-uploaded Build 26 battery save recovered locally (131072 bytes). Both 14-sector slots have complete IDs and signatures, counters 56 and 57; 22/22 full-length data-sector checksums pass. No player data modified or committed. Partial final sectors require compiled struct sizes; no emulator load or full save integrity claim. Row 12.6 moves white to yellow. Local mGBA unavailable and external package host DNS resolution failed; row 12.9 remains white.
+- Rows 7.5, 8.1, 12.4: enforce incoming Littleroot connection at engine level with FLAG_BADGE06_GET, while keeping Route101 rocks as visible barrier and retaining northbound retreat for old saves. Existing Fallarbor rule unchanged. Add two targeted mGBA ROM runner tests: badge-six connection/retreat and Littleroot saved viewport/legacy cast. Both pending CI; no claim of input traversal or original freeze resolution.
+- Rows 1.1, 1.5, 9.1–9.11, 10.1–10.6, 11.1–11.10: preserve confirmed earlier engine evidence for escape target, retired Route103 cast, security flags, reciprocal internal warps, Stan position, and HQ rival selection; player-controlled battles, physical movement, extraction, artwork, and real save migration remain unverified. Keep former Fortree Gym entrance sealed; 9.11 remains red. All other previously tracked visual and progression issues remain open. 105 rows retained; 1 GREEN, 100 YELLOW, 1 RED, 3 WHITE (subject to later runtime evidence).

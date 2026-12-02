@@ -265,3 +265,46 @@ TEST("Neo escape destination retains ordinary cave behavior")
     EXPECT_EQ(gSaveBlock1Ptr->pos.y, 5);
 }
 #endif
+
+#if !IS_FRLG
+TEST("Neo Littleroot connection requires badge six and preserves retreat")
+{
+    FlagClear(FLAG_BADGE06_GET);
+    LoadNullMap(MAP_ROUTE101);
+    EXPECT(!FlagGet(FLAG_TEMP_2)); // both checkpoint rocks visible
+    EXPECT(GetMapConnectionAtPos(10 + MAP_OFFSET, gMapHeader.mapLayout->height + MAP_OFFSET) == NULL);
+    EXPECT(GetMapConnectionAtPos(11 + MAP_OFFSET, gMapHeader.mapLayout->height + MAP_OFFSET) == NULL);
+
+    FlagSet(FLAG_BADGE06_GET);
+    LoadNullMap(MAP_ROUTE101);
+    EXPECT(FlagGet(FLAG_TEMP_2));
+    const struct MapConnection *south = GetMapConnectionAtPos(10 + MAP_OFFSET, gMapHeader.mapLayout->height + MAP_OFFSET);
+    EXPECT(south != NULL);
+    EXPECT_EQ(south->mapGroup, MAP_GROUP(MAP_LITTLEROOT_TOWN));
+    EXPECT_EQ(south->mapNum, MAP_NUM(MAP_LITTLEROOT_TOWN));
+
+    FlagClear(FLAG_BADGE06_GET);
+    LoadNullMap(MAP_LITTLEROOT_TOWN);
+    const struct MapConnection *north = GetMapConnectionAtPos(10 + MAP_OFFSET, MAP_OFFSET - 1);
+    EXPECT(north != NULL);
+    EXPECT_EQ(north->mapGroup, MAP_GROUP(MAP_ROUTE101));
+    EXPECT_EQ(north->mapNum, MAP_NUM(MAP_ROUTE101));
+}
+
+TEST("Neo Littleroot saved map clears stale viewport and hides legacy cast")
+{
+    SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), WARP_ID_NONE, 10, 1);
+    WarpIntoMap();
+    LoadNullMap(MAP_LITTLEROOT_TOWN);
+    FlagClear(FLAG_TEMP_1);
+    for (u32 i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->mapView); i++)
+        gSaveBlock1Ptr->mapView[i] = 0x3C00;
+    InitMapFromSavedGame();
+    EXPECT(FlagGet(FLAG_TEMP_1));
+    EXPECT_EQ(gSaveBlock1Ptr->mapView[0], 0);
+    EXPECT_EQ(gSaveBlock1Ptr->location.mapGroup, MAP_GROUP(MAP_LITTLEROOT_TOWN));
+    EXPECT_EQ(gSaveBlock1Ptr->location.mapNum, MAP_NUM(MAP_LITTLEROOT_TOWN));
+    EXPECT_EQ(gSaveBlock1Ptr->pos.x, 10);
+    EXPECT_EQ(gSaveBlock1Ptr->pos.y, 1);
+}
+#endif

@@ -228,13 +228,19 @@ static void InitBackupMapLayoutData(const u16 *map, u16 width, u16 height)
     }
 }
 
-// Neo Emerald: Fallarbor opens after Hall of Fame; retain exits for old saves.
+// Neo Emerald: enforce campaign map gates while retaining exits for old saves.
 static bool32 IsNeoMapConnectionAvailable(const struct MapConnection *connection)
 {
 #if !IS_FRLG
     if (connection->mapGroup == MAP_GROUP(MAP_FALLARBOR_TOWN)
      && connection->mapNum == MAP_NUM(MAP_FALLARBOR_TOWN)
      && !FlagGet(FLAG_SYS_GAME_CLEAR))
+        return FALSE;
+    // The Route101 checkpoint rocks are visual guidance; enforce the actual
+    // southward connection gate too. Old saves already in Littleroot can exit.
+    if (connection->mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN)
+     && connection->mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN)
+     && !FlagGet(FLAG_BADGE06_GET))
         return FALSE;
 #endif
     return TRUE;
