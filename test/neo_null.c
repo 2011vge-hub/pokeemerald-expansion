@@ -409,6 +409,11 @@ TEST("Neo Weather Institute remains a quiet research stop without awarding victo
 TEST("Neo Route118 both bridge lanes retain elevation three and clear landings")
 {
     LoadNullMap(MAP_ROUTE118);
+    for (u32 i = 0; i < gMapHeader.events->objectEventCount; i++)
+    {
+        const struct ObjectEventTemplate *obj = &gMapHeader.events->objectEvents[i];
+        EXPECT(!((obj->y == 7 || obj->y == 8) && obj->x >= 13 && obj->x <= 35));
+    }
     for (s32 y = 7; y <= 8; y++)
     {
         for (s32 x = 12; x <= 38; x++)

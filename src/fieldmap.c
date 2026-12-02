@@ -217,8 +217,18 @@ void InitMapFromSavedGame(void)
     // Restore just the repaired native block after loading a legacy viewport;
     // leave other cached blocks alone and let map scripts restore weather.
     if (gMapHeader.mapLayoutId == LAYOUT_ROUTE118)
+    {
         MapGridSetMetatileEntryAt(36 + MAP_OFFSET, 8 + MAP_OFFSET,
                                   gMapHeader.mapLayout->map[8 * gMapHeader.mapLayout->width + 36]);
+        // Avoid loading an old save directly onto a relocated interview or
+        // fishing NPC. All three new contacts remain on eastern dry ground.
+        if (gSaveBlock1Ptr->pos.y == 10
+         && (gSaveBlock1Ptr->pos.x == 39 || gSaveBlock1Ptr->pos.x == 40 || gSaveBlock1Ptr->pos.x == 43))
+        {
+            gSaveBlock1Ptr->pos.x = 38;
+            gSaveBlock1Ptr->pos.y = 10;
+        }
+    }
 #endif
     RunOnLoadMapScript();
     UpdateTVScreensOnMap(gBackupMapLayout.width, gBackupMapLayout.height);

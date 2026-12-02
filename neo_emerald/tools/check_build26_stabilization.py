@@ -120,6 +120,15 @@ def main():
     require(bridge_block(36, 8) == bridge_block(36, 7) == 0x300E, "Route118 lower landing regressed")
     for y in (7, 8):
         require(all(bridge_block(x, y) & 0xFC00 == 0x3000 for x in range(12, 39)), "Route118 deck collision or elevation regressed")
+    route118 = json.loads(read("data/maps/Route118/map.json"))
+    require(not any(e["y"] in (7, 8) and 13 <= e["x"] <= 35
+                    for e in route118["object_events"]), "NPC obstructs Route118 deck")
+    interviews = [e for e in route118["object_events"] if e["script"].startswith("GabbyAndTy_EventScript_")]
+    require(len(interviews) == 6 and {(e["x"], e["y"]) for e in interviews} == {(39, 10), (40, 10)},
+            "Route118 interview variants lost or misplaced")
+    require(any(e["script"] == "Route118_EventScript_GoodRodFisherman" and
+                (e["x"], e["y"]) == (43, 10) for e in route118["object_events"]),
+            "Good Rod contact no longer on eastern dry ground")
     route103 = next(e for e in json.loads(read("src/data/wild_encounters.json"))["wild_encounter_groups"][0]["encounters"] if e["map"] == "MAP_ROUTE103")
     grass = route103["land_mons"]["mons"]
     require(len(grass) == 12 and len({m["species"] for m in grass}) >= 10, "Route103 grass diversity regressed")
