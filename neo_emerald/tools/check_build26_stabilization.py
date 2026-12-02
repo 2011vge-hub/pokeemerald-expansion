@@ -48,8 +48,24 @@ def main():
     require("FLAG_NEO_PLAYER_CUTTER" in equipment and "FLAG_NEO_MAUVILLE_BRIEFED, NeoRanger_RockBreaker" in equipment, "Ranger equipment gate missing")
     archive = json.loads(read("data/maps/LittlerootTown/map.json"))
     require(not any(e.get("var") == "VAR_LITTLEROOT_TOWN_STATE" for e in archive["coord_events"]), "Legacy Littleroot event reintroduced")
-    archive_scripts = read("data/maps/LittlerootTown/scripts.inc").split("\n\n", 1)[0]
-    require("MAP_SCRIPT_ON_LOAD" not in archive_scripts and "MAP_SCRIPT_ON_FRAME_TABLE" not in archive_scripts, "Unsafe Littleroot automatic load/entry hook reintroduced")
+    archive_source = read("data/maps/LittlerootTown/scripts.inc")
+    archive_scripts = archive_source.split("\n\n", 1)[0]
+    # Only the deterministic, flag-only legacy NPC suppression hook is permitted.
+    # Never permit an automatic story scene, movement, warp, or other load hook.
+    registered = [line.strip() for line in archive_scripts.splitlines() if line.strip()]
+    expected = ["LittlerootTown_MapScripts::",
+                "map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_OnTransition",
+                "map_script MAP_SCRIPT_ON_LOAD, LittlerootTown_NeoHideLegacy",
+                ".byte 0"]
+    require(registered == expected, "Unsafe Littleroot automatic load/entry hook reintroduced")
+    hide_body = archive_source.split("LittlerootTown_NeoHideLegacy:\n", 1)
+    require(len(hide_body) == 2, "Littleroot legacy suppression hook missing")
+    hide_ops = [line.strip() for line in hide_body[1].split("\n\n", 1)[0].splitlines() if line.strip()]
+    require(hide_ops == ["setflag FLAG_TEMP_1", "end"], "Unsafe Littleroot load hook body")
+    transition_body = archive_source.split("LittlerootTown_OnTransition:\n", 1)
+    require(len(transition_body) == 2, "Littleroot transition hook missing")
+    transition_ops = [line.strip() for line in transition_body[1].split("LittlerootTown_NeoHideLegacy:", 1)[0].splitlines() if line.strip()]
+    require(transition_ops == ["setvar VAR_TEMP_4, 0", "setflag FLAG_VISITED_LITTLEROOT_TOWN"], "Unsafe Littleroot transition hook body")
     arrival = [e for e in archive["coord_events"] if e.get("script") == "NeoArchive_TownOnFrame"]
     require({(e["x"], e["y"]) for e in arrival} == {(10, 1), (11, 1)}, "Littleroot north entry scene missing")
     require(any(o.get("script") == "NeoArchive_ArrivalMarker" for o in archive["object_events"]), "Littleroot arrival fallback marker missing")
