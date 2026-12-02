@@ -1,0 +1,305 @@
+{
+  "description": "Build 27 observed ecology delta; preserves historical Phase 1 manifest and current encounter tables. Each deviation remains subject to design review; future changes require explicit contract updates.",
+  "source_commit": "0cc1d959747f9c451552de2eefbef81ab43b6246",
+  "overrides": [
+    {
+      "map": "MAP_ROUTE104",
+      "kind": "land_mons",
+      "slot": 2,
+      "phase1": {
+        "species": "SPECIES_YAMPER",
+        "min_level": 5,
+        "max_level": 5
+      },
+      "build27": {
+        "min_level": 5,
+        "max_level": 8,
+        "species": "SPECIES_YAMPER"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE104",
+      "kind": "land_mons",
+      "slot": 4,
+      "phase1": {
+        "species": "SPECIES_BUIZEL",
+        "min_level": 4,
+        "max_level": 4
+      },
+      "build27": {
+        "min_level": 6,
+        "max_level": 9,
+        "species": "SPECIES_BUIZEL"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE104",
+      "kind": "land_mons",
+      "slot": 5,
+      "phase1": {
+        "species": "SPECIES_YAMPER",
+        "min_level": 5,
+        "max_level": 5
+      },
+      "build27": {
+        "min_level": 6,
+        "max_level": 9,
+        "species": "SPECIES_SEWADDLE"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE104",
+      "kind": "land_mons",
+      "slot": 9,
+      "phase1": {
+        "species": "SPECIES_BUIZEL",
+        "min_level": 4,
+        "max_level": 4
+      },
+      "build27": {
+        "min_level": 7,
+        "max_level": 10,
+        "species": "SPECIES_BUIZEL"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE116",
+      "kind": "land_mons",
+      "slot": 2,
+      "phase1": {
+        "species": "SPECIES_ROOKIDEE",
+        "min_level": 6,
+        "max_level": 6
+      },
+      "build27": {
+        "min_level": 6,
+        "max_level": 9,
+        "species": "SPECIES_ROOKIDEE"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE116",
+      "kind": "land_mons",
+      "slot": 6,
+      "phase1": {
+        "species": "SPECIES_ROOKIDEE",
+        "min_level": 7,
+        "max_level": 7
+      },
+      "build27": {
+        "min_level": 7,
+        "max_level": 10,
+        "species": "SPECIES_ROOKIDEE"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE116",
+      "kind": "land_mons",
+      "slot": 11,
+      "phase1": {
+        "species": "SPECIES_RIOLU",
+        "min_level": 8,
+        "max_level": 8
+      },
+      "build27": {
+        "min_level": 8,
+        "max_level": 11,
+        "species": "SPECIES_RIOLU"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE111",
+      "kind": "land_mons",
+      "slot": 5,
+      "phase1": {
+        "species": "SPECIES_SILICOBRA",
+        "min_level": 21,
+        "max_level": 21
+      },
+      "build27": {
+        "min_level": 22,
+        "max_level": 24,
+        "species": "SPECIES_GIBLE"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE111",
+      "kind": "land_mons",
+      "slot": 7,
+      "phase1": {
+        "species": "SPECIES_SANDILE",
+        "min_level": 19,
+        "max_level": 19
+      },
+      "build27": {
+        "min_level": 21,
+        "max_level": 23,
+        "species": "SPECIES_SILICOBRA"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE111",
+      "kind": "land_mons",
+      "slot": 10,
+      "phase1": {
+        "species": "SPECIES_GIBLE",
+        "min_level": 22,
+        "max_level": 22
+      },
+      "build27": {
+        "min_level": 19,
+        "max_level": 19,
+        "species": "SPECIES_SANDSHREW"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE119",
+      "kind": "land_mons",
+      "slot": 2,
+      "phase1": {
+        "species": "SPECIES_FOMANTIS",
+        "min_level": 27,
+        "max_level": 27
+      },
+      "build27": {
+        "min_level": 30,
+        "max_level": 33,
+        "species": "SPECIES_SEWADDLE"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE119",
+      "kind": "land_mons",
+      "slot": 5,
+      "phase1": {
+        "species": "SPECIES_PIKIPEK",
+        "min_level": 26,
+        "max_level": 26
+      },
+      "build27": {
+        "min_level": 31,
+        "max_level": 34,
+        "species": "SPECIES_LOTAD"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE119",
+      "kind": "land_mons",
+      "slot": 7,
+      "phase1": {
+        "species": "SPECIES_ROWLET",
+        "min_level": 24,
+        "max_level": 24
+      },
+      "build27": {
+        "min_level": 32,
+        "max_level": 35,
+        "species": "SPECIES_ROWLET"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE119",
+      "kind": "land_mons",
+      "slot": 10,
+      "phase1": {
+        "species": "SPECIES_TRUMBEAK",
+        "min_level": 27,
+        "max_level": 27
+      },
+      "build27": {
+        "min_level": 33,
+        "max_level": 36,
+        "species": "SPECIES_TRUMBEAK"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE120",
+      "kind": "land_mons",
+      "slot": 2,
+      "phase1": {
+        "species": "SPECIES_FOMANTIS",
+        "min_level": 27,
+        "max_level": 27
+      },
+      "build27": {
+        "min_level": 32,
+        "max_level": 35,
+        "species": "SPECIES_FOMANTIS"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE120",
+      "kind": "land_mons",
+      "slot": 5,
+      "phase1": {
+        "species": "SPECIES_TRUMBEAK",
+        "min_level": 26,
+        "max_level": 26
+      },
+      "build27": {
+        "min_level": 33,
+        "max_level": 36,
+        "species": "SPECIES_MURKROW"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE120",
+      "kind": "land_mons",
+      "slot": 10,
+      "phase1": {
+        "species": "SPECIES_TOUCANNON",
+        "min_level": 25,
+        "max_level": 25
+      },
+      "build27": {
+        "min_level": 35,
+        "max_level": 38,
+        "species": "SPECIES_TOUCANNON"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    },
+    {
+      "map": "MAP_ROUTE120",
+      "kind": "land_mons",
+      "slot": 11,
+      "phase1": {
+        "species": "SPECIES_ROWLET",
+        "min_level": 25,
+        "max_level": 25
+      },
+      "build27": {
+        "min_level": 35,
+        "max_level": 38,
+        "species": "SPECIES_ROWLET"
+      },
+      "review_status": "observed production baseline; individual design intent not certified"
+    }
+  ],
+  "gible_minimum_percent": 15,
+  "regional_dex_exceptions": [
+    {
+      "species": "SPECIES_MURKROW",
+      "map": "MAP_ROUTE120",
+      "kind": "land_mons",
+      "slot": 5,
+      "reason": "Current production encounter outside historical regional dex list; design review pending, not permission for other missing species."
+    }
+  ],
+  "route117_advanced_battles": 12
+}

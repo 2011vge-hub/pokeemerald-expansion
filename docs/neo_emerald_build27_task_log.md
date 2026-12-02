@@ -166,7 +166,7 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 12.6 | YELLOW | Verify Build 26 save compatibility |
 | 12.7 | YELLOW | Compile consolidated Emerald ROM |
 | 12.8 | YELLOW | Run automated regression checks |
-| 12.9 | WHITE | Complete targeted emulator verification |
+| 12.9 | YELLOW | Complete targeted emulator verification |
 | 12.10 | YELLOW | Prepare downloadable Build 27 ROM and checklist |
 
 ## Round history
@@ -336,3 +336,9 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 - Rows 3.1, 3.7: Route117 native events register 12 distinct advanced battle scripts and 13 advanced trainer objects (Anna/Meg share one double battle), gated by FLAG_BADGE03_GET; four unique advanced scripts use trainerbattle_double. Older cast and advanced cast use opposing temporary flags on transition. No claim of player-input completion or old-save spawn refresh. Rows remain yellow.
 - Row 3.6: Route111 land encounter weights for Gible are 10% + 5% = 15% of ordinary land encounter slot selection; levels 22–24. This exceeds approved 5% minimum; actual emulator encounter sampling pending. Row stays yellow.
 - Row 3.12: legacy check_ecology_expansion.py reports failure; comparing its 64 historical slot replacements against actual source finds 18 differences across Routes104/111/116/119/120; no duplicate regional dex names or missing manifest-added species; Riolu researcher object and script still present. The older manifest is not automatically rewritten and current encounter balance is not reverted. Audit intentional versus accidental changes, then add a versioned current ecology contract. Other 18 validator scripts in production report passed. No visual asset or full runtime completion inferred.
+
+### Round 11 — executable QA harness and versioned ecology contract
+
+- Production CI 46901691316 and 46903028467 compile/campaign validation/package/upload jobs passed; full engine jobs still in progress at inspection. Downloaded 15617656197 for 98addff: ZIP SHA-256 bf7d69981189d7626193fe1f2d9fbbb0bee68b0656705253dfca5fdeb3dd5cbc, GBA SHA-256 530e8229af7dc8c67d9f9c183eef6e8d38808e761d4ee0f8677f5d099b214db7, source manifest 98addff7682fc374291701c5fd143eb4489227f4; both digest comparisons passed locally. 32 MiB ROM. Row 12.7/12.8 remain yellow pending current-head verification. User save original SHA-256 rechecked locally; no bytes published or changed, full-sector checks repeated; no emulator migration claim.
+- Row 3.12: preserve original Phase 1 manifest and current wild data, explicitly version all 18 observed differences with design-review status. Extend validator to reject new unrecorded changes, unused/stale overrides, require Gible >=15% and 12 advanced Route117 scripts. One current Murkrow encounter on Route120 is outside the historical regional dex; narrowly recorded exception pending design review, not broad suppression. No species/level tables changed. CI validation pending.
+- Row 12.9: implement local-only ctypes/libretro frame-input replay with isolated ROM copy, save RAM size verification, original ROM/save hash checks, frame screenshots and report. CI job installs mGBA libretro core, bundles dependencies, executes actual compiled production ROM without user save, uploads reusable Linux x86-64 harness. No private save committed/uploaded; runner and core build/smoke still awaiting CI. No user gameplay, migration or environmental art completion claimed. Row 12.9 moves white to yellow for implementation, 105 rows remain (1 GREEN, 101 YELLOW, 1 RED, 2 WHITE). Public Fortree entrance remains sealed.

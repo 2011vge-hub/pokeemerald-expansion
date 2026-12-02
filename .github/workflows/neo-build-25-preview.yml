@@ -72,3 +72,50 @@ jobs:
           sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
       - name: Run upstream headless engine tests
         run: make -j$(nproc) check
+
+  emulator-harness:
+    needs: compile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: Neo-Emerald-Build-26-Experimental
+          path: qa-rom
+      - name: Install input-capable mGBA libretro core
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libretro-mgba
+      - name: Bundle core and run real ROM frame replay (no private save)
+        shell: bash
+        run: |
+          set -euo pipefail
+          core="$(find /usr/lib -type f -name mgba_libretro.so -print -quit)"
+          test -n "$core"
+          mkdir -p qa-emulator/lib
+          cp "$core" qa-emulator/mgba_libretro.so
+          ldd "$core" | tee qa-emulator/DEPENDENCIES.txt
+          # Ship non-glibc dependencies for a local Linux x86-64 replay.
+          while read -r name arrow path rest; do
+            [[ "$arrow" == "=>" && "$path" == /* ]] || continue
+            case "$name" in libc.so.*|libm.so.*|libpthread.so.*|libdl.so.*|librt.so.*|ld-linux*) continue;; esac
+            cp -L "$path" "qa-emulator/lib/$name"
+          done < qa-emulator/DEPENDENCIES.txt
+          cp neo_emerald/tools/gba_input_qa.py qa-emulator/
+          python3 -m py_compile qa-emulator/gba_input_qa.py
+          LD_LIBRARY_PATH="$PWD/qa-emulator/lib" python3 qa-emulator/gba_input_qa.py \
+            --core qa-emulator/mgba_libretro.so --rom qa-rom/Pokemon-Neo-Emerald-Build-26-Experimental.gba \
+            --out qa-smoke --require-changing-video
+          mkdir -p qa-emulator/smoke
+          cp qa-smoke/report.json qa-smoke/frame-*.ppm qa-emulator/smoke/
+          printf '%s\n' "$GITHUB_SHA" > qa-emulator/SOURCE-COMMIT.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Neo-Emerald-input-QA-linux-x86_64
+          path: qa-emulator/
+          if-no-files-found: warn
+          retention-days: 7
