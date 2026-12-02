@@ -147,12 +147,12 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 11.2 | YELLOW | Implement final security encounters |
 | 11.3 | YELLOW | Construct Birch cell |
 | 11.4 | YELLOW | Construct Menace Stan adjacent cell |
-| 11.5 | RED | Implement approved Stan team and dialogue |
-| 11.6 | RED | Implement approved cell interactions |
-| 11.7 | RED | Implement Birch rescue |
-| 11.8 | RED | Implement Hale emergency extraction |
-| 11.9 | RED | Implement Mossdeep debrief |
-| 11.10 | RED | Reveal approved Null backstory without premature twists |
+| 11.5 | YELLOW | Implement approved Stan team and dialogue |
+| 11.6 | YELLOW | Implement approved cell interactions |
+| 11.7 | YELLOW | Implement Birch rescue |
+| 11.8 | YELLOW | Implement Hale emergency extraction |
+| 11.9 | YELLOW | Implement Mossdeep debrief |
+| 11.10 | YELLOW | Reveal approved Null backstory without premature twists |
 
 ## 12. Build integration and technical QA
 
@@ -270,3 +270,15 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 - B1F native door placeholder replaced by dedicated staircase metatile 0x2F8 (MB_LADDER). Independent NeoNullFacility secondary tileset uses original BikeShop graphics/palettes/animation, duplicates original 248 metatile definitions and adds two stair-tread composites built from native floor/edge tiles; New Mauville untouched. Artwork is native composite, visual appearance still needs emulator inspection. B2F/B3F return stair 0x2F9. No new tile graphics or palette allocations.
 - B2F 17x13 map rebuilt with five Null guards (Lv56–61; two mandatory doubles), accessible keycard carrier, independent physical gate, two blocking combat rows and gated staircase. B3F 17x13 detention layout with final double guard Lv60–62, two adjacent barred cells, Birch and Menace Stan NPCs. Guard victory opens both cell entrances; placeholder non-revealing dialogue only. Stan approved team, battle, interactions, rescue/extraction/debrief remain unimplemented. B2F warp 1 <-> B3F warp 0 registered; B1F/B2F warp indices preserved. Static collision flood-fill passed on gate/key access, mandatory wave order, retreat and both cell approaches. No wild encounters. Gym entrance remains sealed. B1F/B2F/B3F all need emulator testing.
 - Counts: 1 green, 90 yellow, 8 red, 6 white (105). Next: compile, verify runtime and stairs, implement Stan approved encounter/interactions, Birch extraction and Mossdeep debrief; keep entrance sealed until full progression and retreat safe.
+
+### Round 7D — detention narrative and emergency debrief
+
+- CI 46818355984: Emerald, structural checks and docs passed at initial query; release/test pending. Audit PR #18 / 46819052572 passed. Native B3F/HQ maps and all three floors/stair tileset recovered losslessly. HQ landing (7,7) and cast positions are walkable; emulator traversal not executed.
+- Reclaimed retired Mossdeep trainer 585 (Nicholas), removed legacy battle and Gym-completion flag references. Stan optional single: female Gardevoir/Lopunny/Vaporeon/Muk (Minimize), male Kirlia. Scoped opponent-only refusal script for Gardevoir/Lopunny, appended message ID; others act normally. Explicit victory flag, safe movement further inside cell, no main-story prerequisite. Five approved inspections, native prop placeholders and actual Pikachu Doll; bed/tray/trash artwork needs polish. Fixed bottom partition gap between cells; static flood fill confirms cell approaches. Flags 0x283–0x285 allocated after reference audit. No trainer count/save structure changes.
+- Birch guarded rescue, emergency Ranger Nav radio dialogue, optional extraction confirmation to Mossdeep command floor (7,7), independent rescue/debrief flags. Physical cast Birch/Hale/Roxanne/Steven/Wallace/rival (opposite gender), player. Debrief reveals May leadership/motivation, Norman pursuit (circumstances reserved), Water Bell/three legendary blood/MT PYRE ring/temporary Arceus control. No Vex/Hale relationship, covert admins or Sootopolis HQ reveal. Archive Log updated after rescue/debrief. Guests hidden outside scene; normal Hale rank progression retained. Fortree Gym entrance remains sealed pending safe full traversal. No New Mauville edits. Nox encounter remains separate unimplemented story work; no administrator twist added.
+- Counts: 1 green, 96 yellow, 2 red, 6 white (105). Next: compile, test refusal and scene execution, visual polish, verify full retreat/save reload and entrance, audit Nox and remaining progression; enable entrance only after safe.
+
+### Round 7D integration hardening
+
+- Concurrent production ff9442f already implemented the approved rescue and May leadership reveal while the isolated rescue commit 71ad424 was being created. Preserved concurrent story, full dialogue, gendered cast, Stan party/always-refusal behavior and native map data; no forced update or replacement. Integrated narrower runtime improvements: explicit YES confirmation for optional battle/extraction; opponent refusal excludes recorded link and dead battlers; HQ scene initializes on load, hides guests on resume outside pending rescue, guards debrief against absent rescue, and Birch explains his imprisonment.
+- Extended CI static audit to reconstruct blue/green circuits and gates from actual setmetatile scripts, verify both mandatory wave choke points on B1F/B2F, both cell approaches and props, Stan retreat tile, internal reverse paths, 13 explicit victory callbacks and original shared metatile attributes. These checks do not substitute for emulator validation. Keep former Gym entrance sealed; native audit confirms staged B1F exit 0 leads to valid Gym warp but outer reciprocal entrance still missing. Planned prerequisite: six badges, Fortree and archive report; no entry activation until runtime tests prove safety. Counts unchanged: 1 green, 96 yellow, 2 red, 6 white. New CI requested; 46818355984 Emerald/release/docs passed, automated tests pending at check, FRLG failed. Concurrent run 46819992253 pending.
