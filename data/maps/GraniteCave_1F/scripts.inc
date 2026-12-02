@@ -1,5 +1,11 @@
 GraniteCave_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, GraniteCave_1F_NeoEscapeAnchor
 	.byte 0
+
+GraniteCave_1F_NeoEscapeAnchor:
+	@ This settlement has an internal Center; its sole outdoor entrance is Route 106.
+	setescapewarp MAP_ROUTE106, 48, 17
+	end
 
 GraniteCave_1F_EventScript_Hiker::
 	lock

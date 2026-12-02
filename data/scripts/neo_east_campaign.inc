@@ -115,3 +115,58 @@ NeoEast_LilycoveScoutPendingText:
 	.string "I can't risk sending the relay\n"
 	.string "while they're watching us.\p"
 	.string "Bring two POKéMON ready to battle.$"
+
+NeoEast_FortreeEvidence:
+	.string "WINONA: Two RANGERS left their\n"
+	.string "patrol tags with me.\p"
+	.string "They were investigating signals\n"
+	.string "from a restricted RANGER channel.\p"
+	.string "Their last note names TEAM NULL.\n"
+	.string "I haven't heard from them since.$"
+
+NeoEast_ScoutText:
+	.string "That scout you drove off was\n"
+	.string "watching this path all morning.$"
+
+NeoEast_FortreeNext:
+	.string "The tags list a relay contact\n"
+	.string "on LILYCOVE's west plaza.$"
+
+NeoEast_LilycoveEvidence:
+	.string "The patrol hid a message here.\p"
+	.string "Someone was tracking their calls.\n"
+	.string "They stopped using the radio.\p"
+	.string "Their last note says to tell WALLY\n"
+	.string "the crew were taken inland.\p"
+	.string "I'll send a copy to HALE.\n"
+	.string "Please find out what happened.$"
+
+NeoEast_RelayText:
+	.string "The scout you stopped was trying\n"
+	.string "to seize this relay.$"
+
+NeoEast_LilycoveNext:
+	.string "Report to WALLY at PETALBURG GYM.\n"
+	.string "He may recognize the patrol's lead.$"
+
+NeoEast_WallyWaitText:
+	.string "WALLY: Find the missing patrol's\n"
+	.string "relay contact in LILYCOVE first.$"
+
+NeoEast_MemorialWallyText:
+	.string "A note in WALLY's handwriting…\p"
+	.string "I keep the Gym the way he taught\n"
+	.string "me. If NORMAN comes home, he'll\l"
+	.string "know where to find me.$"
+
+NeoEast_MemorialHintText:
+	.string "BALANCE BADGE earned.\n"
+	.string "Visit NORMAN's PETALBURG marker.$"
+
+NeoEast_MemorialText:
+	.string "For NORMAN of PETALBURG.\n"
+	.string "Until you find your way home.$"
+
+NeoEast_BridgeText:
+	.string "ROUTE 118 FOOTBRIDGE\n"
+	.string "East to FORTREE via ROUTE 119.$"

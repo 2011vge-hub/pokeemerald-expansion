@@ -311,6 +311,13 @@
       "elevation": 0,
       "dest_map": "MAP_MAUVILLE_CITY_HOUSE2",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 13,
+      "y": 12,
+      "elevation": 3,
+      "dest_map": "MAP_NEW_MAUVILLE_ENTRANCE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

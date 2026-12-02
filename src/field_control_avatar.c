@@ -1106,8 +1106,9 @@ static void SetupWarp(struct MapHeader *unused, s8 warpEventId, struct MapPositi
         SetWarpDestinationToMapWarp(warpEvent->mapGroup, warpEvent->mapNum, warpEvent->warpId);
         UpdateEscapeWarp(position->x, position->y);
         mapHeader = Overworld_GetMapHeaderByGroupAndId(warpEvent->mapGroup, warpEvent->mapNum);
-        if (mapHeader->events->warps[warpEvent->warpId].mapNum == MAP_NUM(MAP_DYNAMIC))
-            SetDynamicWarp(mapHeader->events->warps[warpEventId].warpId, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, warpEventId);
+        if (warpEvent->warpId >= 0 && warpEvent->warpId < mapHeader->events->warpCount
+         && mapHeader->events->warps[warpEvent->warpId].mapNum == MAP_NUM(MAP_DYNAMIC))
+            SetDynamicWarp(mapHeader->events->warps[warpEvent->warpId].warpId, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, warpEventId);
     }
 }
 
@@ -1160,6 +1161,14 @@ static s8 GetWarpEventAtPosition(struct MapHeader *mapHeader, u16 x, u16 y, u8 e
                 return WARP_ID_NONE;
 
 #if !IS_FRLG
+            // Retain the two legacy house warp indices for old saves, but
+            // never permit entry into their retired intro scenes.
+            if (mapHeader == &gMapHeader
+                && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN)
+                && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN)
+                && (i == 0 || i == 1))
+                return WARP_ID_NONE;
+
             // The Route 111 entrance must not bypass Hale's Slateport clearance.
             if (mapHeader == &gMapHeader
                 && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE111)
