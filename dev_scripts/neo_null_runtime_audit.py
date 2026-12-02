@@ -162,3 +162,5 @@ assert attrs[:len(original)]==original
 assert g[33*41+32]&0x3ff==0x276
 assert original[(0x276-512)*2]==0x60
 print("Fortree three-floor collision, gate sequencing, retreat and explicit victory callbacks passed (static).")
+
+assert '\nName: STAN\n' in stan, 'Fixed-width trainer name must remain short; full title belongs in dialogue.'
