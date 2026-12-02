@@ -266,7 +266,7 @@ bool8 UpdateVsSeekerStepCounter(void)
 
 void MapResetTrainerRematches(u16 mapGroup, u16 mapNum)
 {
-    if (!I_VS_SEEKER_CHARGING) return;
+    if (!IsVsSeekerEnabled()) return;
 
     FlagClear(I_VS_SEEKER_CHARGING);
     VsSeekerResetChargingStepCounter();
@@ -413,7 +413,12 @@ static void GatherNearbyTrainerInfo(void)
 
     for (objectEventIdx = 0; objectEventIdx < gMapHeader.events->objectEventCount; objectEventIdx++)
     {
-        u16 trainerIdx = GetTrainerFlagFromScript(templates[objectEventIdx].script);
+        u16 trainerIdx;
+        if (vsSeekerObjectIdx >= ARRAY_COUNT(sVsSeeker->trainerInfo) - 1)
+            break;
+        if (TryGetObjectEventIdByLocalIdAndMap(templates[objectEventIdx].localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objectEventId))
+            continue;
+        trainerIdx = GetTrainerFlagFromScript(templates[objectEventIdx].script);
         if (trainerIdx == TRAINER_NONE && (!I_SHOW_NO_ID_TRAINER || templates[objectEventIdx].trainerType == TRAINER_TYPE_NONE))
             continue;
         if (trainerIdx == TRAINER_NONE && templates[objectEventIdx].trainerType != TRAINER_TYPE_NONE)
@@ -421,7 +426,6 @@ static void GatherNearbyTrainerInfo(void)
         sVsSeeker->trainerInfo[vsSeekerObjectIdx].script = templates[objectEventIdx].script;
         sVsSeeker->trainerInfo[vsSeekerObjectIdx].trainerIdx = trainerIdx;
         sVsSeeker->trainerInfo[vsSeekerObjectIdx].localId = templates[objectEventIdx].localId;
-        TryGetObjectEventIdByLocalIdAndMap(templates[objectEventIdx].localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objectEventId);
         sVsSeeker->trainerInfo[vsSeekerObjectIdx].objectEventId = objectEventId;
         sVsSeeker->trainerInfo[vsSeekerObjectIdx].xCoord = gObjectEvents[objectEventId].currentCoords.x - MAP_OFFSET;
         sVsSeeker->trainerInfo[vsSeekerObjectIdx].yCoord = gObjectEvents[objectEventId].currentCoords.y - MAP_OFFSET;
@@ -482,7 +486,11 @@ static u8 GetVsSeekerResponseInArea(void)
             continue;
         }
 
-        gSaveBlock1Ptr->trainerRematches[VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[vsSeekerIdx].localId)] = rematchTrainerIdx;
+        // The saved rematch array is u8; store readiness, not the full trainer ID.
+        u16 tableId = VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[vsSeekerIdx].localId);
+        if (tableId >= REMATCH_SPECIAL_TRAINER_START || tableId >= ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches))
+            continue;
+        gSaveBlock1Ptr->trainerRematches[tableId] = 1;
         ShiftStillObjectEventCoords(&gObjectEvents[sVsSeeker->trainerInfo[vsSeekerIdx].objectEventId]);
         StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerRematch);
         sVsSeeker->trainerIdxArray[sVsSeeker->numRematchableTrainers] = vsSeekerIdx;
@@ -522,7 +530,7 @@ void ClearRematchMovementByTrainerId(void)
 
     int vsSeekerDataIdx = TrainerIdToRematchTableId(gRematchTable, TRAINER_BATTLE_PARAM.opponentA);
 
-    if (!I_VS_SEEKER_CHARGING) return;
+    if (!IsVsSeekerEnabled() || !FlagGet(I_VS_SEEKER_CHARGING)) return;
 
     if (vsSeekerDataIdx == -1)
         return;
@@ -533,7 +541,8 @@ void ClearRematchMovementByTrainerId(void)
         || vsSeekerDataIdx != TrainerIdToRematchTableId(gRematchTable, GetTrainerFlagFromScript(objectEventTemplates[i].script)))
             continue;
 
-        TryGetObjectEventIdByLocalIdAndMap(objectEventTemplates[i].localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objEventId);
+        if (TryGetObjectEventIdByLocalIdAndMap(objectEventTemplates[i].localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objEventId))
+            continue;
         objectEvent = &gObjectEvents[objEventId];
         TryOverrideTemplateCoordsForObjectEvent(objectEvent, sFaceDirectionMovementTypeByFacingDirection[objectEvent->facingDirection]);
 
@@ -547,10 +556,10 @@ void ClearRematchMovementByTrainerId(void)
 static u32 GetGameProgressFlags()
 {
     const u32 gameProgressFlags[] = {
-        FLAG_VISITED_LAVARIDGE_TOWN,
-        FLAG_VISITED_FORTREE_CITY,
-        FLAG_SYS_GAME_CLEAR,
-        FLAG_DEFEATED_METEOR_FALLS_STEVEN
+        FLAG_BADGE03_GET,
+        FLAG_BADGE05_GET,
+        FLAG_BADGE07_GET,
+        FLAG_SYS_GAME_CLEAR
     };
     u32 i = 0, numGameProgressFlags = 0;
     u32 maxGameProgressFlags = ARRAY_COUNT(gameProgressFlags);
@@ -569,23 +578,19 @@ u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
     u32 tableId = FirstBattleTrainerIdToRematchTableId(gRematchTable, trainerId);
     u32 rematchTrainerIdx = GetGameProgressFlags();
 
-    if (!I_VS_SEEKER_CHARGING)
-        return 0;
-    if (tableId == -1)
-        return 0;
-    if (tableId >= REMATCH_ELITE_FOUR_ENTRIES)
+    if (!I_VS_SEEKER_CHARGING || !FlagGet(FLAG_BADGE03_GET) || !HasTrainerBeenFought(trainerId))
         return 0;
     if (tableId >= REMATCH_SPECIAL_TRAINER_START)
-        return GetCurrentGymLeaderRematchLevel();
-
-    while (!HasTrainerBeenFought(gRematchTable[tableId].trainerIds[rematchTrainerIdx-1]))
-    {
-        if (rematchTrainerIdx== 0)
-            break;
-
+        return 0;
+    // Preserve the existing Route 117 badge gate.
+    if ((tableId == REMATCH_ANNA_AND_MEG || tableId == REMATCH_DYLAN
+      || tableId == REMATCH_MARIA || tableId == REMATCH_LYDIA
+      || tableId == REMATCH_ISAAC) && !FlagGet(FLAG_BADGE05_GET))
+        return 0;
+    while (rematchTrainerIdx > 0
+        && (gRematchTable[tableId].trainerIds[rematchTrainerIdx] == 0
+        || !HasTrainerBeenFought(gRematchTable[tableId].trainerIds[rematchTrainerIdx - 1])))
         rematchTrainerIdx--;
-    }
-
     return gRematchTable[tableId].trainerIds[rematchTrainerIdx];
 }
 
@@ -599,6 +604,8 @@ bool32 IsVsSeekerEnabled(void)
 
 static bool8 ObjectEventIdIsSane(u8 objectEventId)
 {
+    if (objectEventId >= OBJECT_EVENTS_COUNT)
+        return FALSE;
     struct ObjectEvent *objectEvent = &gObjectEvents[objectEventId];
 
     if (objectEvent->active && gMapHeader.events->objectEventCount >= objectEvent->localId && gSprites[objectEvent->spriteId].data[0] == objectEventId)
@@ -735,7 +742,11 @@ static u16 GetTrainerFlagFromScript(const u8 *script)
     // The trainer flag is located 3 bytes (command + flags + localIdA) from the script pointer, assuming the trainerbattle command is first in the script.
     // Because scripts are unaligned, and because the ARM processor requires shorts to be 16-bit aligned, this function needs to perform explicit bitwise operations to get the correct flag.
     u16 trainerFlag = TRAINER_NONE;
+    if (script == NULL)
+        return TRAINER_NONE;
     struct ScriptContext *ctx = AllocZeroed(sizeof(struct ScriptContext));
+    if (ctx == NULL)
+        return TRAINER_NONE;
     if (script[0] == SCR_OP_TRAINERBATTLE)
     {
         ctx->scriptPtr = script + 3;
@@ -758,7 +769,7 @@ static void ClearAllTrainerRematchStates(void)
     if (!CheckBagHasItem(ITEM_VS_SEEKER, 1))
         return;
 
-    for (i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches); i++)
+    for (i = 0; i < REMATCH_SPECIAL_TRAINER_START && i < ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches); i++)
         gSaveBlock1Ptr->trainerRematches[i] = 0;
 #endif //FREE_MATCH_CALL
 }
@@ -790,7 +801,7 @@ static bool32 HasFightableTrainers(void)
     {
         if (IsTrainerVisibleOnScreen(&sVsSeeker->trainerInfo[i]))
         {
-            if (!HasTrainerBeenFought(sVsSeeker->trainerInfo[i].trainerIdx) || GetRematchTrainerIdVSSeeker(sVsSeeker->trainerInfo[i].trainerIdx))
+            if (GetRematchTrainerIdVSSeeker(sVsSeeker->trainerInfo[i].trainerIdx))
                 return TRUE;
         }
     }
