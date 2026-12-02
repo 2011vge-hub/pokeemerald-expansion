@@ -412,3 +412,8 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 ### Round 15 follow-up — Wattson defeat crash
 
 - Delta player reports freeze followed by entire app crash during/around Wattson's victory dialogue. Screenshot shows Lv38 female Gabite at 43/106 HP and Wattson's custom defeat text. Badge/TM delivery and overworld restoration not observed. Cause undetermined: emulator fault versus ROM battle teardown/reward script. Player plans retry. Source review of MauvilleCity_Gym_EventScript_WattsonDefeated confirms badge fanfare, flags, gym trainer update, puzzle deactivation/redraw, Thunderbolt reward, Match Call registration and NeoEast_IncomingDispatch follow the battle. No causal defect established, no speculative patch. Treat as potential P0 pending repeat; use isolated pre-battle battery fixture to replay and inspect callback, reward sequence and bridge gate. Preserve user save and existing trainer flags. No tracker color changes.
+
+
+### Round 15 follow-up — Wattson successful retry
+
+- Player retried Wattson in Delta and reports the earlier app crash was an emulator issue. Screenshots confirm completion of custom defeat dialogue with Lv31 Floatzel at 7/101 HP, successful battle-to-field transition and Dynamo Badge receipt message. Earlier crash did not recur; root cause not independently established. Downgrade suspected reproducible progression blocker to monitored intermittent issue, no speculative code patch. Thunderbolt reward, persisted badge flag, puzzle deactivation, incoming Hale dispatch and east bridge traversal remain to be confirmed. No tracker status change until broader criteria are verified.
