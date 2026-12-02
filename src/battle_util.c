@@ -52,6 +52,7 @@
 #include "constants/songs.h"
 #include "constants/species.h"
 #include "constants/trainers.h"
+#include "constants/opponents.h"
 #include "constants/weather.h"
 #include "constants/pokemon.h"
 #include "test/battle.h"
@@ -578,6 +579,17 @@ void HandleAction_UseMove(void)
             gBattlescriptCurrInstr = BattleScript_MoveUsedLoafingAround;
         }
     }
+#if !IS_FRLG
+    else if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+             && !(gBattleTypeFlags & BATTLE_TYPE_LINK)
+             && TRAINER_BATTLE_PARAM.opponentA == TRAINER_NEO_MENACE_STAN
+             && GetBattlerSide(gBattlerAttacker) == B_SIDE_OPPONENT
+             && (gBattleMons[gBattlerAttacker].species == SPECIES_GARDEVOIR
+                 || gBattleMons[gBattlerAttacker].species == SPECIES_LOPUNNY))
+    {
+        gBattlescriptCurrInstr = BattleScript_NeoStanRefusal;
+    }
+#endif
     else
     {
         gBattlescriptCurrInstr = GetMoveBattleScript(gCurrentMove);
