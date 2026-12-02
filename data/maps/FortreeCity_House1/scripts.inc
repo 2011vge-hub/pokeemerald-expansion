@@ -1,5 +1,10 @@
 FortreeCity_House1_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_House1_NeoEvacuated
 	.byte 0
+
+FortreeCity_House1_NeoEvacuated:
+	setflag FLAG_TEMP_1
+	end
 
 FortreeCity_House1_EventScript_Trader::
 	lock

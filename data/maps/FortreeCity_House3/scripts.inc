@@ -1,5 +1,10 @@
 FortreeCity_House3_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_House3_NeoEvacuated
 	.byte 0
+
+FortreeCity_House3_NeoEvacuated:
+	setflag FLAG_TEMP_1
+	end
 
 FortreeCity_House3_EventScript_Maniac::
 	msgbox FortreeCity_House3_Text_MetStevenHadAmazingPokemon, MSGBOX_NPC

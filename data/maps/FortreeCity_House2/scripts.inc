@@ -1,5 +1,10 @@
 FortreeCity_House2_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_House2_NeoEvacuated
 	.byte 0
+
+FortreeCity_House2_NeoEvacuated:
+	setflag FLAG_TEMP_1
+	end
 
 FortreeCity_House2_EventScript_HiddenPowerGiver::
 	lock

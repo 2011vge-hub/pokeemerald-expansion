@@ -1,5 +1,10 @@
 FortreeCity_House4_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_House4_NeoEvacuated
 	.byte 0
+
+FortreeCity_House4_NeoEvacuated:
+	setflag FLAG_TEMP_1
+	end
 
 FortreeCity_House4_EventScript_Woman::
 	msgbox FortreeCity_House4_Text_BringsWorldCloserTogether, MSGBOX_NPC
