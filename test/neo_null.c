@@ -308,3 +308,38 @@ TEST("Neo Littleroot saved map clears stale viewport and hides legacy cast")
     EXPECT_EQ(gSaveBlock1Ptr->pos.y, 1);
 }
 #endif
+
+#if !IS_FRLG
+TEST("Neo saved object script repair respects native object count")
+{
+    gMapHeader = *Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_RELICREST_POKEMON_CENTER), MAP_NUM(MAP_RELICREST_POKEMON_CENTER));
+    EXPECT_EQ(gMapHeader.events->objectEventCount, 1);
+    const u8 *script = gMapHeader.events->objectEvents[0].script;
+    EXPECT(script != NULL);
+    LoadObjEventTemplatesFromHeader();
+    gSaveBlock1Ptr->objectEventTemplates[0].x = 4;
+    gSaveBlock1Ptr->objectEventTemplates[0].script = NULL;
+    for (u32 i = 1; i < ARRAY_COUNT(gSaveBlock1Ptr->objectEventTemplates); i++)
+        gSaveBlock1Ptr->objectEventTemplates[i].script = script;
+    LoadSaveblockObjEventScripts();
+    EXPECT(gSaveBlock1Ptr->objectEventTemplates[0].script == script);
+    EXPECT_EQ(gSaveBlock1Ptr->objectEventTemplates[0].x, 4);
+    for (u32 i = 1; i < ARRAY_COUNT(gSaveBlock1Ptr->objectEventTemplates); i++)
+        EXPECT(gSaveBlock1Ptr->objectEventTemplates[i].script == NULL);
+}
+
+TEST("Neo saved object script repair handles maps without objects")
+{
+    gMapHeader = *Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_RELICREST_POKEMON_CENTER), MAP_NUM(MAP_RELICREST_POKEMON_CENTER));
+    const u8 *script = gMapHeader.events->objectEvents[0].script;
+    EXPECT(script != NULL);
+    for (u32 i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->objectEventTemplates); i++)
+        gSaveBlock1Ptr->objectEventTemplates[i].script = script;
+    gMapHeader = *Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_UNDERWATER_ROUTE126), MAP_NUM(MAP_UNDERWATER_ROUTE126));
+    EXPECT_EQ(gMapHeader.events->objectEventCount, 0);
+    EXPECT(gMapHeader.events->objectEvents == NULL);
+    LoadSaveblockObjEventScripts();
+    for (u32 i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->objectEventTemplates); i++)
+        EXPECT(gSaveBlock1Ptr->objectEventTemplates[i].script == NULL);
+}
+#endif

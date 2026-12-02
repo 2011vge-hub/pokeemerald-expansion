@@ -568,12 +568,22 @@ void LoadObjEventTemplatesFromHeader(void)
 
 void LoadSaveblockObjEventScripts(void)
 {
-    const struct ObjectEventTemplate *mapHeaderObjTemplates = gMapHeader.events->objectEvents;
+    // Generated maps contain exactly objectEventCount templates, and maps with
+    // no objects use a NULL pointer. Never read beyond that native table when
+    // repairing saved script pointers. Preserve saved coordinates and movement.
+    const struct ObjectEventTemplate *mapHeaderObjTemplates = NULL;
     struct ObjectEventTemplate *savObjTemplates = gSaveBlock1Ptr->objectEventTemplates;
-    s32 i;
+    u32 count = 0;
 
-    for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
-        savObjTemplates[i].script = mapHeaderObjTemplates[i].script;
+    if (gMapHeader.events != NULL)
+    {
+        mapHeaderObjTemplates = gMapHeader.events->objectEvents;
+        if (mapHeaderObjTemplates != NULL)
+            count = gMapHeader.events->objectEventCount;
+    }
+
+    for (u32 i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->objectEventTemplates); i++)
+        savObjTemplates[i].script = i < count ? mapHeaderObjTemplates[i].script : NULL;
 }
 
 static struct ObjectEventTemplate *GetObjectEventTemplate(u8 localId)
