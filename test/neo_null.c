@@ -187,3 +187,40 @@ TEST("Neo Null HQ transition selects only the opposite gender rival")
     ClearNullFlags();
 }
 #endif
+
+
+#if !IS_FRLG
+TEST("Neo Null B1F discards stale saved viewport and restores persistent gates")
+{
+    ClearNullFlags();
+    SetWarpDestinationToMapWarp(MAP_GROUP(MAP_FORTREE_NULL_BASE_B1F), MAP_NUM(MAP_FORTREE_NULL_BASE_B1F), 0);
+    WarpIntoMap();
+    LoadNullMap(MAP_FORTREE_NULL_BASE_B1F);
+    FlagSet(FLAG_NEO_NULL_B1F_BLUE);
+    FlagSet(FLAG_NEO_NULL_B1F_GREEN);
+    FlagSet(FLAG_NEO_NULL_B1F_KEY);
+    FlagSet(FLAG_NEO_NULL_B1F_DOOR);
+    FlagSet(FLAG_NEO_NULL_B1F_WAVE1);
+    FlagSet(FLAG_NEO_NULL_B1F_WAVE2);
+    for (u32 i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->mapView); i++)
+        gSaveBlock1Ptr->mapView[i] = 0x3C00;
+    InitMapFromSavedGame();
+    EXPECT(!Blocked(23, 36));
+    EXPECT(!Blocked(28, 24));
+    EXPECT(!Blocked(30, 5));
+    EXPECT(!Blocked(38, 4));
+    EXPECT_EQ(Behavior(38, 4), MB_LADDER);
+    EXPECT_EQ(gSaveBlock1Ptr->mapView[0], 0);
+    ClearNullFlags();
+}
+
+TEST("Neo retired Route103 cast stays hidden on map reload")
+{
+    gMapHeader = *Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_ROUTE103), MAP_NUM(MAP_ROUTE103));
+    FlagClear(FLAG_HIDE_ROUTE_103_RIVAL);
+    FlagClear(FLAG_HIDE_ROUTE_103_BIRCH);
+    InitMap();
+    EXPECT(FlagGet(FLAG_HIDE_ROUTE_103_RIVAL));
+    EXPECT(FlagGet(FLAG_HIDE_ROUTE_103_BIRCH));
+}
+#endif

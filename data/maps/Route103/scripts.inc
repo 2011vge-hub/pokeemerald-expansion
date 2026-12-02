@@ -5,9 +5,12 @@ Route103_MapScripts::
 
 Route103_OnTransition:
 	setflag FLAG_HIDE_ROUTE_103_RIVAL
+	setflag FLAG_HIDE_ROUTE_103_BIRCH
 	end
 
 Route103_OnLoad:
+	setflag FLAG_HIDE_ROUTE_103_RIVAL
+	setflag FLAG_HIDE_ROUTE_103_BIRCH
 	call_if_set FLAG_SYS_GAME_CLEAR, Route103_EventScript_OpenAlteringCave
 	end
 
@@ -33,13 +36,11 @@ Route103_EventScript_StartMayBattleTreecko::
 	end
 
 Route103_EventScript_StartMayBattleTorchic::
-	trainerbattle_no_intro TRAINER_MAY_ROUTE_103_TORCHIC, Route103_Text_MayDefeated
-	goto Route103_EventScript_AfterMayBattle
+	@ Retired opening rival battle; preserve symbol and trainer identities.
 	end
 
 Route103_EventScript_StartMayBattleMudkip::
-	trainerbattle_no_intro TRAINER_MAY_ROUTE_103_MUDKIP, Route103_Text_MayDefeated
-	goto Route103_EventScript_AfterMayBattle
+	@ Retired opening rival battle; preserve symbol and trainer identities.
 	end
 
 Route103_EventScript_StartBrendanBattleTreecko::
@@ -47,13 +48,11 @@ Route103_EventScript_StartBrendanBattleTreecko::
 	end
 
 Route103_EventScript_StartBrendanBattleTorchic::
-	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_TORCHIC, Route103_Text_BrendanDefeated
-	goto Route103_EventScript_AfterBrendanBattle
+	@ Retired opening rival battle; preserve symbol and trainer identities.
 	end
 
 Route103_EventScript_StartBrendanBattleMudkip::
-	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_103_MUDKIP, Route103_Text_BrendanDefeated
-	goto Route103_EventScript_AfterBrendanBattle
+	@ Retired opening rival battle; preserve symbol and trainer identities.
 	end
 
 Route103_EventScript_AfterMayBattle::

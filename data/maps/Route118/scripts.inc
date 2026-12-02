@@ -14,6 +14,8 @@ Route118_OnTransition:
 	end
 
 Route118_OnLoad:
+	setflag FLAG_HIDE_ROUTE_118_STEVEN
+	setvar VAR_ROUTE118_STATE, 1
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_118_EAST, AbnormalWeather_EventScript_PlaceTilesRoute118East
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_118_WEST, AbnormalWeather_EventScript_PlaceTilesRoute118West
 	end
@@ -286,11 +288,10 @@ Route118_Text_TryCatchingMonWithGoodRod:
 	.string "with your GOOD ROD.$"
 
 Route118_Text_CanCrossRiversWithSurf:
-	.string "Even if there isn't a boat, you can\n"
-	.string "cross rivers and the sea if you have\l"
-	.string "a POKéMON that knows SURF.\p"
-	.string "POKéMON can be counted on to do so\n"
-	.string "much!$"
+	.string "The RANGERS built a footbridge\n"
+	.string "across the river after the floods.\p"
+	.string "The grid crews won't clear travel\n"
+	.string "until WATTSON's work is finished.$"
 
 Route118_Text_RouteSignMauville:
 	.string "ROUTE 118\n"

@@ -1,5 +1,6 @@
 LittlerootTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, LittlerootTown_NeoHideLegacy
 	.byte 0
 
 	@ State descriptions for VAR_LITTLEROOT_TOWN_STATE
@@ -35,6 +36,7 @@ LittlerootTown_MapScripts::
 LittlerootTown_OnTransition:
 	setvar VAR_TEMP_4, 0
 	setflag FLAG_VISITED_LITTLEROOT_TOWN
+LittlerootTown_NeoHideLegacy:
 	setflag FLAG_TEMP_1
 	end
 

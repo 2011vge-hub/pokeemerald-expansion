@@ -167,6 +167,17 @@ void InitMapFromSavedGame(void)
             }
         }
     }
+    // These rewritten maps derive their persistent collision state from flags.
+    // Do not overlay cached blocks from an older build onto their native layout.
+#if !IS_FRLG
+    else if (gMapHeader.mapLayoutId == LAYOUT_LITTLEROOT_TOWN
+          || gMapHeader.mapLayoutId == LAYOUT_FORTREE_NULL_BASE_B1F
+          || gMapHeader.mapLayoutId == LAYOUT_FORTREE_NULL_BASE_B2F
+          || gMapHeader.mapLayoutId == LAYOUT_FORTREE_NULL_BASE_B3F)
+    {
+        ClearSavedMapView();
+    }
+#endif
     else
     {
         LoadSavedMapView();
@@ -575,6 +586,15 @@ void SaveMapView(void)
     width = gBackupMapLayout.width;
     x = gSaveBlock1Ptr->pos.x;
     y = gSaveBlock1Ptr->pos.y;
+    // A save from a resized layout may contain obsolete coordinates. Never
+    // let that cached viewport address memory outside the current map buffer.
+    if (x < 0 || y < 0 || x + MAP_OFFSET_W > width
+     || y + MAP_OFFSET_H > gBackupMapLayout.height
+     || width * gBackupMapLayout.height > MAX_MAP_DATA_SIZE)
+    {
+        ClearSavedMapView();
+        return;
+    }
     for (i = y; i < y + MAP_OFFSET_H; i++)
     {
         for (j = x; j < x + MAP_OFFSET_W; j++)
