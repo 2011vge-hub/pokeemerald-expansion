@@ -1770,4 +1770,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/maps/NeoCoastalCyclingRoad/scripts.inc"
 
+#if !IS_FRLG
 	.include "data/maps/FortreeNullBase_B1F/scripts.inc"
+	.include "data/maps/FortreeNullBase_B2F/scripts.inc"
+#endif
