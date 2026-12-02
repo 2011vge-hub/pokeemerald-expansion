@@ -535,18 +535,17 @@ Route109_Text_LittleKidsDartAround:
 	.string "should be okay, but…$"
 
 Route109_Text_SandCastleTakingLongTime:
-	.string "Our sand castle's taking a long time\n"
-	.string "to make.$"
+	.string "The sea covered our old beach.\p"
+	.string "We're building a model of the\n"
+	.string "new harbor instead!$"
 
 Route109_Text_YouCanHaveThis:
 	.string "You can have this!$"
 
 Route109_Text_WereGoingToMakeBigCastle:
-	.string "We're going to get all the sand from\n"
-	.string "the beach and make a big castle!\p"
-	.string "And then we're going to be a king and\n"
-	.string "queen.\p"
-	.string "We'll let you be a servant.$"
+	.string "We saved a little sand before\n"
+	.string "the tide took the beach.\p"
+	.string "We're making a model harbor!$"
 
 Route109_Text_ZigzagoonPicksUpLitter:
 	.string "The water around these parts is clean.\p"
@@ -562,7 +561,7 @@ Route109_Text_ZigzagoonCry:
 
 Route109_Text_SeashoreHouseSign:
 	.string "SEASHORE HOUSE\p"
-	.string "“May hot battles rage on hot sands!\n"
+	.string "“Train beside the new harbor!\n"
 	.string "The place for hot TRAINERS!”$"
 
 Route109_Text_TrainerTipsSign:

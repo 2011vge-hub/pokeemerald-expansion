@@ -68,6 +68,11 @@ def main():
     fortree = read("data/maps/FortreeCity_Gym/scripts.inc")
     for flag in ("FLAG_BADGE06_GET", "FLAG_NEO_FORTREE_REPORT", "FLAG_NEO_ARCHIVE_REPORTED"):
         require("goto_if_unset " + flag in fortree, "Fortree prerequisite missing")
+    # Keep the interactive Annex contacts reachable, not merely the NPC cells.
+    annex_map = json.loads(read("data/maps/GraniteCave_ResidentialAnnex/map.json"))
+    require({e["script"]: (e["x"], e["y"]) for e in annex_map["bg_events"]} ==
+            {"GraniteCave_NeoSupplies": (3, 8), "GraniteCave_AnnexRoster": (18, 5)},
+            "Annex contact anchors no longer match the reachable furnishings")
     # Native reconstruction keeps the original ladders, dry dock and room event anchors.
     for name, width, height, start, anchors in (
         ("GraniteCave_ResidentialAnnex", 21, 15, (10, 12), [(4, 4), (13, 4), (7, 11), (17, 8)]),
@@ -93,6 +98,19 @@ def main():
         if name == "Route109":
             require(all(traversable(x, y) for x in range(20, 23) for y in range(26)), "Briney causeway regression")
             require(raw[(26 * width + 21) * 2:(26 * width + 21) * 2 + 2] == b"\x70\x11", "Boat water overwritten")
+            def block(x, y):
+                off = (y * width + x) * 2
+                return int.from_bytes(raw[off:off + 2], "little")
+            require(all(block(x, y) == 0x1170 for y in range(13, 26)
+                        for x in range(8, 35) if not 20 <= x <= 22),
+                    "Submerged beach restored to walkable shallow-water floor")
+            route = json.loads(read("data/maps/Route109/map.json"))
+            for event in route["object_events"]:
+                if event["y"] <= 25:
+                    require(traversable(event["x"], event["y"]), "Dock NPC stranded")
+            for event in route["bg_events"]:
+                if event["type"] == "hidden_item" and event["y"] <= 25:
+                    require(traversable(event["x"], event["y"]), "Wharf item stranded")
     # Route118 native repair and narrowly scoped Route103 encounter rebalance.
     bridge = (ROOT / "data/layouts/Route118/map.bin").read_bytes()
     require(len(bridge) == 80 * 20 * 2, "Route118 layout dimensions changed")

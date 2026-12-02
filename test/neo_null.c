@@ -417,7 +417,10 @@ TEST("Neo Route118 both bridge lanes retain elevation three and clear landings")
             EXPECT_EQ(MapGridGetElevationAt(x + MAP_OFFSET, y + MAP_OFFSET), 3);
         }
         for (s32 x = 13; x <= 35; x++)
+        {
             EXPECT_EQ(Behavior(x, y), MB_BRIDGE_OVER_OCEAN);
+            EXPECT_EQ(MapGridGetMetatileLayerTypeAt(x + MAP_OFFSET, y + MAP_OFFSET), METATILE_LAYER_TYPE_COVERED);
+        }
     }
 }
 #endif
@@ -449,5 +452,12 @@ TEST("Neo Route109 Briney dry causeway preserves boat water")
             EXPECT_EQ(MapGridGetElevationAt(x + MAP_OFFSET, y + MAP_OFFSET), 3);
         }
     EXPECT_EQ(MapGridGetElevationAt(21 + MAP_OFFSET, 26 + MAP_OFFSET), 1);
+    // Former beach is real ocean, not an elevation-three shallow-water floor.
+    EXPECT_EQ(Behavior(15, 20), MB_OCEAN_WATER);
+    EXPECT_EQ(MapGridGetElevationAt(15 + MAP_OFFSET, 20 + MAP_OFFSET), 1);
+    EXPECT_EQ(Behavior(28, 20), MB_OCEAN_WATER);
+    EXPECT(!Blocked(12, 9));
+    EXPECT(!Blocked(26, 9));
+    EXPECT(!Blocked(17, 9));
 }
 #endif
