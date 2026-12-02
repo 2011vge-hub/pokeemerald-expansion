@@ -249,21 +249,49 @@ Route103_EventScript_MiguelRematch::
 
 Route103_EventScript_Marcos::
 	trainerbattle_single TRAINER_MARCOS, Route103_Text_MarcosIntro, Route103_Text_MarcosDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route103_EventScript_MarcosRematch
+	msgbox Route103_Text_MarcosPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route103_EventScript_MarcosRematch:
+	trainerbattle_rematch TRAINER_MARCOS, Route103_Text_MarcosIntro, Route103_Text_MarcosDefeated
 	msgbox Route103_Text_MarcosPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route103_EventScript_Rhett::
 	trainerbattle_single TRAINER_RHETT, Route103_Text_RhettIntro, Route103_Text_RhettDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route103_EventScript_RhettRematch
+	msgbox Route103_Text_RhettPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route103_EventScript_RhettRematch:
+	trainerbattle_rematch TRAINER_RHETT, Route103_Text_RhettIntro, Route103_Text_RhettDefeated
 	msgbox Route103_Text_RhettPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route103_EventScript_Pete::
 	trainerbattle_single TRAINER_PETE, Route103_Text_PeteIntro, Route103_Text_PeteDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route103_EventScript_PeteRematch
+	msgbox Route103_Text_PetePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route103_EventScript_PeteRematch:
+	trainerbattle_rematch TRAINER_PETE, Route103_Text_PeteIntro, Route103_Text_PeteDefeated
 	msgbox Route103_Text_PetePostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route103_EventScript_Isabelle::
 	trainerbattle_single TRAINER_ISABELLE, Route103_Text_IsabelleIntro, Route103_Text_IsabelleDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route103_EventScript_IsabelleRematch
+	msgbox Route103_Text_IsabellePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route103_EventScript_IsabelleRematch:
+	trainerbattle_rematch TRAINER_ISABELLE, Route103_Text_IsabelleIntro, Route103_Text_IsabelleDefeated
 	msgbox Route103_Text_IsabellePostBattle, MSGBOX_AUTOCLOSE
 	end
 

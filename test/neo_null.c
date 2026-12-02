@@ -2,6 +2,8 @@
 #include "battle_setup.h"
 #include "match_call.h"
 #include "vs_seeker.h"
+#include "item.h"
+#include "constants/items.h"
 #include "constants/trainers.h"
 #include "event_data.h"
 #include "fieldmap.h"
@@ -426,6 +428,11 @@ TEST("Neo Route118 both bridge lanes retain elevation three and clear landings")
     }
     EXPECT(foundDalton);
     EXPECT(!MapGridIsNeoRoute118DeckAt(12 + MAP_OFFSET, 8 + MAP_OFFSET));
+    for (s32 x = 19; x <= 27; x++)
+    {
+        EXPECT_EQ(MapGridGetMetatileIdAt(x + MAP_OFFSET, 6 + MAP_OFFSET), 0x2F2);
+        EXPECT_EQ(MapGridGetMetatileLayerTypeAt(x + MAP_OFFSET, 6 + MAP_OFFSET), METATILE_LAYER_TYPE_COVERED);
+    }
     for (s32 y = 7; y <= 8; y++)
     {
         for (s32 x = 12; x <= 38; x++)
@@ -530,5 +537,58 @@ TEST("Neo Route117 all advanced trainers have distinct rematch slots")
     EXPECT_EQ(GetRematchTrainerIdVSSeeker(TRAINER_DYLAN_2), TRAINER_DYLAN_5);
     ClearTrainerFlag(TRAINER_DYLAN_2);
     EXPECT_EQ(GetRematchTrainerIdVSSeeker(TRAINER_DYLAN_2), TRAINER_NONE);
+}
+#endif
+
+#if !IS_FRLG && FREE_MATCH_CALL == FALSE
+TEST("Neo Vs Seeker charge and expiry clear ordinary rematch readiness")
+{
+    LoadNullMap(MAP_ROUTE117);
+    SetBagItemsPointers();
+    ClearBag();
+    FlagSet(FLAG_BADGE03_GET);
+    FlagClear(FLAG_BADGE05_GET);
+    FlagClear(FLAG_NEO_VS_SEEKER_CHARGING);
+    SetTrainerFlag(TRAINER_MARIA_4);
+    EXPECT_EQ(GetRematchTrainerIdVSSeeker(TRAINER_MARIA_4), TRAINER_NONE);
+    EXPECT(AddBagItem(ITEM_VS_SEEKER, 1));
+    EXPECT_EQ(GetRematchTrainerIdVSSeeker(TRAINER_MARIA_4), TRAINER_MARIA_4);
+    gSaveBlock1Ptr->trainerRematches[REMATCH_VS_ROUTE117_TESS] = 1;
+    EXPECT(!ShouldTryRematchBattleForTrainerId(TRAINER_MARIA_4));
+    FlagSet(FLAG_NEO_VS_SEEKER_CHARGING);
+    EXPECT(ShouldTryRematchBattleForTrainerId(TRAINER_MARIA_4));
+    gSaveBlock1Ptr->trainerRematchStepCounter = 0;
+    for (u32 i = 1; i < VSSEEKER_RECHARGE_STEPS; i++)
+        EXPECT(!UpdateVsSeekerStepCounter());
+    EXPECT(UpdateVsSeekerStepCounter());
+    EXPECT(!FlagGet(FLAG_NEO_VS_SEEKER_CHARGING));
+    EXPECT_EQ(gSaveBlock1Ptr->trainerRematches[REMATCH_VS_ROUTE117_TESS], 0);
+    EXPECT_EQ(gSaveBlock1Ptr->trainerRematchStepCounter, VSSEEKER_RECHARGE_STEPS);
+    EXPECT(!ShouldTryRematchBattleForTrainerId(TRAINER_MARIA_4));
+    FlagSet(FLAG_NEO_VS_SEEKER_CHARGING);
+    gSaveBlock1Ptr->trainerRematches[REMATCH_VS_ROUTE117_TESS] = 1;
+    MapResetTrainerRematches(MAP_GROUP(MAP_ROUTE103), MAP_NUM(MAP_ROUTE103));
+    EXPECT(!FlagGet(FLAG_NEO_VS_SEEKER_CHARGING));
+    EXPECT_EQ(gSaveBlock1Ptr->trainerRematches[REMATCH_VS_ROUTE117_TESS], 0);
+    EXPECT_EQ(gSaveBlock1Ptr->trainerRematchStepCounter, VSSEEKER_RECHARGE_STEPS);
+    ClearTrainerFlag(TRAINER_MARIA_4);
+    EXPECT_EQ(GetRematchTrainerIdVSSeeker(TRAINER_MARIA_4), TRAINER_NONE);
+}
+TEST("Neo Route103 and Route110 ordinary rematch indices remain save bounded")
+{
+    static const u16 trainers[] = {TRAINER_RHETT, TRAINER_MARCOS, TRAINER_ISABELLE, TRAINER_PETE, TRAINER_EDWARD, TRAINER_JACLYN, TRAINER_DALE, TRAINER_TIMMY, TRAINER_KALEB, TRAINER_JOSEPH};
+    EXPECT_EQ(REMATCH_VS_ROUTE103_RHETT, 88);
+    EXPECT_EQ(REMATCH_VS_ROUTE110_JOSEPH, 97);
+    EXPECT_EQ(REMATCH_TOTAL_ENTRIES, 98);
+    EXPECT_EQ(ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches), 100);
+    for (u32 i = 0; i < ARRAY_COUNT(trainers); i++)
+    {
+        s32 slot = FirstBattleTrainerIdToRematchTableId(gRematchTable, trainers[i]);
+        EXPECT_EQ(slot, 88 + i);
+        EXPECT_EQ(TrainerIdToRematchTableId(gRematchTable, trainers[i]), slot);
+        EXPECT_EQ(GetRematchIdxByTrainerIdx(trainers[i]), -1);
+        EXPECT_EQ(gRematchTable[slot].trainerIds[1], trainers[i]);
+        EXPECT_EQ(gRematchTable[slot].mapNum, i < 4 ? MAP_NUM(MAP_ROUTE103) : MAP_NUM(MAP_ROUTE110));
+    }
 }
 #endif

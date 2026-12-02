@@ -580,6 +580,15 @@ u8 MapGridGetMetatileLayerTypeAt(s32 x, s32 y)
     // Keep ordinary bridge underpasses and shared tileset attributes unchanged.
     if (MapGridIsNeoRoute118DeckAt(x, y))
         return METATILE_LAYER_TYPE_COVERED;
+#if !IS_FRLG
+    // The north rail's foreground was covering the player's hat on y7.
+    // Move this particular rail run behind sprites; leave shared rails,
+    // cycling-road underpasses and other Route118 terrain unchanged.
+    if (gMapHeader.mapLayoutId == LAYOUT_ROUTE118
+     && y == 6 + MAP_OFFSET && x >= 19 + MAP_OFFSET && x <= 27 + MAP_OFFSET
+     && MapGridGetMetatileIdAt(x, y) == 0x2F2)
+        return METATILE_LAYER_TYPE_COVERED;
+#endif
     return MapGridGetMetatileAttributeAt(x, y, METATILE_ATTRIBUTE_LAYER_TYPE);
 }
 

@@ -165,11 +165,25 @@ Route110_EventScript_PlayerRidingAcroBike::
 
 Route110_EventScript_Edward::
 	trainerbattle_single TRAINER_EDWARD, Route110_Text_EdwardIntro, Route110_Text_EdwardDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route110_EventScript_EdwardRematch
+	msgbox Route110_Text_EdwardPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route110_EventScript_EdwardRematch:
+	trainerbattle_rematch TRAINER_EDWARD, Route110_Text_EdwardIntro, Route110_Text_EdwardDefeated
 	msgbox Route110_Text_EdwardPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route110_EventScript_Jaclyn::
 	trainerbattle_single TRAINER_JACLYN, Route110_Text_JaclynIntro, Route110_Text_JaclynDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route110_EventScript_JaclynRematch
+	msgbox Route110_Text_JaclynPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route110_EventScript_JaclynRematch:
+	trainerbattle_rematch TRAINER_JACLYN, Route110_Text_JaclynIntro, Route110_Text_JaclynDefeated
 	msgbox Route110_Text_JaclynPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -196,6 +210,13 @@ Route110_EventScript_EdwinRematch::
 
 Route110_EventScript_Dale::
 	trainerbattle_single TRAINER_DALE, Route110_Text_DaleIntro, Route110_Text_DaleDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route110_EventScript_DaleRematch
+	msgbox Route110_Text_DalePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route110_EventScript_DaleRematch:
+	trainerbattle_rematch TRAINER_DALE, Route110_Text_DaleIntro, Route110_Text_DaleDefeated
 	msgbox Route110_Text_DalePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -279,6 +300,13 @@ Route110_EventScript_IsabelRematch::
 
 Route110_EventScript_Timmy::
 	trainerbattle_single TRAINER_TIMMY, Route110_Text_TimmyIntro, Route110_Text_TimmyDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route110_EventScript_TimmyRematch
+	msgbox Route110_Text_TimmyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route110_EventScript_TimmyRematch:
+	trainerbattle_rematch TRAINER_TIMMY, Route110_Text_TimmyIntro, Route110_Text_TimmyDefeated
 	msgbox Route110_Text_TimmyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -287,11 +315,25 @@ Route110_EventScript_Unused::
 
 Route110_EventScript_Kaleb::
 	trainerbattle_double TRAINER_KALEB, Route110_Text_KalebIntro, Route110_Text_KalebDefeated, Route110_NeoKalebNeedTwo
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route110_EventScript_KalebRematch
+	msgbox Route110_Text_KalebPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route110_EventScript_KalebRematch:
+	trainerbattle_rematch_double TRAINER_KALEB, Route110_Text_KalebIntro, Route110_Text_KalebDefeated, Route110_NeoKalebNeedTwo
 	msgbox Route110_Text_KalebPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route110_EventScript_Joseph::
 	trainerbattle_single TRAINER_JOSEPH, Route110_Text_JosephIntro, Route110_Text_JosephDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route110_EventScript_JosephRematch
+	msgbox Route110_Text_JosephPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route110_EventScript_JosephRematch:
+	trainerbattle_rematch TRAINER_JOSEPH, Route110_Text_JosephIntro, Route110_Text_JosephDefeated
 	msgbox Route110_Text_JosephPostBattle, MSGBOX_AUTOCLOSE
 	end
 
