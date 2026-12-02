@@ -35,7 +35,7 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | --- | --- | --- |
 | 3.1 | YELLOW | Verify Route 117 twelve advanced trainer encounters |
 | 3.2 | YELLOW | Increase Route 117 wild levels and diversity |
-| 3.3 | RED | Increase Route 101/102 trainer density |
+| 3.3 | YELLOW | Increase Route 101/102 trainer density |
 | 3.4 | YELLOW | Improve Route 110–118 parties |
 | 3.5 | YELLOW | Expand accessible Electric types |
 | 3.6 | YELLOW | Verify Gible at least 5% desert encounter rate |
@@ -194,3 +194,9 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 
 - Updated 15 route encounter tables: 101, 102, 103, 104, 110, 111, 112, 115, 116, 117, 118, 105, 106, 107, 108. Kept original encounter slot counts, global rates, all original species per edited route and encounter method, other maps, IDs and save structure. All added land species are already in the regional Pokédex. Route 117 land levels now 24–31 (12 distinct species); Electric-type slots total 35%. Route 110 adds Magnemite, Yamper, Voltorb; Chinchou added to Super Rod slots on 105–108. Gible on 111 now 15% of normal land slots, up from 5%; preserve desert access gates. Route 113/114 postgame approach and already curated 109/119/120 left unchanged this pass. 3.2 and 3.5 yellow; 3.6 source slot audit passed, runtime still yellow. Static checks only, no compilation.
 - Counts: 1 green, 58 yellow, 36 red, 10 white. Next: trainer parties and retired trainer-ID reuse, preserving Route 102 badge-six gate.
+
+### Round 3B — Route trainer expansion and double battles
+
+- Expanded or rebalanced 31 trainer parties. Four former Mossdeep Gym trainers (Preston, Virgil, Blake, Hannah) now appear across Routes 101/102 after badge six; the retired Gym has no object events. Preserved trainer numeric IDs, defeat flag allocation, rematch table and existing object indices. Old civilian guidance remains visible before badge six; no new trainers at the Littleroot gate. Existing Build 26 saves should retain structure; old defeat flags for these formerly retired trainers may affect saves from much older versions. Full cross-reference and emulator QA still pending.
+- New double battles: Virgil and Hannah on 101/102, Kaleb on 110, Shayla on 112. All use standard trainerbattle_double commands with a two-conscious-Pokémon check and matching party setting. Added/varied underdeveloped teams on 103, 110, 111, 112 and 115 without modifying Gym/faction bosses, postgame route gates or existing 117/119/120 trainer tiers. Regional species and unchanged trainer header order validated; party limit six enforced. 3.3 yellow; 3.4, 3.7, 3.8 remain yellow until full audit/runtime QA. Counts: 1 green, 59 yellow, 35 red, 10 white (105).
+- Next round: Stern level/mechanic rework, audit Wattson/Portable PC and gym rewards, then P0 Escape Rope and Relicrest Center regressions. Compile consolidated branch before claiming verified gameplay.

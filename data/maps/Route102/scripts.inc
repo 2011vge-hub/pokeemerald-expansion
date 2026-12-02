@@ -4,9 +4,12 @@ Route102_MapScripts::
 
 Route102_NeoOnTransition:
 	clearflag FLAG_TEMP_1
+	clearflag FLAG_TEMP_2
 	goto_if_set FLAG_BADGE06_GET, Route102_NeoTrainersReady
 	setflag FLAG_TEMP_1
+	end
 Route102_NeoTrainersReady:
+	setflag FLAG_TEMP_2
 	end
 
 Route102_EventScript_LittleBoy::
@@ -115,3 +118,27 @@ Route102_Text_RouteSignOldale:
 Route102_Text_RouteSignPetalburg:
 	.string "ROUTE 102\n"
 	.string "{LEFT_ARROW} PETALBURG CITY$"
+
+Route102_NeoBlake::
+	trainerbattle_single TRAINER_BLAKE, Route102_NeoBlakeIntro, Route102_NeoBlakeDefeat
+	msgbox Route102_NeoBlakeAfter, MSGBOX_AUTOCLOSE
+	end
+Route102_NeoBlakeIntro:
+	.string "The old GYM closed years ago.\pI still train whenever I can.$"
+Route102_NeoBlakeDefeat:
+	.string "Your training shows.$"
+Route102_NeoBlakeAfter:
+	.string "The trail is safer with RANGERS here.$"
+
+Route102_NeoHannah::
+	trainerbattle_double TRAINER_HANNAH, Route102_NeoHannahIntro, Route102_NeoHannahDefeat, Route102_NeoHannahNeedTwo
+	msgbox Route102_NeoHannahAfter, MSGBOX_AUTOCLOSE
+	end
+Route102_NeoHannahIntro:
+	.string "Let's practice working as a team.$"
+Route102_NeoHannahDefeat:
+	.string "That was excellent teamwork.$"
+Route102_NeoHannahAfter:
+	.string "Keep both partners ready to battle.$"
+Route102_NeoHannahNeedTwo:
+	.string "Bring two POKéMON that can battle.$"

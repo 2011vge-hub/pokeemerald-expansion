@@ -286,7 +286,7 @@ Route110_EventScript_Unused::
 	end
 
 Route110_EventScript_Kaleb::
-	trainerbattle_single TRAINER_KALEB, Route110_Text_KalebIntro, Route110_Text_KalebDefeated
+	trainerbattle_double TRAINER_KALEB, Route110_Text_KalebIntro, Route110_Text_KalebDefeated, Route110_NeoKalebNeedTwo
 	msgbox Route110_Text_KalebPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1033,3 +1033,6 @@ Route110_NeoNullScoutAfter:
 	.string "The others make so much noise.\p"
 	.string "All signals return to zero.\n"
 	.string "Remember that.$"
+
+Route110_NeoKalebNeedTwo:
+	.string "Bring two POKéMON that can battle.$"

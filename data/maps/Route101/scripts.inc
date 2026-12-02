@@ -5,6 +5,8 @@ Route101_MapScripts::
 Route101_OnTransition:
 	setvar VAR_TEMP_4, 0
 	clearflag FLAG_TEMP_2
+	setflag FLAG_TEMP_3
+	clearflag FLAG_TEMP_5
 	call_if_set FLAG_BADGE06_GET, Route101_NeoHideCheckpointRocks
 	setflag FLAG_TEMP_1
 	setflag FLAG_HIDE_ROUTE_101_BIRCH_ZIGZAGOON_BATTLE
@@ -13,6 +15,8 @@ Route101_OnTransition:
 
 Route101_NeoHideCheckpointRocks:
 	setflag FLAG_TEMP_2
+	clearflag FLAG_TEMP_3
+	setflag FLAG_TEMP_5
 	return
 
 Route101_OnFrame:
@@ -241,3 +245,27 @@ Route101_Text_RouteSign:
 	.string "ROUTE 101\n"
 	.string "{UP_ARROW} OLDALE TOWN$"
 
+
+Route101_NeoPreston::
+	trainerbattle_single TRAINER_PRESTON, Route101_NeoPrestonIntro, Route101_NeoPrestonDefeat
+	msgbox Route101_NeoPrestonAfter, MSGBOX_AUTOCLOSE
+	end
+Route101_NeoPrestonIntro:
+	.string "I used to train at MOSSDEEP.\pNow I watch the southern trail.$"
+Route101_NeoPrestonDefeat:
+	.string "Your focus is stronger than mine.$"
+Route101_NeoPrestonAfter:
+	.string "Stay alert near the ruins.$"
+
+Route101_NeoVirgil::
+	trainerbattle_double TRAINER_VIRGIL, Route101_NeoVirgilIntro, Route101_NeoVirgilDefeat, Route101_NeoVirgilNeedTwo
+	msgbox Route101_NeoVirgilAfter, MSGBOX_AUTOCLOSE
+	end
+Route101_NeoVirgilIntro:
+	.string "A RANGER must protect both partners.\pLet me test your coordination.$"
+Route101_NeoVirgilDefeat:
+	.string "You read our movements perfectly.$"
+Route101_NeoVirgilAfter:
+	.string "Don't let your guard down in the woods.$"
+Route101_NeoVirgilNeedTwo:
+	.string "Bring two POKéMON that can battle.$"

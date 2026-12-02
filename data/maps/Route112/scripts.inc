@@ -102,7 +102,7 @@ Route112_EventScript_Bryant::
 	end
 
 Route112_EventScript_Shayla::
-	trainerbattle_single TRAINER_SHAYLA, Route112_Text_ShaylaIntro, Route112_Text_ShaylaDefeat
+	trainerbattle_double TRAINER_SHAYLA, Route112_Text_ShaylaIntro, Route112_Text_ShaylaDefeat, Route112_NeoShaylaNeedTwo
 	msgbox Route112_Text_ShaylaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -141,3 +141,6 @@ Route112_Text_RouteSignLavaridge:
 	.string "ROUTE 112\n"
 	.string "{LEFT_ARROW} LAVARIDGE TOWN$"
 
+
+Route112_NeoShaylaNeedTwo:
+	.string "Bring two POKéMON that can battle.$"
