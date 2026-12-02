@@ -397,3 +397,8 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 ### Round 15 follow-up — Route117 Day Care first-double playtest
 
 - Player reports positive battle availability and strength at the first Route117 battle west of Mauville beside the Day Care. Delta screenshot shows opposing female Lv35 Linoone and male Lv36 Hariyama against player Lv23 Cranidos and Lv27 Floatzel; actual double-battle entry and displayed enemy levels confirmed. Player approves the opening difficulty. Battle outcome, remaining roster, other eleven encounters, experience payout and full route completion not yet confirmed. Keep rows 3.1/3.7 yellow; preserve this opening matchup and current difficulty pending further testing. No gameplay edits.
+
+
+### Round 15 follow-up — HM replacement
+
+- Delta screenshot confirms Cranidos Lv28 cannot replace Rock Smash with Slam because vanilla HM protection is enabled. Source inspection shows both battle level-up learning and summary-screen replacement use CannotForgetMove, controlled by P_CAN_FORGET_HIDDEN_MOVE. Commit 6d97aec enables that existing configuration switch, preserving move IDs, field behavior and save structures. No badge/equipment authorization changes. Compile and runtime replay (level-up and TM replacement, plus field traversal without HM moves) pending; do not award additional completion credit or declare fixed in the already distributed ROM. Track under integration/regression and existing player bug objectives; 105 rows retained.
