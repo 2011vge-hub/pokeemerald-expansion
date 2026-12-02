@@ -164,8 +164,8 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 12.4 | WHITE | Verify reciprocal warps and story gates |
 | 12.5 | WHITE | Audit ROM and RAM |
 | 12.6 | WHITE | Verify Build 26 save compatibility |
-| 12.7 | WHITE | Compile consolidated Emerald ROM |
-| 12.8 | WHITE | Run automated regression checks |
+| 12.7 | YELLOW | Compile consolidated Emerald ROM |
+| 12.8 | YELLOW | Run automated regression checks |
 | 12.9 | WHITE | Complete targeted emulator verification |
 | 12.10 | WHITE | Prepare downloadable Build 27 ROM and checklist |
 
@@ -214,3 +214,9 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 - Relicrest Center: found identical shared nurse wrapper to Mauville, plus irrelevant CableClub resume on a single-floor clinic with no upstairs warp. Shared heal effect contains unchecked task/sprite/palette allocation paths; root cause not confirmed. Local fallback bypasses ball/monitor effect and Union Room callback, preserves heal, music, nurse dialogue, heal statistic, follower refresh and Pokerus notice. Normal Centers unchanged; gold-card variant and ball animation temporarily absent in this clinic. 1.2 yellow, workaround not verified. No global heap/palette changes without reproducer.
 - Vs. Seeker: eliminated second unchecked rematch-array write that stored full trainer ID in u8 readiness slot, guarded response/object/sprite indexing and recharge movement lookup. Portable PC full script located in data/scripts/pc.inc: one-time Hale call after badge 3, recovery for existing saves on first R+Start, normal storage special and no physical PC animation/debug menu. Both still require runtime checks.
 - Source counts: 1 green, 63 yellow, 31 red, 10 white. No new flags, IDs, layout or save changes. Remaining progression gates and first-heal cause require emulator QA. Compilation separate from this commit.
+
+### Round 5B — consolidated CI verification
+
+- Opened CI-only draft PR #10 on pinned snapshot 02b13ccc02770a0240e595aa60ee1a908f0f996b against an isolated prior-revision base; no production merge required. CI run 46811343026. build-leafgreen: in_progress; build-firered: in_progress; test: in_progress; release: in_progress; build-emerald: in_progress; docs_validate: success.
+- No emulator verification or ROM artifact retrieval yet. Build/test statuses are recorded against the pinned code revision, not future commits. Next round: inspect CI results and fix compile failures, audit existing progression blockers (Mauville bridge, Dewford exits, Slateport shoreline, Littleroot border) before remaining Littleroot story and Fortree base construction.
+- Current counts: 1 green, 65 yellow, 31 red, 8 white.
