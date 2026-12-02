@@ -116,10 +116,10 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 
 | ID | Status | Task |
 | --- | --- | --- |
-| 9.1 | RED | Register independent map |
-| 9.2 | RED | Duplicate New Mauville native interior layout |
-| 9.3 | RED | Implement blue/green security switches |
-| 9.4 | RED | Remove generator, Voltorb and wild encounters |
+| 9.1 | YELLOW | Register independent map |
+| 9.2 | YELLOW | Duplicate New Mauville native interior layout |
+| 9.3 | YELLOW | Implement blue/green security switches |
+| 9.4 | YELLOW | Remove generator, Voltorb and wild encounters |
 | 9.5 | RED | Place Null grunts |
 | 9.6 | RED | Implement keycard carrier |
 | 9.7 | RED | Implement locked security door |
@@ -247,3 +247,11 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 - Rechecked reciprocal New Mauville return, Dewford Gym exit, Route118 connection and retired rival scripts. No new native map edits. Shoreline visuals, bridge traversal, Dewford collision and Littleroot freeze still require emulator QA. Counts: 1 green, 68 yellow, 28 red, 8 white. Next: fresh CI and Fortree B1F map construction.
 
 - Patrol compilation: CI-only draft PR #12 pins 995d950a5237a758daf65f145d6e0300d6520c0e. Labels run 46813403037: skipped; CI run 46813402865: in_progress. No artifact retrieval or gameplay testing. Prior Emerald/release success applies only to b94dd5b. Next prompt: retrieve new CI results and begin actual Fortree B1F construction; do not repeat completed rounds.
+
+### Round 7A — native Fortree B1F foundation
+
+- CI 46813402865 on 995d950: Emerald, release and docs passed; FireRed/LeafGreen failed; automated test still in progress at last query. This is not a build of the new B1F revision. No Emerald compilation correction required for that pinned revision.
+- Registered FortreeNullBase_B1F at the end of the existing Fortree map group and appended an independent layout. Exact original New Mauville map and border blobs duplicated by SHA (3362-byte 41x41 map and 8-byte border); original paths, events, generator and Wattson mission unchanged. B1F retains nine native switch triggers, with isolated one-way blue/green circuits using map-local VAR_TEMP_1/2. Both initialize closed; each button opens only its own circuit; map load/resume restores both local states. Reentry intentionally resets the puzzle. No copied item balls, Voltorb, red switch, generator dialogue or encounter entries; generator artwork remains in the duplicated block data until native collision edits can be verified.
+- One staged return warp uses the original native entrance coordinate (32,33) and valid Fortree Gym warp 0. The Gym entrance is deliberately not activated; the return is not yet reciprocal. No B2F destination or invalid warp added. Binary connector cannot supply the original bytes losslessly for collision inspection, so no guessed staircase, door or guard positions were committed.
+- Trainer table has all 864 Emerald slots occupied; former Fortree trainer slots 401,402,404,654,655,803 are candidates only. Former Gym scripts no longer battle, and inspected match-call/Vs. Seeker files showed no direct references, but branch-wide reference search was inconclusive. Unused flag candidates 0x273–0x276 likewise require complete reference and save audit. No trainer IDs, flags or save structures changed. Mandatory guard waves, keycard and locked door remain red; do not reuse retired IDs until audited and handle old defeat flags before mandatory battles.
+- Counts: 1 green, 72 yellow, 24 red, 8 white (105 total). Source-only implementation; compile and emulator tests pending. Next: verify native map collision via lossless checkout, audit retired IDs/flags, build door/keycard and two sequential mandatory double battles, then B2F landing/reciprocal warps. Keep entrance sealed until all three floors and return paths exist.

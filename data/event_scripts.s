@@ -1769,3 +1769,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/neo_relicrest_progression.inc"
 
 	.include "data/maps/NeoCoastalCyclingRoad/scripts.inc"
+
+	.include "data/maps/FortreeNullBase_B1F/scripts.inc"
