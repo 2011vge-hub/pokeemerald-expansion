@@ -25,7 +25,7 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 2.2 | YELLOW | Verify rival outside Lavaridge Gym |
 | 2.3 | YELLOW | Verify existing post-Flannery saves receive Vs. Seeker |
 | 2.4 | YELLOW | Verify recharge and rematches |
-| 2.5 | RED | Expand eligible rematch rosters |
+| 2.5 | YELLOW | Expand eligible rematch rosters |
 | 2.6 | YELLOW | Verify Hale Portable PC reward and shortcut |
 | 2.7 | YELLOW | Preserve Flannery challenging team |
 
@@ -162,7 +162,7 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 12.2 | YELLOW | Resolve merge conflicts and preserve concurrent changes |
 | 12.3 | YELLOW | Audit trainer IDs, flags and map registrations |
 | 12.4 | YELLOW | Verify reciprocal warps and story gates |
-| 12.5 | WHITE | Audit ROM and RAM |
+| 12.5 | YELLOW | Audit ROM and RAM |
 | 12.6 | WHITE | Verify Build 26 save compatibility |
 | 12.7 | YELLOW | Compile consolidated Emerald ROM |
 | 12.8 | YELLOW | Run automated regression checks |
@@ -287,3 +287,9 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 
 - Concurrent CI 46819992253 Emerald and release failed in src/data/trainers.party:11392: excess elements in gTrainers[1][585].trainerName. Root cause is the 11-character MENACE STAN label exceeding the fixed trainer name array. Shortened battle name to STAN, preserving Pokemaniac class/portrait and full MENACE STAN overworld title/dialogue. No trainer/save structure expansion. Added regression assertion for the shortened battle name.
 - Consolidated run 46820555737 passed expanded Fortree static collision, gate ordering, cell approach, retreat and 13 explicit victory callback checks before compilation. All gameplay remains emulator-untested; outer entrance sealed. New CI requested for this hotfix.
+
+### Round 8A — rematch repair and memory audit
+
+- CI 46818355984 Emerald/release/docs/test passed; 46820555737 Emerald/release failed Stan trainer name overflow (already fixed); 46820685726 Emerald and expanded structural checks passed; release/test pending at first check. Linker reported ROM 26941012/33554432 B (80.29%), EWRAM 226424/262144 B (86.37%), IWRAM 28392/32768 B (86.65%). Remaining 6613420 ROM, 35720 EWRAM, 4376 IWRAM bytes. Static link allocation only, no peak heap or runtime instrumentation. No memory layout edits.
+- Route 117 active Dylan/Maria/Lydia/Isaac/Anna & Meg use _2 trainer identities, but old rematch scripts/table required hidden _1 flags. Rebound their existing five rematch table rows and active scripts to _2 -> _5, retained badge-five rematch gate, numeric rematch indices, party ordering, and all repurposed _3/_4 slots. Prior _2 defeat flags now qualify; old hidden _1 scripts no longer form the active rematch identity. Expanded five _5 rosters (Lv42–45, 4–6 mons) and 12 existing Dusty/Rose/Edwin rematch tiers (Lv28–50, 3–4 mons) using existing species; base parties unchanged. No new trainer IDs, flags or saved rematch entries. Static regression checks added, emulator rematch selection and old saves still untested.
+- Prior three-floor collision/victory, Stan roster/refusal scope, rescue and debrief source checks retained; outer Gym entrance remains sealed pending runtime proof. No furnishing graphics change or Build 26 runtime fixes this round. Add internal QA ROM artifact on successful Emerald build (not a playtest-ready release), hash and exact revision; no public release until required checks pass. Counts: 1 green, 98 yellow, 1 red, 5 white (105).

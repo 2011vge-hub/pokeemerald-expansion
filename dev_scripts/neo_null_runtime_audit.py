@@ -164,3 +164,21 @@ assert original[(0x276-512)*2]==0x60
 print("Fortree three-floor collision, gate sequencing, retreat and explicit victory callbacks passed (static).")
 
 assert '\nName: STAN\n' in stan, 'Fixed-width trainer name must remain short; full title belongs in dialogue.'
+
+
+# Route 117 active identities and existing rematch slot preservation.
+rematches=read("src/battle_setup.c")
+route117=read("data/maps/Route117/scripts.inc")
+parties=read("src/data/trainers.party")
+for name, label in [("DYLAN","Dylan"),("MARIA","Maria"),("ISAAC","Isaac"),("LYDIA","Lydia"),("ANNA_AND_MEG","Anna")]:
+    assert f"REMATCH(TRAINER_{name}_2, TRAINER_{name}_5, 0, 0, 0, MAP_ROUTE117)" in rematches
+    script=route117.split(f"Route117_Neo_{label}::",1)[1].split(f"Route117_Neo_{label}Intro:",1)[0]
+    assert f"goto_if_defeated TRAINER_{name}_2," in script
+    assert re.search(r"trainerbattle_rematch(?:_double)? TRAINER_"+name+r"_2,",script)
+    assert "goto_if_unset FLAG_BADGE05_GET" in script
+    assert len(re.findall(r"^Level: ",parties.split(f"=== TRAINER_{name}_5 ===",1)[1].split("=== TRAINER_",1)[0],re.M))>=4
+for name in ("DUSTY","ROSE","EDWIN"):
+    for tier in range(2,6):
+        party=parties.split(f"=== TRAINER_{name}_{tier} ===",1)[1].split("=== TRAINER_",1)[0]
+        assert 3<=len(re.findall(r"^Level: ",party,re.M))<=6
+print("Rematch identity and roster regression checks passed (static).")
