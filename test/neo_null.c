@@ -421,3 +421,33 @@ TEST("Neo Route118 both bridge lanes retain elevation three and clear landings")
     }
 }
 #endif
+
+#if !IS_FRLG
+TEST("Neo Dewford residential partitions preserve clear ladders and passages")
+{
+    LoadNullMap(MAP_GRANITE_CAVE_RESIDENTIAL_ANNEX);
+    EXPECT(Blocked(3, 6));
+    EXPECT(Blocked(17, 7));
+    EXPECT(!Blocked(5, 6));
+    EXPECT(!Blocked(14, 7));
+    EXPECT(!Blocked(10, 12));
+    EXPECT_EQ(Behavior(10, 12), MB_LADDER);
+    LoadNullMap(MAP_GRANITE_CAVE_REFUGE_HALL);
+    EXPECT(Blocked(3, 8));
+    EXPECT(!Blocked(9, 8));
+    EXPECT(!Blocked(9, 10));
+    EXPECT(!Blocked(16, 6));
+    EXPECT(!Blocked(9, 7));
+}
+TEST("Neo Route109 Briney dry causeway preserves boat water")
+{
+    LoadNullMap(MAP_ROUTE109);
+    for (s32 y = 0; y <= 25; y++)
+        for (s32 x = 20; x <= 22; x++)
+        {
+            EXPECT(!Blocked(x, y));
+            EXPECT_EQ(MapGridGetElevationAt(x + MAP_OFFSET, y + MAP_OFFSET), 3);
+        }
+    EXPECT_EQ(MapGridGetElevationAt(21 + MAP_OFFSET, 26 + MAP_OFFSET), 1);
+}
+#endif

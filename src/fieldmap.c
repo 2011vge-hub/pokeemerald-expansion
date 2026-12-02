@@ -167,6 +167,19 @@ void InitMapFromSavedGame(void)
             }
         }
     }
+#if !IS_FRLG
+    else if (gMapHeader.mapLayoutId == LAYOUT_GRANITE_CAVE_RESIDENTIAL_ANNEX
+          || gMapHeader.mapLayoutId == LAYOUT_GRANITE_CAVE_REFUGE_HALL)
+    {
+        // Rebuilt shelter partitions must not inherit stale floor blocks.
+        ClearSavedMapView();
+        if (MapGridGetCollisionAt(gSaveBlock1Ptr->pos.x + MAP_OFFSET, gSaveBlock1Ptr->pos.y + MAP_OFFSET))
+        {
+            gSaveBlock1Ptr->pos.x = 10;
+            gSaveBlock1Ptr->pos.y = 11;
+        }
+    }
+#endif
     // These rewritten maps derive their persistent collision state from flags.
     // Do not overlay cached blocks from an older build onto their native layout.
 #if !IS_FRLG
@@ -189,6 +202,11 @@ void InitMapFromSavedGame(void)
     if (gMapHeader.mapLayoutId == LAYOUT_ROUTE118)
         MapGridSetMetatileEntryAt(36 + MAP_OFFSET, 8 + MAP_OFFSET,
                                   gMapHeader.mapLayout->map[8 * gMapHeader.mapLayout->width + 36]);
+    if (gMapHeader.mapLayoutId == LAYOUT_ROUTE109)
+        for (s32 y = 0; y <= 25; y++)
+            for (s32 x = 20; x <= 22; x++)
+                MapGridSetMetatileEntryAt(x + MAP_OFFSET, y + MAP_OFFSET,
+                    gMapHeader.mapLayout->map[y * gMapHeader.mapLayout->width + x]);
 #endif
     RunOnLoadMapScript();
     UpdateTVScreensOnMap(gBackupMapLayout.width, gBackupMapLayout.height);

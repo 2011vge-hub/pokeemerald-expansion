@@ -68,6 +68,31 @@ def main():
     fortree = read("data/maps/FortreeCity_Gym/scripts.inc")
     for flag in ("FLAG_BADGE06_GET", "FLAG_NEO_FORTREE_REPORT", "FLAG_NEO_ARCHIVE_REPORTED"):
         require("goto_if_unset " + flag in fortree, "Fortree prerequisite missing")
+    # Native reconstruction keeps the original ladders, dry dock and room event anchors.
+    for name, width, height, start, anchors in (
+        ("GraniteCave_ResidentialAnnex", 21, 15, (10, 12), [(4, 4), (13, 4), (7, 11), (17, 8)]),
+        ("GraniteCave_RefugeHall", 19, 13, (9, 10), [(6, 6), (12, 5), (16, 6), (9, 7)]),
+        ("Route109", 40, 63, (21, 24), [(20, 0), (22, 0), (21, 25)]),
+    ):
+        raw = (ROOT / "data/layouts" / name / "map.bin").read_bytes()
+        require(len(raw) == width * height * 2, name + " native size mismatch")
+        def traversable(x, y):
+            if not (0 <= x < width and 0 <= y < height):
+                return False
+            offset = (y * width + x) * 2
+            return int.from_bytes(raw[offset:offset + 2], "little") & 0xFC00 == 0x3000
+        seen = set()
+        pending = [start]
+        while pending:
+            x, y = pending.pop()
+            if (x, y) in seen or not traversable(x, y):
+                continue
+            seen.add((x, y))
+            pending.extend(((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)))
+        require(all(anchor in seen for anchor in anchors), name + " disconnected event or landing")
+        if name == "Route109":
+            require(all(traversable(x, y) for x in range(20, 23) for y in range(26)), "Briney causeway regression")
+            require(raw[(26 * width + 21) * 2:(26 * width + 21) * 2 + 2] == b"\x70\x11", "Boat water overwritten")
     # Route118 native repair and narrowly scoped Route103 encounter rebalance.
     bridge = (ROOT / "data/layouts/Route118/map.bin").read_bytes()
     require(len(bridge) == 80 * 20 * 2, "Route118 layout dimensions changed")
