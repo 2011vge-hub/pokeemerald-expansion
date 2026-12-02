@@ -4,12 +4,12 @@ LavaridgeTown_MapScripts::
 	.byte 0
 
 LavaridgeTown_OnTransition:
-	call_if_set FLAG_NEO_MAUVILLE_BRIEFED, LavaridgeTown_NeoSkipLegacyReward
 	setflag FLAG_VISITED_LAVARIDGE_TOWN
 	call_if_set FLAG_WHITEOUT_TO_LAVARIDGE, LavaridgeTown_EventScript_ClearLavaridgeWhiteOut
 	call_if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, LavaridgeTown_EventScript_ShowMtChimneyTrainers
 	call Common_EventScript_SetupRivalGfxId
 	call Common_EventScript_SetupRivalOnBikeGfxId
+	call_if_set FLAG_NEO_MAUVILLE_BRIEFED, LavaridgeTown_NeoSkipLegacyReward
 	call_if_eq VAR_LAVARIDGE_TOWN_STATE, 1, LavaridgeTown_EventScript_CheckSetRivalPos
 	call_if_eq VAR_LAVARIDGE_TOWN_STATE, 1, LavaridgeTown_EventScript_HideMapNamePopup
 	end
@@ -17,6 +17,21 @@ LavaridgeTown_OnTransition:
 LavaridgeTown_NeoSkipLegacyReward:
 	setvar VAR_LAVARIDGE_TOWN_STATE, 2
 	setflag FLAG_HIDE_LAVARIDGE_TOWN_RIVAL
+	setflag FLAG_HIDE_LAVARIDGE_TOWN_RIVAL_ON_BIKE
+	goto_if_unset FLAG_DEFEATED_LAVARIDGE_GYM, LavaridgeTown_NeoVsSeekerReturn
+	goto_if_set FLAG_NEO_VS_SEEKER_RECEIVED, LavaridgeTown_NeoVsSeekerReturn
+	clearflag FLAG_HIDE_LAVARIDGE_TOWN_RIVAL
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ne VAR_0x8004, 5, LavaridgeTown_NeoVsSeekerReturn
+	goto_if_eq VAR_0x8005, 15, LavaridgeTown_NeoQueueVsSeeker
+	goto_if_eq VAR_0x8005, 16, LavaridgeTown_NeoQueueVsSeeker
+	return
+
+LavaridgeTown_NeoQueueVsSeeker:
+	setvar VAR_LAVARIDGE_TOWN_STATE, 3
+	return
+
+LavaridgeTown_NeoVsSeekerReturn:
 	return
 
 LavaridgeTown_EventScript_ClearLavaridgeWhiteOut::
@@ -45,6 +60,7 @@ LavaridgeTown_EventScript_HideMapNamePopup::
 
 LavaridgeTown_OnFrame:
 	map_script_2 VAR_LAVARIDGE_TOWN_STATE, 1, LavaridgeTown_EventScript_RivalGiveGoGoggles
+	map_script_2 VAR_LAVARIDGE_TOWN_STATE, 3, LavaridgeTown_NeoVsSeekerAuto
 	.2byte 0
 
 LavaridgeTown_EventScript_RivalGiveGoGoggles::
@@ -421,3 +437,71 @@ LavaridgeTown_EventScript_HerbTerrace::
 
 LavaridgeTown_Text_HerbTerrace:
 	.string "HERB TERRACE\nKeep the spring channels clear.$"
+
+@ Neo Emerald: rival's post-Heat Badge gift. The same NPC also supports existing saves.
+LavaridgeTown_NeoVsSeekerAuto:
+	lockall
+	setvar VAR_LAVARIDGE_TOWN_STATE, 2
+	applymovement LOCALID_LAVARIDGE_RIVAL, LavaridgeTown_NeoVsSeekerFaceLeft
+	waitmovement 0
+	applymovement LOCALID_PLAYER, LavaridgeTown_NeoVsSeekerFaceRight
+	waitmovement 0
+	goto LavaridgeTown_NeoVsSeekerGift
+
+LavaridgeTown_NeoVsSeekerTalk::
+	lockall
+	faceplayer
+	goto LavaridgeTown_NeoVsSeekerGift
+
+LavaridgeTown_NeoVsSeekerGift:
+	goto_if_unset FLAG_DEFEATED_LAVARIDGE_GYM, LavaridgeTown_NeoVsSeekerEnd
+	goto_if_set FLAG_NEO_VS_SEEKER_RECEIVED, LavaridgeTown_NeoVsSeekerEnd
+	checkitem ITEM_VS_SEEKER, 1
+	goto_if_eq VAR_RESULT, TRUE, LavaridgeTown_NeoVsSeekerExplain
+	msgbox LavaridgeTown_NeoTextVsSeekerGift, MSGBOX_DEFAULT
+	giveitem ITEM_VS_SEEKER
+	goto_if_eq VAR_RESULT, FALSE, LavaridgeTown_NeoVsSeekerBagFull
+
+LavaridgeTown_NeoVsSeekerExplain:
+	msgbox LavaridgeTown_NeoTextVsSeekerExplain, MSGBOX_DEFAULT
+	setflag FLAG_NEO_VS_SEEKER_RECEIVED
+	setflag FLAG_HIDE_LAVARIDGE_TOWN_RIVAL
+	closemessage
+	removeobject LOCALID_LAVARIDGE_RIVAL
+	releaseall
+	end
+
+LavaridgeTown_NeoVsSeekerBagFull:
+	msgbox LavaridgeTown_NeoTextVsSeekerBagFull, MSGBOX_DEFAULT
+LavaridgeTown_NeoVsSeekerEnd:
+	releaseall
+	end
+
+LavaridgeTown_NeoVsSeekerFaceLeft:
+	face_left
+	step_end
+
+LavaridgeTown_NeoVsSeekerFaceRight:
+	face_right
+	step_end
+
+LavaridgeTown_NeoTextVsSeekerGift:
+	.string "You beat FLANNERY!\p"
+	.string "Refining our skills is a must if\n"
+	.string "we're going to make it as RANGERS.\p"
+	.string "Oh! I got something just for you!$"
+
+LavaridgeTown_NeoTextVsSeekerExplain:
+	.string "Take it and try it out on some\n"
+	.string "TRAINERS nearby.\p"
+	.string "It lets you challenge TRAINERS\n"
+	.string "you've already beaten.\p"
+	.string "It usually won't work inside GYMS\n"
+	.string "or on GYM LEADERS, though.\p"
+	.string "Walk 100 steps to recharge it.\p"
+	.string "Don't fall behind! Our next battle\n"
+	.string "won't be easy for you!$"
+
+LavaridgeTown_NeoTextVsSeekerBagFull:
+	.string "Make some room in your BAG.\n"
+	.string "I'll be right here!$"

@@ -2049,11 +2049,9 @@ void ClearCurrentTrainerWantRematchVsSeeker(void)
 #if FREE_MATCH_CALL == FALSE
     if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && FlagGet(I_VS_SEEKER_CHARGING) && (I_VS_SEEKER_CHARGING != 0))
     {
-        for (u32 i = 0; i < REMATCH_TABLE_ENTRIES; i++)
-        {
-            if (gSaveBlock1Ptr->trainerRematches[i] == TRAINER_BATTLE_PARAM.opponentA)
-                gSaveBlock1Ptr->trainerRematches[i] = 0;
-        }
+        s32 tableId = TrainerIdToRematchTableId(gRematchTable, TRAINER_BATTLE_PARAM.opponentA);
+        if (tableId >= 0 && tableId < REMATCH_SPECIAL_TRAINER_START && tableId < ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches))
+            gSaveBlock1Ptr->trainerRematches[tableId] = 0;
     }
 #endif //FREE_MATCH_CALL
 }
@@ -2154,7 +2152,8 @@ void TryUpdateRandomTrainerRematches(u16 mapGroup, u16 mapNum)
 #if FREE_MATCH_CALL == FALSE
 static u16 GetRematchTrainerId(u16 trainerId)
 {
-    if (FlagGet(I_VS_SEEKER_CHARGING) && (I_VS_SEEKER_CHARGING != 0))
+    if (FlagGet(I_VS_SEEKER_CHARGING) && (I_VS_SEEKER_CHARGING != 0)
+        && (u32)FirstBattleTrainerIdToRematchTableId(gRematchTable, trainerId) < REMATCH_SPECIAL_TRAINER_START)
         return GetRematchTrainerIdVSSeeker(trainerId);
     else
         return GetRematchTrainerIdFromTable(gRematchTable, trainerId);
