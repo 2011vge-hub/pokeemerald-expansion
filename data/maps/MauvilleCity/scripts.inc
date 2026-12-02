@@ -693,6 +693,9 @@ Mauville_NeoGridAssigned:
 Mauville_NeoGridDirections:
 	msgbox Mauville_NeoGridDirectionsText, MSGBOX_YESNO
 	goto_if_ne VAR_RESULT, YES, Mauville_NeoGridDecline
+	@ Scripted shuttle skips SetupWarp; record the actual outdoor departure tile.
+	getplayerxy VAR_0x8004, VAR_0x8005
+	setescapewarp MAP_MAUVILLE_CITY, VAR_0x8004, VAR_0x8005
 	warp MAP_NEW_MAUVILLE_ENTRANCE, 4, 5
 	waitstate
 	release

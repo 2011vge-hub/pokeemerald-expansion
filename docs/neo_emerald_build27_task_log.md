@@ -8,8 +8,8 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 
 | ID | Status | Task |
 | --- | --- | --- |
-| 1.1 | RED | Correct reusable Escape Rope destination |
-| 1.2 | RED | Resolve Relicrest Center first-heal graphical corruption |
+| 1.1 | YELLOW | Correct reusable Escape Rope destination |
+| 1.2 | YELLOW | Resolve Relicrest Center first-heal graphical corruption |
 | 1.3 | YELLOW | Verify Slateport beach textures and collision |
 | 1.4 | YELLOW | Verify Dewford Underground textures, NPC visibility and exit warps |
 | 1.5 | YELLOW | Remove unintended vanilla rival encounters |
@@ -207,3 +207,10 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 - Wattson retains six species/levels (42–48), moves and Mega; Electrode Light Clay, Manectric Lightning Rod and Smart Switching/Ace Pokemon. Rewrote battle dialogue and two Gym trainer conversations with memory decline and technical clarity; clarified grid briefing and survey lead directions. No new flags, maps, trainer IDs or save layout.
 - Static audit: Slateport shipyard 1F/2F/tidal deck reciprocal warp chain, Neo Stern sprite, badge-four guard, Tide Badge/Scald and bag-full retry; Mauville badges 1–4 and grid-report gate, basement key, generator state 2, engineer report/mission credit, badge-five, Thunderbolt retry and NeoEast dispatch, Route 118 badge-five bridge trigger and Winona/Fabian handoff. Updated dispatch to name Winona. Flannery post-badge calls Neo_PortablePC_Issue; R+Start field input requires badge three/on foot/eligible map and excludes restricted modes. Portable PC script body not located in inspected includes; no claim of full runtime verification. Reward flags unchanged.
 - Source validation: six members per leader, unchanged trainer header order, existing party moves and AI syntax, item constants and Pelipper/Relicanth/Lanturn/Sharpedo/Manectric abilities checked. Consolidated compilation and emulator QA pending. Counts: 1 green, 61 yellow, 33 red, 10 white (105). Next: Escape Rope destination and Relicrest Center crash/graphic corruption; trace warp and healing state before targeted fixes.
+
+### Round 5A — targeted stability corrections
+
+- Escape Rope/Dig: New Mauville scripted shuttle now records actual outdoor departure coordinates before warp; Dewford Underground 1F refreshes its Route 106 entrance anchor (48,17, one tile below outdoor warp at 48,16, matching standard engine convention). Corrected a destination warp array index mix-up and added a destination bounds check. Normal cave warp logic, reusable item, Teleport and whiteout untouched. Stale save already deep in a cave may require exiting/reentering; other reported cave failures not reproduced. Verify Route 106 landing and all cave entry directions in emulator. 1.1 yellow.
+- Relicrest Center: found identical shared nurse wrapper to Mauville, plus irrelevant CableClub resume on a single-floor clinic with no upstairs warp. Shared heal effect contains unchecked task/sprite/palette allocation paths; root cause not confirmed. Local fallback bypasses ball/monitor effect and Union Room callback, preserves heal, music, nurse dialogue, heal statistic, follower refresh and Pokerus notice. Normal Centers unchanged; gold-card variant and ball animation temporarily absent in this clinic. 1.2 yellow, workaround not verified. No global heap/palette changes without reproducer.
+- Vs. Seeker: eliminated second unchecked rematch-array write that stored full trainer ID in u8 readiness slot, guarded response/object/sprite indexing and recharge movement lookup. Portable PC full script located in data/scripts/pc.inc: one-time Hale call after badge 3, recovery for existing saves on first R+Start, normal storage special and no physical PC animation/debug menu. Both still require runtime checks.
+- Source counts: 1 green, 63 yellow, 31 red, 10 white. No new flags, IDs, layout or save changes. Remaining progression gates and first-heal cause require emulator QA. Compilation separate from this commit.
