@@ -217,11 +217,10 @@ void VsSeekerResetObjectMovementAfterChargeComplete(void)
             continue;
 
         movementType = GetRandomFaceDirectionMovementType();
-        TryGetObjectEventIdByLocalIdAndMap(templates[i].localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objEventId);
-        objectEvent = &gObjectEvents[objEventId];
-
-        if (!ObjectEventIdIsSane(objEventId))
+        if (TryGetObjectEventIdByLocalIdAndMap(templates[i].localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objEventId)
+         || !ObjectEventIdIsSane(objEventId))
             continue;
+        objectEvent = &gObjectEvents[objEventId];
 
         SetTrainerMovementType(objectEvent, movementType);
         templates[i].movementType = movementType;
@@ -608,7 +607,7 @@ static bool8 ObjectEventIdIsSane(u8 objectEventId)
         return FALSE;
     struct ObjectEvent *objectEvent = &gObjectEvents[objectEventId];
 
-    if (objectEvent->active && gMapHeader.events->objectEventCount >= objectEvent->localId && gSprites[objectEvent->spriteId].data[0] == objectEventId)
+    if (objectEvent->active && objectEvent->spriteId < MAX_SPRITES && gMapHeader.events->objectEventCount >= objectEvent->localId && gSprites[objectEvent->spriteId].data[0] == objectEventId)
         return TRUE;
     return FALSE;
 }
@@ -834,15 +833,20 @@ static void StartAllRespondantIdleMovements(void)
     for (i = 0; i < sVsSeeker->numRematchableTrainers; i++)
     {
         j = sVsSeeker->trainerIdxArray[i];
-        struct ObjectEvent *objectEvent = &gObjectEvents[sVsSeeker->trainerInfo[j].objectEventId];
+        if (j < 0 || j >= ARRAY_COUNT(sVsSeeker->trainerInfo))
+            continue;
+        u8 objectId = sVsSeeker->trainerInfo[j].objectEventId;
+        if (!ObjectEventIdIsSane(objectId))
+            continue;
+        struct ObjectEvent *objectEvent = &gObjectEvents[objectId];
 
         if (ShouldChangeMovementForTrainerType(objectEvent->trainerType))
         {
-            if (ObjectEventIdIsSane(sVsSeeker->trainerInfo[j].objectEventId))
-                SetTrainerMovementType(objectEvent, sVsSeeker->runningBehaviourEtcArray[i]);
+            SetTrainerMovementType(objectEvent, sVsSeeker->runningBehaviourEtcArray[i]);
             TryOverrideTemplateCoordsForObjectEvent(objectEvent, sVsSeeker->runningBehaviourEtcArray[i]);
         }
-        gSaveBlock1Ptr->trainerRematches[VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[j].localId)] = GetRematchTrainerIdVSSeeker(sVsSeeker->trainerInfo[j].trainerIdx);
+        // Readiness was already written by the response handler. Never overwrite
+        // its u8 tier with a full trainer ID or index by an invalid table ID.
     }
 #endif //FREE_MATCH_CALL
 }

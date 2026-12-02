@@ -8,8 +8,8 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 
 | ID | Status | Task |
 | --- | --- | --- |
-| 1.1 | RED | Correct reusable Escape Rope destination |
-| 1.2 | RED | Resolve Relicrest Center first-heal graphical corruption |
+| 1.1 | YELLOW | Correct reusable Escape Rope destination |
+| 1.2 | YELLOW | Resolve Relicrest Center first-heal graphical corruption |
 | 1.3 | YELLOW | Verify Slateport beach textures and collision |
 | 1.4 | YELLOW | Verify Dewford Underground textures, NPC visibility and exit warps |
 | 1.5 | YELLOW | Remove unintended vanilla rival encounters |
@@ -106,9 +106,9 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 8.4 | YELLOW | Remove inaccessible/inappropriate vanilla interior warps |
 | 8.5 | YELLOW | Complete abandoned laboratory appearance |
 | 8.6 | YELLOW | Verify cabinet, journal and recorder |
-| 8.7 | RED | Implement May encounter with dedicated sprite |
+| 8.7 | YELLOW | Implement May encounter with dedicated sprite |
 | 8.8 | RED | Add Null grunt battles |
-| 8.9 | RED | Replace Kleavor marker with visible encounter |
+| 8.9 | YELLOW | Replace Kleavor marker with visible encounter |
 | 8.10 | YELLOW | Verify level 55 Kleavor battle/capture |
 | 8.11 | YELLOW | Verify Hale report and subsequent progression |
 
@@ -164,8 +164,8 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 12.4 | WHITE | Verify reciprocal warps and story gates |
 | 12.5 | WHITE | Audit ROM and RAM |
 | 12.6 | WHITE | Verify Build 26 save compatibility |
-| 12.7 | WHITE | Compile consolidated Emerald ROM |
-| 12.8 | WHITE | Run automated regression checks |
+| 12.7 | YELLOW | Compile consolidated Emerald ROM |
+| 12.8 | YELLOW | Run automated regression checks |
 | 12.9 | WHITE | Complete targeted emulator verification |
 | 12.10 | WHITE | Prepare downloadable Build 27 ROM and checklist |
 
@@ -207,3 +207,31 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 - Wattson retains six species/levels (42–48), moves and Mega; Electrode Light Clay, Manectric Lightning Rod and Smart Switching/Ace Pokemon. Rewrote battle dialogue and two Gym trainer conversations with memory decline and technical clarity; clarified grid briefing and survey lead directions. No new flags, maps, trainer IDs or save layout.
 - Static audit: Slateport shipyard 1F/2F/tidal deck reciprocal warp chain, Neo Stern sprite, badge-four guard, Tide Badge/Scald and bag-full retry; Mauville badges 1–4 and grid-report gate, basement key, generator state 2, engineer report/mission credit, badge-five, Thunderbolt retry and NeoEast dispatch, Route 118 badge-five bridge trigger and Winona/Fabian handoff. Updated dispatch to name Winona. Flannery post-badge calls Neo_PortablePC_Issue; R+Start field input requires badge three/on foot/eligible map and excludes restricted modes. Portable PC script body not located in inspected includes; no claim of full runtime verification. Reward flags unchanged.
 - Source validation: six members per leader, unchanged trainer header order, existing party moves and AI syntax, item constants and Pelipper/Relicanth/Lanturn/Sharpedo/Manectric abilities checked. Consolidated compilation and emulator QA pending. Counts: 1 green, 61 yellow, 33 red, 10 white (105). Next: Escape Rope destination and Relicrest Center crash/graphic corruption; trace warp and healing state before targeted fixes.
+
+### Round 5A — targeted stability corrections
+
+- Escape Rope/Dig: New Mauville scripted shuttle now records actual outdoor departure coordinates before warp; Dewford Underground 1F refreshes its Route 106 entrance anchor (48,17, one tile below outdoor warp at 48,16, matching standard engine convention). Corrected a destination warp array index mix-up and added a destination bounds check. Normal cave warp logic, reusable item, Teleport and whiteout untouched. Stale save already deep in a cave may require exiting/reentering; other reported cave failures not reproduced. Verify Route 106 landing and all cave entry directions in emulator. 1.1 yellow.
+- Relicrest Center: found identical shared nurse wrapper to Mauville, plus irrelevant CableClub resume on a single-floor clinic with no upstairs warp. Shared heal effect contains unchecked task/sprite/palette allocation paths; root cause not confirmed. Local fallback bypasses ball/monitor effect and Union Room callback, preserves heal, music, nurse dialogue, heal statistic, follower refresh and Pokerus notice. Normal Centers unchanged; gold-card variant and ball animation temporarily absent in this clinic. 1.2 yellow, workaround not verified. No global heap/palette changes without reproducer.
+- Vs. Seeker: eliminated second unchecked rematch-array write that stored full trainer ID in u8 readiness slot, guarded response/object/sprite indexing and recharge movement lookup. Portable PC full script located in data/scripts/pc.inc: one-time Hale call after badge 3, recovery for existing saves on first R+Start, normal storage special and no physical PC animation/debug menu. Both still require runtime checks.
+- Source counts: 1 green, 63 yellow, 31 red, 10 white. No new flags, IDs, layout or save changes. Remaining progression gates and first-heal cause require emulator QA. Compilation separate from this commit.
+
+### Round 5B — consolidated CI verification
+
+- Opened CI-only draft PR #10 on pinned snapshot 02b13ccc02770a0240e595aa60ee1a908f0f996b against an isolated prior-revision base; no production merge required. CI run 46811343026. build-leafgreen: in_progress; build-firered: in_progress; test: in_progress; release: in_progress; build-emerald: in_progress; docs_validate: success.
+- No emulator verification or ROM artifact retrieval yet. Build/test statuses are recorded against the pinned code revision, not future commits. Next round: inspect CI results and fix compile failures, audit existing progression blockers (Mauville bridge, Dewford exits, Slateport shoreline, Littleroot border) before remaining Littleroot story and Fortree base construction.
+- Current counts: 1 green, 65 yellow, 31 red, 8 white.
+
+### Round 6A — CI diagnostics and Littleroot progression
+
+- CI run 46811343026: FireRed/LeafGreen fail on five Bram stock flags in shared shop.c; docs passed; Emerald/release/test still running at last query. Guarded the vendor-specific function with !IS_FRLG; no Emerald behavior changed. Fresh compile required.
+- Native bytes verified against original Git blob SHA for Littleroot 20x20, Mauville 40x20, Route118 80x20 and Slateport 40x60. Littleroot border, Route101 and Granite Cave raw binaries could not be hash-verified through the connector; no edits to their existing map blocks. Replaced Littleroot border with an 8-byte 2x2 tree pattern sampled from verified compatible town map, collision bits intact. Entrance freeze root cause unconfirmed; test fresh entry and save reload.
+- Route103 legacy level-five rival hidden on transition; removed obsolete Route118 Steven trigger coordinates and hide Steven on entry. Intended Rustboro rival unchanged. Littleroot house warps 0/1 blocked in engine, preserving indices and reciprocal lab warp 2. Slateport harbor alternate return now uses valid main harbor entrance 8 instead of out-of-bounds warp 9; old source index retained, shoreline texture/physical collision QA pending.
+- Added visible Kleavor via existing species graphics macro at the original marker position (14,14), remove on capture or defeat, retained Lv55 and lab checks. Dedicated Neo May sprite at (12,12) on verified plain walkable grass; optional one-time non-revealing dialogue, no battle or changes to later reveal. Reserved unused flag 0x272; no save layout changes. May dialogue is an implementation proposal, not additional canon. Species graphics availability and runtime sprite palette still need compilation/playtest. 8.7 and 8.9 yellow. Null trainers not yet added: existing trainer ID 568 is Rill despite UNUSED name, and retired rival slots need full reference audit before reuse.
+- Route118 native bridge rows 7/8 have elevation 3, collision 0; tile behavior and traversal still unverified. Dewford 1F/B1F–B5F/refuge/annex/survey/Center reciprocal JSON warps checked; raw cave layout not verified. New Mauville return points to Mauville warp 5 (Game Corner), needs a dedicated safe exit solution. No claim these are fixed. Counts: 1 green, 67 yellow, 29 red, 8 white, pending CI update.
+
+### Round 6B — linker recovery and safe return destinations
+
+- Round 5 pinned CI completed Emerald and release with linker failures: Round 4 dialogue replacement had accidentally removed 14 consecutive labels. Restored exact original text blocks from ef94583f00c79a062bd29815dc5d0af0a7a54cb3 without replacing the new dialogue or Round 5 escape anchor. All 14 unique undefined labels restored; fresh build needed.
+- Appended Mauville warp index 7 at verified clear road (13,12), next to the survey lead. New Mauville exit now returns to this dedicated arrival tile instead of Game Corner. Forward shuttle remains scripted; existing seven warp indices unchanged. Slateport inactive alternate harbor source now in bounds at (39,7), a water tile, and both harbor exits return via main entrance index 8. Native map blocks unchanged. Runtime landing, boat travel and coast collision untested.
+- CI 46811343026: build-leafgreen: failure; build-firered: failure; test: in_progress; release: failure; build-emerald: failure; docs_validate: success. Old build failures remain historical; repaired source awaits fresh CI. No emulator verification. Next round: compile this revision; finish trainer ID audit and add Littleroot Null battles; begin real Fortree B1F map registration/creation after build is stable.
+- Counts: {"GREEN":1,"YELLOW":67,"RED":29,"WHITE":8}.

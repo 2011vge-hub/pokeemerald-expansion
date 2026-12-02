@@ -4,8 +4,7 @@ Route103_MapScripts::
 	.byte 0
 
 Route103_OnTransition:
-	call Common_EventScript_SetupRivalGfxId
-	call ProfBirch_EventScript_UpdateLocation
+	setflag FLAG_HIDE_ROUTE_103_RIVAL
 	end
 
 Route103_OnLoad:
