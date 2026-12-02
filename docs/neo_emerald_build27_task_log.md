@@ -133,20 +133,20 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | ID | Status | Task |
 | --- | --- | --- |
 | 10.1 | YELLOW | Construct physical layout |
-| 10.2 | RED | Establish combat-focused security challenge |
-| 10.3 | RED | Place stronger Null trainers and double battles |
-| 10.4 | RED | Implement B2F keycard |
-| 10.5 | RED | Implement locked staircase to B3F |
+| 10.2 | YELLOW | Establish combat-focused security challenge |
+| 10.3 | YELLOW | Place stronger Null trainers and double battles |
+| 10.4 | YELLOW | Implement B2F keycard |
+| 10.5 | YELLOW | Implement locked staircase to B3F |
 | 10.6 | YELLOW | Verify reciprocal warps and retreat |
 
 ## 11. Fortree Null B3F
 
 | ID | Status | Task |
 | --- | --- | --- |
-| 11.1 | RED | Construct detention facility |
-| 11.2 | RED | Implement final security encounters |
-| 11.3 | RED | Construct Birch cell |
-| 11.4 | RED | Construct Menace Stan adjacent cell |
+| 11.1 | YELLOW | Construct detention facility |
+| 11.2 | YELLOW | Implement final security encounters |
+| 11.3 | YELLOW | Construct Birch cell |
+| 11.4 | YELLOW | Construct Menace Stan adjacent cell |
 | 11.5 | RED | Implement approved Stan team and dialogue |
 | 11.6 | RED | Implement approved cell interactions |
 | 11.7 | RED | Implement Birch rescue |
@@ -262,3 +262,11 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 - Native collision and elevation simulation established solvable blue-then-green path (58/173/410/648 reachable tiles for four switch states before NPC/geometry edits). Modified only generator alcove x30–39 y1–8; original New Mauville data untouched. B1F independent circuit activation now persists using 0x27A/0x27B for safe retreat and reentry. Door at (30,5) opens with keycard flag; carrier at (27,6) accessible before the door. One-tile corridor, automatic waves at (32,5)/(35,5), blocking guards at (33,5)/(36,5), gated native stairwell doorway at (38,4). No actual stair-art metatile exists in inspected BikeShop attributes; native doorway is a functional placeholder for the stairwell, not final descending-stair artwork. Static flood-fill with six NPC collision positions confirmed key accessibility, each wave order, final doorway and retreat. Native behavior 0x60 nonanimated door verified; emulator traversal remains untested.
 - Repository-wide git grep on candidate symbols found only original constants, party headers and six legacy settrainerflag calls in FortreeCity_Gym_SetGymTrainers; removed those six calls while retaining label. Reused IDs 401,402,404,654,655,803 as six Null guards, 21 Pokémon Lv50–57 including two four-Pokémon doubles. Party order and MAX_TRAINERS_COUNT unchanged. Audited unused 0x273–0x27B before allocation; separate persistent clear/key/door/wave flags; clear stale original trainer flag immediately before a not-yet-cleared encounter, mark independent flag only after confirmed victory, no clearing completed fights. Keycard is a persistent mission credential (no inventory ID added). All NPCs hide on defeat; two-conscious-Pokémon fallback, no automatic healing. No save struct changes; old saves and battle scripts require emulator QA.
 - Appended B2F to Fortree group/layout list; built 17x13 native BikeShop combat hall foundation with valid native door tile, return warp 0 -> B1F warp 1, B1F warp 1 -> B2F warp 0. No B3F warp or combat on B2F yet. Former Gym remains sealed; original B1F exit warp 0 is staged and not reciprocal until entrance enabled. Added structural audit step before Emerald compile. No random or static wild encounters on either floor. New map scripts Emerald-only guard added to avoid new FRLG script-link references. Counts: 1 green, 82 yellow, 16 red, 6 white (105 total); no gameplay task green without emulator proof. Next: compile, fix failures, verify corridor and battle execution, finish stairwell art and B2F combat/keycard/B3F; preserve sealed entrance until all retreat paths are tested.
+
+### Round 7C — lower-floor security and detention foundation
+
+- CI 46813402865 and 46814579757: Emerald, release, automated test, docs passed; FRLG failed. CI 46816002201: Emerald, release, structural checks and docs passed; test pending at initial check. No new Emerald compile failure to repair.
+- Dedicated lower-floor audit PR #16 / run 46817530460 passed; recovered B1F/B2F and native BikeShop metatile/attribute bytes; git grep identified retired Mossdeep trainer references confined to old Gym battle scripts, set_gym_trainers helper, headers and parties. Reused six of eight candidates (245,246,575,582,583,584); removed their legacy battle commands and settrainerflag calls, retained other slots. Party order 864 unchanged. Reserved unused flags 0x27C–0x282. Explicit victory callbacks and engine HasEnoughMonsForDoubleBattle precheck now apply to B1F and lower floors; follower hidden in narrow corridors. No emulator/save test performed. Trainer flags cleared only immediately before first uncleared fight.
+- B1F native door placeholder replaced by dedicated staircase metatile 0x2F8 (MB_LADDER). Independent NeoNullFacility secondary tileset uses original BikeShop graphics/palettes/animation, duplicates original 248 metatile definitions and adds two stair-tread composites built from native floor/edge tiles; New Mauville untouched. Artwork is native composite, visual appearance still needs emulator inspection. B2F/B3F return stair 0x2F9. No new tile graphics or palette allocations.
+- B2F 17x13 map rebuilt with five Null guards (Lv56–61; two mandatory doubles), accessible keycard carrier, independent physical gate, two blocking combat rows and gated staircase. B3F 17x13 detention layout with final double guard Lv60–62, two adjacent barred cells, Birch and Menace Stan NPCs. Guard victory opens both cell entrances; placeholder non-revealing dialogue only. Stan approved team, battle, interactions, rescue/extraction/debrief remain unimplemented. B2F warp 1 <-> B3F warp 0 registered; B1F/B2F warp indices preserved. Static collision flood-fill passed on gate/key access, mandatory wave order, retreat and both cell approaches. No wild encounters. Gym entrance remains sealed. B1F/B2F/B3F all need emulator testing.
+- Counts: 1 green, 90 yellow, 8 red, 6 white (105). Next: compile, verify runtime and stairs, implement Stan approved encounter/interactions, Birch extraction and Mossdeep debrief; keep entrance sealed until full progression and retreat safe.

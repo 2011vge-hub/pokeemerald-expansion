@@ -415,3 +415,6 @@ const u16 gMetatileAttributes_HallOfFame[] = INCBIN_U16("data/tilesets/secondary
 const u16 gMetatiles_University[] = INCBIN_U16("data/tilesets/secondary/university/metatiles.bin");
 
 const u16 gMetatileAttributes_University[] = INCBIN_U16("data/tilesets/secondary/university/metatile_attributes.bin");
+
+const u16 gMetatiles_NeoNullFacility[] = INCBIN_U16("data/tilesets/secondary/neo_null_facility/metatiles.bin");
+const u16 gMetatileAttributes_NeoNullFacility[] = INCBIN_U16("data/tilesets/secondary/neo_null_facility/metatile_attributes.bin");

@@ -1563,3 +1563,14 @@ const struct Tileset gTileset_University =
     .metatileAttributes = gMetatileAttributes_University,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_NeoNullFacility =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BikeShop,
+    .palettes = gTilesetPalettes_BikeShop,
+    .metatiles = gMetatiles_NeoNullFacility,
+    .metatileAttributes = gMetatileAttributes_NeoNullFacility,
+    .callback = InitTilesetAnim_BikeShop,
+};

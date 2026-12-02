@@ -690,13 +690,13 @@
 #define FLAG_NEO_NULL_B1F_WAVE2 0x279 // Fortree Null B1F persistent state
 #define FLAG_NEO_NULL_B1F_BLUE 0x27A // Fortree Null B1F persistent state
 #define FLAG_NEO_NULL_B1F_GREEN 0x27B // Fortree Null B1F persistent state
-#define FLAG_UNUSED_0x27C  0x27C // Unused Flag
-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
-#define FLAG_UNUSED_0x280  0x280 // Unused Flag
-#define FLAG_UNUSED_0x281  0x281 // Unused Flag
-#define FLAG_UNUSED_0x282  0x282 // Unused Flag
+#define FLAG_NEO_NULL_B2F_SCOUT 0x27C // Fortree Null lower-floor state
+#define FLAG_NEO_NULL_B2F_PATROL 0x27D // Fortree Null lower-floor state
+#define FLAG_NEO_NULL_B2F_KEY 0x27E // Fortree Null lower-floor state
+#define FLAG_NEO_NULL_B2F_WAVE1 0x27F // Fortree Null lower-floor state
+#define FLAG_NEO_NULL_B2F_WAVE2 0x280 // Fortree Null lower-floor state
+#define FLAG_NEO_NULL_B2F_DOOR 0x281 // Fortree Null lower-floor state
+#define FLAG_NEO_NULL_B3F_GUARD 0x282 // Fortree Null lower-floor state
 #define FLAG_UNUSED_0x283  0x283 // Unused Flag
 #define FLAG_UNUSED_0x284  0x284 // Unused Flag
 #define FLAG_UNUSED_0x285  0x285 // Unused Flag

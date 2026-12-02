@@ -4464,30 +4464,40 @@ Level: 51
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_SAMANTHA ===
-Name: SAMANTHA
-Class: Psychic
-Pic: Psychic F
-Gender: Female
-Music: Intense
+Name: NULL GRUNT
+Class: Pkmn Trainer 1
+Pic: Neo Null M
+Gender: Male
+Music: Suspicious
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Xatu
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Spiritomb
+Level: 56
+
+Houndoom
+Level: 57
+
+Grumpig
+Level: 57
 
 === TRAINER_MAURA ===
-Name: MAURA
-Class: Psychic
-Pic: Psychic F
-Gender: Female
-Music: Intense
+Name: NULL GRUNT
+Class: Pkmn Trainer 1
+Pic: Neo Null M
+Gender: Male
+Music: Suspicious
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Kadabra
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Froslass
+Level: 57
+
+Dusknoir
+Level: 58
+
+Gallade
+Level: 58
 
 === TRAINER_KAYLA ===
 Name: KAYLA
@@ -11199,17 +11209,25 @@ Level: 13
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 === TRAINER_SYLVIA ===
-Name: SYLVIA
-Class: Hex Maniac
-Pic: Hex Maniac
-Gender: Female
+Name: NULL GRUNT
+Class: Pkmn Trainer 1
+Pic: Neo Null M
+Gender: Male
 Music: Suspicious
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Meditite
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Banette
+Level: 57
+
+Absol
+Level: 58
+
+Gardevoir
+Level: 59
+
+Spiritomb
+Level: 59
 
 === TRAINER_LEONARDO ===
 Name: LEONARDO
@@ -11308,43 +11326,67 @@ Level: 37
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_NATE ===
-Name: NATE
-Class: Gentleman
-Pic: Gentleman
+Name: NULL GRUNT
+Class: Pkmn Trainer 1
+Pic: Neo Null M
 Gender: Male
-Music: Rich
-Double Battle: No
-AI: Check Bad Move
+Music: Suspicious
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching
 
-Spoink
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Dusclops
+Level: 58
+
+Grimmsnarl
+Level: 59
+
+Houndoom
+Level: 59
+
+Xatu
+Level: 60
 
 === TRAINER_KATHLEEN ===
-Name: KATHLEEN
-Class: Hex Maniac
-Pic: Hex Maniac
-Gender: Female
+Name: NULL GRUNT
+Class: Pkmn Trainer 1
+Pic: Neo Null M
+Gender: Male
 Music: Suspicious
-Double Battle: No
-AI: Check Bad Move
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching
 
-Kadabra
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Dusknoir
+Level: 59
+
+Gallade
+Level: 60
+
+Spiritomb
+Level: 60
+
+Froslass
+Level: 61
 
 === TRAINER_CLIFFORD ===
-Name: CLIFFORD
-Class: Gentleman
-Pic: Gentleman
+Name: NULL GRUNT
+Class: Pkmn Trainer 1
+Pic: Neo Null M
 Gender: Male
-Music: Rich
-Double Battle: No
-AI: Check Bad Move
+Music: Suspicious
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching
 
-Girafarig
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Dusknoir
+Level: 60
+
+Houndoom
+Level: 61
+
+Grimmsnarl
+Level: 61
+
+Gardevoir
+Level: 62
 
 === TRAINER_NICHOLAS ===
 Name: NICHOLAS

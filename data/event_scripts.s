@@ -1773,4 +1773,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 #if !IS_FRLG
 	.include "data/maps/FortreeNullBase_B1F/scripts.inc"
 	.include "data/maps/FortreeNullBase_B2F/scripts.inc"
+	.include "data/maps/FortreeNullBase_B3F/scripts.inc"
 #endif

@@ -9561,7 +9561,7 @@
       "width": 41,
       "height": 41,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_BikeShop",
+      "secondary_tileset": "gTileset_NeoNullFacility",
       "border_filepath": "data/layouts/FortreeNullBase_B1F/border.bin",
       "blockdata_filepath": "data/layouts/FortreeNullBase_B1F/map.bin",
       "layout_version": "emerald"
@@ -9572,9 +9572,20 @@
       "width": 17,
       "height": 13,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_BikeShop",
+      "secondary_tileset": "gTileset_NeoNullFacility",
       "border_filepath": "data/layouts/FortreeNullBase_B2F/border.bin",
       "blockdata_filepath": "data/layouts/FortreeNullBase_B2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FORTREE_NULL_BASE_B3F",
+      "name": "FortreeNullBase_B3F_Layout",
+      "width": 17,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_NeoNullFacility",
+      "border_filepath": "data/layouts/FortreeNullBase_B3F/border.bin",
+      "blockdata_filepath": "data/layouts/FortreeNullBase_B3F/map.bin",
       "layout_version": "emerald"
     }
   ]
