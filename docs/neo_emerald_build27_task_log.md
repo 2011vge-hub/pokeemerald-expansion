@@ -93,7 +93,7 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 7.2 | YELLOW | Verify Psychic/Fairy double battle |
 | 7.3 | YELLOW | Verify sixth badge reward |
 | 7.4 | YELLOW | Complete Norman memorial dialogue and trigger |
-| 7.5 | YELLOW | Verify Route 101 rocks disappear after badge six |
+| 7.5 | GREEN | Verify Route 101 rocks disappear after badge six |
 | 7.6 | YELLOW | Verify Littleroot investigation activation |
 
 ## 8. Ruined Littleroot
@@ -116,7 +116,7 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 
 | ID | Status | Task |
 | --- | --- | --- |
-| 9.1 | YELLOW | Register independent map |
+| 9.1 | GREEN | Register independent map |
 | 9.2 | YELLOW | Duplicate New Mauville native interior layout |
 | 9.3 | YELLOW | Implement blue/green security switches |
 | 9.4 | YELLOW | Remove generator, Voltorb and wild encounters |
@@ -125,7 +125,7 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 9.7 | YELLOW | Implement locked security door |
 | 9.8 | YELLOW | Construct first mandatory double checkpoint |
 | 9.9 | YELLOW | Construct second mandatory double checkpoint |
-| 9.10 | YELLOW | Replace generator with descending stairs |
+| 9.10 | GREEN | Replace generator with descending stairs |
 | 9.11 | RED | Verify puzzle and persistent battle completion |
 
 ## 10. Fortree Null B2F
@@ -137,7 +137,7 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 10.3 | YELLOW | Place stronger Null trainers and double battles |
 | 10.4 | YELLOW | Implement B2F keycard |
 | 10.5 | YELLOW | Implement locked staircase to B3F |
-| 10.6 | YELLOW | Verify reciprocal warps and retreat |
+| 10.6 | GREEN | Verify reciprocal warps and retreat |
 
 ## 11. Fortree Null B3F
 
@@ -149,8 +149,8 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 11.4 | YELLOW | Construct Menace Stan adjacent cell |
 | 11.5 | YELLOW | Implement approved Stan team and dialogue |
 | 11.6 | YELLOW | Implement approved cell interactions |
-| 11.7 | YELLOW | Implement Birch rescue |
-| 11.8 | YELLOW | Implement Hale emergency extraction |
+| 11.7 | GREEN | Implement Birch rescue |
+| 11.8 | GREEN | Implement Hale emergency extraction |
 | 11.9 | YELLOW | Implement Mossdeep debrief |
 | 11.10 | YELLOW | Reveal approved Null backstory without premature twists |
 
@@ -360,3 +360,12 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 - Rows 12.6/12.9: locally extracted bundled Linux x86-64 mGBA and loaded with LD_LIBRARY_PATH pointing to its lib directory. Executed the actual ROM via gba_input_qa.py with a private duplicate of the original 128 KiB Build 26 battery save. Visually inspected Continue screen (two badges, 12:48), Route111 field, movement, Start menu opening/closing, six-member party screen including existing HP/faint status, Bag item list, return from both submenus, save confirmation and overwrite on the isolated copy, successful saved-game message. Fresh emulator process loaded resulting SRAM and displayed the same location, badge count and party/HP. Original input and ROM hashes unchanged. No private save, screenshots, personal identifiers or save hash uploaded to repository. Scope is one existing save at Route111; full inventory/flags byte-for-byte semantics, healing, Relicrest first-heal, later badges, route traversal and alternate legacy saves remain unverified. Both rows stay yellow.
 - Rows 7.5/8.1: compiled badge-six connection/retreat and stale viewport/legacy cast engine tests pass; original entrance freeze has not been reproduced or cleared with player-driven traversal. Fortree circuit, gate, B3F restoration, internal reciprocal warp and HQ rival-selection engine tests pass; no input-driven B1F–B3F battle, Stan, extraction or debrief certification. Keep public Fortree Gym entrance sealed; 9.11 remains RED. No new map, art, script or save-format changes in this local QA round. Other previously open runtime blockers remain open.
 - 105 rows retained: 3 GREEN, 99 YELLOW, 1 RED, 2 WHITE. Build 27 remains HOLD. Do not mistake historical artifact Build-26 filename for release qualification.
+
+
+### Round 14 — deterministic checkpoint implementation and targeted player-input QA
+
+- Production branch entered at 2e9056f (QA log-only revision). Reused checksum-verified f62692f production ROM and core from 46905992802, with 13/13 dedicated engine tests and 19/19 source validators previously passed. CI 46909858949 and 46912089746 still in progress at retrieval; no new compile or regression count claimed. Harness commit e194799 adds steps-file, checkpoint serialization/resume, ROM/core/state hash verification, separate battery SRAM sidecar and read-only memory hash inspection. Local tested file blob f621bfbd509dfeb8128af9ee3492041d60a7e7e9 matches committed blob. Core did not expose system/video RAM via standard memory API; SRAM only. Two independent 7-step replays from the same field checkpoint yielded identical frame hashes and byte-identical SRAM sidecars. Deliberately mismatched ROM, core, state and SRAM hashes rejected. mGBA state alone did not retain battery RAM; separate sidecar required. Default CI smoke still compatible; no checkpoint or private save added to repo.
+- Rows 1.2/3.6/12.6/12.9: original unmodified save replay moved on Route111 and encountered a wild Lv24 Gible. Continuous Route111-to-Relicrest route not finished (wild encounter interruption); no 15% sampling claim. An initial coordinate-only private diagnostic fixture had stale viewport/invisible player, so rejected it and used the existing native Continue warp flag and validated sector checksums for controlled map entry. Two fresh-process healing runs (one uninterrupted 49-step replay) on a private Relicrest fixture walked from town arrival to center, interacted with the nurse, accepted healing, cleared dialogue, restored all six party members to full HP, moved, opened and closed menus. Persistent overlay not reproduced; also saved normally inside the center and restarted from the resulting isolated battery copy with full HP preserved. Native Ranger Nav displayed rank/mission status, called Hale, provided the current objective and restored field control. The original save remained byte-identical; no private save, derived fixture, checkpoint, frame, player data or private hash published. Row 1.2 remains yellow for normal approach/alternate legacy state coverage; no speculative healing-script edit.
+- Rows 7.5/8.1: privately modified five-badge and six-badge diagnostic battery copies used the existing Continue warp to Route101. Five badges: rocks visible, southward movement triggers restriction, northward retreat works. Six badges: rocks absent, separate Norman memorial requirement displayed. Six badges plus synthetic memorial flag: actual southward map connection entered Littleroot without freeze, arrival objective dialogue ran, player moved and returned north to Route101. No claim of earned badges, actual memorial visit, original freeze reproduction on old ROM, or complete archive campaign. Row 7.5 GREEN; row 8.1 remains yellow for broader legacy-save and border/visual QA.
+- Rows 9.1/9.3/9.10/10.6/11.7/11.8/11.9: private Continue-warp fixtures directly entered B1F, B2F, B3F. B1F physical blue button interaction changed the rendered circuit state. With explicitly synthetic security-clear flags, actual player inputs traversed B1F to B2F and back, and B2F to B3F and back. Actual Birch interaction from a guard-cleared fixture triggered emergency Nav exchange, extraction confirmation, Mossdeep HQ warp and complete debrief through Mt. Pyre assignment, NPC cleanup, restored movement/menu. Row 9.1 (registered independent map), 9.10 (descending stairs), 10.6 (reciprocal warps and retreat), 11.7 (Birch rescue) and 11.8 (Hale emergency extraction) GREEN for their targeted scope; 11.9 remains yellow pending one-time mission credit/reload and opposite gender path. Synthetic security flags are not battle victories. Keycard acquisition, both circuits as continuous puzzle, mandatory combat, insufficient-party handling, Stan fight/refusals/retreat, full mission prerequisites and one-time credit remain unverified; 9.11 remains RED and public entrance stays sealed. Visual detention placeholders still need native artwork; no graphics changes made.
+- Open items: actual Escape Rope, Dewford exits, Slateport collision, Mauville east bridge, cycling road, Fortree full battles, native artwork and end-to-end campaign. No gameplay scripts changed in Round 14; tangible code commit is the tested QA harness. 105 rows retained: 9 GREEN, 93 YELLOW, 1 RED, 2 WHITE; 102/105 progressed, release HOLD. Requalify latest CI when complete.
