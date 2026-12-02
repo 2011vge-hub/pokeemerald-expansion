@@ -404,3 +404,20 @@ TEST("Neo Weather Institute remains a quiet research stop without awarding victo
     EXPECT_EQ(VarGet(VAR_WEATHER_INSTITUTE_STATE), 0);
 }
 #endif
+
+#if !IS_FRLG
+TEST("Neo Route118 both bridge lanes retain elevation three and clear landings")
+{
+    LoadNullMap(MAP_ROUTE118);
+    for (s32 y = 7; y <= 8; y++)
+    {
+        for (s32 x = 12; x <= 38; x++)
+        {
+            EXPECT(!Blocked(x, y));
+            EXPECT_EQ(MapGridGetElevationAt(x + MAP_OFFSET, y + MAP_OFFSET), 3);
+        }
+        for (s32 x = 13; x <= 35; x++)
+            EXPECT_EQ(Behavior(x, y), MB_BRIDGE_OVER_OCEAN);
+    }
+}
+#endif

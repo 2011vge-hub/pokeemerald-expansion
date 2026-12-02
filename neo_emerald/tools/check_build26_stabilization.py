@@ -68,6 +68,25 @@ def main():
     fortree = read("data/maps/FortreeCity_Gym/scripts.inc")
     for flag in ("FLAG_BADGE06_GET", "FLAG_NEO_FORTREE_REPORT", "FLAG_NEO_ARCHIVE_REPORTED"):
         require("goto_if_unset " + flag in fortree, "Fortree prerequisite missing")
+    # Route118 native repair and narrowly scoped Route103 encounter rebalance.
+    bridge = (ROOT / "data/layouts/Route118/map.bin").read_bytes()
+    require(len(bridge) == 80 * 20 * 2, "Route118 layout dimensions changed")
+    def bridge_block(x, y):
+        off = (y * 80 + x) * 2
+        return int.from_bytes(bridge[off:off + 2], "little")
+    require(bridge_block(36, 8) == bridge_block(36, 7) == 0x300E, "Route118 lower landing regressed")
+    for y in (7, 8):
+        require(all(bridge_block(x, y) & 0xFC00 == 0x3000 for x in range(12, 39)), "Route118 deck collision or elevation regressed")
+    route103 = next(e for e in json.loads(read("src/data/wild_encounters.json"))["wild_encounter_groups"][0]["encounters"] if e["map"] == "MAP_ROUTE103")
+    grass = route103["land_mons"]["mons"]
+    require(len(grass) == 12 and len({m["species"] for m in grass}) >= 10, "Route103 grass diversity regressed")
+    require(all(6 <= m["min_level"] <= m["max_level"] <= 11 for m in grass), "Early Route103 grass power creep")
+    for id in ("DAISY", "ANDREW", "MARCOS", "RHETT", "PETE", "ISABELLE"):
+        require(len(re.findall(r"^Level:", trainer("TRAINER_" + id), re.M)) == 3, "Route103 ordinary trainer roster regressed")
+    for id in ("AMY_AND_LIV_2", "AMY_AND_LIV_4", "AMY_AND_LIV_5", "AMY_AND_LIV_6"):
+        require(len(re.findall(r"^Level:", trainer("TRAINER_" + id), re.M)) == 4, "Route103 twins rematch roster regressed")
+    for id in ("MIGUEL_2", "MIGUEL_3", "MIGUEL_4", "MIGUEL_5"):
+        require(len(re.findall(r"^Level:", trainer("TRAINER_" + id), re.M)) == 2, "Route103 Miguel rematch roster regressed")
     require("Double Battle: Yes" in trainer("TRAINER_RACHEL"), "Rachel battle mismatch")
     require("trainerbattle_double TRAINER_RACHEL" in read("data/maps/Route119/scripts.inc"), "Rachel script mismatch")
     field = read("src/fieldmap.c")

@@ -182,6 +182,14 @@ void InitMapFromSavedGame(void)
     {
         LoadSavedMapView();
     }
+#if !IS_FRLG
+    // The old Route118 lower bridge landing was an impassable rock.
+    // Restore just the repaired native block after loading a legacy viewport;
+    // leave other cached blocks alone and let map scripts restore weather.
+    if (gMapHeader.mapLayoutId == LAYOUT_ROUTE118)
+        MapGridSetMetatileEntryAt(36 + MAP_OFFSET, 8 + MAP_OFFSET,
+                                  gMapHeader.mapLayout->map[8 * gMapHeader.mapLayout->width + 36]);
+#endif
     RunOnLoadMapScript();
     UpdateTVScreensOnMap(gBackupMapLayout.width, gBackupMapLayout.height);
 }

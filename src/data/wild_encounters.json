@@ -353,17 +353,17 @@
               {
                 "min_level": 8,
                 "max_level": 11,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_SURSKIT"
               },
               {
                 "min_level": 8,
                 "max_level": 11,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_MARILL"
               },
               {
                 "min_level": 8,
                 "max_level": 11,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_TAILLOW"
               }
             ]
           },
