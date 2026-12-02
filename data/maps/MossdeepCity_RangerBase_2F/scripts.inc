@@ -2,11 +2,39 @@
 @ Ranger rank and promotion requirements: include/constants/neo_ranger.h
 
 MossdeepCity_RangerBase_2F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, MossdeepCity_RangerBase_2F_NullTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, MossdeepCity_RangerBase_2F_NullFrame
 	.byte 0
+
+MossdeepCity_RangerBase_2F_NullTransition:
+	setflag FLAG_TEMP_1
+	setflag FLAG_TEMP_2
+	setflag FLAG_TEMP_3
+	setvar VAR_TEMP_1, 0
+	goto_if_unset FLAG_NEO_NULL_BIRCH_RESCUED, MossdeepCity_RangerBase_2F_NullTransitionEnd
+	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MossdeepCity_RangerBase_2F_NullTransitionEnd
+	clearflag FLAG_TEMP_1
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, MossdeepCity_RangerBase_2F_NullFemaleRival
+	clearflag FLAG_TEMP_2
+	goto MossdeepCity_RangerBase_2F_NullPending
+MossdeepCity_RangerBase_2F_NullFemaleRival:
+	clearflag FLAG_TEMP_3
+MossdeepCity_RangerBase_2F_NullPending:
+	setvar VAR_TEMP_1, 1
+MossdeepCity_RangerBase_2F_NullTransitionEnd:
+	end
+
+MossdeepCity_RangerBase_2F_NullFrame:
+	map_script_2 VAR_TEMP_1, 1, MossdeepCity_RangerBase_2F_NullDebrief
+	.2byte 0
 
 MossdeepCity_RangerBase_2F_EventScript_Commander::
 	lock
 	faceplayer
+	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MossdeepCity_RangerBase_2F_NormalCommander
+	goto_if_set FLAG_NEO_NULL_BIRCH_RESCUED, MossdeepCity_RangerBase_2F_NullDebrief
+MossdeepCity_RangerBase_2F_NormalCommander:
 	@ Complete the rescue before receiving orders to leave Mossdeep.
 	goto_if_ge VAR_NEO_FERRY_DISPATCH, 5, MossdeepCity_RangerBase_2F_EventScript_Chapter1Debrief
 MossdeepCity_RangerBase_2F_EventScript_RankCheck:
@@ -253,3 +281,97 @@ NeoRanger_DeferAssessment:
 NeoRanger_DeferAssessmentText:
 	.string "HALE: The summit emergency comes\n"
 	.string "first. We can assess you later.$"
+
+MossdeepCity_RangerBase_2F_NullGuest::
+	msgbox MossdeepCity_RangerBase_2F_NullGuestText, MSGBOX_NPC
+	end
+MossdeepCity_RangerBase_2F_NullGuestText:
+	.string "HALE will start the briefing shortly.$"
+
+MossdeepCity_RangerBase_2F_NullDebrief:
+	lockall
+	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MossdeepCity_RangerBase_2F_NullDebriefEnd
+	setvar VAR_TEMP_1, 0
+	msgbox MossdeepCity_RangerBase_2F_NullOpening, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullBirch, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullNorman, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullRoxanne, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullSteven, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullRival, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullRitual, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullMay, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullWallace, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullOrders, MSGBOX_DEFAULT
+	setflag FLAG_NEO_NULL_DEBRIEF_DONE
+	call NeoOffice_MissionCredit
+	closemessage
+	setflag FLAG_TEMP_1
+	setflag FLAG_TEMP_2
+	setflag FLAG_TEMP_3
+	removeobject LOCALID_NULL_DEBRIEF_BIRCH
+	removeobject LOCALID_NULL_DEBRIEF_ROXANNE
+	removeobject LOCALID_NULL_DEBRIEF_STEVEN
+	removeobject LOCALID_NULL_DEBRIEF_WALLACE
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, MossdeepCity_RangerBase_2F_NullRemoveFemale
+	removeobject LOCALID_NULL_DEBRIEF_RIVAL_M
+	goto MossdeepCity_RangerBase_2F_NullDebriefEnd
+MossdeepCity_RangerBase_2F_NullRemoveFemale:
+	removeobject LOCALID_NULL_DEBRIEF_RIVAL_F
+MossdeepCity_RangerBase_2F_NullDebriefEnd:
+	setvar VAR_TEMP_1, 0
+	releaseall
+	end
+
+MossdeepCity_RangerBase_2F_NullOpening:
+	.string "HALE: BIRCH, you're safe. The team\n"
+	.string "is assembled. Tell us what happened.$"
+
+MossdeepCity_RangerBase_2F_NullBirch:
+	.string "BIRCH: Years ago I recruited RANGERS\n"
+	.string "to investigate HOENN's ancient power.\p"
+	.string "A group of them broke away.\n"
+	.string "They became TEAM NULL.$"
+
+MossdeepCity_RangerBase_2F_NullNorman:
+	.string "BIRCH: MAY was among them.\n"
+	.string "NORMAN went after her years ago.\p"
+	.string "He never returned.$"
+
+MossdeepCity_RangerBase_2F_NullRoxanne:
+	.string "ROXANNE: The relic records refer\n"
+	.string "to a WATER BELL. Is it connected?$"
+
+MossdeepCity_RangerBase_2F_NullSteven:
+	.string "STEVEN: DEVON's research records\n"
+	.string "describe an ancient resonance.\p"
+	.string "BIRCH, what did you discover?$"
+
+MossdeepCity_RangerBase_2F_NullRival:
+	.string "RIVAL: If NULL has your research,\n"
+	.string "what are they going to do with it?$"
+
+MossdeepCity_RangerBase_2F_NullRitual:
+	.string "BIRCH: The blood of KYOGRE, GROUDON\n"
+	.string "and RAYQUAZA must enter the BELL.\p"
+	.string "Then its ring at MT. PYRE can grant\n"
+	.string "temporary control of ARCEUS.\p"
+	.string "I never intended anyone to use it.$"
+
+MossdeepCity_RangerBase_2F_NullMay:
+	.string "BIRCH: MAY leads NULL. She believes\n"
+	.string "she can restore HOENN's balance.\p"
+	.string "She wants to undo the calamities\n"
+	.string "even if others must pay the price.$"
+
+MossdeepCity_RangerBase_2F_NullWallace:
+	.string "WALLACE: Rewriting nature by force\n"
+	.string "could tear HOENN apart again.\p"
+	.string "We cannot let that happen.$"
+
+MossdeepCity_RangerBase_2F_NullOrders:
+	.string "HALE: Keep this intelligence secure.\n"
+	.string "Investigate the lead at MT. PYRE.\p"
+	.string "We'll coordinate the response.\n"
+	.string "The remaining badges are still\p"
+	.string "part of your field qualification.$"

@@ -11389,17 +11389,32 @@ Gardevoir
 Level: 62
 
 === TRAINER_NICHOLAS ===
-Name: NICHOLAS
-Class: Psychic
-Pic: Psychic M
+Name: MENACE STAN
+Class: Pokemaniac
+Pic: Pokemaniac
 Gender: Male
-Music: Intense
+Music: Suspicious
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Wobbuffet
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Gardevoir (F)
+Level: 60
+
+Lopunny (F)
+Level: 60
+
+Vaporeon (F)
+Level: 61
+
+Muk (F)
+Level: 61
+- Minimize
+- Sludge Bomb
+- Acid Armor
+- Poison Jab
+
+Kirlia (M)
+Level: 58
 
 === TRAINER_GRUNT_SPACE_CENTER_3 ===
 Name: GRUNT

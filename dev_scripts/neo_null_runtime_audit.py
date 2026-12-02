@@ -31,7 +31,7 @@ old_gym = read("data/scripts/set_gym_trainers.inc").split("FortreeCity_Gym_SetGy
 assert "settrainerflag" not in old_gym
 b3 = obj("data/maps/FortreeNullBase_B3F/map.json")
 k = blocks("data/layouts/FortreeNullBase_B3F/map.bin", 17, 13)
-assert len(b2["object_events"]) == 5 and len(b3["object_events"]) == 3
+assert len(b2["object_events"]) == 5 and len(b3["object_events"]) == 4
 assert h[5*17+8] & 0xc00 and h[10*17+8] & 0xc00
 assert b2["warp_events"][1]["dest_map"] == b3["id"] and b2["warp_events"][1]["dest_warp_id"] == "0"
 assert b3["warp_events"][0]["dest_map"] == b2["id"] and b3["warp_events"][0]["dest_warp_id"] == "1"
@@ -42,3 +42,16 @@ assert (root / "data/tilesets/secondary/neo_null_facility/metatile_attributes.bi
 for map_id in [b1["id"], b2["id"], b3["id"]]:
     assert map_id not in read("src/data/wild_encounters.json")
 print("Fortree Null structural checks passed; runtime gameplay not tested.")
+
+# Detention story and HQ native landing invariants.
+assert len(b3["bg_events"]) == 4
+assert b3["object_events"][1]["flag"] == "FLAG_NEO_NULL_BIRCH_RESCUED"
+assert all(k[y*17+x] & 0xc00 for x,y in [(10,8),(14,8),(10,10),(8,11)])
+hq = obj("data/maps/MossdeepCity_RangerBase_2F/map.json")
+hq_grid = blocks("data/layouts/MossdeepCity_RangerBase_2F/map.bin", 16, 10)
+assert not hq_grid[7*16+7] & 0xc00
+assert all(not hq_grid[o["y"]*16+o["x"]] & 0xc00 for o in hq["object_events"] if o.get("local_id","").startswith("LOCALID_NULL_DEBRIEF_"))
+stan = read("src/data/trainers.party").split("=== TRAINER_NICHOLAS ===",1)[1].split("=== TRAINER_",1)[0]
+assert all(x in stan for x in ["Gardevoir (F)", "Lopunny (F)", "Vaporeon (F)", "Muk (F)", "- Minimize", "Kirlia (M)"])
+assert "trainerbattle_single TRAINER_NICHOLAS" not in read("data/maps/MossdeepCity_Gym/scripts.inc")
+assert "settrainerflag TRAINER_NICHOLAS" not in read("data/scripts/set_gym_trainers.inc")

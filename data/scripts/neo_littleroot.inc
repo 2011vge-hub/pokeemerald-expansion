@@ -134,6 +134,8 @@ NeoArchive_Log::
 	msgbox NeoArchive_LogClearingText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoArchive_LogFiled:
+	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, NeoArchive_NullDebriefLog
+	goto_if_set FLAG_NEO_NULL_BIRCH_RESCUED, NeoArchive_NullHQLog
 	msgbox NeoArchive_ReportText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoArchive_LogReport:
@@ -198,8 +200,8 @@ NeoArchive_KleavorResolvedText:
 	.string "Call HALE to file your findings.$"
 NeoArchive_ReportText:
 	.string "HALE: I've logged BIRCH's records.\p"
-	.string "We can trace the harbor shipment\n"
-	.string "without disturbing the archive.$"
+	.string "We can trace the harbor shipment.\p"
+	.string "Investigate the former FORTREE GYM.$"
 NeoArchive_LogLabText:
 	.string "Search BIRCH's abandoned lab in\n"
 	.string "LITTLEROOT. Follow ROUTE 101.$"
@@ -259,3 +261,14 @@ NeoArchive_ArchiveGuardAfter:
 	.string "We won't abandon our objective.$"
 NeoArchive_ArchiveGuardNeedTwo:
 	.string "Bring two POKéMON that can battle.$"
+
+NeoArchive_NullHQLog:
+	msgbox NeoArchive_NullHQText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoArchive_NullDebriefLog:
+	msgbox NeoArchive_NullDebriefText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoArchive_NullHQText:
+	.string "BIRCH rescued. Report to MOSSDEEP\nRANGER HQ for the briefing.$"
+NeoArchive_NullDebriefText:
+	.string "NULL intelligence filed.\nInvestigate the lead at MT. PYRE.$"
