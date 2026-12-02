@@ -1,0 +1,12 @@
+name: Neo Null rescue audit
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/neo-null-rescue-audit.yml'
+      - 'dev_scripts/neo_null_rescue_audit.py'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 dev_scripts/neo_null_rescue_audit.py
