@@ -235,3 +235,7 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 - Appended Mauville warp index 7 at verified clear road (13,12), next to the survey lead. New Mauville exit now returns to this dedicated arrival tile instead of Game Corner. Forward shuttle remains scripted; existing seven warp indices unchanged. Slateport inactive alternate harbor source now in bounds at (39,7), a water tile, and both harbor exits return via main entrance index 8. Native map blocks unchanged. Runtime landing, boat travel and coast collision untested.
 - CI 46811343026: build-leafgreen: failure; build-firered: failure; test: in_progress; release: failure; build-emerald: failure; docs_validate: success. Old build failures remain historical; repaired source awaits fresh CI. No emulator verification. Next round: compile this revision; finish trainer ID audit and add Littleroot Null battles; begin real Fortree B1F map registration/creation after build is stable.
 - Counts: {"GREEN":1,"YELLOW":67,"RED":29,"WHITE":8}.
+
+### Round 6C — fresh consolidated build initiated
+
+- CI-only draft PR #11 pins b94dd5becb2965dd9e8a0b4fb7d0c2d4bea0b732; workflow run 46812293420 queued at last query. This is not a successful ROM build. Historical failed run 46811343026 remains recorded above. No new code in this log-only commit. Next round must retrieve new CI and test results, fix remaining failures, audit retired trainer IDs before adding Null grunts, and begin Fortree B1F native layout integration. Do not mark runtime tasks green without emulator evidence.
