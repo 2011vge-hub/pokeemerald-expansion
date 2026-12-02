@@ -726,21 +726,10 @@ Mauville_NeoGridWaitText:
 	.string "Come back after CAPTAIN STERN\n"
 	.string "has reviewed the coastal surge.$"
 Mauville_NeoGridOfferText:
-	.string "The old generator is unstable.\p"
-	.string "Will you isolate it and bring\n"
-	.string "back the diagnostic record?$"
-Mauville_NeoGridDirectionsText:
-	.string "Use the key at the entrance.\n"
-	.string "Find the red generator switch.\p"
-	.string "Take the service shuttle now?$"
-Mauville_NeoGridDeclineText:
-	.string "Come back when you're ready.$"
-Mauville_NeoGridReportText:
-	.string "The old grid is isolated.\p"
-	.string "Its records include a break in\n"
-	.string "the regional warning network.\p"
-	.string "WATTSON can reopen his GYM.\n"
-	.string "Show him you're ready to go east.$"
+	.string "WATTSON traced the fault to\n"
+	.string "NEW MAUVILLE. The grid is unsafe.\p"
+	.string "Will you isolate the generator\n"
+	.string "and bring back its diagnostic?$"
 
 MauvilleCity_EventScript_CycleCourt::
 	msgbox MauvilleCity_Text_CycleCourt, MSGBOX_SIGN

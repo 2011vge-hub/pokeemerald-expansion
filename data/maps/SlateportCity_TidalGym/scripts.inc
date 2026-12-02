@@ -60,13 +60,15 @@ TidalGym_SternChallengeText:
 	.string "that shouldn't be this warm.\p"
 	.string "WATTSON needs those readings.\n"
 	.string "Something is changing offshore.\p"
-	.string "But a RANGER needs to stay calm\n"
-	.string "when the tide turns.\p"
-	.string "Show me how you handle a battle\n"
-	.string "on a moving deck.$"
+	.string "I've sailed through storms that\n"
+	.string "would swallow this whole harbor.\p"
+	.string "Never fight the tide. Read it,\n"
+	.string "change course, and ride it out.\p"
+	.string "Show me you can do the same!$"
 
 TidalGym_SternDefeatText:
-	.string "Steady footing, even on the tide.$"
+	.string "You read the tide well, RANGER.\n"
+	.string "That was a worthy voyage.$"
 
 TidalGym_SternBadgeText:
 	.string "Received the TIDE BADGE!$"

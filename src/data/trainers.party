@@ -4979,9 +4979,9 @@ Pic: Leader Wattson
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Ace Pokemon
 
-Electrode
+Electrode @ Light Clay
 Level: 42
 - Thunderbolt
 - Volt Switch
@@ -5018,6 +5018,7 @@ Level: 46
 
 Manectric @ Manectite
 Level: 48
+Ability: Lightning Rod
 - Thunderbolt
 - Flamethrower
 - Volt Switch
@@ -17894,45 +17895,49 @@ Pic: Neo Stern
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Ace Pokemon
+
+Pelipper @ Damp Rock
+Level: 33
+Ability: Drizzle
+- Water Pulse
+- Air Slash
+- U Turn
+- Roost
 
 Relicanth
-Level: 36
+Level: 34
+Ability: Swift Swim
 - Rock Slide
 - Aqua Tail
 - Yawn
-- Protect
+- Rain Dance
 
 Golisopod
-Level: 37
+Level: 35
 - First Impression
 - Razor Shell
 - Sucker Punch
 - Protect
 
+Lanturn @ Sitrus Berry
+Level: 36
+Ability: Volt Absorb
+- Scald
+- Thunder
+- Volt Switch
+- Ice Beam
+
 Clawitzer
-Level: 38
+Level: 37
 - Water Pulse
 - Aura Sphere
 - Dark Pulse
 - Ice Beam
 
-Huntail
-Level: 39
-- Aqua Tail
-- Crunch
-- Ice Fang
-- Shell Smash
-
-Gorebyss
-Level: 40
-- Scald
-- Ice Beam
-- Psychic
-- Aqua Ring
-
 Sharpedo @ Sharpedonite
-Level: 41
+Level: 38
+Ability: Speed Boost
 - Crunch
 - Waterfall
 - Ice Fang

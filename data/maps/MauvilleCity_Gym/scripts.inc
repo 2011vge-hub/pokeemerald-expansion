@@ -301,10 +301,10 @@ MauvilleCity_Gym_Text_ShawnDefeat:
 	.string "Unplugged and turned off…$"
 
 MauvilleCity_Gym_Text_ShawnPostBattle:
-	.string "WATTSON, our GYM LEADER, has been\n"
-	.string "around for a long, long time.\p"
-	.string "He was battling even before your\n"
-	.string "daddy was born, that tough coot.$"
+	.string "WATTSON has trained us for years.\p"
+	.string "Some days he forgets our names.\n"
+	.string "Put a circuit in front of him,\l"
+	.string "and he can still teach us all.$"
 
 MauvilleCity_Gym_Text_BenIntro:
 	.string "This GYM's got puzzles!\n"
@@ -339,25 +339,28 @@ MauvilleCity_Gym_Text_AngeloDefeat:
 	.string "My eyes are frazzled…$"
 
 MauvilleCity_Gym_Text_AngeloPostBattle:
-	.string "MAUVILLE GYM's WATTSON has a shiny\n"
-	.string "forehead. It makes me happy!$"
+	.string "WATTSON still repairs our switches.\p"
+	.string "We help with the heavy lifting,\n"
+	.string "but he knows every wire.$"
 
 MauvilleCity_Gym_Text_WattsonIntro:
-	.string "Wahahahah! You got the grid running!\p"
-	.string "What was your name again?\n"
-	.string "Ah, the RANGER HALE sent!\p"
-	.string "I've worked on this city's power\n"
-	.string "supply for most of my life.\p"
-	.string "These old hands still know a thing\n"
-	.string "or two about ELECTRIC POKéMON.\p"
-	.string "Come on, youngster! Let's see if\n"
-	.string "you can keep up with WATTSON!$"
+	.string "Ah! You're the young... the...\n"
+	.string "Forgive me. HALE sent you, yes?\p"
+	.string "I heard you isolated the old grid.\n"
+	.string "Good. The relay was overloaded.\p"
+	.string "Three feeders, one shared load.\n"
+	.string "The fault was in the return line.\p"
+	.string "Funny. I forget where I put things,\n"
+	.string "but I never forget a circuit.\p"
+	.string "Now, a battle! Watch the current.\n"
+	.string "Every switch changes the load!$"
 
 MauvilleCity_Gym_Text_WattsonDefeat:
-	.string "Wahahahah!\n"
-	.string "Fine, I lost!\p"
-	.string "You ended up giving me a thrill!\n"
-	.string "Take this BADGE!$"
+	.string "Wahahahah! Beautiful work!\p"
+	.string "You broke my circuit and held\n"
+	.string "your own. That's a fine TRAINER.\p"
+	.string "Now, where is that BADGE? Ah!\n"
+	.string "You've more than earned it.$"
 
 MauvilleCity_Gym_Text_ReceivedDynamoBadge:
 	.string "{PLAYER} received the DYNAMO BADGE\n"
@@ -439,10 +442,10 @@ MauvilleCity_Gym_NeoWaitText:
 	.string "we'll make some sparks fly!$"
 
 MauvilleCity_Gym_NeoGridHint:
-	.string "WATTSON: Hoho! Our grid needs\n"
-	.string "a careful survey, too.\p"
-	.string "Speak to the engineer outside\n"
-	.string "near the GAME CORNER.$"
+	.string "WATTSON: The old grid... yes.\n"
+	.string "It must be isolated first.\p"
+	.string "Find the survey lead outside,\n"
+	.string "west of the main boulevard.$"
 
 MauvilleCity_Gym_NeoInlandWait:
 	msgbox MauvilleCity_Gym_NeoInlandWaitText, MSGBOX_DEFAULT

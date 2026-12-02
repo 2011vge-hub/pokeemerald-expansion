@@ -50,8 +50,8 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 
 | ID | Status | Task |
 | --- | --- | --- |
-| 4.1 | RED | Reduce Stern level disparity moderately |
-| 4.2 | RED | Give Stern ocean-themed strategy |
+| 4.1 | YELLOW | Reduce Stern level disparity moderately |
+| 4.2 | YELLOW | Give Stern ocean-themed strategy |
 | 4.3 | YELLOW | Verify Stern Gym entrance, sprite and badge |
 | 4.4 | YELLOW | Refine Wattson characterization |
 | 4.5 | YELLOW | Preserve Wattson challenging battle strategy |
@@ -200,3 +200,10 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 - Expanded or rebalanced 31 trainer parties. Four former Mossdeep Gym trainers (Preston, Virgil, Blake, Hannah) now appear across Routes 101/102 after badge six; the retired Gym has no object events. Preserved trainer numeric IDs, defeat flag allocation, rematch table and existing object indices. Old civilian guidance remains visible before badge six; no new trainers at the Littleroot gate. Existing Build 26 saves should retain structure; old defeat flags for these formerly retired trainers may affect saves from much older versions. Full cross-reference and emulator QA still pending.
 - New double battles: Virgil and Hannah on 101/102, Kaleb on 110, Shayla on 112. All use standard trainerbattle_double commands with a two-conscious-Pokémon check and matching party setting. Added/varied underdeveloped teams on 103, 110, 111, 112 and 115 without modifying Gym/faction bosses, postgame route gates or existing 117/119/120 trainer tiers. Regional species and unchanged trainer header order validated; party limit six enforced. 3.3 yellow; 3.4, 3.7, 3.8 remain yellow until full audit/runtime QA. Counts: 1 green, 59 yellow, 35 red, 10 white (105).
 - Next round: Stern level/mechanic rework, audit Wattson/Portable PC and gym rewards, then P0 Escape Rope and Relicrest Center regressions. Compile consolidated branch before claiming verified gameplay.
+
+### Round 4 — Stern and Wattson
+
+- Stern's six-member first Gym party reduced from Lv. 36–41 to 33–38; Flannery party byte-for-byte unchanged (28–34). Pelipper (Drizzle/Damp Rock), Relicanth (Swift Swim/Rain Dance), Golisopod, Lanturn (Volt Absorb/Sitrus Berry), Clawitzer and Mega Sharpedo (pre-Mega Speed Boost). Smart Switching/Ace Pokemon added using existing AI flag syntax. Huntail/Gorebyss removed from first battle only; no encounter/Pokédex removals. Veteran sailor dialogue added. 4.1/4.2 yellow until build and playtest.
+- Wattson retains six species/levels (42–48), moves and Mega; Electrode Light Clay, Manectric Lightning Rod and Smart Switching/Ace Pokemon. Rewrote battle dialogue and two Gym trainer conversations with memory decline and technical clarity; clarified grid briefing and survey lead directions. No new flags, maps, trainer IDs or save layout.
+- Static audit: Slateport shipyard 1F/2F/tidal deck reciprocal warp chain, Neo Stern sprite, badge-four guard, Tide Badge/Scald and bag-full retry; Mauville badges 1–4 and grid-report gate, basement key, generator state 2, engineer report/mission credit, badge-five, Thunderbolt retry and NeoEast dispatch, Route 118 badge-five bridge trigger and Winona/Fabian handoff. Updated dispatch to name Winona. Flannery post-badge calls Neo_PortablePC_Issue; R+Start field input requires badge three/on foot/eligible map and excludes restricted modes. Portable PC script body not located in inspected includes; no claim of full runtime verification. Reward flags unchanged.
+- Source validation: six members per leader, unchanged trainer header order, existing party moves and AI syntax, item constants and Pelipper/Relicanth/Lanturn/Sharpedo/Manectric abilities checked. Consolidated compilation and emulator QA pending. Counts: 1 green, 61 yellow, 33 red, 10 white (105). Next: Escape Rope destination and Relicrest Center crash/graphic corruption; trace warp and healing state before targeted fixes.
