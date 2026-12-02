@@ -74,10 +74,10 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 
 | ID | Status | Task |
 | --- | --- | --- |
-| 6.1 | RED | Remove civilian overworld NPCs |
-| 6.2 | RED | Remove vanilla Kecleon encounter |
-| 6.3 | RED | Implement Winona as sole outdoor resident |
-| 6.4 | RED | Transfer investigation dialogue to Winona |
+| 6.1 | YELLOW | Remove civilian overworld NPCs |
+| 6.2 | YELLOW | Remove vanilla Kecleon encounter |
+| 6.3 | YELLOW | Implement Winona as sole outdoor resident |
+| 6.4 | YELLOW | Transfer investigation dialogue to Winona |
 | 6.5 | YELLOW | Reconstruct abandoned buildings |
 | 6.6 | YELLOW | Add overgrowth, damaged walkways and environmental storytelling |
 | 6.7 | YELLOW | Keep Pokémon Center operational |
@@ -176,3 +176,10 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 - PR #9 merged: e80cfef4c0575c9069e75051721331161cf6e478. Verified main sprint branch contains Vs. Seeker flag definitions and rival script, plus Fortree B1F design and Escape Rope regression documents. No emulator validation yet. Previous separate PR CI run 46794564570 passed build-emerald, test and release; FireRed/LeafGreen failed on Relicrest flags, docs failed missing SUMMARY entry.
 - This task-log commit indexes the three new project documents and this log in SUMMARY.md and guards Relicrest-only checks against FRLG builds. These CI fixes require a new build; do not mark verified.
 - Next round: Fortree overworld NPC cleanup and Winona story transfer, keep working Pokémon Center and preserve map warp indices. Verify source and record changed files; do not activate invalid underground warp. Follow with encounter balance and P0 runtime regressions.
+
+### Round 2A — Fortree outdoor evacuation and overgrowth
+
+- Winona is the sole outdoor object at former witness position (8,10), elevation 3. Removed six civilian/Kecleon object events and retained badge-five, Fabian battle, report, mission credit and Lilycove handoff through existing NeoEast_FortreeWitness. 6.1–6.4 yellow pending runtime verification.
+- Center 1F hides three evacuated civilians, retains Nurse, healing, respawn and all warp indices. 2F unchanged. Updated town/Gym/shop signage.
+- Verified original native 40x20 layout against Git blob SHA a2aa40e985e487d0694d11777ae53cd225853ef1; replaced 13 existing walkable plain-grass metatiles with long grass preserving collision and elevation. No city land encounters. No outdoor warp or connection edits. Full ruined buildings and bridge artwork remain pending.
+- Current counts: 1 green, 55 yellow, 39 red, 10 white (105). No consolidated compilation or emulator QA. Continue interior evacuation and warp audit in Round 2B.

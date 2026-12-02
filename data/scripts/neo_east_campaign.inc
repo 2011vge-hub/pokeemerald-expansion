@@ -101,8 +101,8 @@ NeoEast_DispatchText:
 	.string "Use the bridge east of MAUVILLE.\n"
 	.string "Ask near the path above the MART.$"
 NeoEast_FortreeEvidence:
-	.string "Two RANGERS left their patrol tags\n"
-	.string "with me before heading east.\p"
+	.string "WINONA: Two RANGERS left their\n"
+	.string "patrol tags with me.\p"
 	.string "They were investigating signals\n"
 	.string "from a restricted RANGER channel.\p"
 	.string "Their last note names TEAM NULL.\n"
@@ -146,8 +146,8 @@ NeoEast_BridgeText:
 	.string "East to FORTREE via ROUTE 119.$"
 
 NeoEast_FortreeScoutPendingText:
-	.string "Someone in black is watching\n"
-	.string "the trail on ROUTE 119.\p"
+	.string "WINONA: A scout in black is\n"
+	.string "watching ROUTE 119.\p"
 	.string "Drive that scout off before I\n"
 	.string "hand you the patrol's report.\p"
 	.string "Bring two POKéMON ready to battle.$"

@@ -5,6 +5,8 @@ FortreeCity_MapScripts::
 
 FortreeCity_OnTransition:
 	setflag FLAG_VISITED_FORTREE_CITY
+	setflag FLAG_HIDE_FORTREE_CITY_KECLEON
+	setflag FLAG_KECLEON_FLED_FORTREE
 	end
 
 FortreeCity_OnResume:
@@ -153,9 +155,35 @@ FortreeCity_Text_RangerWitness:
 
 FortreeCity_Text_CitySign:
 	.string "FORTREE CITY\n"
-	.string "Above the ever-growing forest.$"
+	.string "EVACUATED - RANGER ACCESS ONLY\p"
+	.string "POKéMON CENTER remains open.$"
 
 FortreeCity_Text_GymSign:
 	.string "FORMER FORTREE POKéMON GYM\p"
-	.string "Closed to challengers.$"
+	.string "Closed to challengers.\p"
+	.string "RANGER patrol area.\n"
+	.string "Entry at your own risk.$"
 
+
+FortreeCity_NeoWinona::
+	goto_if_set FLAG_BADGE05_GET, NeoEast_FortreeWitness
+	lock
+	faceplayer
+	msgbox FortreeCity_NeoWinonaBeforeBadge, MSGBOX_DEFAULT
+	release
+	end
+
+FortreeCity_NeoClosedShop::
+	msgbox FortreeCity_NeoClosedShopText, MSGBOX_SIGN
+	end
+
+FortreeCity_NeoWinonaBeforeBadge:
+	.string "WINONA: We evacuated the town.\p"
+	.string "The forest has claimed most of\n"
+	.string "the old paths. The CENTER is safe.\p"
+	.string "Return when HALE clears you\n"
+	.string "for the missing patrol.$"
+
+FortreeCity_NeoClosedShopText:
+	.string "CLOSED UNTIL FURTHER NOTICE\p"
+	.string "Supplies and staff evacuated.$"

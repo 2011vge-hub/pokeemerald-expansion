@@ -5,6 +5,7 @@ FortreeCity_PokemonCenter_1F_MapScripts::
 
 FortreeCity_PokemonCenter_1F_OnTransition:
 	setrespawn HEAL_LOCATION_FORTREE_CITY
+	setflag FLAG_TEMP_1 @ Evacuated civilians; Nurse remains on duty.
 	end
 
 FortreeCity_PokemonCenter_1F_EventScript_Nurse::
