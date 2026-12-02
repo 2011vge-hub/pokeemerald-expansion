@@ -249,6 +249,13 @@ Route101_Text_RouteSign:
 
 Route101_NeoPreston::
 	trainerbattle_single TRAINER_PRESTON, Route101_NeoPrestonIntro, Route101_NeoPrestonDefeat
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route101_NeoPrestonRematch
+	msgbox Route101_NeoPrestonAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route101_NeoPrestonRematch:
+	trainerbattle_rematch TRAINER_PRESTON, Route101_NeoPrestonIntro, Route101_NeoPrestonDefeat
 	msgbox Route101_NeoPrestonAfter, MSGBOX_AUTOCLOSE
 	end
 Route101_NeoPrestonIntro:
@@ -260,6 +267,13 @@ Route101_NeoPrestonAfter:
 
 Route101_NeoVirgil::
 	trainerbattle_double TRAINER_VIRGIL, Route101_NeoVirgilIntro, Route101_NeoVirgilDefeat, Route101_NeoVirgilNeedTwo
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route101_NeoVirgilRematch
+	msgbox Route101_NeoVirgilAfter, MSGBOX_AUTOCLOSE
+	end
+
+Route101_NeoVirgilRematch:
+	trainerbattle_rematch_double TRAINER_VIRGIL, Route101_NeoVirgilIntro, Route101_NeoVirgilDefeat, Route101_NeoVirgilNeedTwo
 	msgbox Route101_NeoVirgilAfter, MSGBOX_AUTOCLOSE
 	end
 Route101_NeoVirgilIntro:

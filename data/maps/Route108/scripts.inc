@@ -3,26 +3,61 @@ Route108_MapScripts::
 
 Route108_EventScript_Jerome::
 	trainerbattle_single TRAINER_JEROME, Route108_Text_JeromeIntro, Route108_Text_JeromeDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route108_EventScript_JeromeRematch
+	msgbox Route108_Text_JeromePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route108_EventScript_JeromeRematch:
+	trainerbattle_rematch TRAINER_JEROME, Route108_Text_JeromeIntro, Route108_Text_JeromeDefeated
 	msgbox Route108_Text_JeromePostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route108_EventScript_Matthew::
 	trainerbattle_single TRAINER_MATTHEW, Route108_Text_MatthewIntro, Route108_Text_MatthewDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route108_EventScript_MatthewRematch
+	msgbox Route108_Text_MatthewPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route108_EventScript_MatthewRematch:
+	trainerbattle_rematch TRAINER_MATTHEW, Route108_Text_MatthewIntro, Route108_Text_MatthewDefeated
 	msgbox Route108_Text_MatthewPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route108_EventScript_Tara::
 	trainerbattle_single TRAINER_TARA, Route108_Text_TaraIntro, Route108_Text_TaraDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route108_EventScript_TaraRematch
+	msgbox Route108_Text_TaraPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route108_EventScript_TaraRematch:
+	trainerbattle_rematch TRAINER_TARA, Route108_Text_TaraIntro, Route108_Text_TaraDefeated
 	msgbox Route108_Text_TaraPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route108_EventScript_Missy::
 	trainerbattle_single TRAINER_MISSY, Route108_Text_MissyIntro, Route108_Text_MissyDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route108_EventScript_MissyRematch
+	msgbox Route108_Text_MissyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route108_EventScript_MissyRematch:
+	trainerbattle_rematch TRAINER_MISSY, Route108_Text_MissyIntro, Route108_Text_MissyDefeated
 	msgbox Route108_Text_MissyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 Route108_EventScript_Carolina::
 	trainerbattle_single TRAINER_CAROLINA, Route108_Text_CarolinaIntro, Route108_Text_CarolinaDefeated
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Route108_EventScript_CarolinaRematch
+	msgbox Route108_Text_CarolinaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Route108_EventScript_CarolinaRematch:
+	trainerbattle_rematch TRAINER_CAROLINA, Route108_Text_CarolinaIntro, Route108_Text_CarolinaDefeated
 	msgbox Route108_Text_CarolinaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
