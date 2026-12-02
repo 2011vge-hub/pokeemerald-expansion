@@ -55,6 +55,21 @@ jobs:
           GAME_VERSION: EMERALD
         run: make -j$(nproc) -O all
 
+      - name: Package internal Emerald QA candidate
+        run: |
+          mkdir -p qa-rom
+          cp pokeemerald.gba qa-rom/Neo-Emerald-Build-27-QA.gba
+          cd qa-rom
+          sha256sum Neo-Emerald-Build-27-QA.gba > SHA256SUMS.txt
+          git rev-parse HEAD > revision.txt
+
+      - name: Upload internal QA candidate (not a release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Neo-Emerald-Build-27-QA-${{ github.sha }}
+          path: qa-rom/
+          retention-days: 7
+
   build-firered:
     if: github.actor != 'allcontributors[bot]'
     runs-on: ubuntu-latest
