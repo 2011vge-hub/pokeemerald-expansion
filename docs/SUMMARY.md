@@ -155,6 +155,7 @@
 
 - [Neo Emerald development]()
     - [Build 27 task log](neo_emerald_build27_task_log.md)
+    - [Build 27.2 quality-of-life tracker](neo_emerald_qol_task_log.md)
     - [Build 27 Vs. Seeker](neo_emerald_build27_vs_seeker.md)
     - [Fortree Null B1F design](neo_emerald_fortree_null_b1f_new_mauville_design.md)
     - [Build 27 Escape Rope regression](neo_emerald_build27_escape_rope_regression.md)

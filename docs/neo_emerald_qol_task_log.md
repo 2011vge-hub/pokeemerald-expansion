@@ -1,0 +1,169 @@
+# Neo Emerald — Build 27.2 quality-of-life and campaign refinement tracker
+
+Created December 3, 2026. Companion to [Build 27 master tracker](neo_emerald_build27_task_log.md), not a replacement. Existing 105 master objectives remain unchanged. The 100 rows below include overlapping integration and verification work; do not treat combined entries as independent features. Build 27.2 is a planning label, not a qualified release.
+
+## Operating rules
+
+- GREEN = verified against objective-specific evidence; YELLOW = source implementation or partial evidence, pending full acceptance; RED = confirmed defect; WHITE = pending or unaudited. P0 release/progression safety, P1 core quality of life, P2 optional expansion. No green based on code alone.
+- Preserve approved canon, trainer teams, difficulty, assets, IDs, save compatibility and concurrent work. Optional story and reward proposals require appropriate approval before major lore/economy changes. Do not open Fortree until native dungeon qualification. Do not use debug flags to claim normal campaign progression.
+- Each session: read latest head and both logs, prioritize failures and executable evidence, implement/test bounded changes, commit with expected head protection, record evidence and statuses, report blockers, and finish with a copy-ready next-session prompt. Never publish user saves.
+
+## Release qualification and progression safety
+
+| ID | Status | Priority | Objective | Acceptance criteria |
+| --- | --- | --- | --- | --- |
+| Q001 | YELLOW | P0 | Qualify latest production CI | Retrieve runs 47156224024 and 47157729035; resolve compile, linker, test, validator and emulator failures; record job IDs. |
+| Q002 | WHITE | P0 | Fresh-start campaign traversal | Execute Mossdeep through six badges, archive and Fortree without debug flags or impossible warps. |
+| Q003 | YELLOW | P0 | Existing-save compatibility | Load private Build 26/27 saves in current ROM; preserve party, PC, inventory, badges, location and mission credit. |
+| Q004 | WHITE | P0 | Mission dependency graph | Enumerate all required flags, variables, trainer victories and map gates; identify unreachable and circular states. |
+| Q005 | WHITE | P0 | Alternate entry and bypass tests | Test walking, cycling, Surf, Fly, ferry, whiteout, Escape Rope and saved-position entry against each gate. |
+| Q006 | WHITE | P0 | Mandatory battle failure recovery | Test insufficient usable Pokémon, loss, retreat, retry and victory persistence for mandatory double battles. |
+| Q007 | WHITE | P0 | Missed reward recovery | Recover legitimate unclaimed kit, Cutter, Go-Goggles, Mega gear, Vs. Seeker and Portable PC without duplicated rewards. |
+| Q008 | WHITE | P0 | One-time scene safety | Test interrupted dialogue, save/reload, reentry and repeat interaction; prevent duplicate mission EXP or credit. |
+| Q009 | YELLOW | P0 | Littleroot archive completeness | Verify all three clues, Kleavor defeat/capture outcomes and explicit Hale report; confirm unfiled evidence remains actionable. |
+| Q010 | YELLOW | P0 | Fortree underground release gate | Run native B1F-B3F security, battles, retreat, rescue and debrief tests; only then activate guarded entrance with approved prerequisites. |
+
+## Ranger Nav and mission guidance
+
+| ID | Status | Priority | Objective | Acceptance criteria |
+| --- | --- | --- | --- | --- |
+| Q011 | YELLOW | P1 | Contact selection menu | Verify Mission Log, Hale, Partner, Steven, May, Exit; B cancel, both sexes, no stuck controls. |
+| Q012 | YELLOW | P1 | Correct stage-specific mission log | Audit earliest and latest incomplete objectives; no obsolete directions after Wattson, archive, relay or Birch. |
+| Q013 | YELLOW | P1 | Commander Hale on-demand contact | Verify reports, rank, gear and mission guidance work from every relevant safe map. |
+| Q014 | YELLOW | P1 | Rival identity and location | Verify Nessa/Vern and actual encounter availability; avoid invented locations or misleading directions. |
+| Q015 | YELLOW | P1 | Steven regional advice | Verify eleven existing tips against real stock, species, encounters and current map/weather. |
+| Q016 | YELLOW | P1 | May's spoiler-safe contact | Verify availability and neutral check-ins before reveal; correct post-reveal silence; preserve canon. |
+| Q017 | YELLOW | P1 | Hale incoming patrol call | Verify Winona report call only once, after safe completion, with correct Lilycove scout warning. |
+| Q018 | WHITE | P1 | Incoming regional introductions | Add one-time optional regional tips on safe field frames; never block existing scenes or movement. |
+| Q019 | WHITE | P2 | Call frequency control | Design opt-out for incidental calls, preserve mandatory dispatches and manual contacts; audit persistent storage. |
+| Q020 | WHITE | P1 | Communications regression matrix | Test transitions, weather, cancel, repeated calls, party changes, save/reload and all text widths; no flag mutation by advice. |
+
+## Starting gear, travel and convenience
+
+| ID | Status | Priority | Objective | Acceptance criteria |
+| --- | --- | --- | --- | --- |
+| Q021 | YELLOW | P1 | Starting Running Shoes | Verify native B running after partner registration and quartermaster interaction; no movement bypass. |
+| Q022 | YELLOW | P1 | Old-save running migration | Verify eligible older saves gain FLAG_SYS_B_DASH once; preserve unrelated state and restricted terrain. |
+| Q023 | YELLOW | P1 | Portable PC access | Verify post-Flannery authorization and storage deposits/withdrawals; block restricted contexts. |
+| Q024 | WHITE | P1 | Remove unintended debug access | Audit R+Start/R+Select and other debug shortcuts in player ROM; preserve diagnostic builds. |
+| Q025 | YELLOW | P1 | Vs. Seeker gift recovery | Verify normal Gym exit, alternate approach, full Bag and older post-Flannery save paths. |
+| Q026 | YELLOW | P1 | Reusable Escape Rope regression | Verify cave entrance return and no consumption, invalid-use restrictions and saved escape location. |
+| Q027 | YELLOW | P1 | Eastern bridge movement | Verify post-Wattson walking/cycling, both lanes, both directions, sprites and pre-badge barrier. |
+| Q028 | WHITE | P1 | Ferry and surface-return navigation | Verify Dewford/Slateport/Route104 sailing and retreat; gate first departure without blocking legitimate return. |
+| Q029 | WHITE | P2 | Dungeon completion shortcuts | Add or refine return shortcuts only after objectives, preserve reciprocal paths and exploration challenge. |
+| Q030 | WHITE | P1 | Ranger gear discoverability | Audit gear descriptions and unlock messages; make navigation requirements understandable without guide. |
+
+## Dewford and multilevel dungeon navigation
+
+| ID | Status | Priority | Objective | Acceptance criteria |
+| --- | --- | --- | --- | --- |
+| Q031 | YELLOW | P1 | Floor arrival labels | Verify DEWFORD 1F and B1F-B5F labels survive width fitting and display on both directions. |
+| Q032 | YELLOW | P1 | District labels | Verify Refuge Hall, Survey Room and Residences display without clipping or wrong floor identification. |
+| Q033 | WHITE | P1 | Ascending ladder artwork | Produce native upward ladder tiles, preserving warp coordinates, collision and palette. |
+| Q034 | WHITE | P1 | Descending ladder artwork | Produce recessed downward ladder tiles, with distinct visual language and safe landings. |
+| Q035 | WHITE | P1 | Dewford directional signage | Add native sign metatiles and readable background events at junctions; no invisible object signs. |
+| Q036 | WHITE | P1 | Floor route and collision audit | Inspect native floor layouts, warp pairs, elevation, collision and escape routes including B6F seal. |
+| Q037 | WHITE | P1 | Rescue quest dialogue cleanup | Make rescued NPCs, warden, lab tech and Hiker acknowledge completion; avoid apparent duplicate objectives. |
+| Q038 | WHITE | P1 | Briney dispatch negative tests | Check incomplete crew/reading reports, chapter-step and legacy paths, and older saves; never bypass required evidence. |
+| Q039 | WHITE | P2 | Fortree dungeon wayfinding | Apply ladder/door directions, floor labels and security signs to Null B1F-B3F without changing approved puzzles. |
+| Q040 | WHITE | P2 | University and pyramid wayfinding | Audit floor labels and sign placement in Rustboro University and Relicrest pyramid; preserve approved layouts. |
+
+## Merchants, evolution and economy
+
+| ID | Status | Priority | Objective | Acceptance criteria |
+| --- | --- | --- | --- | --- |
+| Q041 | YELLOW | P0 | Compile merchant source | Verify duplicate Relicrest labels resolved; compile/link all shop and fossil scripts. |
+| Q042 | YELLOW | P1 | Relicrest stone vendor | Verify all ten stones, ₽3,000 price, accessible visible NPC and repeat purchases. |
+| Q043 | YELLOW | P1 | Relicrest fossil vendor | Verify Skull/Armor ₽35,000 and Jaw/Sail ₽50,000, prices and affordable legitimate transaction paths. |
+| Q044 | YELLOW | P1 | Four fossil revival paths | Verify Cranidos, Shieldon, Tyrunt and Amaura gift, nickname, party/PC placement and full storage recovery. |
+| Q045 | YELLOW | P1 | Lavaridge Charcadet armors | Verify elderly Mart seller, both armors ₽10,000, correct Charcadet evolution and item consumption. |
+| Q046 | YELLOW | P1 | Route119 rare evolution merchant | Verify 49 current products, prices, visible house-side NPC and menu scrolling. |
+| Q047 | YELLOW | P0 | Two-unit permanent stock | Audit seven allocated saved vars against full history/references; test 0/1/2 purchases across saves and reentry. |
+| Q048 | WHITE | P0 | Shop transactional safety | Test bag full, insufficient funds, cancellation, max quantity, sold-out and sell-back; no money/stock duplication or Bram regression. |
+| Q049 | WHITE | P1 | Evolution availability audit | Trace actual regional species evolution methods, held items and conditions; close missing item/evolution sources. |
+| Q050 | WHITE | P2 | Economy and merchant discoverability | Add durable signage/hints; evaluate money from trainers and item scarcity, preserve expensive fossils and stock caps. |
+
+## Battle balance, rematches and encounters
+
+| ID | Status | Priority | Objective | Acceptance criteria |
+| --- | --- | --- | --- | --- |
+| Q051 | WHITE | P1 | Badge difficulty curve | Audit levels and teams from Roxanne through Coral against legitimate EXP; preserve approved teams unless explicit evidence supports changes. |
+| Q052 | YELLOW | P1 | Vs. Seeker route coverage | Verify supported ordinary trainer rematches, eligibility, recharge and reward scaling before/after Wattson. |
+| Q053 | WHITE | P1 | Vs. Seeker rematch integrity | Prevent story trainers from rematching or duplicating mission flags; test singles, doubles and repeated wins. |
+| Q054 | WHITE | P1 | Trainer roster diversity | Audit single-Pokémon overuse, type synergy, abilities, held items, moves and post-Wattson challenge. |
+| Q055 | WHITE | P2 | Wild encounter variety | Audit routes 101-120 and later accessible routes; distinct habitats and useful counterplay before Gyms. |
+| Q056 | WHITE | P1 | Gible and Scyther availability | Verify intended Gible rate >=5% and actual Scyther encounter table; test legitimate evolution item access. |
+| Q057 | WHITE | P1 | Null faction battle naming | Implement TEAM NULL GRUNT and appropriate admin class; audit Neo Aqua/Magma names and preserve IDs. |
+| Q058 | WHITE | P2 | Optional rival practice battles | Design stage-scaled, nonmandatory rival rematches; avoid conflicting with scripted rival meetings. |
+| Q059 | WHITE | P2 | Optional elite trainer encounters | Prototype difficult, clearly signposted, nonmandatory battles with bounded item/EXP rewards. |
+| Q060 | WHITE | P2 | Battle strategy accessibility | Use hints to teach doubles, weather, counters and abilities; do not disclose complete opposing teams or nerf fights. |
+
+## Optional Ranger gameplay and discovery
+
+| ID | Status | Priority | Objective | Acceptance criteria |
+| --- | --- | --- | --- | --- |
+| Q061 | WHITE | P2 | Side-assignment framework | Prototype optional mission selection with explicit accept/decline, completion, retry and one-time rewards. |
+| Q062 | WHITE | P2 | Weather Institute research proposal | Design optional weather observation assignment tied to existing research and Castform; no vanilla siege or main-plot diversion. |
+| Q063 | WHITE | P2 | Rare Pokémon field reports | Prototype location-aware habitat clues using actual encounter tables; no free rare Pokémon or guaranteed captures. |
+| Q064 | WHITE | P2 | DexNav discovery integration | Verify DexNav supports intended rare hunts; useful tutorial/hints without inflated odds or encounter exploits. |
+| Q065 | WHITE | P2 | Relicrest excavation side work | Design optional fossil survey/collection tasks consistent with Cayton and existing excavation lore. |
+| Q066 | WHITE | P2 | Dewford welfare follow-up | Design optional post-rescue resident check-in or supply delivery; no extra mandatory return trip. |
+| Q067 | WHITE | P2 | Slateport coastal research | Design optional marine survey with Stern and actual coastal ecology; preserve Gym and story order. |
+| Q068 | WHITE | P2 | Ranger commendations | Design bounded optional recognition/rewards, no badge bypass or excessive mission EXP. |
+| Q069 | WHITE | P2 | Revisit incentives | Add stage-appropriate optional dialogue/encounters/rewards to cleared locations, not mandatory fetch quests. |
+| Q070 | WHITE | P2 | Optional content balance audit | Measure time, reward value and EXP versus rematches; avoid grind inflation, reward duplication or story gates. |
+
+## Environmental art and presentation
+
+| ID | Status | Priority | Objective | Acceptance criteria |
+| --- | --- | --- | --- | --- |
+| Q071 | RED | P1 | Visible Norman tribute | Replace invisible Petalburg marker with native visible map art/background interaction; preserve FLAG_NEO_NORMAN_MEMORIAL and save access. |
+| Q072 | YELLOW | P1 | Norman directions and lore | Verify Wally and Ranger Nav distinguish Petalburg tribute from Littleroot memorial; actual Littleroot monument needs asset/story placement. |
+| Q073 | WHITE | P1 | Adult Wally redesign | Create approval-ready sprite concepts and native battle/overworld art; preserve character and team, do not ship unapproved redesign. |
+| Q074 | RED | P1 | Slateport shoreline concrete | Correct coastline land/water transitions and textures without breaking new causeway or collisions. |
+| Q075 | WHITE | P2 | Lavaridge identity | Verify traditional dojo, cherry blossom and petals; correct visual/animation collisions and signage. |
+| Q076 | WHITE | P2 | Rustboro University fidelity | Compare exterior to approved reference and dedicated interior; verify floor transitions and NPC positions. |
+| Q077 | YELLOW | P1 | Littleroot visual regression | Preserve user-approved ruined town; verify map border, lab entry, overgrowth and visible encounter after reload. |
+| Q078 | YELLOW | P1 | Fortree evacuation visuals | Preserve user-observed Winona, overgrowth, empty buildings and functioning Center; verify no legacy NPCs or clips. |
+| Q079 | WHITE | P1 | Signpost rendering audit | Find invisible/clipping signs regionwide; prefer native background interactions and real metatiles where appropriate. |
+| Q080 | WHITE | P2 | Sprite and UI polish | Audit portraits, faction uniforms, naming, text overflow, overlapping messages and native palettes on real ROM. |
+
+## Late campaign integration and recovery
+
+| ID | Status | Priority | Objective | Acceptance criteria |
+| --- | --- | --- | --- | --- |
+| Q081 | YELLOW | P0 | Winona and Route119 scout | Verify required double battle, dialogue, mission credit and report persistence with actual save. |
+| Q082 | WHITE | P0 | Lilycove relay and Route120 scout | Verify contact (15,18), required scout, repeat dialogue and former Gym handoff; no bypass. |
+| Q083 | YELLOW | P0 | Null B1F security | Verify switches, keycard, locked door, two double battles, retreat and reload; no unintended activation. |
+| Q084 | YELLOW | P0 | Null B2F security | Verify stronger guards, keycard, door, double battles and B3F stairs persist and cannot be bypassed. |
+| Q085 | YELLOW | P0 | Null B3F detention | Verify Stan's approved party/genders, refusals, return-to-cell, furnishings, guard and Birch interaction. |
+| Q086 | YELLOW | P0 | Emergency extraction and debrief | Verify one-time rescue, Mossdeep destination, correct cast, flags and Mt. Pyre handoff. |
+| Q087 | WHITE | P0 | Post-rescue campaign continuity | Audit approved Sky Pillar/Mt. Pyre sequence and return paths, without rewriting May's lore or ritual. |
+| Q088 | WHITE | P0 | Seventh and eighth Gym progression | Verify Brawly six-badge requirement, Coral and correct badge/reward order; test alternate travel. |
+| Q089 | WHITE | P0 | League qualification | Verify Victory Road, Elite Four and Champion access, approved teams, retreat and save continuity. |
+| Q090 | WHITE | P1 | Postgame unlock audit | Verify approved rematch leads, final Ranger gear, sealed locations and May confrontation without premature access. |
+
+## Integration, regression and release discipline
+
+| ID | Status | Priority | Objective | Acceptance criteria |
+| --- | --- | --- | --- | --- |
+| Q091 | WHITE | P0 | Concurrent branch integration | Read current head and diffs before edits; lease-protect atomic commits; preserve all approved concurrent work. |
+| Q092 | WHITE | P0 | Persistent ID audit | Audit flag/var/trainer/map/menu IDs and save layout; no shifting existing IDs or reused occupied storage. |
+| Q093 | WHITE | P0 | Runtime state invariants | Add focused tests for movement unlock, mission flags, lock cleanup, menu cancel, shop transaction and call one-shot behavior. |
+| Q094 | WHITE | P0 | Native map validation | Validate warp pairs, collisions, elevations, object event capacity, map bounds and saved position migration. |
+| Q095 | WHITE | P0 | Build and regression qualification | Run full Emerald compile/link, engine regression, campaign validators and emulator harness; inspect actual individual results. |
+| Q096 | WHITE | P0 | Executable evidence capture | Run native ROM input sequences; capture screenshots/frame traces and record actual vs expected, not source-only claims. |
+| Q097 | WHITE | P0 | Private save handling | Test copies only; never publish personal saves or save-derived sensitive data; preserve original and verify checksums. |
+| Q098 | WHITE | P1 | Delta/Lemuroid playtest matrix | Publish revision-specific human checklist for both playtesters; separate verified, failed and untested. |
+| Q099 | WHITE | P0 | ROM release artifact | Retrieve successful immutable compiled GBA and SHA-256, verify provenance, no unqualified release claim. |
+| Q100 | WHITE | P1 | Session handoff and tracker | Maintain both logs, counts, exact commits and evidence; every response ends with next copy-ready continuation prompt. |
+
+## Initial snapshot
+
+- GREEN 0; YELLOW 35; RED 2; WHITE 63. Source/partial progress is not runtime qualification.
+- Baseline source commit: 3d3759c35430c79ad1561614d4e1e52a1fa62653. CI 47157729035 in progress when read; prior 47156224024 also pending review. Merchant CI 47145771785 failed duplicate symbols, corrected in 62846a6, not yet qualified.
+- Initial evidence: user reports save compatibility, reusable Escape Rope, Relicrest healing, Wally victory, Littleroot entry and Winona relay handoff, Vs. Seeker positive impact. Invisible Norman marker and concrete shoreline remain defects. Cayton confirms no Dewford quest skip; ladder orientation and wayfinding remain requests. No objective is promoted to GREEN at creation because the full acceptance criteria have not been executed.
+
+## Next production session
+
+Retrieve current CI and fix failures; qualify Running Shoes, native Ranger contact menu, floor popups, progression hints and merchant transactions first. Then audit and fix Norman marker, Null class, Dewford wayfinding and Lilycove/Fortree gates. Advance native dungeon qualification before optional content. End with the next continuation prompt.
