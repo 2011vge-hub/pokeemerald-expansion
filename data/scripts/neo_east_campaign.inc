@@ -178,7 +178,9 @@ NeoEast_MemorialWallyText:
 
 NeoEast_MemorialHintText:
 	.string "BALANCE BADGE earned.\n"
-	.string "Visit NORMAN's PETALBURG marker.$"
+	.string "Read NORMAN's PETALBURG tribute.\p"
+	.string "Ask the boy southwest of the GYM\n"
+	.string "if you cannot see the marker.$"
 
 NeoEast_MemorialText:
 	.string "For NORMAN of PETALBURG.\n"

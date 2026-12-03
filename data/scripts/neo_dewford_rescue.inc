@@ -197,26 +197,26 @@ DewfordTrail_B5Done:
 DewfordTrail_B3Text:
 	.string "B3F - SUPPORT WORKS\p"
 	.string "Repair worker: central passage.\n"
-	.string "B4F: southeast ladder.\l"
-	.string "B2F: northwest ladder.$"
+	.string "DOWN to B4F: southeast.\l"
+	.string "UP to B2F: northwest.$"
 DewfordTrail_B3DoneText:
 	.string "B3F - WORKER ACCOUNTED FOR\p"
-	.string "B4F: southeast ladder.\n"
-	.string "Return to B2F: northwest.$"
+	.string "DOWN to B4F: southeast.\n"
+	.string "UP to B2F: northwest.$"
 DewfordTrail_B4Text:
 	.string "B4F - SUPPLY PASSAGE\p"
 	.string "Courier: central passage.\n"
-	.string "B5F: southeast ladder.\l"
-	.string "B3F: northwest ladder.$"
+	.string "DOWN to B5F: southeast.\l"
+	.string "UP to B3F: northwest.$"
 DewfordTrail_B4DoneText:
 	.string "B4F - COURIER ACCOUNTED FOR\p"
-	.string "B5F: southeast ladder.\n"
-	.string "Return to B3F: northwest.$"
+	.string "DOWN to B5F: southeast.\n"
+	.string "UP to B3F: northwest.$"
 DewfordTrail_B5Text:
 	.string "B5F - SURVEY CHAMBER\p"
 	.string "Assistant: central passage.\n"
 	.string "Pressure logs: southeast.\l"
-	.string "B4F: northwest ladder.$"
+	.string "UP to B4F: northwest.$"
 DewfordTrail_B5BothText:
 	.string "RESCUE CHECKLIST\p"
 	.string "Worker: B3F. Courier: B4F.\n"

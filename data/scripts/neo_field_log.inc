@@ -446,6 +446,7 @@ NeoNav_Contacts::
 	case 4, NeoNav_May
 	goto NeoLog_Close
 NeoNav_MissionLog:
+	goto_if_set FLAG_NEO_MAUVILLE_BRIEFED, NeoLog_SummitStatus
 	releaseall
 	goto NeoRanger_FieldLog
 NeoNav_Hale:

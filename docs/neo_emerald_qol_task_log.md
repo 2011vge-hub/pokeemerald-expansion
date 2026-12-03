@@ -12,7 +12,7 @@ Created December 3, 2026. Companion to [Build 27 master tracker](neo_emerald_bui
 
 | ID | Status | Priority | Objective | Acceptance criteria |
 | --- | --- | --- | --- | --- |
-| Q001 | YELLOW | P0 | Qualify latest production CI | Retrieve runs 47156224024 and 47157729035; resolve compile, linker, test, validator and emulator failures; record job IDs. |
+| Q001 | GREEN | P0 | Qualify latest production CI | Retrieve runs 47156224024 and 47157729035; resolve compile, linker, test, validator and emulator failures; record job IDs. |
 | Q002 | WHITE | P0 | Fresh-start campaign traversal | Execute Mossdeep through six badges, archive and Fortree without debug flags or impossible warps. |
 | Q003 | YELLOW | P0 | Existing-save compatibility | Load private Build 26/27 saves in current ROM; preserve party, PC, inventory, badges, location and mission credit. |
 | Q004 | WHITE | P0 | Mission dependency graph | Enumerate all required flags, variables, trainer victories and map gates; identify unreachable and circular states. |
@@ -36,7 +36,7 @@ Created December 3, 2026. Companion to [Build 27 master tracker](neo_emerald_bui
 | Q017 | YELLOW | P1 | Hale incoming patrol call | Verify Winona report call only once, after safe completion, with correct Lilycove scout warning. |
 | Q018 | WHITE | P1 | Incoming regional introductions | Add one-time optional regional tips on safe field frames; never block existing scenes or movement. |
 | Q019 | WHITE | P2 | Call frequency control | Design opt-out for incidental calls, preserve mandatory dispatches and manual contacts; audit persistent storage. |
-| Q020 | WHITE | P1 | Communications regression matrix | Test transitions, weather, cancel, repeated calls, party changes, save/reload and all text widths; no flag mutation by advice. |
+| Q020 | YELLOW | P1 | Communications regression matrix | Test transitions, weather, cancel, repeated calls, party changes, save/reload and all text widths; no flag mutation by advice. |
 
 ## Starting gear, travel and convenience
 
@@ -62,7 +62,7 @@ Created December 3, 2026. Companion to [Build 27 master tracker](neo_emerald_bui
 | Q033 | WHITE | P1 | Ascending ladder artwork | Produce native upward ladder tiles, preserving warp coordinates, collision and palette. |
 | Q034 | WHITE | P1 | Descending ladder artwork | Produce recessed downward ladder tiles, with distinct visual language and safe landings. |
 | Q035 | WHITE | P1 | Dewford directional signage | Add native sign metatiles and readable background events at junctions; no invisible object signs. |
-| Q036 | WHITE | P1 | Floor route and collision audit | Inspect native floor layouts, warp pairs, elevation, collision and escape routes including B6F seal. |
+| Q036 | YELLOW | P1 | Floor route and collision audit | Inspect native floor layouts, warp pairs, elevation, collision and escape routes including B6F seal. |
 | Q037 | WHITE | P1 | Rescue quest dialogue cleanup | Make rescued NPCs, warden, lab tech and Hiker acknowledge completion; avoid apparent duplicate objectives. |
 | Q038 | WHITE | P1 | Briney dispatch negative tests | Check incomplete crew/reading reports, chapter-step and legacy paths, and older saves; never bypass required evidence. |
 | Q039 | WHITE | P2 | Fortree dungeon wayfinding | Apply ladder/door directions, floor labels and security signs to Null B1F-B3F without changing approved puzzles. |
@@ -72,7 +72,7 @@ Created December 3, 2026. Companion to [Build 27 master tracker](neo_emerald_bui
 
 | ID | Status | Priority | Objective | Acceptance criteria |
 | --- | --- | --- | --- | --- |
-| Q041 | YELLOW | P0 | Compile merchant source | Verify duplicate Relicrest labels resolved; compile/link all shop and fossil scripts. |
+| Q041 | GREEN | P0 | Compile merchant source | Verify duplicate Relicrest labels resolved; compile/link all shop and fossil scripts. |
 | Q042 | YELLOW | P1 | Relicrest stone vendor | Verify all ten stones, ₽3,000 price, accessible visible NPC and repeat purchases. |
 | Q043 | YELLOW | P1 | Relicrest fossil vendor | Verify Skull/Armor ₽35,000 and Jaw/Sail ₽50,000, prices and affordable legitimate transaction paths. |
 | Q044 | YELLOW | P1 | Four fossil revival paths | Verify Cranidos, Shieldon, Tyrunt and Amaura gift, nickname, party/PC placement and full storage recovery. |
@@ -93,7 +93,7 @@ Created December 3, 2026. Companion to [Build 27 master tracker](neo_emerald_bui
 | Q054 | WHITE | P1 | Trainer roster diversity | Audit single-Pokémon overuse, type synergy, abilities, held items, moves and post-Wattson challenge. |
 | Q055 | WHITE | P2 | Wild encounter variety | Audit routes 101-120 and later accessible routes; distinct habitats and useful counterplay before Gyms. |
 | Q056 | WHITE | P1 | Gible and Scyther availability | Verify intended Gible rate >=5% and actual Scyther encounter table; test legitimate evolution item access. |
-| Q057 | WHITE | P1 | Null faction battle naming | Implement TEAM NULL GRUNT and appropriate admin class; audit Neo Aqua/Magma names and preserve IDs. |
+| Q057 | YELLOW | P1 | Null faction battle naming | Implement TEAM NULL GRUNT and appropriate admin class; audit Neo Aqua/Magma names and preserve IDs. |
 | Q058 | WHITE | P2 | Optional rival practice battles | Design stage-scaled, nonmandatory rival rematches; avoid conflicting with scripted rival meetings. |
 | Q059 | WHITE | P2 | Optional elite trainer encounters | Prototype difficult, clearly signposted, nonmandatory battles with bounded item/EXP rewards. |
 | Q060 | WHITE | P2 | Battle strategy accessibility | Use hints to teach doubles, weather, counters and abilities; do not disclose complete opposing teams or nerf fights. |
@@ -117,7 +117,7 @@ Created December 3, 2026. Companion to [Build 27 master tracker](neo_emerald_bui
 
 | ID | Status | Priority | Objective | Acceptance criteria |
 | --- | --- | --- | --- | --- |
-| Q071 | RED | P1 | Visible Norman tribute | Replace invisible Petalburg marker with native visible map art/background interaction; preserve FLAG_NEO_NORMAN_MEMORIAL and save access. |
+| Q071 | YELLOW | P1 | Visible Norman tribute | Replace invisible Petalburg marker with native visible map art/background interaction; preserve FLAG_NEO_NORMAN_MEMORIAL and save access. |
 | Q072 | YELLOW | P1 | Norman directions and lore | Verify Wally and Ranger Nav distinguish Petalburg tribute from Littleroot memorial; actual Littleroot monument needs asset/story placement. |
 | Q073 | WHITE | P1 | Adult Wally redesign | Create approval-ready sprite concepts and native battle/overworld art; preserve character and team, do not ship unapproved redesign. |
 | Q074 | RED | P1 | Slateport shoreline concrete | Correct coastline land/water transitions and textures without breaking new causeway or collisions. |
@@ -151,11 +151,11 @@ Created December 3, 2026. Companion to [Build 27 master tracker](neo_emerald_bui
 | Q092 | WHITE | P0 | Persistent ID audit | Audit flag/var/trainer/map/menu IDs and save layout; no shifting existing IDs or reused occupied storage. |
 | Q093 | WHITE | P0 | Runtime state invariants | Add focused tests for movement unlock, mission flags, lock cleanup, menu cancel, shop transaction and call one-shot behavior. |
 | Q094 | WHITE | P0 | Native map validation | Validate warp pairs, collisions, elevations, object event capacity, map bounds and saved position migration. |
-| Q095 | WHITE | P0 | Build and regression qualification | Run full Emerald compile/link, engine regression, campaign validators and emulator harness; inspect actual individual results. |
-| Q096 | WHITE | P0 | Executable evidence capture | Run native ROM input sequences; capture screenshots/frame traces and record actual vs expected, not source-only claims. |
+| Q095 | GREEN | P0 | Build and regression qualification | Run full Emerald compile/link, engine regression, campaign validators and emulator harness; inspect actual individual results. |
+| Q096 | GREEN | P0 | Executable evidence capture | Run native ROM input sequences; capture screenshots/frame traces and record actual vs expected, not source-only claims. |
 | Q097 | WHITE | P0 | Private save handling | Test copies only; never publish personal saves or save-derived sensitive data; preserve original and verify checksums. |
 | Q098 | WHITE | P1 | Delta/Lemuroid playtest matrix | Publish revision-specific human checklist for both playtesters; separate verified, failed and untested. |
-| Q099 | WHITE | P0 | ROM release artifact | Retrieve successful immutable compiled GBA and SHA-256, verify provenance, no unqualified release claim. |
+| Q099 | GREEN | P0 | ROM release artifact | Retrieve successful immutable compiled GBA and SHA-256, verify provenance, no unqualified release claim. |
 | Q100 | WHITE | P1 | Session handoff and tracker | Maintain both logs, counts, exact commits and evidence; every response ends with next copy-ready continuation prompt. |
 
 ## Initial snapshot
@@ -167,3 +167,12 @@ Created December 3, 2026. Companion to [Build 27 master tracker](neo_emerald_bui
 ## Next production session
 
 Retrieve current CI and fix failures; qualify Running Shoes, native Ranger contact menu, floor popups, progression hints and merchant transactions first. Then audit and fix Norman marker, Null class, Dewford wayfinding and Lilycove/Fortree gates. Advance native dungeon qualification before optional content. End with the next continuation prompt.
+
+### Dec 3 — Build 27.2 refinement session 1
+
+- Baseline ef6e60fa42266542f6e1a749b1c53a83ab9366fc. Runs 47156224024, 47157729035, 47159043485 all compile/engine-regression/emulator-harness success. Latest jobs 144441046435 (compile), 144441046414 (engine), 144444678113 (harness); 19 campaign validators PASS, harness smoke scope input-driven frames only. Downloaded artifact 15753052184 and harness 15753526160; extracted 32 MiB GBA, source manifest matches baseline, SHA256SUMS verified locally: 4dc45dcb34bcd509c8abd81feef0992a4b60294a0a72c8f51e618ffc4cf374ed. This is pre-session code, not a full campaign qualification.
+- Local mGBA: privately copied existing five-badge save into core RAM, Continue displayed five badges and loaded Route112; Start menu, all six Ranger Nav menu labels, Steven default call and restored field controls directly observed. Same checkpoint, 24 DOWN frames versus 24 DOWN+B frames (+10 settling): B moved farther along path. Original input save untouched; no save files or player-specific data committed. Fresh-start registration, every other contact/region, cancel/reload, merchant transactions and Fortree native semantic playthrough remain unverified. No assertion of comprehensive save/party/inventory preservation.
+- Source changes: exact 16 NULL GRUNT trainer IDs receive display-only TEAM NULL / GRUNT labels, preserving names in party source, trainer/class IDs, music, teams and payout mechanics. Concealed UNKNOWN portrait untouched. Neo Aqua/Magma existing grunt display already uses faction names; dormant legacy admins and named Neo admins audited but new admin/leader display changes deferred to avoid changing unverified identities. Petalburg tribute at (12,14) now uses existing GYM_SIGN object sprite, and nearby boy provides same tribute script after Badge06. Existing flag, object order and warps preserved; old-save template refresh includes Petalburg. Wally and Ranger Nav point to fallback boy. Permanent metatile monument remains unqualified: connector binary length did not match declared layout dimensions; no blind binary patch. Verify new object rendering and repeat interaction in actual ROM.
+- Mission Log selection now goes directly to late-campaign status rather than opening duplicate Hale prompt; existing Hale report branch preserved. Dewford B3/B4/B5 direction text explicitly labels UP/DOWN; checked source reciprocal floor pairs B1F-B5F (not native collision/elevation qualification). Existing sign placements, warp IDs and B6F seal unchanged; directional tile artwork and permanent signs still require verified native asset data. No Fortree entrance activation or difficulty/roster changes. All new source requires CI and targeted runtime testing.
+
+- Current companion counts: GREEN 5, YELLOW 37, RED 1, WHITE 57. Green CI/artifact/evidence rows are specifically qualified against baseline, rerun against every new revision. Q071 partial sprite/fallback repair, not verified monument. Next prioritize new compile, native sign/class rendering, actual transactions and floor/fortree tests.

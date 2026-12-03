@@ -755,6 +755,7 @@ PetalburgCity_Text_ImLookingForTalentedTrainers:
 	.string "I'm sorry to have taken your time.$"
 
 PetalburgCity_EventScript_NeoGymNotice::
+	goto_if_set FLAG_BADGE06_GET, PetalburgCity_NeoTributeGuide
 	msgbox PetalburgCity_Text_NeoGymNotice, MSGBOX_NPC
 	end
 PetalburgCity_EventScript_NeoWallyFamily::
@@ -781,3 +782,12 @@ PetalburgCity_EventScript_PracticeGreen::
 
 PetalburgCity_Text_PracticeGreen:
 	.string "PRACTICE GREEN\nPartners train in pairs here.$"
+
+@ Accessible fallback for older saves or a failed sign sprite.
+PetalburgCity_NeoTributeGuide:
+	msgbox PetalburgCity_NeoTributeGuideText, MSGBOX_NPC
+	goto NeoEast_NormanMemorial
+PetalburgCity_NeoTributeGuideText:
+	.string "WALLY left a note for NORMAN.\p"
+	.string "The tribute is just behind me.\n"
+	.string "I can show you the inscription.$"

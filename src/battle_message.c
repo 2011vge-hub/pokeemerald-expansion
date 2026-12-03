@@ -2909,6 +2909,37 @@ static void GetBattlerNick(enum BattlerId battler, u8 *dst)
     GetBattlerNick(battler, text);                                      \
     toCpy = text;
 
+// Display-only faction identities: retain native trainer/class IDs and payout behavior.
+static const u8 sText_NeoNullClass[] = _("TEAM NULL");
+static const u8 sText_NeoNullGrunt[] = _("GRUNT");
+
+static bool32 IsNeoNullGrunt(u16 trainerId)
+{
+#if !IS_FRLG
+    switch (trainerId)
+    {
+    case TRAINER_SAMANTHA:
+    case TRAINER_MAURA:
+    case TRAINER_JARED:
+    case TRAINER_HUMBERTO:
+    case TRAINER_EDWARDO:
+    case TRAINER_BRENDAN_ROUTE_103_TREECKO:
+    case TRAINER_MAY_ROUTE_103_TREECKO:
+    case TRAINER_SYLVIA:
+    case TRAINER_NATE:
+    case TRAINER_KATHLEEN:
+    case TRAINER_CLIFFORD:
+    case TRAINER_FLINT:
+    case TRAINER_ASHLEY:
+    case TRAINER_FABIAN:
+    case TRAINER_LEONEL:
+    case TRAINER_DARIUS:
+        return TRUE;
+    }
+#endif
+    return FALSE;
+}
+
 static const u8 *BattleStringGetOpponentNameByTrainerId(u16 trainerId, u8 *text, u8 multiplayerId, enum BattlerId battler)
 {
     const u8 *toCpy = NULL;
@@ -2964,6 +2995,8 @@ static const u8 *BattleStringGetOpponentNameByTrainerId(u16 trainerId, u8 *text,
 
         if (trainerClass == TRAINER_CLASS_RIVAL_EARLY_FRLG || trainerClass == TRAINER_CLASS_RIVAL_LATE_FRLG || trainerClass == TRAINER_CLASS_CHAMPION_FRLG)
             toCpy = GetExpandedPlaceholder(PLACEHOLDER_ID_RIVAL);
+        else if (IsNeoNullGrunt(trainerId))
+            toCpy = sText_NeoNullGrunt;
         else
             toCpy = GetTrainerNameFromId(trainerId);
     }
@@ -3073,7 +3106,9 @@ static const u8 *BattleStringGetOpponentClassByTrainerId(u16 trainerId)
         u16 trainerClass = GetTrainerClassFromId(trainerId);
 
         // Keep the native class IDs for music and battle mechanics.
-        if (trainerClass == TRAINER_CLASS_TEAM_MAGMA)
+        if (IsNeoNullGrunt(trainerId))
+            toCpy = sText_NeoNullClass;
+        else if (trainerClass == TRAINER_CLASS_TEAM_MAGMA)
             toCpy = sText_NeoMagmaClass;
         else if (trainerClass == TRAINER_CLASS_TEAM_AQUA)
             toCpy = sText_NeoAquaClass;

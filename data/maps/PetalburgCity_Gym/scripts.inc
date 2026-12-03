@@ -1612,6 +1612,7 @@ PetalburgCity_Gym_Text_NeoWallyLittleroot:
 	.string "NORMAN's tribute outside.\p"
 	.string "It is just north of the boy\n"
 	.string "on the path southwest of here.\p"
+	.string "The boy can show you the note.\p"
 	.string "Then make for LITTLEROOT TOWN.\n"
 	.string "It's just southeast of here.\p"
 	.string "Some serious legends hail from\n"
@@ -1634,8 +1635,8 @@ PetalburgCity_Gym_Text_NeoWallyBadge:
 PetalburgCity_Gym_Text_NeoWallyAfter:
 	.string "There's a marker for NORMAN\n"
 	.string "on the path outside.\p"
-	.string "Read it before you head for town.\n"
-	.string "Check the old LITTLEROOT lab, too.$"
+	.string "Ask the boy there about the note.\p"
+	.string "Then check the old LITTLEROOT lab.$"
 PetalburgCity_Gym_Text_NeoWallyWait:
 	.string "I am WALLY, PETALBURG's LEADER.\p"
 	.string "I award the sixth GYM BADGE.\p"

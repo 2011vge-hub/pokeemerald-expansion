@@ -2166,6 +2166,7 @@ void CB2_ContinueSavedGame(void)
         LoadTrainerHillFloorObjectEventScripts();
     else if (gMapHeader.mapLayoutId == LAYOUT_RELICREST || gMapHeader.mapLayoutId == LAYOUT_MAUVILLE_CITY
 #if !IS_FRLG
+          || gMapHeader.mapLayoutId == LAYOUT_PETALBURG_CITY
           || gMapHeader.mapLayoutId == LAYOUT_LITTLEROOT_TOWN
           || gMapHeader.mapLayoutId == LAYOUT_FORTREE_CITY
           || gMapHeader.mapLayoutId == LAYOUT_FORTREE_CITY_GYM
