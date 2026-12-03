@@ -260,7 +260,7 @@ NeoLog_Summit:
 
 NeoLog_CallHale:
 	playse SE_PIN
-	goto_if_set FLAG_NEO_ARCHIVE_REPORTED, NeoLog_SummitStatus
+	goto_if_set FLAG_NEO_ARCHIVE_REPORTED, NeoArchive_Log
 	goto_if_set FLAG_NEO_KLEAVOR_RESOLVED, NeoArchive_Report
 	goto_if_set FLAG_BADGE05_GET, NeoEast_Log
 	goto_if_set FLAG_NEO_HALE_SUMMIT_REPORTED, NeoLog_SummitStatus
@@ -275,6 +275,8 @@ NeoLog_ReportSummit:
 	goto NeoLog_Close
 
 NeoLog_SummitStatus:
+	goto_if_set FLAG_BADGE05_GET, NeoEast_Log
+	goto_if_set FLAG_BADGE04_GET, NeoLog_TideBadge
 	goto_if_set FLAG_BADGE03_GET, NeoLog_SummitBadge
 	goto_if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, NeoLog_SummitLavaridge
 	goto_if_set FLAG_NEO_PYRAMID_REPORT, NeoLog_SummitCable
@@ -352,3 +354,109 @@ NeoLog_GridAssignedText:
 NeoLog_GridReportText:
 	.string "Generator isolated. Report to\n"
 	.string "the engineer at the GAME CORNER.$"
+
+NeoNav_StevenRelicrest::
+	lockall
+	msgbox NeoNav_StevenOfferText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, NeoNav_BackToLog
+	pokenavcall NeoNav_StevenRelicrestText
+	waitmessage
+	closemessage
+	goto NeoLog_Close
+NeoNav_StevenRelicrestText:
+	.string "STEVEN: You reached RELICREST?\n"
+	.string "Wonderful! Explore the bazaar.\n"
+	.string "It certainly lives up to its name.\p"
+	.string "Say hello to PROF. CAYTON for me!$"
+
+NeoNav_StevenLavaridge::
+	lockall
+	msgbox NeoNav_StevenOfferText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, NeoNav_BackToLog
+	pokenavcall NeoNav_StevenLavaridgeText
+	waitmessage
+	closemessage
+	goto NeoLog_Close
+NeoNav_StevenLavaridgeText:
+	.string "STEVEN: In LAVARIDGE, are you?\n"
+	.string "FLANNERY is no joke!\p"
+	.string "The old man inside the MART\n"
+	.string "sells armor for CHARCADET.$"
+
+NeoNav_StevenDesert::
+	lockall
+	msgbox NeoNav_StevenOfferText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, NeoNav_BackToLog
+	pokenavcall NeoNav_StevenDesertText
+	waitmessage
+	closemessage
+	goto NeoLog_Close
+NeoNav_StevenDesertText:
+	.string "STEVEN: The desert? I can barely\n"
+	.string "hear you over that wind!\p"
+	.string "Try looking for GIBLE there.\n"
+	.string "Watch out for the sandstorms!$"
+
+NeoNav_StevenSlateport::
+	lockall
+	msgbox NeoNav_StevenOfferText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, NeoNav_BackToLog
+	pokenavcall NeoNav_StevenSlateportText
+	waitmessage
+	closemessage
+	goto NeoLog_Close
+NeoNav_StevenSlateportText:
+	.string "STEVEN: SLATEPORT! STERN really\n"
+	.string "became our deep-sea expert.\p"
+	.string "Electric moves help, but watch\n"
+	.string "out for LANTURN's VOLT ABSORB.\p"
+	.string "Enjoy the market. Good luck!$"
+
+NeoNav_StevenFortree::
+	lockall
+	msgbox NeoNav_StevenOfferText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, NeoNav_BackToLog
+	pokenavcall NeoNav_StevenFortreeText
+	waitmessage
+	closemessage
+	goto NeoLog_Close
+NeoNav_StevenFortreeText:
+	.string "STEVEN: FORTREE is so quiet now.\n"
+	.string "Check in with WINONA.\p"
+	.string "The POKéMON CENTER is still open.\n"
+	.string "Take care on the forest paths.$"
+
+NeoNav_StevenRoute119::
+	lockall
+	msgbox NeoNav_StevenOfferText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, NeoNav_BackToLog
+	pokenavcall NeoNav_StevenRoute119Text
+	waitmessage
+	closemessage
+	goto NeoLog_Close
+NeoNav_StevenRoute119Text:
+	.string "STEVEN: On ROUTE 119? Look near\n"
+	.string "the house for a rare item dealer.\p"
+	.string "SCYTHER live in the long grass.\n"
+	.string "The Institute studies weather.$"
+
+NeoNav_StevenDewford::
+	lockall
+	msgbox NeoNav_StevenOfferText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, NeoNav_BackToLog
+	pokenavcall NeoNav_StevenDewfordText
+	waitmessage
+	closemessage
+	goto NeoLog_Close
+NeoNav_StevenDewfordText:
+	.string "STEVEN: Exploring DEWFORD?\n"
+	.string "Check each ladder carefully.\p"
+	.string "Ask the locals for directions.\n"
+	.string "HALE can explain your assignment.$"
+
+NeoNav_BackToLog:
+	releaseall
+	goto NeoRanger_FieldLog
+NeoNav_StevenOfferText:
+	.string "Call STEVEN for local advice?\p"
+	.string "Choose NO for your mission log.$"

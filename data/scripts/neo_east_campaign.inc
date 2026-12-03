@@ -16,6 +16,10 @@ NeoEast_FortreeWitness::
 	call_if_defeated TRAINER_FABIAN, NeoEast_FortreeScout
 	setflag FLAG_NEO_FORTREE_REPORT
 	call NeoOffice_MissionCredit
+	closemessage
+	pokenavcall NeoEast_HalePatrolCallText
+	waitmessage
+	closemessage
 NeoEast_FortreeRepeat:
 	msgbox NeoEast_FortreeNext, MSGBOX_DEFAULT
 	release
@@ -183,3 +187,8 @@ NeoEast_MemorialText:
 NeoEast_BridgeText:
 	.string "ROUTE 118 FOOTBRIDGE\n"
 	.string "East to FORTREE via ROUTE 119.$"
+
+NeoEast_HalePatrolCallText:
+	.string "HALE: Good work finding the tags.\p"
+	.string "Check the west plaza in LILYCOVE.\n"
+	.string "Watch for scouts on ROUTE 120.$"

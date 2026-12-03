@@ -60,14 +60,6 @@ Relicrest_OasisKeeper_Text:
 	.string "These reeds keep sand out of the\n"
 	.string "spring that feeds the berry beds.$"
 
-Relicrest_Stoneworker_Text:
-	.string "I cut the sandstone blocks for\n"
-	.string "the lab across the bazaar.$"
-
-Relicrest_BazaarVisitor_Text:
-	.string "SAHIR sells ground TMs under\n"
-	.string "the blue awning to the east.$"
-
 	.align 2
 NeoRelicrest_StoneStock::
 	.2byte ITEM_FIRE_STONE

@@ -48,6 +48,8 @@
 #include "dexnav.h"
 #include "wild_encounter.h"
 #include "constants/battle_frontier.h"
+#include "constants/maps.h"
+#include "constants/weather.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
@@ -816,8 +818,38 @@ return TRUE;
 
 static bool8 StartMenuFieldLogCallback(void)
 {
+    const u8 *script = NeoRanger_FieldLog;
+#if !IS_FRLG
+    u16 map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    switch (map)
+    {
+    case MAP_RELICREST:
+        script = NeoNav_StevenRelicrest;
+        break;
+    case MAP_LAVARIDGE_TOWN:
+        script = NeoNav_StevenLavaridge;
+        break;
+    case MAP_ROUTE111:
+        if (GetCurrentWeather() == WEATHER_SANDSTORM)
+            script = NeoNav_StevenDesert;
+        break;
+    case MAP_SLATEPORT_CITY:
+        script = NeoNav_StevenSlateport;
+        break;
+    case MAP_FORTREE_CITY:
+        script = NeoNav_StevenFortree;
+        break;
+    case MAP_ROUTE119:
+        script = NeoNav_StevenRoute119;
+        break;
+    case MAP_DEWFORD_TOWN:
+    case MAP_GRANITE_CAVE_1F:
+        script = NeoNav_StevenDewford;
+        break;
+    }
+#endif
     HideStartMenu();
-    ScriptContext_SetupScript(NeoRanger_FieldLog);
+    ScriptContext_SetupScript(script);
     return TRUE;
 }
 

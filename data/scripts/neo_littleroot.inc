@@ -127,10 +127,10 @@ NeoArchive_Report::
 
 NeoArchive_Log::
 	goto_if_set FLAG_NEO_ARCHIVE_REPORTED, NeoArchive_LogFiled
+	goto_if_unset FLAG_NEO_ARCHIVE_CABINET, NeoArchive_LogCabinet
+	goto_if_unset FLAG_NEO_ARCHIVE_JOURNAL, NeoArchive_LogJournal
+	goto_if_unset FLAG_NEO_ARCHIVE_RECORDER, NeoArchive_LogRecorder
 	goto_if_set FLAG_NEO_KLEAVOR_RESOLVED, NeoArchive_LogReport
-	goto_if_unset FLAG_NEO_ARCHIVE_CABINET, NeoArchive_LogLab
-	goto_if_unset FLAG_NEO_ARCHIVE_JOURNAL, NeoArchive_LogLab
-	goto_if_unset FLAG_NEO_ARCHIVE_RECORDER, NeoArchive_LogLab
 	msgbox NeoArchive_LogClearingText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoArchive_LogFiled:
@@ -271,3 +271,22 @@ NeoArchive_NullHQText:
 	.string "BIRCH rescued. Report to MOSSDEEP\nRANGER HQ for the briefing.$"
 NeoArchive_NullDebriefText:
 	.string "NULL intelligence filed.\nInvestigate the lead at MT. PYRE.$"
+
+NeoArchive_LogCabinet:
+	msgbox NeoArchive_LogCabinetText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoArchive_LogJournal:
+	msgbox NeoArchive_LogJournalText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoArchive_LogRecorder:
+	msgbox NeoArchive_LogRecorderText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoArchive_LogCabinetText:
+	.string "LITTLEROOT: Search the cabinet\n"
+	.string "inside BIRCH's old lab.$"
+NeoArchive_LogJournalText:
+	.string "LITTLEROOT: Read the journal\n"
+	.string "inside BIRCH's old lab.$"
+NeoArchive_LogRecorderText:
+	.string "LITTLEROOT: Check the recorder\n"
+	.string "inside BIRCH's old lab.$"

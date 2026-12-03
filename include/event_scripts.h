@@ -2,6 +2,15 @@
 #define GUARD_EVENT_SCRIPTS_H
 
 extern const u8 NeoRanger_FieldLog[];
+#if !IS_FRLG
+extern const u8 NeoNav_StevenRelicrest[];
+extern const u8 NeoNav_StevenLavaridge[];
+extern const u8 NeoNav_StevenDesert[];
+extern const u8 NeoNav_StevenSlateport[];
+extern const u8 NeoNav_StevenFortree[];
+extern const u8 NeoNav_StevenRoute119[];
+extern const u8 NeoNav_StevenDewford[];
+#endif
 extern const u8 EventScript_Follower[];
 extern const u8 EventScript_FollowerEnd[];
 extern const u8 EventScript_FollowerGeneric[];
