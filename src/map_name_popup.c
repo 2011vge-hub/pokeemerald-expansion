@@ -562,6 +562,24 @@ static bool32 IsCeladonDeptStore(const struct MapHeader *mapHeader)
 
 u8 *GetPopUpMapName(u8 *dest, const struct MapHeader *mapHeader)
 {
+#if !IS_FRLG
+    // These annex maps share the cave's map section, but are distinct districts.
+    if (mapHeader->mapLayoutId == LAYOUT_GRANITE_CAVE_REFUGE_HALL)
+    {
+        StringCopy(dest, COMPOUND_STRING("REFUGE HALL"));
+        return dest;
+    }
+    if (mapHeader->mapLayoutId == LAYOUT_GRANITE_CAVE_SURVEY_STATION)
+    {
+        StringCopy(dest, COMPOUND_STRING("SURVEY ROOM"));
+        return dest;
+    }
+    if (mapHeader->mapLayoutId == LAYOUT_GRANITE_CAVE_RESIDENTIAL_ANNEX)
+    {
+        StringCopy(dest, COMPOUND_STRING("RESIDENCES"));
+        return dest;
+    }
+#endif
     if (IsCeladonDeptStore(mapHeader))
         StringCopy(dest, COMPOUND_STRING("CELADON DEPT."));
     else
@@ -569,11 +587,13 @@ u8 *GetPopUpMapName(u8 *dest, const struct MapHeader *mapHeader)
     if (mapHeader->floorNumber == 0)
         return dest;
     MapNamePopupAppendFloorNum(dest, mapHeader->floorNumber);
-    // Keep the complete Dewford Underground name in the narrow Gen III popup.
-    // Floor numbers remain in map metadata and on the district signs.
+    // Keep the floor visible in the narrow Gen III banner.
     if (OW_POPUP_GENERATION == GEN_3 && mapHeader->regionMapSectionId == MAPSEC_GRANITE_CAVE
         && GetStringWidth(FONT_NARROWER, dest, 0) > 80)
-        GetMapName(dest, mapHeader->regionMapSectionId, 0);
+    {
+        StringCopy(dest, COMPOUND_STRING("DEWFORD"));
+        MapNamePopupAppendFloorNum(dest, mapHeader->floorNumber);
+    }
     return dest;
 }
 

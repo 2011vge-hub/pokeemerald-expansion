@@ -356,23 +356,17 @@ NeoLog_GridReportText:
 	.string "the engineer at the GAME CORNER.$"
 
 NeoNav_StevenRelicrest::
-	lockall
-	msgbox NeoNav_StevenOfferText, MSGBOX_YESNO
-	goto_if_ne VAR_RESULT, YES, NeoNav_BackToLog
 	pokenavcall NeoNav_StevenRelicrestText
 	waitmessage
 	closemessage
 	goto NeoLog_Close
 NeoNav_StevenRelicrestText:
 	.string "STEVEN: You reached RELICREST?\n"
-	.string "Wonderful! Explore the bazaar.\n"
-	.string "It certainly lives up to its name.\p"
+	.string "Wonderful! Explore the bazaar.\p"
+	.string "It lives up to its name!\n"
 	.string "Say hello to PROF. CAYTON for me!$"
 
 NeoNav_StevenLavaridge::
-	lockall
-	msgbox NeoNav_StevenOfferText, MSGBOX_YESNO
-	goto_if_ne VAR_RESULT, YES, NeoNav_BackToLog
 	pokenavcall NeoNav_StevenLavaridgeText
 	waitmessage
 	closemessage
@@ -384,9 +378,6 @@ NeoNav_StevenLavaridgeText:
 	.string "sells armor for CHARCADET.$"
 
 NeoNav_StevenDesert::
-	lockall
-	msgbox NeoNav_StevenOfferText, MSGBOX_YESNO
-	goto_if_ne VAR_RESULT, YES, NeoNav_BackToLog
 	pokenavcall NeoNav_StevenDesertText
 	waitmessage
 	closemessage
@@ -398,9 +389,6 @@ NeoNav_StevenDesertText:
 	.string "Watch out for the sandstorms!$"
 
 NeoNav_StevenSlateport::
-	lockall
-	msgbox NeoNav_StevenOfferText, MSGBOX_YESNO
-	goto_if_ne VAR_RESULT, YES, NeoNav_BackToLog
 	pokenavcall NeoNav_StevenSlateportText
 	waitmessage
 	closemessage
@@ -413,9 +401,6 @@ NeoNav_StevenSlateportText:
 	.string "Enjoy the market. Good luck!$"
 
 NeoNav_StevenFortree::
-	lockall
-	msgbox NeoNav_StevenOfferText, MSGBOX_YESNO
-	goto_if_ne VAR_RESULT, YES, NeoNav_BackToLog
 	pokenavcall NeoNav_StevenFortreeText
 	waitmessage
 	closemessage
@@ -427,9 +412,6 @@ NeoNav_StevenFortreeText:
 	.string "Take care on the forest paths.$"
 
 NeoNav_StevenRoute119::
-	lockall
-	msgbox NeoNav_StevenOfferText, MSGBOX_YESNO
-	goto_if_ne VAR_RESULT, YES, NeoNav_BackToLog
 	pokenavcall NeoNav_StevenRoute119Text
 	waitmessage
 	closemessage
@@ -441,9 +423,6 @@ NeoNav_StevenRoute119Text:
 	.string "The Institute studies weather.$"
 
 NeoNav_StevenDewford::
-	lockall
-	msgbox NeoNav_StevenOfferText, MSGBOX_YESNO
-	goto_if_ne VAR_RESULT, YES, NeoNav_BackToLog
 	pokenavcall NeoNav_StevenDewfordText
 	waitmessage
 	closemessage
@@ -454,9 +433,143 @@ NeoNav_StevenDewfordText:
 	.string "Ask the locals for directions.\n"
 	.string "HALE can explain your assignment.$"
 
-NeoNav_BackToLog:
+
+@ Contact menu uses a transient region selector set by the Start menu. No persistent contact flags.
+NeoNav_Contacts::
+	lockall
+	multichoice 11, 0, MULTI_NEO_RANGER_CONTACTS, FALSE
+	switch VAR_RESULT
+	case 0, NeoNav_MissionLog
+	case 1, NeoNav_Hale
+	case 2, NeoNav_Partner
+	case 3, NeoNav_Steven
+	case 4, NeoNav_May
+	goto NeoLog_Close
+NeoNav_MissionLog:
 	releaseall
 	goto NeoRanger_FieldLog
-NeoNav_StevenOfferText:
-	.string "Call STEVEN for local advice?\p"
-	.string "Choose NO for your mission log.$"
+NeoNav_Hale:
+	goto_if_set FLAG_NEO_MAUVILLE_BRIEFED, NeoLog_CallHale
+	goto NeoNav_MissionLog
+NeoNav_Steven:
+	switch VAR_0x8004
+	case 1, NeoNav_StevenRelicrest
+	case 2, NeoNav_StevenLavaridge
+	case 3, NeoNav_StevenDesert
+	case 4, NeoNav_StevenSlateport
+	case 5, NeoNav_StevenFortree
+	case 6, NeoNav_StevenRoute119
+	case 7, NeoNav_StevenDewford
+	case 8, NeoNav_StevenMauville
+	case 9, NeoNav_StevenPetalburg
+	case 10, NeoNav_StevenLilycove
+	case 11, NeoNav_StevenInstitute
+	pokenavcall NeoNav_StevenDefaultText
+	goto NeoNav_EndCall
+NeoNav_Partner:
+	goto_if_unset FLAG_NEO_C2_RIVAL_MET, NeoNav_PartnerUnavailable
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, NeoNav_PartnerNessa
+	pokenavcall NeoNav_VernText
+	goto NeoNav_PartnerStatus
+NeoNav_PartnerNessa:
+	pokenavcall NeoNav_NessaText
+NeoNav_PartnerStatus:
+	waitmessage
+	closemessage
+	goto_if_unset FLAG_DEFEATED_RIVAL_ROUTE_104, NeoNav_PartnerEarlyCheck
+	goto_if_unset FLAG_NEO_VS_SEEKER_RECEIVED, NeoNav_PartnerGiftCheck
+	goto NeoNav_PartnerTraining
+NeoNav_PartnerEarlyCheck:
+	goto_if_set FLAG_NEO_C2_MAGMA_DONE, NeoNav_PartnerGiftCheck
+	msgbox NeoNav_PartnerRoute104Text, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_PartnerGiftCheck:
+	goto_if_unset FLAG_DEFEATED_LAVARIDGE_GYM, NeoNav_PartnerTraining
+	msgbox NeoNav_PartnerLavaridgeText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_PartnerTraining:
+	msgbox NeoNav_PartnerTrainingText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_PartnerUnavailable:
+	msgbox NeoNav_PartnerUnavailableText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_May:
+	goto_if_set FLAG_NEO_MAY_REVEALED, NeoNav_NoSignal
+	goto_if_unset FLAG_NEO_ARCHIVE_MAY_MET, NeoNav_NoSignal
+	pokenavcall NeoNav_MayText
+	goto NeoNav_EndCall
+NeoNav_NoSignal:
+	msgbox NeoNav_NoSignalText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_EndCall:
+	waitmessage
+	closemessage
+	goto NeoLog_Close
+NeoNav_VernText:
+	.string "VERN: Hey, partner! How's the\n"
+	.string "assignment going?$"
+NeoNav_NessaText:
+	.string "NESSA: Hey, partner! How's the\n"
+	.string "assignment going?$"
+NeoNav_PartnerRoute104Text:
+	.string "I'm on ROUTE 104 by the woods.\n"
+	.string "Come find me for a practice match.$"
+NeoNav_PartnerLavaridgeText:
+	.string "Meet me outside LAVARIDGE GYM.\n"
+	.string "I've got something for you!$"
+NeoNav_PartnerTrainingText:
+	.string "I'm on a separate assignment.\p"
+	.string "Train a balanced team.\n"
+	.string "I'll catch up with you later!$"
+NeoNav_PartnerUnavailableText:
+	.string "Your partner isn't registered\n"
+	.string "on this channel yet.$"
+NeoNav_MayText:
+	.string "MAY: Hello, RANGER!\p"
+	.string "How is your investigation going?\n"
+	.string "Where are you headed next?\p"
+	.string "Take care out there. HOENN\n"
+	.string "needs dedicated RANGERS.$"
+NeoNav_NoSignalText:
+	.string "No response on this channel.$"
+NeoNav_StevenDefaultText:
+	.string "STEVEN: Explore at your own pace.\p"
+	.string "The locals often know more than\n"
+	.string "any guidebook. Good luck!$"
+
+NeoNav_StevenMauville:
+	pokenavcall NeoNav_StevenMauvilleText
+	goto NeoNav_EndCall
+NeoNav_StevenMauvilleText:
+	.string "STEVEN: MAUVILLE is a busy hub.\n"
+	.string "The DAY CARE is west of town.\p"
+	.string "Ground moves can help against\n"
+	.string "Electric types. Train carefully!$"
+
+NeoNav_StevenPetalburg:
+	pokenavcall NeoNav_StevenPetalburgText
+	goto NeoNav_EndCall
+NeoNav_StevenPetalburgText:
+	.string "STEVEN: PETALBURG? WALLY has\n"
+	.string "come a long way.\p"
+	.string "Bring two strong partners.\n"
+	.string "His battles reward teamwork.$"
+
+NeoNav_StevenLilycove:
+	pokenavcall NeoNav_StevenLilycoveText
+	goto NeoNav_EndCall
+NeoNav_StevenLilycoveText:
+	.string "STEVEN: Visit LILYCOVE's shops\n"
+	.string "when you have a moment.\p"
+	.string "The coast has changed a great\n"
+	.string "deal. Stay alert near the harbor.$"
+
+NeoNav_StevenInstitute:
+	pokenavcall NeoNav_StevenInstituteText
+	goto NeoNav_EndCall
+NeoNav_StevenInstituteText:
+	.string "STEVEN: At the WEATHER INSTITUTE?\n"
+	.string "They study changing climates.\p"
+	.string "Speak to the scientist upstairs.\n"
+	.string "You may find a new partner.$"

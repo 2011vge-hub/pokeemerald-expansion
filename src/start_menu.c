@@ -818,38 +818,34 @@ return TRUE;
 
 static bool8 StartMenuFieldLogCallback(void)
 {
-    const u8 *script = NeoRanger_FieldLog;
+    HideStartMenu();
 #if !IS_FRLG
     u16 map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    u16 region = 0;
     switch (map)
     {
-    case MAP_RELICREST:
-        script = NeoNav_StevenRelicrest;
-        break;
-    case MAP_LAVARIDGE_TOWN:
-        script = NeoNav_StevenLavaridge;
-        break;
+    case MAP_RELICREST: region = 1; break;
+    case MAP_LAVARIDGE_TOWN: region = 2; break;
     case MAP_ROUTE111:
         if (GetCurrentWeather() == WEATHER_SANDSTORM)
-            script = NeoNav_StevenDesert;
+            region = 3;
         break;
-    case MAP_SLATEPORT_CITY:
-        script = NeoNav_StevenSlateport;
-        break;
-    case MAP_FORTREE_CITY:
-        script = NeoNav_StevenFortree;
-        break;
-    case MAP_ROUTE119:
-        script = NeoNav_StevenRoute119;
-        break;
+    case MAP_SLATEPORT_CITY: region = 4; break;
+    case MAP_FORTREE_CITY: region = 5; break;
+    case MAP_ROUTE119: region = 6; break;
     case MAP_DEWFORD_TOWN:
-    case MAP_GRANITE_CAVE_1F:
-        script = NeoNav_StevenDewford;
-        break;
+    case MAP_GRANITE_CAVE_1F: region = 7; break;
+    case MAP_MAUVILLE_CITY: region = 8; break;
+    case MAP_PETALBURG_CITY: region = 9; break;
+    case MAP_LILYCOVE_CITY: region = 10; break;
+    case MAP_ROUTE119_WEATHER_INSTITUTE_1F:
+    case MAP_ROUTE119_WEATHER_INSTITUTE_2F: region = 11; break;
     }
+    VarSet(VAR_0x8004, region);
+    ScriptContext_SetupScript(NeoNav_Contacts);
+#else
+    ScriptContext_SetupScript(NeoRanger_FieldLog);
 #endif
-    HideStartMenu();
-    ScriptContext_SetupScript(script);
     return TRUE;
 }
 

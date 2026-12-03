@@ -3,6 +3,7 @@
 
 extern const u8 NeoRanger_FieldLog[];
 #if !IS_FRLG
+extern const u8 NeoNav_Contacts[];
 extern const u8 NeoNav_StevenRelicrest[];
 extern const u8 NeoNav_StevenLavaridge[];
 extern const u8 NeoNav_StevenDesert[];

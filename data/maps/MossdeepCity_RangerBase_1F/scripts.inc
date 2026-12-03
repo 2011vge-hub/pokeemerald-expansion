@@ -27,6 +27,7 @@ MossdeepCity_RangerBase_1F_EventScript_NewRecruit:
 	setvar VAR_NEO_FERRY_DISPATCH, 2
 	setflag FLAG_SYS_POKEMON_GET
 	special ChooseStarter
+	setflag FLAG_SYS_B_DASH
 	msgbox MossdeepCity_RangerBase_1F_Text_PartnerRegistered, MSGBOX_DEFAULT
 	playse SE_SELECT
 	msgbox MossdeepCity_RangerBase_1F_Text_StormEmergency, MSGBOX_DEFAULT
@@ -65,7 +66,9 @@ MossdeepCity_RangerBase_1F_Text_JuneAssignment:
 MossdeepCity_RangerBase_1F_Text_PartnerRegistered:
 	.string "JUNE: Partner officially registered.\p"
 	.string "That POKéMON is yours to train.\n"
-	.string "Keep each other safe out there.$"
+	.string "Keep each other safe out there.\p"
+	.string "RUNNING SHOES are standard gear.\n"
+	.string "Hold B to run where permitted.$"
 
 MossdeepCity_RangerBase_1F_Text_StormEmergency:
 	.string "BEEP! BEEP! BEEP!\p"
@@ -191,6 +194,7 @@ MossdeepCity_RangerBase_1F_Text_MedicDone:
 MossdeepCity_RangerBase_1F_EventScript_Quartermaster::
 	lock
 	faceplayer
+	setflag FLAG_SYS_B_DASH
 	goto_if_set FLAG_NEO_RANGER_KIT_ISSUED, MossdeepCity_RangerBase_1F_EventScript_QuartermasterIssued
 	msgbox MossdeepCity_RangerBase_1F_Text_QuartermasterKit, MSGBOX_DEFAULT
 	giveitem ITEM_POTION, 3

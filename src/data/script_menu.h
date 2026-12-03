@@ -1133,6 +1133,16 @@ struct MultichoiceListStruct
     u8 count;
 };
 
+static const struct MenuAction sNeoRangerContacts[] =
+{
+    {COMPOUND_STRING("MISSION LOG")},
+    {COMPOUND_STRING("CMDR. HALE")},
+    {COMPOUND_STRING("PARTNER")},
+    {COMPOUND_STRING("STEVEN")},
+    {COMPOUND_STRING("MAY")},
+    {gText_Exit},
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
@@ -1294,6 +1304,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_HOF_VICTORIES_QUIT]                         = MULTICHOICE(sMultichoiceList_HOF_Victories_Quit),
     [MULTI_EGGS_VICTORIES_QUIT]                        = MULTICHOICE(sMultichoiceList_Eggs_Victories_Quit),
     [MULTI_HOF_EGGS_VICTORIES_QUIT]                    = MULTICHOICE(sMultichoiceList_HOF_Eggs_Victories_Quit),
+    [MULTI_NEO_RANGER_CONTACTS]                        = MULTICHOICE(sNeoRangerContacts),
 };
 
 const u8 *const gStdStrings[] =

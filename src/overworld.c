@@ -947,7 +947,11 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 
     if (OW_HIDE_REPEAT_MAP_POPUP)
     {
-        if (gMapHeader.regionMapSectionId != sLastMapSectionId)
+        if (gMapHeader.regionMapSectionId != sLastMapSectionId
+#if !IS_FRLG
+         || (gMapHeader.regionMapSectionId == MAPSEC_GRANITE_CAVE && gMapHeader.showMapName)
+#endif
+        )
             ShowMapNamePopup();
     }
     else
@@ -2177,6 +2181,11 @@ void CB2_ContinueSavedGame(void)
     else
         LoadSaveblockObjEventScripts();
 
+#if !IS_FRLG
+    // Starting Ranger footwear was omitted in earlier builds. Migrate without replaying gifts.
+    if (FlagGet(FLAG_NEO_RANGER_KIT_ISSUED) || VarGet(VAR_NEO_FERRY_DISPATCH) >= 2)
+        FlagSet(FLAG_SYS_B_DASH);
+#endif
     VsSeekerResetTransientOnContinue();
     UnfreezeObjectEvents();
     DoTimeBasedEvents();
