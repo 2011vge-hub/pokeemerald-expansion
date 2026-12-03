@@ -419,8 +419,9 @@ NeoNav_StevenRoute119::
 NeoNav_StevenRoute119Text:
 	.string "STEVEN: On ROUTE 119? Look near\n"
 	.string "the house for a rare item dealer.\p"
-	.string "SCYTHER live in the long grass.\n"
-	.string "The Institute studies weather.$"
+	.string "SCYTHER live in the long grass.\p"
+	.string "Look for levels 32 to 35.\n"
+	.string "The dealer sells BLACK AUGURITE.$"
 
 NeoNav_StevenDewford::
 	pokenavcall NeoNav_StevenDewfordText
@@ -465,6 +466,7 @@ NeoNav_Steven:
 	case 9, NeoNav_StevenPetalburg
 	case 10, NeoNav_StevenLilycove
 	case 11, NeoNav_StevenInstitute
+	case 12, NeoNav_StevenRoute120
 	pokenavcall NeoNav_StevenDefaultText
 	goto NeoNav_EndCall
 NeoNav_Partner:
@@ -574,3 +576,13 @@ NeoNav_StevenInstituteText:
 	.string "They study changing climates.\p"
 	.string "Speak to the scientist upstairs.\n"
 	.string "You may find a new partner.$"
+
+NeoNav_StevenRoute120:
+	pokenavcall NeoNav_StevenRoute120Text
+	goto NeoNav_EndCall
+NeoNav_StevenRoute120Text:
+	.string "STEVEN: On ROUTE 120 now?\p"
+	.string "RALTS and ABSOL live here.\n"
+	.string "Keep an eye on the weather.\p"
+	.string "If you want SCYTHER, try ROUTE\n"
+	.string "119, just west of FORTREE.$"

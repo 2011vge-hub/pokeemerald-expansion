@@ -833,6 +833,7 @@ static bool8 StartMenuFieldLogCallback(void)
     case MAP_SLATEPORT_CITY: region = 4; break;
     case MAP_FORTREE_CITY: region = 5; break;
     case MAP_ROUTE119: region = 6; break;
+    case MAP_ROUTE120: region = 12; break;
     case MAP_DEWFORD_TOWN:
     case MAP_GRANITE_CAVE_1F: region = 7; break;
     case MAP_MAUVILLE_CITY: region = 8; break;

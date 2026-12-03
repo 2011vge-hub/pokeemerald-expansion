@@ -1,6 +1,13 @@
 PetalburgCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, PetalburgCity_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, PetalburgCity_NeoTributeTile
 	.byte 0
+
+@ Native city sign metatile 0x003 plus its collision bit, verified from Petalburg's ROM map.
+@ setmetatile preserves the target's elevation; applied after cached viewport on Continue.
+PetalburgCity_NeoTributeTile:
+	setmetatile 12, 14, 0x403, FALSE
+	end
 
 PetalburgCity_OnTransition:
 	setflag FLAG_VISITED_PETALBURG_CITY

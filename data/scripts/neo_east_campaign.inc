@@ -70,14 +70,14 @@ NeoEast_WallyWait::
 	end
 
 NeoEast_NormanMemorial::
-	lock
+	lockall
 	goto_if_unset FLAG_BADGE06_GET, NeoEast_MemorialInscription
 	goto_if_set FLAG_NEO_NORMAN_MEMORIAL, NeoEast_MemorialInscription
 	msgbox NeoEast_MemorialWallyText, MSGBOX_DEFAULT
 	setflag FLAG_NEO_NORMAN_MEMORIAL
 NeoEast_MemorialInscription:
 	msgbox NeoEast_MemorialText, MSGBOX_DEFAULT
-	release
+	releaseall
 	end
 
 NeoEast_BridgeSign::

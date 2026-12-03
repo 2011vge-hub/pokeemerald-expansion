@@ -230,6 +230,13 @@ void InitMapFromSavedGame(void)
         }
     }
 #endif
+#if !IS_FRLG
+    // Old saves may have occupied the formerly invisible tribute tile.
+    // Its map-load script installs a colliding native sign at (12,14).
+    if (gMapHeader.mapLayoutId == LAYOUT_PETALBURG_CITY
+     && gSaveBlock1Ptr->pos.x == 12 && gSaveBlock1Ptr->pos.y == 14)
+        gSaveBlock1Ptr->pos.y = 13;
+#endif
     RunOnLoadMapScript();
     UpdateTVScreensOnMap(gBackupMapLayout.width, gBackupMapLayout.height);
 }
