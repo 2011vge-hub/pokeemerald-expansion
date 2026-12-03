@@ -161,6 +161,8 @@ Relicrest_LabScientist::
 	faceplayer
 	checkitem ITEM_SKULL_FOSSIL
 	goto_if_eq VAR_RESULT, TRUE, Relicrest_RestoreSkullOffer
+	goto Relicrest_RestoreCheckArmor
+Relicrest_RestoreCheckDone:
 	msgbox Relicrest_LabScientistText, MSGBOX_DEFAULT
 	release
 	end
@@ -207,8 +209,8 @@ Relicrest_RestoreDecline:
 Relicrest_LabScientistText:
 	.string "Ancient fossils preserve clues\n"
 	.string "to the region's past.\p"
-	.string "Bring me a SKULL FOSSIL and I\n"
-	.string "can restore it to life.$"
+	.string "Bring me a SKULL, ARMOR, JAW\n"
+	.string "or SAIL FOSSIL to restore.$"
 Relicrest_RestoreSkullOfferText:
 	.string "That's a SKULL FOSSIL!\p"
 	.string "Shall I restore it to life?$"
@@ -550,3 +552,117 @@ Relicrest_NeoPyramidBriefText:
 	.string "a chart and marked the summit.\p"
 	.string "I've sent HALE the coordinates.\n"
 	.string "Take the cable car on ROUTE 112.$"
+
+Relicrest_RestoreCheckArmor:
+	checkitem ITEM_ARMOR_FOSSIL
+	goto_if_ne VAR_RESULT, TRUE, Relicrest_RestoreCheckSail
+	bufferitemname STR_VAR_1, ITEM_ARMOR_FOSSIL
+	msgbox Relicrest_RestoreOtherOfferText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Relicrest_RestoreCheckSail
+	checkitem ITEM_ARMOR_FOSSIL
+	goto_if_ne VAR_RESULT, TRUE, Relicrest_RestoreDecline
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_SHIELDON
+	givemon SPECIES_SHIELDON, 20
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Relicrest_RestoreArmorParty
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Relicrest_RestoreArmorPC
+	goto Common_EventScript_NoMoreRoomForPokemon
+Relicrest_RestoreArmorParty:
+	call Relicrest_RestoreArmorConsume
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Relicrest_RestoreFinish
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto Relicrest_RestoreFinish
+Relicrest_RestoreArmorPC:
+	call Relicrest_RestoreArmorConsume
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Relicrest_RestoreTransfer
+	call Common_EventScript_NameReceivedBoxMon
+	goto Relicrest_RestoreTransfer
+Relicrest_RestoreArmorConsume:
+	removeitem ITEM_ARMOR_FOSSIL
+	setflag FLAG_RECEIVED_REVIVED_FOSSIL_MON
+	playfanfare MUS_OBTAIN_ITEM
+	bufferspeciesname STR_VAR_1, SPECIES_SHIELDON
+	message Relicrest_RestoreOtherSuccessText
+	waitmessage
+	waitfanfare
+	return
+
+Relicrest_RestoreCheckSail:
+	checkitem ITEM_SAIL_FOSSIL
+	goto_if_ne VAR_RESULT, TRUE, Relicrest_RestoreCheckJaw
+	bufferitemname STR_VAR_1, ITEM_SAIL_FOSSIL
+	msgbox Relicrest_RestoreOtherOfferText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Relicrest_RestoreCheckJaw
+	checkitem ITEM_SAIL_FOSSIL
+	goto_if_ne VAR_RESULT, TRUE, Relicrest_RestoreDecline
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_AMAURA
+	givemon SPECIES_AMAURA, 20
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Relicrest_RestoreSailParty
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Relicrest_RestoreSailPC
+	goto Common_EventScript_NoMoreRoomForPokemon
+Relicrest_RestoreSailParty:
+	call Relicrest_RestoreSailConsume
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Relicrest_RestoreFinish
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto Relicrest_RestoreFinish
+Relicrest_RestoreSailPC:
+	call Relicrest_RestoreSailConsume
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Relicrest_RestoreTransfer
+	call Common_EventScript_NameReceivedBoxMon
+	goto Relicrest_RestoreTransfer
+Relicrest_RestoreSailConsume:
+	removeitem ITEM_SAIL_FOSSIL
+	setflag FLAG_RECEIVED_REVIVED_FOSSIL_MON
+	playfanfare MUS_OBTAIN_ITEM
+	bufferspeciesname STR_VAR_1, SPECIES_AMAURA
+	message Relicrest_RestoreOtherSuccessText
+	waitmessage
+	waitfanfare
+	return
+
+Relicrest_RestoreCheckJaw:
+	checkitem ITEM_JAW_FOSSIL
+	goto_if_ne VAR_RESULT, TRUE, Relicrest_RestoreCheckDone
+	bufferitemname STR_VAR_1, ITEM_JAW_FOSSIL
+	msgbox Relicrest_RestoreOtherOfferText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Relicrest_RestoreCheckDone
+	checkitem ITEM_JAW_FOSSIL
+	goto_if_ne VAR_RESULT, TRUE, Relicrest_RestoreDecline
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TYRUNT
+	givemon SPECIES_TYRUNT, 20
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Relicrest_RestoreJawParty
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Relicrest_RestoreJawPC
+	goto Common_EventScript_NoMoreRoomForPokemon
+Relicrest_RestoreJawParty:
+	call Relicrest_RestoreJawConsume
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Relicrest_RestoreFinish
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto Relicrest_RestoreFinish
+Relicrest_RestoreJawPC:
+	call Relicrest_RestoreJawConsume
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Relicrest_RestoreTransfer
+	call Common_EventScript_NameReceivedBoxMon
+	goto Relicrest_RestoreTransfer
+Relicrest_RestoreJawConsume:
+	removeitem ITEM_JAW_FOSSIL
+	setflag FLAG_RECEIVED_REVIVED_FOSSIL_MON
+	playfanfare MUS_OBTAIN_ITEM
+	bufferspeciesname STR_VAR_1, SPECIES_TYRUNT
+	message Relicrest_RestoreOtherSuccessText
+	waitmessage
+	waitfanfare
+	return
+
+Relicrest_RestoreOtherOfferText:
+	.string "You have a {STR_VAR_1}!\p"
+	.string "Shall I restore it to life?$"
+Relicrest_RestoreOtherSuccessText:
+	.string "{PLAYER} received {STR_VAR_1}!$"

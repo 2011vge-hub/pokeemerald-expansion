@@ -25,8 +25,18 @@ LavaridgeTown_Mart_Pokemart:
 	pokemartlistend
 
 LavaridgeTown_Mart_EventScript_ExpertM::
-	msgbox LavaridgeTown_Mart_Text_XSpeedFirstStrike, MSGBOX_NPC
+	lock
+	faceplayer
+	message LavaridgeTown_Mart_EventScript_ExpertM_Text
+	waitmessage
+	pokemart NeoLavaridge_ArmorStock
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
 	end
+
+LavaridgeTown_Mart_EventScript_ExpertM_Text:
+	.string "I forge armor for CHARCADET.\n"
+	.string "Choose your path carefully.$"
 
 LavaridgeTown_Mart_EventScript_OldWoman::
 	msgbox LavaridgeTown_Mart_Text_LocalSpecialtyOnMtChimney, MSGBOX_NPC
@@ -43,3 +53,9 @@ LavaridgeTown_Mart_Text_LocalSpecialtyOnMtChimney:
 	.string "specialty that you can buy only there.\p"
 	.string "Give it to a POKéMON--it will be elated.$"
 
+
+	.align 2
+NeoLavaridge_ArmorStock::
+	.2byte ITEM_AUSPICIOUS_ARMOR
+	.2byte ITEM_MALICIOUS_ARMOR
+	pokemartlistend

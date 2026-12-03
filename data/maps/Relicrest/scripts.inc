@@ -21,12 +21,32 @@ Relicrest_OasisKeeper::
 	end
 
 Relicrest_Stoneworker::
-	msgbox Relicrest_Stoneworker_Text, MSGBOX_NPC
+	lock
+	faceplayer
+	message Relicrest_Stoneworker_Text
+	waitmessage
+	pokemart NeoRelicrest_StoneStock
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
 	end
 
+Relicrest_Stoneworker_Text:
+	.string "The desert hides rare stones.\n"
+	.string "I sell stones for evolution.$"
+
 Relicrest_BazaarVisitor::
-	msgbox Relicrest_BazaarVisitor_Text, MSGBOX_NPC
+	lock
+	faceplayer
+	message Relicrest_BazaarVisitor_Text
+	waitmessage
+	pokemart NeoRelicrest_FossilStock
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
 	end
+
+Relicrest_BazaarVisitor_Text:
+	.string "Fossils! Genuine ancient relics!\n"
+	.string "History does not come cheap.$"
 
 Relicrest_TrenchResearcher_Text:
 	.string "That rib cage runs under the ledge.\n"
@@ -47,3 +67,25 @@ Relicrest_Stoneworker_Text:
 Relicrest_BazaarVisitor_Text:
 	.string "SAHIR sells ground TMs under\n"
 	.string "the blue awning to the east.$"
+
+	.align 2
+NeoRelicrest_StoneStock::
+	.2byte ITEM_FIRE_STONE
+	.2byte ITEM_WATER_STONE
+	.2byte ITEM_THUNDER_STONE
+	.2byte ITEM_LEAF_STONE
+	.2byte ITEM_ICE_STONE
+	.2byte ITEM_SUN_STONE
+	.2byte ITEM_MOON_STONE
+	.2byte ITEM_SHINY_STONE
+	.2byte ITEM_DUSK_STONE
+	.2byte ITEM_DAWN_STONE
+	pokemartlistend
+
+	.align 2
+NeoRelicrest_FossilStock::
+	.2byte ITEM_SKULL_FOSSIL
+	.2byte ITEM_ARMOR_FOSSIL
+	.2byte ITEM_JAW_FOSSIL
+	.2byte ITEM_SAIL_FOSSIL
+	pokemartlistend

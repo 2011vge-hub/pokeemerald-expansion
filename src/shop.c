@@ -95,6 +95,7 @@ struct MartInfo
     u8 windowId;
     u8 martType;
     bool8 bramLimitedStock;
+    u8 neoVendor;
 };
 
 struct ShopData
@@ -348,6 +349,10 @@ static const enum Item sShopItemsListDummy[] = { ITEM_NONE };
 
 #if !IS_FRLG
 extern const u16 Relicrest_BazaarBattleGearStock[];
+extern const u16 Route119_RareEvolutionStock[];
+extern const u16 NeoRelicrest_StoneStock[];
+extern const u16 NeoRelicrest_FossilStock[];
+extern const u16 NeoLavaridge_ArmorStock[];
 #endif
 
 // Flags are per vendor, not global item importance or current bag contents.
@@ -372,9 +377,116 @@ static u16 BramStockFlag(enum Item item)
 #endif
 }
 
+enum { NEO_VENDOR_NONE, NEO_VENDOR_RARE, NEO_VENDOR_STONES, NEO_VENDOR_FOSSILS, NEO_VENDOR_ARMOR };
+
+#define NEO_RARE_STOCK_COUNT 49
+#if !IS_FRLG
+static const u16 sNeoRareStockVars[] =
+{
+    VAR_NEO_RARE_STOCK_0,
+    VAR_NEO_RARE_STOCK_1,
+    VAR_NEO_RARE_STOCK_2,
+    VAR_NEO_RARE_STOCK_3,
+    VAR_NEO_RARE_STOCK_4,
+    VAR_NEO_RARE_STOCK_5,
+    VAR_NEO_RARE_STOCK_6,
+};
+STATIC_ASSERT(NEO_RARE_STOCK_COUNT <= ARRAY_COUNT(sNeoRareStockVars) * 8, NeoRareStockCapacity);
+#endif
+
+// Route119 stock is vendor-specific and independent of Bag/PC ownership.
+static u16 NeoRareStockRemaining(enum Item item)
+{
+#if !IS_FRLG
+    if (sMartInfo.neoVendor == NEO_VENDOR_RARE && sMartInfo.martType == MART_TYPE_NORMAL)
+    {
+        u32 i;
+        for (i = 0; i < NEO_RARE_STOCK_COUNT; i++)
+        {
+            if (Route119_RareEvolutionStock[i] == item)
+            {
+                u16 used = (VarGet(sNeoRareStockVars[i / 8]) >> ((i % 8) * 2)) & 3;
+                return used >= 2 ? 0 : 2 - used;
+            }
+        }
+        return 0;
+    }
+#endif
+    return MAX_BAG_ITEM_CAPACITY;
+}
+
+static void NeoRareStockConsume(enum Item item, u16 count)
+{
+#if !IS_FRLG
+    if (sMartInfo.neoVendor == NEO_VENDOR_RARE && sMartInfo.martType == MART_TYPE_NORMAL)
+    {
+        u32 i;
+        for (i = 0; i < NEO_RARE_STOCK_COUNT; i++)
+        {
+            if (Route119_RareEvolutionStock[i] == item)
+            {
+                u16 var = sNeoRareStockVars[i / 8];
+                u32 shift = (i % 8) * 2;
+                u16 packed = VarGet(var);
+                u16 used = (packed >> shift) & 3;
+                u16 next = min(2, used + count);
+                VarSet(var, (packed & ~(3u << shift)) | (next << shift));
+                return;
+            }
+        }
+    }
+#endif
+}
+
+static u32 ShopItemPrice(enum Item item)
+{
+#if !IS_FRLG
+    if (sMartInfo.neoVendor == NEO_VENDOR_FOSSILS)
+        return (item == ITEM_SKULL_FOSSIL || item == ITEM_ARMOR_FOSSIL) ? 35000 : 50000;
+    if (sMartInfo.neoVendor == NEO_VENDOR_ARMOR)
+        return 10000;
+    if (sMartInfo.neoVendor == NEO_VENDOR_STONES)
+        return 3000;
+    if (sMartInfo.neoVendor == NEO_VENDOR_RARE)
+    {
+        if (item >= ITEM_FIRE_STONE && item <= ITEM_DAWN_STONE)
+            return 3000;
+        switch (item)
+        {
+        case ITEM_BLACK_AUGURITE:
+        case ITEM_PEAT_BLOCK:
+        case ITEM_METAL_ALLOY:
+            return 8000;
+        case ITEM_AUSPICIOUS_ARMOR:
+        case ITEM_MALICIOUS_ARMOR:
+            return 10000;
+        case ITEM_DUBIOUS_DISC:
+            return 7500;
+        case ITEM_METAL_COAT:
+        case ITEM_DRAGON_SCALE:
+        case ITEM_REAPER_CLOTH:
+        case ITEM_PROTECTOR:
+        case ITEM_ELECTIRIZER:
+        case ITEM_MAGMARIZER:
+        case ITEM_UPGRADE:
+        case ITEM_PRISM_SCALE:
+        case ITEM_LINKING_CORD:
+            return 5000;
+        default:
+            return GetItemPrice(item);
+        }
+    }
+#endif
+    return GetItemPrice(item) >> IsPokeNewsActive(POKENEWS_SLATEPORT);
+}
+
+static const u8 sText_NeoRareStock[] = _("Stock: {STR_VAR_1}");
+
 static bool32 ShopItemIsSoldOut(enum Item item)
 {
     u16 flag = BramStockFlag(item);
+    if (sMartInfo.neoVendor == NEO_VENDOR_RARE && sMartInfo.martType == MART_TYPE_NORMAL)
+        return NeoRareStockRemaining(item) == 0;
     if (flag != 0)
         return FlagGet(flag);
     return GetItemImportance(item) && (CheckBagHasItem(item, 1) || CheckPCHasItem(item, 1));
@@ -691,7 +803,7 @@ static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)
         {
             ConvertIntToDecimalStringN(
                 gStringVar1,
-                GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT),
+                ShopItemPrice(itemId),
                 STR_CONV_MODE_LEFT_ALIGN,
                 6);
         }
@@ -1079,7 +1191,7 @@ static void Task_BuyMenu(u8 taskId)
             BuyMenuPrintCursor(tListTaskId, COLORID_GRAY_CURSOR);
 
             if (sMartInfo.martType == MART_TYPE_NORMAL)
-                sShopData->totalCost = (GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT));
+                sShopData->totalCost = (ShopItemPrice(itemId));
             else
                 sShopData->totalCost = gDecorations[itemId].price;
 
@@ -1099,7 +1211,7 @@ static void Task_BuyMenu(u8 taskId)
                         ConvertIntToDecimalStringN(gStringVar2, sShopData->totalCost, STR_CONV_MODE_LEFT_ALIGN, 6);
                         StringExpandPlaceholders(gStringVar4, gText_YouWantedVar1ThatllBeVar2);
                         tItemCount = 1;
-                        sShopData->totalCost = (GetItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * tItemCount;
+                        sShopData->totalCost = (ShopItemPrice(tItemId)) * tItemCount;
                         BuyMenuDisplayMessage(taskId, gStringVar4, BuyMenuConfirmPurchase);
                     }
                     else if (GetItemPocket(itemId) == POCKET_TM_HM)
@@ -1138,8 +1250,16 @@ static void Task_BuyHowManyDialogueInit(u8 taskId)
     u16 maxQuantity;
 
     DrawStdFrameWithCustomTileAndPalette(WIN_QUANTITY_IN_BAG, FALSE, 1, 13);
-    ConvertIntToDecimalStringN(gStringVar1, quantityInBag, STR_CONV_MODE_RIGHT_ALIGN, MAX_ITEM_DIGITS + 1);
-    StringExpandPlaceholders(gStringVar4, gText_InBagVar1);
+    if (sMartInfo.neoVendor == NEO_VENDOR_RARE)
+    {
+        ConvertIntToDecimalStringN(gStringVar1, NeoRareStockRemaining(tItemId), STR_CONV_MODE_LEFT_ALIGN, 1);
+        StringExpandPlaceholders(gStringVar4, sText_NeoRareStock);
+    }
+    else
+    {
+        ConvertIntToDecimalStringN(gStringVar1, quantityInBag, STR_CONV_MODE_RIGHT_ALIGN, MAX_ITEM_DIGITS + 1);
+        StringExpandPlaceholders(gStringVar4, gText_InBagVar1);
+    }
     BuyMenuPrint(WIN_QUANTITY_IN_BAG, gStringVar4, 0, 1, 0, COLORID_NORMAL);
     tItemCount = 1;
     DrawStdFrameWithCustomTileAndPalette(WIN_QUANTITY_PRICE, FALSE, 1, 13);
@@ -1157,6 +1277,9 @@ static void Task_BuyHowManyDialogueInit(u8 taskId)
     else
         sShopData->maxQuantity = maxQuantity;
 
+    if (sMartInfo.neoVendor == NEO_VENDOR_RARE)
+        sShopData->maxQuantity = min(sShopData->maxQuantity, NeoRareStockRemaining(tItemId));
+
     gTasks[taskId].func = Task_BuyHowManyDialogueHandleInput;
 }
 
@@ -1166,7 +1289,7 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
 
     if (AdjustQuantityAccordingToDPadInput(&tItemCount, sShopData->maxQuantity) == TRUE)
     {
-        sShopData->totalCost = (GetItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * tItemCount;
+        sShopData->totalCost = (ShopItemPrice(tItemId)) * tItemCount;
         BuyMenuPrintItemQuantityAndPrice(taskId);
     }
     else
@@ -1209,7 +1332,7 @@ static void BuyMenuTryMakePurchase(u8 taskId)
 
     if (sMartInfo.martType == MART_TYPE_NORMAL)
     {
-        if (ShopItemIsSoldOut(tItemId))
+        if (ShopItemIsSoldOut(tItemId) || (sMartInfo.neoVendor == NEO_VENDOR_RARE && tItemCount > NeoRareStockRemaining(tItemId)))
         {
             BuyMenuDisplayMessage(taskId, gText_ThatItemIsSoldOut, BuyMenuReturnToItemList);
             return;
@@ -1254,6 +1377,7 @@ static void BuyMenuSubtractMoney(u8 taskId)
     RemoveMoney(&gSaveBlock1Ptr->money, sShopData->totalCost);
     if (stockFlag != 0)
         FlagSet(stockFlag);
+    NeoRareStockConsume(tItemId, tItemCount);
     PlaySE(SE_SHOP);
     PrintMoneyAmountInMoneyBox(WIN_MONEY, GetMoney(&gSaveBlock1Ptr->money), 0);
 
@@ -1390,7 +1514,16 @@ static void RecordItemPurchase(u8 taskId)
 void CreatePokemartMenu(const u16 *itemsForSale)
 {
     sMartInfo.bramLimitedStock = FALSE;
+    sMartInfo.neoVendor = NEO_VENDOR_NONE;
 #if !IS_FRLG
+    if (itemsForSale == Route119_RareEvolutionStock)
+        sMartInfo.neoVendor = NEO_VENDOR_RARE;
+    else if (itemsForSale == NeoRelicrest_StoneStock)
+        sMartInfo.neoVendor = NEO_VENDOR_STONES;
+    else if (itemsForSale == NeoRelicrest_FossilStock)
+        sMartInfo.neoVendor = NEO_VENDOR_FOSSILS;
+    else if (itemsForSale == NeoLavaridge_ArmorStock)
+        sMartInfo.neoVendor = NEO_VENDOR_ARMOR;
     sMartInfo.bramLimitedStock = (itemsForSale == Relicrest_BazaarBattleGearStock);
 #endif
     CreateShopMenu(MART_TYPE_NORMAL);
@@ -1402,6 +1535,7 @@ void CreatePokemartMenu(const u16 *itemsForSale)
 void CreateDecorationShop1Menu(const u16 *itemsForSale)
 {
     sMartInfo.bramLimitedStock = FALSE;
+    sMartInfo.neoVendor = NEO_VENDOR_NONE;
     CreateShopMenu(MART_TYPE_DECOR);
     SetShopItemsForSale(itemsForSale);
     SetShopMenuCallback(ScriptContext_Enable);
@@ -1410,6 +1544,7 @@ void CreateDecorationShop1Menu(const u16 *itemsForSale)
 void CreateDecorationShop2Menu(const u16 *itemsForSale)
 {
     sMartInfo.bramLimitedStock = FALSE;
+    sMartInfo.neoVendor = NEO_VENDOR_NONE;
     CreateShopMenu(MART_TYPE_DECOR2);
     SetShopItemsForSale(itemsForSale);
     SetShopMenuCallback(ScriptContext_Enable);
