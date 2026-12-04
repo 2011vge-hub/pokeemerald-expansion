@@ -7,6 +7,8 @@
 #include "constants/trainers.h"
 #include "event_data.h"
 #include "fieldmap.h"
+#include "field_control_avatar.h"
+#include "constants/layouts.h"
 #include "field_specials.h"
 #include "constants/neo_ranger.h"
 #include "map_name_popup.h"
@@ -114,6 +116,37 @@ TEST("Neo Null B2F gate and staircase restore from saved flags")
     RunOnResumeMapScript();
     EXPECT(!Blocked(8, 1));
     EXPECT(!Blocked(8, 10));
+    ClearNullFlags();
+}
+
+TEST("Neo Null downward warp clearance cannot bypass missing door or wave flags")
+{
+    static const u16 layouts[] = {LAYOUT_FORTREE_NULL_BASE_B1F, LAYOUT_FORTREE_NULL_BASE_B2F};
+    static const u16 flags[][3] = {
+        {FLAG_NEO_NULL_B1F_DOOR, FLAG_NEO_NULL_B1F_WAVE1, FLAG_NEO_NULL_B1F_WAVE2},
+        {FLAG_NEO_NULL_B2F_DOOR, FLAG_NEO_NULL_B2F_WAVE1, FLAG_NEO_NULL_B2F_WAVE2},
+    };
+    ClearNullFlags();
+    for (u32 floor = 0; floor < ARRAY_COUNT(layouts); floor++)
+    {
+        // All eight possible combinations, including inconsistent older saves.
+        for (u32 mask = 0; mask < 8; mask++)
+        {
+            for (u32 bit = 0; bit < 3; bit++)
+            {
+                if (mask & (1 << bit))
+                    FlagSet(flags[floor][bit]);
+                else
+                    FlagClear(flags[floor][bit]);
+            }
+            EXPECT_EQ(NeoNullCanUseFloorWarp(layouts[floor], 1), mask == 7);
+            EXPECT(NeoNullCanUseFloorWarp(layouts[floor], 0));
+        }
+        ClearNullFlags();
+    }
+    EXPECT(NeoNullCanUseFloorWarp(LAYOUT_FORTREE_NULL_BASE_B3F, 0));
+    EXPECT(NeoNullCanUseFloorWarp(LAYOUT_FORTREE_CITY_GYM, 0));
+    EXPECT(NeoNullCanUseFloorWarp(LAYOUT_FORTREE_CITY_GYM, 2));
     ClearNullFlags();
 }
 

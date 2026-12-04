@@ -1151,6 +1151,25 @@ static bool8 TryDoorWarp(struct MapPosition *position, u16 metatileBehavior, enu
     return FALSE;
 }
 
+#if !IS_FRLG
+// Downward security warps must agree with the persistent door and wave state.
+// Upward retreat is intentionally unrestricted, including older save files.
+bool32 NeoNullCanUseFloorWarp(u16 layoutId, u8 warpId)
+{
+    if (warpId != 1)
+        return TRUE;
+    if (layoutId == LAYOUT_FORTREE_NULL_BASE_B1F)
+        return FlagGet(FLAG_NEO_NULL_B1F_DOOR)
+            && FlagGet(FLAG_NEO_NULL_B1F_WAVE1)
+            && FlagGet(FLAG_NEO_NULL_B1F_WAVE2);
+    if (layoutId == LAYOUT_FORTREE_NULL_BASE_B2F)
+        return FlagGet(FLAG_NEO_NULL_B2F_DOOR)
+            && FlagGet(FLAG_NEO_NULL_B2F_WAVE1)
+            && FlagGet(FLAG_NEO_NULL_B2F_WAVE2);
+    return TRUE;
+}
+#endif
+
 static s8 GetWarpEventAtPosition(struct MapHeader *mapHeader, u16 x, u16 y, u8 elevation)
 {
     s32 i;
@@ -1186,6 +1205,12 @@ static s8 GetWarpEventAtPosition(struct MapHeader *mapHeader, u16 x, u16 y, u8 e
             if (mapHeader == &gMapHeader
                 && mapHeader->mapLayoutId == LAYOUT_FORTREE_CITY_GYM && i == 2
                 && !NeoFortreeCanDescend())
+                return WARP_ID_NONE;
+
+            // Stale or incorrectly open stair tiles must not bypass either
+            // underground security checkpoint. Return stairs remain usable.
+            if (mapHeader == &gMapHeader
+                && !NeoNullCanUseFloorWarp(mapHeader->mapLayoutId, i))
                 return WARP_ID_NONE;
 
             // Retain the two legacy house warp indices for old saves, but
