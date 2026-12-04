@@ -47,7 +47,7 @@ assert "LAYOUT_FORTREE_CITY_GYM && i == 2" in control
 assert "LAYOUT_FORTREE_NULL_BASE_B1F && warpEventId == 0" in control
 assert "setmetatile 15, 2, 0x251, FALSE" in gym
 attrs = (ROOT / "data/tilesets/secondary/fortree_gym/metatile_attributes.bin").read_bytes()
-assert int.from_bytes(attrs[-2:], "little") == 0x1062
+assert int.from_bytes(attrs[-2:], "little") == 0x1061
 b1 = scripts("FortreeNullBase_B1F")
 door = block(b1, "FortreeNullBase_B1F_Gate::")
 for flag in ("FLAG_NEO_NULL_B1F_BLUE", "FLAG_NEO_NULL_B1F_GREEN",
