@@ -287,3 +287,22 @@ SINGLE_BATTLE_TEST("Revive can only be used if the selected Pokémon has fainted
         EXPECT_EQ(CannotUseItemsInBattle(ITEM_REVIVE, &gParties[B_TRAINER_PLAYER][0]), !fainted);
     }
 }
+
+// Scripted opposing controller item execution, distinct from AI item choice.
+SINGLE_BATTLE_TEST("Neo enemy Max Revive restores the selected fainted opponent to full HP")
+{
+    GIVEN {
+        ASSUME(gItemsInfo[ITEM_MAX_REVIVE].battleUsage == EFFECT_ITEM_REVIVE);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WYNAUT) { HP(1); MaxHP(200); }
+        OPPONENT(SPECIES_WOBBUFFET) { HP(150); MaxHP(200); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
+        TURN { USE_ITEM(opponent, ITEM_MAX_REVIVE, partyIndex: 0); }
+        TURN { SWITCH(opponent, 0); }
+    } THEN {
+        EXPECT_EQ(opponent->species, SPECIES_WYNAUT);
+        EXPECT_EQ(opponent->hp, 200);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT][1], MON_DATA_HP), 150);
+    }
+}

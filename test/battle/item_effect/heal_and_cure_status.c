@@ -226,3 +226,17 @@ SINGLE_BATTLE_TEST("Full Restore resets Toxic Counter")
         EXPECT_EQ(player->status1, STATUS1_NONE);
     }
 }
+
+// Use the opposing recorded controller rather than the player's Bag.
+SINGLE_BATTLE_TEST("Neo enemy Full Restore restores HP and clears primary status")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WYNAUT) { HP(1); MaxHP(200); Status1(STATUS1_PARALYSIS); }
+    } WHEN {
+        TURN { USE_ITEM(opponent, ITEM_FULL_RESTORE, partyIndex: 0); }
+    } THEN {
+        EXPECT_EQ(opponent->hp, 200);
+        EXPECT_EQ(opponent->status1, STATUS1_NONE);
+    }
+}
