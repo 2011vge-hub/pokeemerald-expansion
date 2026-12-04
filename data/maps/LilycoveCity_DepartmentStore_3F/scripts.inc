@@ -72,3 +72,14 @@ LilycoveCity_DepartmentStore_3F_Text_GaveCarbosToSpeedUpMon:
 	.string "Right: temporary battle boosts.\p"
 	.string "Go to 4F for TMs.$"
 
+
+LilycoveCity_DepartmentStore_3F_NeoDirectory::
+	msgbox LilycoveCity_DepartmentStore_3F_NeoDirectoryText, MSGBOX_SIGN
+	end
+
+LilycoveCity_DepartmentStore_3F_NeoDirectoryText:
+	.string "3F: TRAINING ITEMS\p"
+	.string "Left: vitamins.\n"
+	.string "Right: battle stat boosters.\p"
+	.string "East stair pair:\n"
+	.string "Left stair: 2F. Right: 4F.$"
