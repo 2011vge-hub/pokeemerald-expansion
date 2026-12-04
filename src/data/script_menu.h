@@ -1143,6 +1143,28 @@ static const struct MenuAction sNeoRangerContacts[] =
     {gText_Exit},
 };
 
+static const struct MenuAction sNeoNavHome[] = {
+    {COMPOUND_STRING("MISSION LOG")},
+    {COMPOUND_STRING("COMMUNICATIONS")},
+    {COMPOUND_STRING("REGIONAL TIPS")},
+    {gText_Exit},
+};
+static const struct MenuAction sNeoNavCommsNessa[] = {
+    {COMPOUND_STRING("CMDR. HALE")},
+    {COMPOUND_STRING("NESSA")},
+    {gText_Exit},
+};
+static const struct MenuAction sNeoNavCommsVern[] = {
+    {COMPOUND_STRING("CMDR. HALE")},
+    {COMPOUND_STRING("VERN")},
+    {gText_Exit},
+};
+static const struct MenuAction sNeoNavTips[] = {
+    {COMPOUND_STRING("STEVEN")},
+    {COMPOUND_STRING("MAY")},
+    {gText_Exit},
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
@@ -1305,6 +1327,10 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_EGGS_VICTORIES_QUIT]                        = MULTICHOICE(sMultichoiceList_Eggs_Victories_Quit),
     [MULTI_HOF_EGGS_VICTORIES_QUIT]                    = MULTICHOICE(sMultichoiceList_HOF_Eggs_Victories_Quit),
     [MULTI_NEO_RANGER_CONTACTS]                        = MULTICHOICE(sNeoRangerContacts),
+    [MULTI_NEO_NAV_HOME] = MULTICHOICE(sNeoNavHome),
+    [MULTI_NEO_NAV_COMMS_NESSA] = MULTICHOICE(sNeoNavCommsNessa),
+    [MULTI_NEO_NAV_COMMS_VERN] = MULTICHOICE(sNeoNavCommsVern),
+    [MULTI_NEO_NAV_TIPS] = MULTICHOICE(sNeoNavTips),
 };
 
 const u8 *const gStdStrings[] =
