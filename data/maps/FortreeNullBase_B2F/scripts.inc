@@ -13,6 +13,8 @@ FortreeNullBase_B2F_Transition:
 	end
 
 FortreeNullBase_B2F_Restore:
+	@ Green directory screen on the original wall by the return stair.
+	setmetatile 7, 1, 0x2D6, TRUE
 	call_if_unset FLAG_NEO_NULL_B2F_DOOR, FortreeNullBase_B2F_CloseGate
 	call_if_set FLAG_NEO_NULL_B2F_DOOR, FortreeNullBase_B2F_OpenGate
 	call_if_set FLAG_NEO_NULL_B2F_WAVE1, FortreeNullBase_B2F_Wave1Done
@@ -59,10 +61,12 @@ FortreeNullBase_B2F_UpdateStair:
 	goto_if_unset FLAG_NEO_NULL_B2F_WAVE1, FortreeNullBase_B2F_CloseStair
 	goto_if_unset FLAG_NEO_NULL_B2F_WAVE2, FortreeNullBase_B2F_CloseStair
 	setmetatile 8, 10, 0x2F8, FALSE
+	setmetatile 9, 9, 0x2D6, TRUE
 	return
 
 FortreeNullBase_B2F_CloseStair:
 	setmetatile 8, 10, 0x2F8, TRUE
+	setmetatile 9, 9, 0x2D7, TRUE
 	return
 
 FortreeNullBase_B2F_LockedText:
@@ -190,7 +194,7 @@ FortreeNullBase_B2F_WAVE2Intro:
 FortreeNullBase_B2F_WAVE2Loss:
 	.string "The security line has fallen...$"
 
-@ Directional interaction on the existing native stair metatiles.
+@ Wall-mounted directional consoles adjacent to native stair metatiles.
 FortreeNullBase_B2F_UpSign::
 	msgbox FortreeNullBase_B2F_UpText, MSGBOX_SIGN
 	end
