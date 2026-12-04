@@ -583,7 +583,47 @@ void LoadSaveblockObjEventScripts(void)
     }
 
     for (u32 i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->objectEventTemplates); i++)
+    {
         savObjTemplates[i].script = i < count ? mapHeaderObjTemplates[i].script : NULL;
+#if !IS_FRLG
+        // Refresh only the authored patrol metadata on these two floors.
+        // Preserve saved positions, object IDs, flags and all other actors.
+        if (i < count
+            && ((gMapHeader.mapLayoutId == LAYOUT_FORTREE_NULL_BASE_B1F && i < 3)
+                || (gMapHeader.mapLayoutId == LAYOUT_FORTREE_NULL_BASE_B2F && i < 2))
+            && savObjTemplates[i].localId == mapHeaderObjTemplates[i].localId)
+        {
+            const struct ObjectEventTemplate *src = &mapHeaderObjTemplates[i];
+            struct ObjectEventTemplate *dst = &savObjTemplates[i];
+            dst->movementType = src->movementType;
+            dst->movementRangeX = src->movementRangeX;
+            dst->movementRangeY = src->movementRangeY;
+            dst->trainerType = src->trainerType;
+            dst->trainerRange_berryTreeId = src->trainerRange_berryTreeId;
+
+            // Continue also restores already-spawned objects from SRAM.
+            // Update their metadata before ReturnToField recreates sprites.
+            for (u32 j = 0; j < OBJECT_EVENTS_COUNT; j++)
+            {
+                struct ObjectEvent *obj = &gObjectEvents[j];
+                if (!obj->active || obj->localId != src->localId
+                    || obj->mapGroup != gSaveBlock1Ptr->location.mapGroup
+                    || obj->mapNum != gSaveBlock1Ptr->location.mapNum)
+                    continue;
+                if (obj->movementType != src->movementType)
+                {
+                    obj->movementType = src->movementType;
+                    obj->directionSequenceIndex = 0;
+                    obj->playerCopyableMovement = 0;
+                }
+                obj->range.rangeX = src->movementRangeX;
+                obj->range.rangeY = src->movementRangeY;
+                obj->trainerType = src->trainerType;
+                obj->trainerRange_berryTreeId = src->trainerRange_berryTreeId;
+            }
+        }
+#endif
+    }
 }
 
 static struct ObjectEventTemplate *GetObjectEventTemplate(u8 localId)

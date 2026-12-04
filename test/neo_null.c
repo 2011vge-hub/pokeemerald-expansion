@@ -436,6 +436,42 @@ TEST("Neo saved object script repair respects native object count")
         EXPECT(gSaveBlock1Ptr->objectEventTemplates[i].script == NULL);
 }
 
+TEST("Neo Null saved patrol metadata updates without moving saved actors")
+{
+    static const u16 maps[] = {MAP_FORTREE_NULL_BASE_B1F, MAP_FORTREE_NULL_BASE_B2F};
+    for (u32 floor = 0; floor < ARRAY_COUNT(maps); floor++)
+    {
+        SetWarpDestinationToMapWarp(MAP_GROUP(maps[floor]), MAP_NUM(maps[floor]), 0);
+        WarpIntoMap();
+        LoadNullMap(maps[floor]);
+        u32 count = floor == 0 ? 3 : 2;
+        for (u32 i = 0; i < count; i++)
+        {
+            struct ObjectEventTemplate *obj = &gSaveBlock1Ptr->objectEventTemplates[i];
+            obj->movementType = 0;
+            obj->movementRangeY = 0;
+            obj->trainerType = 0;
+            obj->trainerRange_berryTreeId = 0;
+        }
+        s16 savedX = gSaveBlock1Ptr->objectEventTemplates[0].x;
+        s16 savedY = gSaveBlock1Ptr->objectEventTemplates[0].y;
+        u8 otherMovement = gSaveBlock1Ptr->objectEventTemplates[count].movementType;
+        LoadSaveblockObjEventScripts();
+        for (u32 i = 0; i < count; i++)
+        {
+            const struct ObjectEventTemplate *src = &gMapHeader.events->objectEvents[i];
+            const struct ObjectEventTemplate *dst = &gSaveBlock1Ptr->objectEventTemplates[i];
+            EXPECT_EQ(dst->movementType, src->movementType);
+            EXPECT_EQ(dst->movementRangeY, src->movementRangeY);
+            EXPECT_EQ(dst->trainerType, src->trainerType);
+            EXPECT_EQ(dst->trainerRange_berryTreeId, 3);
+        }
+        EXPECT_EQ(gSaveBlock1Ptr->objectEventTemplates[0].x, savedX);
+        EXPECT_EQ(gSaveBlock1Ptr->objectEventTemplates[0].y, savedY);
+        EXPECT_EQ(gSaveBlock1Ptr->objectEventTemplates[count].movementType, otherMovement);
+    }
+}
+
 TEST("Neo saved object script repair handles maps without objects")
 {
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_RELICREST_POKEMON_CENTER), MAP_NUM(MAP_RELICREST_POKEMON_CENTER));
