@@ -623,3 +623,30 @@ MtPyre_Summit_Text_HoennTrioTale:
 MtPyre_Summit_NeoKeeperText:
 	.string "This is a place of remembrance.\p"
 	.string "Please tread with care.$"
+
+@ Approved caretaker foundation. No ritual, capture, battle or mission credit here.
+MtPyre_Summit_NeoPhoebe::
+	lock
+	faceplayer
+	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoPhoebeInvestigation
+	msgbox MtPyre_Summit_NeoPhoebeWelcomeText, MSGBOX_DEFAULT
+	release
+	end
+
+MtPyre_Summit_NeoPhoebeInvestigation:
+	msgbox MtPyre_Summit_NeoPhoebeInvestigationText, MSGBOX_DEFAULT
+	release
+	end
+
+MtPyre_Summit_NeoPhoebeWelcomeText:
+	.string "PHOEBE: Welcome, RANGER.\p"
+	.string "I care for the memorials and the\n"
+	.string "POKéMON that live on this mountain.\p"
+	.string "Please treat this place with care.$"
+
+MtPyre_Summit_NeoPhoebeInvestigationText:
+	.string "PHOEBE: A RANGER investigation?\p"
+	.string "The spirits here have been\n"
+	.string "unusually restless.\p"
+	.string "I'll help you investigate.\n"
+	.string "We must protect this place.$"
