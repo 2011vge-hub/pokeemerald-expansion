@@ -139,6 +139,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MtPyre_Summit_NeoPhoebe",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_NEO_PYRE_AGENT_MAGMA",
+      "graphics_id": "OBJ_EVENT_GFX_MAGMA_MEMBER_M",
+      "x": 20,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MtPyre_Summit_NeoAgent",
+      "flag": "FLAG_TEMP_1"
+    },
+    {
+      "local_id": "LOCALID_NEO_PYRE_AGENT_AQUA",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+      "x": 21,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MtPyre_Summit_NeoAgent",
+      "flag": "FLAG_TEMP_1"
     }
   ],
   "warp_events": [

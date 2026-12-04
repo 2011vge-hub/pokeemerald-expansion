@@ -8,10 +8,26 @@ MtPyre_Summit_OnTransition:
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA
+	setflag FLAG_TEMP_1
+	call_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoShowAgentsFlag
 	end
+
+MtPyre_Summit_NeoShowAgentsFlag:
+	clearflag FLAG_TEMP_1
+	return
 
 MtPyre_Summit_NeoResume:
 	call MtPyre_Summit_NeoRemoveLegacyActors
+	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoResumeAgents
+	setflag FLAG_TEMP_1
+	removeobject LOCALID_NEO_PYRE_AGENT_MAGMA
+	removeobject LOCALID_NEO_PYRE_AGENT_AQUA
+	end
+
+MtPyre_Summit_NeoResumeAgents:
+	clearflag FLAG_TEMP_1
+	addobject LOCALID_NEO_PYRE_AGENT_MAGMA
+	addobject LOCALID_NEO_PYRE_AGENT_AQUA
 	end
 
 MtPyre_Summit_NeoRetiredScene:
@@ -626,18 +642,38 @@ MtPyre_Summit_NeoKeeperText:
 
 @ Approved caretaker foundation. No ritual, capture, battle or mission credit here.
 MtPyre_Summit_NeoPhoebe::
-	lock
+	lockall
 	faceplayer
 	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoPhoebeInvestigation
 	msgbox MtPyre_Summit_NeoPhoebeWelcomeText, MSGBOX_DEFAULT
-	release
+	releaseall
 	end
 
 MtPyre_Summit_NeoPhoebeInvestigation:
 	goto_if_set FLAG_NEO_PYRE_INVESTIGATION_COMPLETE, MtPyre_Summit_NeoPhoebeAfterInvestigation
+	@ Approved aftermath: Phoebe already defeated the two undercover agents.
 	msgbox MtPyre_Summit_NeoPhoebeInvestigationText, MSGBOX_DEFAULT
+	msgbox MtPyre_Summit_NeoAgentMagmaText, MSGBOX_DEFAULT
+	msgbox MtPyre_Summit_NeoAgentAquaText, MSGBOX_DEFAULT
+	msgbox MtPyre_Summit_NeoPhoebeSkyText, MSGBOX_DEFAULT
+	setflag FLAG_NEO_PYRE_INVESTIGATION_COMPLETE
+	releaseall
+	end
+
+MtPyre_Summit_NeoPhoebeAfterInvestigation:
+	msgbox MtPyre_Summit_NeoPhoebeSkyText, MSGBOX_DEFAULT
+	releaseall
+	end
+
+MtPyre_Summit_NeoAgent::
+	lock
+	faceplayer
+	msgbox MtPyre_Summit_NeoAgentWaitText, MSGBOX_DEFAULT
 	release
 	end
+
+MtPyre_Summit_NeoAgentWaitText:
+	.string "… … …$"
 
 MtPyre_Summit_NeoPhoebeWelcomeText:
 	.string "PHOEBE: Welcome, RANGER.\p"
@@ -646,19 +682,23 @@ MtPyre_Summit_NeoPhoebeWelcomeText:
 	.string "Please treat this place with care.$"
 
 MtPyre_Summit_NeoPhoebeInvestigationText:
-	.string "PHOEBE: A RANGER investigation?\p"
-	.string "The spirits here have been\n"
-	.string "unusually restless.\p"
-	.string "I'll help you investigate.\n"
-	.string "We must protect this place.$"
+	.string "PHOEBE: RANGER! You made it.\p"
+	.string "These two have just lost a battle\n"
+	.string "to my POKéMON.\p"
+	.string "They have some explaining to do.$"
 
-@ Reserved aftermath; only the approved double-agent resolution may set the flag.
-MtPyre_Summit_NeoPhoebeAfterInvestigation:
-	msgbox MtPyre_Summit_NeoPhoebeSkyText, MSGBOX_DEFAULT
-	release
-	end
+MtPyre_Summit_NeoAgentMagmaText:
+	.string "NEO MAGMA AGENT: All right!\p"
+	.string "We're not working for NEO MAGMA.\n"
+	.string "We answer to TEAM NULL.$"
+
+MtPyre_Summit_NeoAgentAquaText:
+	.string "NEO AQUA AGENT: We received\n"
+	.string "confirmation.\p"
+	.string "They've found the WATER BELL.$"
 
 MtPyre_Summit_NeoPhoebeSkyText:
-	.string "PHOEBE: The transmissions lead\n"
-	.string "to SKY PILLAR.\p"
-	.string "Follow that lead, RANGER.$"
+	.string "PHOEBE: The WATER BELL is atop\n"
+	.string "SKY PILLAR.\p"
+	.string "Follow that lead, RANGER.\n"
+	.string "I will see to these two.$"

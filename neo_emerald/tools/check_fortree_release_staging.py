@@ -63,8 +63,8 @@ for n in range(1, 4):
 summit = map_data("MtPyre_Summit")
 assert not summit["coord_events"]
 assert len(summit["warp_events"]) == 3
-assert len(summit["object_events"]) == 9
-phoebe = summit["object_events"][-1]
+assert len(summit["object_events"]) == 11
+phoebe = summit["object_events"][8]
 assert phoebe["local_id"] == "LOCALID_NEO_MT_PYRE_PHOEBE"
 assert phoebe["graphics_id"] == "OBJ_EVENT_GFX_PHOEBE"
 assert phoebe["script"] == "MtPyre_Summit_NeoPhoebe"
@@ -142,7 +142,16 @@ assert [int.from_bytes(bell_metatiles[i:i+2], "little") & 1023 for i in list(ran
 print("PASS: native staged Water Bell metatiles and original metatile prefix integrity")
 
 # The next chapter remains staged; no synthetic completion flag or ritual credit.
-assert "setflag FLAG_NEO_PYRE_INVESTIGATION_COMPLETE" not in mt
+scene = block(mt, "MtPyre_Summit_NeoPhoebeInvestigation:")
+assert mt.count("setflag FLAG_NEO_PYRE_INVESTIGATION_COMPLETE") == 1
+assert scene.index("msgbox MtPyre_Summit_NeoAgentMagmaText") < scene.index("msgbox MtPyre_Summit_NeoAgentAquaText") < scene.index("msgbox MtPyre_Summit_NeoPhoebeSkyText") < scene.index("setflag FLAG_NEO_PYRE_INVESTIGATION_COMPLETE")
+assert "trainerbattle" not in scene and "giveitem" not in scene
+for actor, gfx in zip(summit["object_events"][9:], ("OBJ_EVENT_GFX_MAGMA_MEMBER_M", "OBJ_EVENT_GFX_AQUA_MEMBER_M")):
+    assert actor["graphics_id"] == gfx and actor["flag"] == "FLAG_TEMP_1"
+    assert actor["trainer_type"] == "TRAINER_TYPE_NONE"
+    assert actor["script"] == "MtPyre_Summit_NeoAgent"
+assert "call_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoShowAgentsFlag" in mt
+assert "goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoResumeAgents" in mt
 assert "goto_if_set FLAG_NEO_PYRE_INVESTIGATION_COMPLETE, MtPyre_Summit_NeoPhoebeAfterInvestigation" in mt
 outside = scripts("SkyPillar_Outside")
 assert "goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, SkyPillar_Outside_NeoKeepClosed" in outside
