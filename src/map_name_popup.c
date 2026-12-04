@@ -569,11 +569,11 @@ static bool32 GetNeoFloorPopupName(u8 *dest, const struct MapHeader *mapHeader)
     {
     case LAYOUT_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("BRENDAN HOME 1F"));
+            StringCopy(dest, COMPOUND_STRING("BRENDAN HM. 1F"));
         return TRUE;
     case LAYOUT_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("BRENDAN HOME 2F"));
+            StringCopy(dest, COMPOUND_STRING("BRENDAN HM. 2F"));
         return TRUE;
     case LAYOUT_LITTLEROOT_TOWN_MAYS_HOUSE_1F:
         if (dest != NULL)
@@ -594,11 +594,11 @@ static bool32 GetNeoFloorPopupName(u8 *dest, const struct MapHeader *mapHeader)
         return TRUE;
     case LAYOUT_LAVARIDGE_TOWN_GYM_1F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("LAVARIDGE GYM 1F"));
+            StringCopy(dest, COMPOUND_STRING("LAVA GYM 1F"));
         return TRUE;
     case LAYOUT_LAVARIDGE_TOWN_GYM_B1F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("LAVARIDGE GYM B1F"));
+            StringCopy(dest, COMPOUND_STRING("LAVA GYM B1F"));
         return TRUE;
     case LAYOUT_SLATEPORT_CITY_STERNS_SHIPYARD_1F:
         if (dest != NULL)
@@ -610,11 +610,11 @@ static bool32 GetNeoFloorPopupName(u8 *dest, const struct MapHeader *mapHeader)
         return TRUE;
     case LAYOUT_SLATEPORT_CITY_OCEANIC_MUSEUM_1F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("OCEAN MUSEUM 1F"));
+            StringCopy(dest, COMPOUND_STRING("OCEAN MUS. 1F"));
         return TRUE;
     case LAYOUT_SLATEPORT_CITY_OCEANIC_MUSEUM_2F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("OCEAN MUSEUM 2F"));
+            StringCopy(dest, COMPOUND_STRING("OCEAN MUS. 2F"));
         return TRUE;
     case LAYOUT_RUSTBORO_CITY_DEVON_CORP_1F:
         if (dest != NULL)
@@ -634,21 +634,21 @@ static bool32 GetNeoFloorPopupName(u8 *dest, const struct MapHeader *mapHeader)
         return TRUE;
     case LAYOUT_SOOTOPOLIS_CITY_GYM_1F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("SOOTOPOLIS GYM 1F"));
+            StringCopy(dest, COMPOUND_STRING("SOOTO. GYM 1F"));
         return TRUE;
     case LAYOUT_SOOTOPOLIS_CITY_GYM_B1F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("SOOTOPOLIS GYM B1F"));
+            StringCopy(dest, COMPOUND_STRING("SOOTO. GYM B1F"));
         return TRUE;
     case LAYOUT_METEOR_FALLS_1F_1R:
     case LAYOUT_METEOR_FALLS_1F_2R:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("METEOR FALLS 1F"));
+            StringCopy(dest, COMPOUND_STRING("METEOR 1F"));
         return TRUE;
     case LAYOUT_METEOR_FALLS_B1F_1R:
     case LAYOUT_METEOR_FALLS_B1F_2R:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("METEOR FALLS B1F"));
+            StringCopy(dest, COMPOUND_STRING("METEOR B1F"));
         return TRUE;
     case LAYOUT_GRANITE_CAVE_1F:
         if (dest != NULL)
@@ -749,7 +749,7 @@ static bool32 GetNeoFloorPopupName(u8 *dest, const struct MapHeader *mapHeader)
         return TRUE;
     case LAYOUT_VICTORY_ROAD_1F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("VICTORY RD. 1F"));
+            StringCopy(dest, COMPOUND_STRING("VICTORY RD 1F"));
         return TRUE;
     case LAYOUT_ABANDONED_SHIP_CORRIDORS_1F:
     case LAYOUT_ABANDONED_SHIP_ROOMS_1F:
@@ -786,7 +786,7 @@ static bool32 GetNeoFloorPopupName(u8 *dest, const struct MapHeader *mapHeader)
         return TRUE;
     case LAYOUT_LILYCOVE_CITY_DEPARTMENT_STORE_ROOFTOP:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("DEPT. STORE ROOF"));
+            StringCopy(dest, COMPOUND_STRING("DEPT. ROOF"));
         return TRUE;
     case LAYOUT_RUSTBORO_CITY_DEVON_CORP_3F:
         if (dest != NULL)
@@ -794,27 +794,27 @@ static bool32 GetNeoFloorPopupName(u8 *dest, const struct MapHeader *mapHeader)
         return TRUE;
     case LAYOUT_ROUTE119_WEATHER_INSTITUTE_1F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("WEATHER INST. 1F"));
+            StringCopy(dest, COMPOUND_STRING("WEATHER INST 1F"));
         return TRUE;
     case LAYOUT_ROUTE119_WEATHER_INSTITUTE_2F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("WEATHER INST. 2F"));
+            StringCopy(dest, COMPOUND_STRING("WEATHER INST 2F"));
         return TRUE;
     case LAYOUT_MOSSDEEP_CITY_SPACE_CENTER_1F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("SPACE CENTER 1F"));
+            StringCopy(dest, COMPOUND_STRING("SPACE CTR. 1F"));
         return TRUE;
     case LAYOUT_MOSSDEEP_CITY_SPACE_CENTER_2F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("SPACE CENTER 2F"));
+            StringCopy(dest, COMPOUND_STRING("SPACE CTR. 2F"));
         return TRUE;
     case LAYOUT_VICTORY_ROAD_B1F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("VICTORY RD. B1F"));
+            StringCopy(dest, COMPOUND_STRING("VICTORY RD B1F"));
         return TRUE;
     case LAYOUT_VICTORY_ROAD_B2F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("VICTORY RD. B2F"));
+            StringCopy(dest, COMPOUND_STRING("VICTORY RD B2F"));
         return TRUE;
     case LAYOUT_RUSTBORO_CITY_FLAT2_1F:
         if (dest != NULL)
@@ -908,27 +908,27 @@ static bool32 GetNeoFloorPopupName(u8 *dest, const struct MapHeader *mapHeader)
         return TRUE;
     case LAYOUT_MIRAGE_TOWER_1F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("MIRAGE TOWER 1F"));
+            StringCopy(dest, COMPOUND_STRING("MIRAGE TWR 1F"));
         return TRUE;
     case LAYOUT_MIRAGE_TOWER_2F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("MIRAGE TOWER 2F"));
+            StringCopy(dest, COMPOUND_STRING("MIRAGE TWR 2F"));
         return TRUE;
     case LAYOUT_MIRAGE_TOWER_3F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("MIRAGE TOWER 3F"));
+            StringCopy(dest, COMPOUND_STRING("MIRAGE TWR 3F"));
         return TRUE;
     case LAYOUT_MIRAGE_TOWER_4F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("MIRAGE TOWER 4F"));
+            StringCopy(dest, COMPOUND_STRING("MIRAGE TWR 4F"));
         return TRUE;
     case LAYOUT_ARTISAN_CAVE_B1F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("ARTISAN CAVE B1F"));
+            StringCopy(dest, COMPOUND_STRING("ARTISAN B1F"));
         return TRUE;
     case LAYOUT_ARTISAN_CAVE_1F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("ARTISAN CAVE 1F"));
+            StringCopy(dest, COMPOUND_STRING("ARTISAN 1F"));
         return TRUE;
     case LAYOUT_TRAINER_HILL_1F:
         if (dest != NULL)
@@ -948,16 +948,16 @@ static bool32 GetNeoFloorPopupName(u8 *dest, const struct MapHeader *mapHeader)
         return TRUE;
     case LAYOUT_TRAINER_HILL_ROOF:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("TRAINER HILL ROOF"));
+            StringCopy(dest, COMPOUND_STRING("TRAINER ROOF"));
         return TRUE;
     case LAYOUT_SOOTOPOLIS_CITY_MYSTERY_EVENTS_HOUSE_1F:
     case LAYOUT_SOOTOPOLIS_CITY_MYSTERY_EVENTS_HOUSE_1F_STAIRS_UNBLOCKED:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("MYSTERY HOUSE 1F"));
+            StringCopy(dest, COMPOUND_STRING("MYSTERY HM. 1F"));
         return TRUE;
     case LAYOUT_SOOTOPOLIS_CITY_MYSTERY_EVENTS_HOUSE_B1F:
         if (dest != NULL)
-            StringCopy(dest, COMPOUND_STRING("MYSTERY HOUSE B1F"));
+            StringCopy(dest, COMPOUND_STRING("MYSTERY HM. B1F"));
         return TRUE;
     case LAYOUT_MOSSDEEP_CITY_RANGER_BASE_1F:
         if (dest != NULL)
@@ -1018,6 +1018,62 @@ static bool32 GetNeoFloorPopupName(u8 *dest, const struct MapHeader *mapHeader)
     case LAYOUT_FORTREE_NULL_BASE_B3F:
         if (dest != NULL)
             StringCopy(dest, COMPOUND_STRING("NULL BASE B3F"));
+        return TRUE;
+    case LAYOUT_SHOAL_CAVE_LOW_TIDE_ENTRANCE_ROOM:
+        if (dest != NULL)
+            StringCopy(dest, COMPOUND_STRING("SHOAL ENTRY"));
+        return TRUE;
+    case LAYOUT_SHOAL_CAVE_HIGH_TIDE_ENTRANCE_ROOM:
+        if (dest != NULL)
+            StringCopy(dest, COMPOUND_STRING("SHOAL ENTRY"));
+        return TRUE;
+    case LAYOUT_SHOAL_CAVE_LOW_TIDE_INNER_ROOM:
+        if (dest != NULL)
+            StringCopy(dest, COMPOUND_STRING("SHOAL INNER"));
+        return TRUE;
+    case LAYOUT_SHOAL_CAVE_HIGH_TIDE_INNER_ROOM:
+        if (dest != NULL)
+            StringCopy(dest, COMPOUND_STRING("SHOAL INNER"));
+        return TRUE;
+    case LAYOUT_SHOAL_CAVE_LOW_TIDE_STAIRS_ROOM:
+        if (dest != NULL)
+            StringCopy(dest, COMPOUND_STRING("SHOAL STAIRS"));
+        return TRUE;
+    case LAYOUT_SHOAL_CAVE_LOW_TIDE_LOWER_ROOM:
+        if (dest != NULL)
+            StringCopy(dest, COMPOUND_STRING("SHOAL LOWER"));
+        return TRUE;
+    case LAYOUT_SHOAL_CAVE_LOW_TIDE_ICE_ROOM:
+        if (dest != NULL)
+            StringCopy(dest, COMPOUND_STRING("SHOAL ICE ROOM"));
+        return TRUE;
+    case LAYOUT_CAVE_OF_ORIGIN_ENTRANCE:
+        if (dest != NULL)
+            StringCopy(dest, COMPOUND_STRING("ORIGIN ENTRY"));
+        return TRUE;
+    case LAYOUT_SKY_PILLAR_ENTRANCE:
+        if (dest != NULL)
+            StringCopy(dest, COMPOUND_STRING("SKY ENTRY"));
+        return TRUE;
+    case LAYOUT_SKY_PILLAR_OUTSIDE:
+        if (dest != NULL)
+            StringCopy(dest, COMPOUND_STRING("SKY PILLAR PATH"));
+        return TRUE;
+    case LAYOUT_MT_PYRE_EXTERIOR:
+        if (dest != NULL)
+            StringCopy(dest, COMPOUND_STRING("MT. PYRE PATH"));
+        return TRUE;
+    case LAYOUT_RELICREST_EXCAVATION:
+        if (dest != NULL)
+            StringCopy(dest, COMPOUND_STRING("EXCAVATION"));
+        return TRUE;
+    case LAYOUT_GRANITE_CAVE_STEVENS_ROOM:
+        if (dest != NULL)
+            StringCopy(dest, COMPOUND_STRING("DEWFORD ROOM"));
+        return TRUE;
+    case LAYOUT_LILYCOVE_CITY_DEPARTMENT_STORE_ELEVATOR:
+        if (dest != NULL)
+            StringCopy(dest, COMPOUND_STRING("DEPT. LIFT"));
         return TRUE;
     default:
         break;
