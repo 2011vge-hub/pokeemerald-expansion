@@ -700,8 +700,8 @@
 #define FLAG_NEO_NULL_STAN_CLEAR 0x283 // Fortree rescue state
 #define FLAG_NEO_NULL_BIRCH_RESCUED 0x284 // Fortree rescue state
 #define FLAG_NEO_NULL_DEBRIEF_DONE 0x285 // Fortree rescue state
-#define FLAG_UNUSED_0x286  0x286 // Unused Flag
-#define FLAG_UNUSED_0x287  0x287 // Unused Flag
+#define FLAG_NEO_NULL_ENTRY_GUARD1 0x286 // Fortree independent entrance victory
+#define FLAG_NEO_NULL_ENTRY_GUARD2 0x287 // Fortree independent entrance victory
 #define FLAG_UNUSED_0x288  0x288 // Unused Flag
 #define FLAG_UNUSED_0x289  0x289 // Unused Flag
 #define FLAG_UNUSED_0x28A  0x28A // Unused Flag

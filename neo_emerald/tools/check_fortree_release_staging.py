@@ -16,6 +16,22 @@ gate = block(gym, "FortreeCity_Gym_NeoNullPrerequisites:")
 for flag in ("FLAG_BADGE06_GET", "FLAG_NEO_ARCHIVE_REPORTED",
              "FLAG_NEO_FORTREE_REPORT", "FLAG_NEO_LILYCOVE_REPORT"):
     assert "goto_if_unset " + flag + "," in gate, flag
+# Eight-gate puzzle retained by explicit user approval. No shared TEMP writes
+# in the new entrance script.
+assert "special RotatingGate_InitPuzzle" in gym
+assert "special RotatingGate_InitPuzzleAndGraphics" in gym
+for n in (1, 2):
+    flag = f"FLAG_NEO_NULL_ENTRY_GUARD{n}"
+    trainer = f"TRAINER_NEO_NULL_ENTRY_GUARD{n}"
+    encounter = block(gym, f"FortreeCity_Gym_NeoNullGuard{n}::")
+    victory = block(gym, f"FortreeCity_Gym_NeoGuard{n}Victory:")
+    assert encounter.index("call FortreeCity_Gym_NeoNullPrerequisites") < encounter.index("cleartrainerflag " + trainer) < encounter.index("trainerbattle ")
+    assert victory.index("goto_if_not_defeated " + trainer) < victory.index("setflag " + flag)
+    assert map_data("FortreeCity_Gym")["object_events"][n-1]["flag"] == flag
+    assert "VAR_TEMP_" not in encounter + victory
+hatch = block(gym, "FortreeCity_Gym_NeoHatch::")
+assert all("goto_if_unset FLAG_NEO_NULL_ENTRY_GUARD" + str(n) in hatch for n in (1, 2))
+assert "warp " not in hatch
 # This is the current release hold; replace with earned-guard and reciprocal
 # warp assertions when the public entrance is intentionally qualified.
 assert all(w["dest_map"] == "MAP_FORTREE_CITY"

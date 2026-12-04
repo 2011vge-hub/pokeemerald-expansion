@@ -1,6 +1,7 @@
 FortreeCity_Gym_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_Gym_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, FortreeCity_Gym_OnWarp
+	map_script MAP_SCRIPT_ON_RESUME, FortreeCity_Gym_NeoResume
 	.byte 0
 
 FortreeCity_Gym_OnTransition:
@@ -322,54 +323,119 @@ FortreeCity_Gym_NeoMemorialPlaque:
 	.string "In recognition of WINONA and all\n"
 	.string "who trained here.$"
 
-@ Entrance staging only: do not enable warp until the three destination maps and guard battles are implemented.
-FortreeCity_Gym_NeoNullGuard1::
-	call FortreeCity_Gym_NeoNullPrerequisites
+@ Retain the original eight rotating gates. Entrance encounters use no TEMP vars.
+@ Public hatch stays sealed until the underground campaign is qualified.
+FortreeCity_Gym_NeoResume:
+	call_if_set FLAG_NEO_NULL_ENTRY_GUARD1, FortreeCity_Gym_NeoRemoveGuard1
+	call_if_set FLAG_NEO_NULL_ENTRY_GUARD2, FortreeCity_Gym_NeoRemoveGuard2
 	end
+
+FortreeCity_Gym_NeoRemoveGuard1:
+	removeobject LOCALID_NEO_NULL_ENTRY_GUARD1
+	return
+
+FortreeCity_Gym_NeoRemoveGuard2:
+	removeobject LOCALID_NEO_NULL_ENTRY_GUARD2
+	return
+
+FortreeCity_Gym_NeoNullGuard1::
+	lockall
+	faceplayer
+	call FortreeCity_Gym_NeoNullPrerequisites
+	goto_if_ne VAR_RESULT, TRUE, FortreeCity_Gym_NeoRelease
+	goto_if_set FLAG_NEO_NULL_ENTRY_GUARD1, FortreeCity_Gym_NeoRelease
+	@ Retired trainer slot: clear legacy defeat bit before a fresh encounter.
+	cleartrainerflag TRAINER_NEO_NULL_ENTRY_GUARD1
+	trainerbattle LOCALID_NEO_NULL_ENTRY_GUARD1, TRAINER_NEO_NULL_ENTRY_GUARD1, FortreeCity_Gym_NeoGuard1Intro, FortreeCity_Gym_NeoGuard1Loss, FortreeCity_Gym_NeoGuard1Victory, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	goto FortreeCity_Gym_NeoRelease
+
+FortreeCity_Gym_NeoGuard1Victory:
+	goto_if_not_defeated TRAINER_NEO_NULL_ENTRY_GUARD1, FortreeCity_Gym_NeoRelease
+	setflag FLAG_NEO_NULL_ENTRY_GUARD1
+	call FortreeCity_Gym_NeoRemoveGuard1
+	goto FortreeCity_Gym_NeoRelease
 
 FortreeCity_Gym_NeoNullGuard2::
+	lockall
+	faceplayer
 	call FortreeCity_Gym_NeoNullPrerequisites
-	end
+	goto_if_ne VAR_RESULT, TRUE, FortreeCity_Gym_NeoRelease
+	goto_if_set FLAG_NEO_NULL_ENTRY_GUARD2, FortreeCity_Gym_NeoRelease
+	@ Retired trainer slot: clear legacy defeat bit before a fresh encounter.
+	cleartrainerflag TRAINER_NEO_NULL_ENTRY_GUARD2
+	trainerbattle LOCALID_NEO_NULL_ENTRY_GUARD2, TRAINER_NEO_NULL_ENTRY_GUARD2, FortreeCity_Gym_NeoGuard2Intro, FortreeCity_Gym_NeoGuard2Loss, FortreeCity_Gym_NeoGuard2Victory, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
+	goto FortreeCity_Gym_NeoRelease
 
-@ Staging only. No entrance warp until native runtime QA is complete.
+FortreeCity_Gym_NeoGuard2Victory:
+	goto_if_not_defeated TRAINER_NEO_NULL_ENTRY_GUARD2, FortreeCity_Gym_NeoRelease
+	setflag FLAG_NEO_NULL_ENTRY_GUARD2
+	call FortreeCity_Gym_NeoRemoveGuard2
+	goto FortreeCity_Gym_NeoRelease
+
 FortreeCity_Gym_NeoNullPrerequisites:
 	goto_if_unset FLAG_BADGE06_GET, FortreeCity_Gym_NeoNullNeedBadge
 	goto_if_unset FLAG_NEO_FORTREE_REPORT, FortreeCity_Gym_NeoNullNeedReport
 	goto_if_unset FLAG_NEO_ARCHIVE_REPORTED, FortreeCity_Gym_NeoNullNeedArchive
 	goto_if_unset FLAG_NEO_LILYCOVE_REPORT, FortreeCity_Gym_NeoNullNeedRelay
-	@ Public release lock: do not consume battle flags until entrance qualification.
-	msgbox FortreeCity_Gym_NeoNullGuard2Text, MSGBOX_NPC
+	setvar VAR_RESULT, TRUE
 	return
 
 FortreeCity_Gym_NeoNullNeedBadge:
-	msgbox FortreeCity_Gym_NeoNullNeedBadgeText, MSGBOX_NPC
-	return
+	msgbox FortreeCity_Gym_NeoNullNeedBadgeText, MSGBOX_DEFAULT
+	goto FortreeCity_Gym_NeoDeny
 FortreeCity_Gym_NeoNullNeedReport:
-	msgbox FortreeCity_Gym_NeoNullNeedReportText, MSGBOX_NPC
-	return
+	msgbox FortreeCity_Gym_NeoNullNeedReportText, MSGBOX_DEFAULT
+	goto FortreeCity_Gym_NeoDeny
 FortreeCity_Gym_NeoNullNeedArchive:
-	msgbox FortreeCity_Gym_NeoNullNeedArchiveText, MSGBOX_NPC
-	return
-
+	msgbox FortreeCity_Gym_NeoNullNeedArchiveText, MSGBOX_DEFAULT
+	goto FortreeCity_Gym_NeoDeny
 FortreeCity_Gym_NeoNullNeedRelay:
-	msgbox FortreeCity_Gym_NeoNullNeedRelayText, MSGBOX_NPC
+	msgbox FortreeCity_Gym_NeoNullNeedRelayText, MSGBOX_DEFAULT
+	goto FortreeCity_Gym_NeoDeny
+
+FortreeCity_Gym_NeoDeny:
+	setvar VAR_RESULT, FALSE
 	return
 
-FortreeCity_Gym_NeoNullNeedRelayText:
-	.string "Looking for the missing patrol?\p"
-	.string "You have no business here, RANGER.$"
+FortreeCity_Gym_NeoHatch::
+	lockall
+	call FortreeCity_Gym_NeoNullPrerequisites
+	goto_if_ne VAR_RESULT, TRUE, FortreeCity_Gym_NeoRelease
+	goto_if_unset FLAG_NEO_NULL_ENTRY_GUARD1, FortreeCity_Gym_NeoHatchGuarded
+	goto_if_unset FLAG_NEO_NULL_ENTRY_GUARD2, FortreeCity_Gym_NeoHatchGuarded
+	msgbox FortreeCity_Gym_NeoHatchSealedText, MSGBOX_DEFAULT
+	goto FortreeCity_Gym_NeoRelease
+
+FortreeCity_Gym_NeoHatchGuarded:
+	msgbox FortreeCity_Gym_NeoHatchGuardedText, MSGBOX_DEFAULT
+	goto FortreeCity_Gym_NeoRelease
+
+FortreeCity_Gym_NeoRelease:
+	releaseall
+	end
 
 FortreeCity_Gym_NeoNullNeedBadgeText:
-	.string "You're not ready to enter.\nTurn back, RANGER.$"
+	.string "Turn back, RANGER.$"
 FortreeCity_Gym_NeoNullNeedReportText:
-	.string "Still looking for the patrol?\nYou're wasting your time here.$"
+	.string "Still looking for the patrol?$"
 FortreeCity_Gym_NeoNullNeedArchiveText:
-	.string "You won't find your answers here.\nMove along.$"
-
-FortreeCity_Gym_NeoNullGuard1Text:
-	.string "This GYM closed years ago.\n"
+	.string "You won't find answers here.$"
+FortreeCity_Gym_NeoNullNeedRelayText:
 	.string "You have no business here.$"
 
-FortreeCity_Gym_NeoNullGuard2Text:
-	.string "Keep away from the platform.\p"
-	.string "This area is off-limits.$"
+FortreeCity_Gym_NeoGuard1Intro:
+	.string "You traced the relay here?\p"
+	.string "Then you know too much.$"
+FortreeCity_Gym_NeoGuard1Loss:
+	.string "The perimeter is breached...$"
+FortreeCity_Gym_NeoGuard2Intro:
+	.string "The old gates were only a delay.\p"
+	.string "You won't get below this floor.$"
+FortreeCity_Gym_NeoGuard2Loss:
+	.string "I couldn't stop the RANGER...$"
+FortreeCity_Gym_NeoHatchGuardedText:
+	.string "A security hatch lies ahead.\n"
+	.string "Both guards must be defeated.$"
+FortreeCity_Gym_NeoHatchSealedText:
+	.string "The hatch is still sealed.\n"
+	.string "The security lock is engaged.$"
