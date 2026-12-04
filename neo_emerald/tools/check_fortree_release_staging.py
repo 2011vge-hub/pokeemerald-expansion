@@ -149,3 +149,29 @@ assert "goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, SkyPillar_Outside_NeoKeepClose
 assert "goto_if_unset FLAG_NEO_PYRE_INVESTIGATION_COMPLETE, SkyPillar_Outside_NeoKeepClosed" in outside
 assert "sRankNames" in panel and "RANGER_RANK_ROOKIE" in panel
 print("PASS: staged Sky Pillar clearance and named rank display (source only)")
+
+# Clean floors retain their original native warp indices.
+for n in range(1, 6):
+    name = f"SkyPillar_{n}F"
+    m = map_data(name)
+    assert m["layout"] == f"LAYOUT_SKY_PILLAR_{n}F_CLEAN"
+    layout = (ROOT / f"data/layouts/{name}_Clean/map.bin").read_bytes()
+    assert len(layout) == 14 * 14 * 2
+    cells = [int.from_bytes(layout[i:i+2], "little") for i in range(0, len(layout), 2)]
+    def passable(x, y):
+        return 0 <= x < 14 and 0 <= y < 14 and not cells[y*14+x] & 0xc00
+    warps = [(w["x"], w["y"]) for w in m["warp_events"]]
+    assert all(passable(*p) for p in warps), (name, warps)
+    seen = {warps[0]}
+    todo = list(seen)
+    while todo:
+        x,y = todo.pop()
+        for q in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
+            if q not in seen and passable(*q):
+                seen.add(q)
+                todo.append(q)
+    assert all(p in seen for p in warps), (name, warps)
+    if n in (2,4):
+        assert "MAP_SCRIPT_ON_FRAME_TABLE, CaveHole_CheckFallDownHole" not in scripts(name)
+        assert f"MAP_SCRIPT_ON_RESUME, {name}_SetHoleWarp" not in scripts(name)
+print("PASS: Sky Pillar clean floor collision reachability (source only)")

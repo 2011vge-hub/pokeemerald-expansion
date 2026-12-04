@@ -689,6 +689,20 @@ static void LoadCurrentMapData(void)
 static void LoadSaveblockMapHeader(void)
 {
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+#if !IS_FRLG
+    // Retire the old cracked-floor variants even for a Continue from an old
+    // Sky Pillar save. Same dimensions and map/warp IDs; only layout selection.
+    switch (gMapHeader.mapLayoutId)
+    {
+    case LAYOUT_SKY_PILLAR_1F_CLEAN:
+    case LAYOUT_SKY_PILLAR_2F_CLEAN:
+    case LAYOUT_SKY_PILLAR_3F_CLEAN:
+    case LAYOUT_SKY_PILLAR_4F_CLEAN:
+    case LAYOUT_SKY_PILLAR_5F_CLEAN:
+        gSaveBlock1Ptr->mapLayoutId = gMapHeader.mapLayoutId;
+        break;
+    }
+#endif
     gMapHeader.mapLayout = GetMapLayout(gSaveBlock1Ptr->mapLayoutId);
 }
 
