@@ -30,5 +30,7 @@ Relicrest_PokemonCenter_Restored:
 	msgbox gText_RestoredPkmnToFullHealth, MSGBOX_DEFAULT
 Relicrest_PokemonCenter_Goodbye:
 	msgbox gText_WeHopeToSeeYouAgain, MSGBOX_DEFAULT
+	waitmessage
+	waitbuttonpress
 	release
 	end
