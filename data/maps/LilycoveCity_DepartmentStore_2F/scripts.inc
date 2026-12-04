@@ -63,8 +63,10 @@ LilycoveCity_DepartmentStore_2F_Pokemart2:
 	pokemartlistend
 
 LilycoveCity_DepartmentStore_2F_Text_LearnToUseItemsProperly:
-	.string "Learn to use items properly.\n"
-	.string "That's basic, really.$"
+	.string "2F: TRAVEL SUPPLIES\p"
+	.string "Left counter: BALLS and status\n"
+	.string "remedies. Right: HP and REPEL.\p"
+	.string "3F has training items.$"
 
 LilycoveCity_DepartmentStore_2F_Text_GoodGiftForHusband:
 	.string "My husband is waiting at home.\n"
