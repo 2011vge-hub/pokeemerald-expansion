@@ -15,6 +15,8 @@ FortreeNullBase_B1F_OnTransition:
 	end
 
 FortreeNullBase_B1F_ApplyCircuits:
+	@ Wall-mounted directory at verified native block (30,33).
+	setmetatile 30, 33, 0x2D6, TRUE
 	call_if_unset FLAG_NEO_NULL_B1F_BLUE, FortreeNullBase_B1F_CloseBlue
 	call_if_set FLAG_NEO_NULL_B1F_BLUE, FortreeNullBase_B1F_OpenBlue
 	call_if_unset FLAG_NEO_NULL_B1F_GREEN, FortreeNullBase_B1F_CloseGreen
@@ -177,10 +179,12 @@ FortreeNullBase_B1F_UpdateStair:
 	goto_if_unset FLAG_NEO_NULL_B1F_WAVE1, FortreeNullBase_B1F_CloseStair
 	goto_if_unset FLAG_NEO_NULL_B1F_WAVE2, FortreeNullBase_B1F_CloseStair
 	setmetatile 38, 4, 0x2F8, FALSE
+	setmetatile 36, 4, 0x2D6, TRUE
 	return
 
 FortreeNullBase_B1F_CloseStair:
 	setmetatile 38, 4, 0x2F8, TRUE
+	setmetatile 36, 4, 0x2D7, TRUE
 	return
 
 FortreeNullBase_B1F_Release:
@@ -188,7 +192,18 @@ FortreeNullBase_B1F_Release:
 	end
 
 FortreeNullBase_B1F_StairSign::
+	goto_if_unset FLAG_NEO_NULL_B1F_DOOR, FortreeNullBase_B1F_DownLocked
+	goto_if_unset FLAG_NEO_NULL_B1F_WAVE1, FortreeNullBase_B1F_DownLocked
+	goto_if_unset FLAG_NEO_NULL_B1F_WAVE2, FortreeNullBase_B1F_DownLocked
 	msgbox FortreeNullBase_B1F_StairText, MSGBOX_SIGN
+	end
+
+FortreeNullBase_B1F_DownLocked:
+	msgbox FortreeNullBase_B1F_DownLockedText, MSGBOX_SIGN
+	end
+
+FortreeNullBase_B1F_UpSign::
+	msgbox FortreeNullBase_B1F_UpText, MSGBOX_SIGN
 	end
 
 FortreeNullBase_B1F_CircuitPendingText:
@@ -203,7 +218,7 @@ FortreeNullBase_B1F_GateOpenText:
 	.string "B1F KEYCARD accepted.\nSecurity barrier released.$"
 
 FortreeNullBase_B1F_StairText:
-	.string "SECURE STAIRWELL - B2F$"
+	.string "DOWN: B2F - SECURITY\nClearance confirmed.$"
 
 FortreeNullBase_B1F_NeedTwo:
 	.string "Two healthy POKéMON are required.\nRetreat if you must.$"
@@ -346,3 +361,13 @@ FortreeNullBase_B1F_CardText:
 FortreeNullBase_B1F_TooFew:
 	msgbox FortreeNullBase_B1F_NeedTwo, MSGBOX_DEFAULT
 	goto FortreeNullBase_B1F_Release
+
+FortreeNullBase_B1F_DownLockedText:
+	.string "DOWN: B2F - SECURITY\p"
+	.string "Activate both circuits, obtain\n"
+	.string "the keycard and clear both waves.$"
+
+FortreeNullBase_B1F_UpText:
+	.string "NULL BASE B1F\n"
+	.string "UP: FORMER FORTREE GYM\p"
+	.string "DOWN: B2F - SECURITY$"
