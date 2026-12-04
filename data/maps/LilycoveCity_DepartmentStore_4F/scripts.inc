@@ -66,3 +66,14 @@ LilycoveCity_DepartmentStore_4F_Text_PokemonOnlyHaveFourMoves:
 	.string "I'd like to get all the different TMs,\n"
 	.string "but a POKéMON learns only four moves.$"
 
+
+LilycoveCity_DepartmentStore_4F_NeoDirectory::
+	msgbox LilycoveCity_DepartmentStore_4F_NeoDirectoryText, MSGBOX_SIGN
+	end
+
+LilycoveCity_DepartmentStore_4F_NeoDirectoryText:
+	.string "4F: TM COUNTERS\p"
+	.string "Left: attacking moves.\n"
+	.string "Right: defensive moves.\p"
+	.string "East stair pair:\n"
+	.string "Left stair: 5F. Right: 3F.$"
