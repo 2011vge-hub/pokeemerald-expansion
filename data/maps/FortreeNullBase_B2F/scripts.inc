@@ -13,6 +13,7 @@ FortreeNullBase_B2F_Transition:
 	end
 
 FortreeNullBase_B2F_Restore:
+	call_if_unset FLAG_NEO_NULL_B2F_DOOR, FortreeNullBase_B2F_CloseGate
 	call_if_set FLAG_NEO_NULL_B2F_DOOR, FortreeNullBase_B2F_OpenGate
 	call_if_set FLAG_NEO_NULL_B2F_WAVE1, FortreeNullBase_B2F_Wave1Done
 	call_if_set FLAG_NEO_NULL_B2F_WAVE2, FortreeNullBase_B2F_Wave2Done
@@ -33,6 +34,12 @@ FortreeNullBase_B2F_Gate::
 FortreeNullBase_B2F_Locked:
 	msgbox FortreeNullBase_B2F_LockedText, MSGBOX_DEFAULT
 	goto FortreeNullBase_B2F_Release
+
+FortreeNullBase_B2F_CloseGate:
+	@ Verified native B2F block (8,5): 0x36C7.
+	setmetatile 8, 5, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE
+	setvar VAR_TEMP_1, 0
+	return
 
 FortreeNullBase_B2F_OpenGate:
 	setmetatile 8, 5, 0x210, FALSE
@@ -182,3 +189,33 @@ FortreeNullBase_B2F_WAVE2Intro:
 
 FortreeNullBase_B2F_WAVE2Loss:
 	.string "The security line has fallen...$"
+
+@ Directional interaction on the existing native stair metatiles.
+FortreeNullBase_B2F_UpSign::
+	msgbox FortreeNullBase_B2F_UpText, MSGBOX_SIGN
+	end
+
+FortreeNullBase_B2F_DownSign::
+	goto_if_unset FLAG_NEO_NULL_B2F_DOOR, FortreeNullBase_B2F_DownLocked
+	goto_if_unset FLAG_NEO_NULL_B2F_WAVE1, FortreeNullBase_B2F_DownLocked
+	goto_if_unset FLAG_NEO_NULL_B2F_WAVE2, FortreeNullBase_B2F_DownLocked
+	msgbox FortreeNullBase_B2F_DownText, MSGBOX_SIGN
+	end
+
+FortreeNullBase_B2F_DownLocked:
+	msgbox FortreeNullBase_B2F_DownLockedText, MSGBOX_SIGN
+	end
+
+FortreeNullBase_B2F_UpText:
+	.string "NULL BASE B2F\n"
+	.string "UP: B1F - SECURITY CIRCUITS\p"
+	.string "DOWN: B3F - DETENTION$"
+
+FortreeNullBase_B2F_DownText:
+	.string "DOWN: B3F - DETENTION\n"
+	.string "Clearance confirmed.$"
+
+FortreeNullBase_B2F_DownLockedText:
+	.string "DOWN: B3F - DETENTION\p"
+	.string "B2F KEYCARD and both battle\n"
+	.string "checkpoints required.$"
