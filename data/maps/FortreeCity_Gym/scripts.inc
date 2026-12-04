@@ -336,6 +336,8 @@ FortreeCity_Gym_NeoNullPrerequisites:
 	goto_if_unset FLAG_BADGE06_GET, FortreeCity_Gym_NeoNullNeedBadge
 	goto_if_unset FLAG_NEO_FORTREE_REPORT, FortreeCity_Gym_NeoNullNeedReport
 	goto_if_unset FLAG_NEO_ARCHIVE_REPORTED, FortreeCity_Gym_NeoNullNeedArchive
+	goto_if_unset FLAG_NEO_LILYCOVE_REPORT, FortreeCity_Gym_NeoNullNeedRelay
+	@ Public release lock: do not consume battle flags until entrance qualification.
 	msgbox FortreeCity_Gym_NeoNullGuard2Text, MSGBOX_NPC
 	return
 
@@ -348,6 +350,14 @@ FortreeCity_Gym_NeoNullNeedReport:
 FortreeCity_Gym_NeoNullNeedArchive:
 	msgbox FortreeCity_Gym_NeoNullNeedArchiveText, MSGBOX_NPC
 	return
+
+FortreeCity_Gym_NeoNullNeedRelay:
+	msgbox FortreeCity_Gym_NeoNullNeedRelayText, MSGBOX_NPC
+	return
+
+FortreeCity_Gym_NeoNullNeedRelayText:
+	.string "Looking for the missing patrol?\p"
+	.string "You have no business here, RANGER.$"
 
 FortreeCity_Gym_NeoNullNeedBadgeText:
 	.string "You're not ready to enter.\nTurn back, RANGER.$"
