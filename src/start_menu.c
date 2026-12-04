@@ -832,13 +832,24 @@ static bool8 StartMenuFieldLogCallback(void)
         break;
     case MAP_SLATEPORT_CITY: region = 4; break;
     case MAP_FORTREE_CITY: region = 5; break;
+    case MAP_FORTREE_NULL_BASE_B1F: region = 13; break;
+    case MAP_FORTREE_NULL_BASE_B2F: region = 14; break;
+    case MAP_FORTREE_NULL_BASE_B3F: region = 15; break;
     case MAP_ROUTE119: region = 6; break;
     case MAP_ROUTE120: region = 12; break;
     case MAP_DEWFORD_TOWN:
     case MAP_GRANITE_CAVE_1F: region = 7; break;
-    case MAP_MAUVILLE_CITY: region = 8; break;
+    case MAP_MAUVILLE_CITY:
+    case MAP_MAUVILLE_CITY_GAME_CORNER: region = 8; break;
     case MAP_PETALBURG_CITY: region = 9; break;
-    case MAP_LILYCOVE_CITY: region = 10; break;
+    case MAP_LILYCOVE_CITY:
+    case MAP_LILYCOVE_CITY_DEPARTMENT_STORE_1F:
+    case MAP_LILYCOVE_CITY_DEPARTMENT_STORE_2F:
+    case MAP_LILYCOVE_CITY_DEPARTMENT_STORE_3F:
+    case MAP_LILYCOVE_CITY_DEPARTMENT_STORE_4F:
+    case MAP_LILYCOVE_CITY_DEPARTMENT_STORE_5F:
+    case MAP_LILYCOVE_CITY_DEPARTMENT_STORE_ROOFTOP:
+    case MAP_LILYCOVE_CITY_DEPARTMENT_STORE_ELEVATOR: region = 10; break;
     case MAP_ROUTE119_WEATHER_INSTITUTE_1F:
     case MAP_ROUTE119_WEATHER_INSTITUTE_2F: region = 11; break;
     }
