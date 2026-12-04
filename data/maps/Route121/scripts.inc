@@ -1,5 +1,6 @@
 Route121_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route121_NeoRetireAquaScene
+	map_script MAP_SCRIPT_ON_RESUME, Route121_NeoResume
 	.byte 0
 
 Route121_NeoRetireAquaScene:
@@ -19,16 +20,24 @@ Route121_EventScript_SafariZoneSign::
 	msgbox Route121_Text_SafariZoneSign, MSGBOX_SIGN
 	end
 
+Route121_NeoResume:
+	call Route121_NeoRemoveAqua
+	end
+
 Route121_EventScript_AquaGruntsMoveOut::
 	@ Compatibility cleanup for old saves with the vanilla trigger pending.
 	lockall
+	call Route121_NeoRemoveAqua
+	releaseall
+	end
+
+Route121_NeoRemoveAqua:
 	setflag FLAG_HIDE_ROUTE_121_TEAM_AQUA_GRUNTS
 	setvar VAR_ROUTE121_STATE, 1
 	removeobject LOCALID_ROUTE121_GRUNT_1
 	removeobject LOCALID_ROUTE121_GRUNT_2
 	removeobject LOCALID_ROUTE121_GRUNT_3
-	releaseall
-	end
+	return
 
 Route121_EventScript_Vanessa::
 	trainerbattle_single TRAINER_VANESSA, Route121_Text_VanessaIntro, Route121_Text_VanessaDefeat
