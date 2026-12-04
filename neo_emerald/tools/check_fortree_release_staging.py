@@ -82,3 +82,18 @@ for n in range(1, 6):
     assert len(native) == 18 * 8 * 2
     assert int.from_bytes(native[2*(3*18+2):2*(3*18+2)+2], "little") & 0xc00 == 0
 print("PASS: staged Nav submenus, read-only Null objectives, Phoebe and lift-side store directories (source only)")
+
+# Candidate guard slots only. Report exact symbolic references in the checked-out
+# production tree; this is not authorization to reuse the trainer defeat flags.
+import re
+for symbol in ("TRAINER_GRUNT_MT_PYRE_1", "TRAINER_GRUNT_MT_PYRE_2"):
+    needle = re.compile(r"\b" + symbol + r"\b")
+    refs = []
+    for directory in ("data", "include", "src", "test"):
+        for file in (ROOT / directory).rglob("*"):
+            if not file.is_file() or file.suffix not in (".inc", ".s", ".h", ".c", ".json", ".party"):
+                continue
+            for number, line in enumerate(file.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                if needle.search(line):
+                    refs.append(f"{file.relative_to(ROOT)}:{number}")
+    print(f"Candidate {symbol}: {', '.join(refs) or 'no symbolic references'}; stale-save and indirect-ID audit still required")
