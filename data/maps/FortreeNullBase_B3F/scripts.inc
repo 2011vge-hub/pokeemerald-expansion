@@ -17,8 +17,16 @@ FortreeNullBase_B3F_StanRestorePosition:
 	return
 
 FortreeNullBase_B3F_Restore:
+	call_if_unset FLAG_NEO_NULL_B3F_GUARD, FortreeNullBase_B3F_CloseCells
 	call_if_set FLAG_NEO_NULL_B3F_GUARD, FortreeNullBase_B3F_OpenCells
 	end
+
+FortreeNullBase_B3F_CloseCells:
+	@ Native detention locks at (4,7) and (12,7) are 0x36C7.
+	setvar VAR_TEMP_1, 0
+	setmetatile 4, 7, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE
+	setmetatile 12, 7, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE
+	return
 
 FortreeNullBase_B3F_OpenCells:
 	setvar VAR_TEMP_1, 1
@@ -171,3 +179,27 @@ FortreeNullBase_B3F_Wall::
 	end
 FortreeNullBase_B3F_WallText:
 	.string "…How is the WALL sticky?$"
+
+FortreeNullBase_B3F_UpSign::
+	msgbox FortreeNullBase_B3F_UpText, MSGBOX_SIGN
+	end
+
+FortreeNullBase_B3F_CellWestSign::
+	msgbox FortreeNullBase_B3F_CellWestText, MSGBOX_SIGN
+	end
+
+FortreeNullBase_B3F_CellEastSign::
+	msgbox FortreeNullBase_B3F_CellEastText, MSGBOX_SIGN
+	end
+
+FortreeNullBase_B3F_UpText:
+	.string "NULL BASE B3F - DETENTION\n"
+	.string "UP: B2F - SECURITY$"
+
+FortreeNullBase_B3F_CellWestText:
+	.string "DETENTION - CELL 01\n"
+	.string "WEST WING$"
+
+FortreeNullBase_B3F_CellEastText:
+	.string "DETENTION - CELL 02\n"
+	.string "EAST WING$"
