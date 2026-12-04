@@ -7,6 +7,9 @@
 #include "constants/trainers.h"
 #include "event_data.h"
 #include "fieldmap.h"
+#include "map_name_popup.h"
+#include "string_util.h"
+#include "text.h"
 #include "overworld.h"
 #include "script.h"
 #include "constants/flags.h"
@@ -149,6 +152,45 @@ static void CheckWarp(u16 fromMap, u8 index, u16 expectedMap, u8 expectedIndex, 
     EXPECT_EQ(gSaveBlock1Ptr->location.mapNum, MAP_NUM(expectedMap));
     EXPECT_EQ(gSaveBlock1Ptr->pos.x, x);
     EXPECT_EQ(gSaveBlock1Ptr->pos.y, y);
+}
+
+TEST("Neo Null floor arrival names distinguish all three floors")
+{
+    static const u16 maps[] = {MAP_FORTREE_NULL_BASE_B1F, MAP_FORTREE_NULL_BASE_B2F, MAP_FORTREE_NULL_BASE_B3F};
+    static const u8 names[][16] = {_("NULL BASE B1F"), _("NULL BASE B2F"), _("NULL BASE B3F")};
+    u8 name[MAP_POPUP_STRING_BUFFER_LENGTH - MAP_POPUP_PREFIX_BUFFER_LENGTH];
+    for (u32 i = 0; i < ARRAY_COUNT(maps); i++)
+    {
+        const struct MapHeader *header = Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(maps[i]), MAP_NUM(maps[i]));
+        EXPECT(NeoHasFloorPopup(header));
+        GetPopUpMapName(name, header);
+        EXPECT_EQ(StringCompare(name, names[i]), 0);
+        EXPECT_LE(GetStringWidth(FONT_NARROWER, name, 0), 80);
+    }
+}
+
+TEST("Neo Null lower floors reclose stale unlocked tiles without earned flags")
+{
+    ClearNullFlags();
+    LoadNullMap(MAP_FORTREE_NULL_BASE_B2F);
+    MapGridSetMetatileEntryAt(8 + MAP_OFFSET, 5 + MAP_OFFSET, 0x3210);
+    MapGridSetMetatileEntryAt(8 + MAP_OFFSET, 10 + MAP_OFFSET, 0x32F8);
+    VarSet(VAR_TEMP_1, 1);
+    RunOnResumeMapScript();
+    EXPECT(Blocked(8, 5));
+    EXPECT(Blocked(8, 10));
+    EXPECT_EQ(VarGet(VAR_TEMP_1), 0);
+    EXPECT(!Blocked(8, 1));
+    LoadNullMap(MAP_FORTREE_NULL_BASE_B3F);
+    MapGridSetMetatileEntryAt(4 + MAP_OFFSET, 7 + MAP_OFFSET, 0x3210);
+    MapGridSetMetatileEntryAt(12 + MAP_OFFSET, 7 + MAP_OFFSET, 0x3210);
+    VarSet(VAR_TEMP_1, 1);
+    RunOnResumeMapScript();
+    EXPECT(Blocked(4, 7));
+    EXPECT(Blocked(12, 7));
+    EXPECT_EQ(VarGet(VAR_TEMP_1), 0);
+    EXPECT(!Blocked(8, 1));
+    ClearNullFlags();
 }
 
 TEST("Neo Null compiled internal warp destinations resolve reciprocally")
