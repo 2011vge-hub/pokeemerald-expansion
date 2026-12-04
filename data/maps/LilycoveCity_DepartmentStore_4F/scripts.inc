@@ -57,10 +57,10 @@ LilycoveCity_DepartmentStore_4F_Text_AttackOrDefenseTM:
 	.string "moves should be taught to POKéMON…$"
 
 LilycoveCity_DepartmentStore_4F_Text_FiftyDifferentTMs:
-	.string "There are so many different kinds of\n"
-	.string "TM moves.\p"
-	.string "A catalog I read said there are fifty\n"
-	.string "different kinds.$"
+	.string "4F: TM COUNTERS\p"
+	.string "Left: attacking moves.\n"
+	.string "Right: defensive moves.\p"
+	.string "5F sells decorations.$"
 
 LilycoveCity_DepartmentStore_4F_Text_PokemonOnlyHaveFourMoves:
 	.string "I'd like to get all the different TMs,\n"
