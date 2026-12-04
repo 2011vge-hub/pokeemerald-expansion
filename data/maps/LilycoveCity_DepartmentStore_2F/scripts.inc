@@ -76,3 +76,14 @@ LilycoveCity_DepartmentStore_2F_Text_StockUpOnItems:
 	.string "I'm leaving on a long journey soon.\n"
 	.string "I need to stock up on items.$"
 
+
+LilycoveCity_DepartmentStore_2F_NeoDirectory::
+	msgbox LilycoveCity_DepartmentStore_2F_NeoDirectoryText, MSGBOX_SIGN
+	end
+
+LilycoveCity_DepartmentStore_2F_NeoDirectoryText:
+	.string "2F: TRAVEL SUPPLIES\p"
+	.string "Left: BALLS and status cures.\n"
+	.string "Right: HP items and REPEL.\p"
+	.string "East stair pair:\n"
+	.string "Left stair: 3F. Right: 1F.$"
