@@ -1,6 +1,7 @@
 FortreeCity_Gym_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_Gym_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, FortreeCity_Gym_OnWarp
+	map_script MAP_SCRIPT_ON_LOAD, FortreeCity_Gym_NeoHatchRestore
 	map_script MAP_SCRIPT_ON_RESUME, FortreeCity_Gym_NeoResume
 	.byte 0
 
@@ -325,7 +326,13 @@ FortreeCity_Gym_NeoMemorialPlaque:
 
 @ Retain the original eight rotating gates. Entrance encounters use no TEMP vars.
 @ Public hatch stays sealed until the underground campaign is qualified.
+FortreeCity_Gym_NeoHatchRestore:
+	setmetatile 15, 2, 0x250, TRUE
+	end
+
 FortreeCity_Gym_NeoResume:
+	@ Restore the sealed hatch even when resuming a pre-hatch save.
+	setmetatile 15, 2, 0x250, TRUE
 	call_if_set FLAG_NEO_NULL_ENTRY_GUARD1, FortreeCity_Gym_NeoRemoveGuard1
 	call_if_set FLAG_NEO_NULL_ENTRY_GUARD2, FortreeCity_Gym_NeoRemoveGuard2
 	end

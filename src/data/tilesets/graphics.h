@@ -1163,7 +1163,7 @@ const u16 gTilesetPalettes_PetalburgGym[][16] =
     INCGFX_U16("data/tilesets/secondary/petalburg_gym/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_FortreeGym[] = INCGFX_U32("data/tilesets/secondary/fortree_gym/tiles.png", ".4bpp.fastSmol", "-num_tiles 61 -Wnum_tiles");
+const u32 gTilesetTiles_FortreeGym[] = INCGFX_U32("data/tilesets/secondary/fortree_gym/tiles.png", ".4bpp.fastSmol", "-num_tiles 72 -Wnum_tiles");
 
 const u16 gTilesetPalettes_FortreeGym[][16] =
 {

@@ -32,6 +32,9 @@ for n in (1, 2):
 hatch = block(gym, "FortreeCity_Gym_NeoHatch::")
 assert all("goto_if_unset FLAG_NEO_NULL_ENTRY_GUARD" + str(n) in hatch for n in (1, 2))
 assert "warp " not in hatch
+assert "setmetatile 15, 2, 0x250, TRUE" in gym
+assert len((ROOT / "data/tilesets/secondary/fortree_gym/metatiles.bin").read_bytes()) == 82 * 16
+assert len((ROOT / "data/tilesets/secondary/fortree_gym/metatile_attributes.bin").read_bytes()) == 82 * 2
 # This is the current release hold; replace with earned-guard and reciprocal
 # warp assertions when the public entrance is intentionally qualified.
 assert all(w["dest_map"] == "MAP_FORTREE_CITY"
