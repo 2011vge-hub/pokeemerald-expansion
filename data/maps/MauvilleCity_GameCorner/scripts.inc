@@ -742,8 +742,11 @@ MauvilleCity_GameCorner_Text_EasyToLoseTrackOfTime:
 	.string "I should get back to work.$"
 
 MauvilleCity_GameCorner_Text_CoinsAreNeededToPlay:
-	.string "COINS are needed to play here\n"
-	.string "in the GAME CORNER.$"
+	.string "GAME CORNER - 1F\p"
+	.string "COIN counter: north wall.\n"
+	.string "TM and DOLL prizes: beside it.\p"
+	.string "Slots are to the west.\n"
+	.string "Roulette is to the east.$"
 
 MauvilleCity_GameCorner_Text_RouletteOnlyLuck:
 	.string "This ROULETTE thing…\n"
