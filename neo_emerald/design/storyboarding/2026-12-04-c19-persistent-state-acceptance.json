@@ -1,0 +1,165 @@
+{
+  "status": "integration candidate; not compiled",
+  "predecessor": "a6da1ff2faf3a1e7b0cb99a539a03d663f0ddfb6",
+  "sources": [
+    {
+      "path": "include/constants/flags.h",
+      "ref": "neo-emerald/build-26-production-sprint",
+      "blob": "ccdebd4fdbbc9b3996263ea70d6c51f72f5e1606"
+    },
+    {
+      "path": "neo_emerald/design/storyboarding/2026-11-28-campaign-encounter-expansion-v1.md",
+      "blob": "51250b9f044824cec06e9a0bb0aefb775d48aab2"
+    }
+  ],
+  "bindings": {
+    "debrief": "FLAG_NEO_NULL_DEBRIEF_DONE",
+    "pyre": "UNRESOLVED: NEO_C16_PYRE_COMPLETE",
+    "pillar": "UNRESOLVED: NEO_C18_PILLAR_COMPLETE",
+    "history": "FLAG_NEO_SKY_HISTORY_READ"
+  },
+  "allocation": {
+    "candidateRange": "0x286–0x28F",
+    "assigned": [],
+    "excludedPendingAudit": [
+      "FLAG_0x28E",
+      "FLAG_0x28F"
+    ],
+    "reason": "Zero-valued compatibility macros are not aliases of the corresponding nonzero unused slots; do not use them as persistent flags. Audit historical headers, raw references and current branch before allocation."
+  },
+  "dispatch": {
+    "scope": "Only after debrief and before later campaign objective supersedes this chapter",
+    "priority": [
+      "later objective (external dispatcher)",
+      "debrief absent: fall through",
+      "pyre absent: Mt. Pyre",
+      "pillar absent: Sky Pillar",
+      "both complete: report to Hale (proposed)"
+    ],
+    "mutates": false
+  },
+  "fixtures": [
+    {
+      "id": "C19-0",
+      "debrief": false,
+      "pyre": false,
+      "pillar": false,
+      "log": "fallthrough",
+      "preleagueDoor": false,
+      "pillarSuccessAllowed": false,
+      "logWrites": 0
+    },
+    {
+      "id": "C19-1",
+      "debrief": false,
+      "pyre": false,
+      "pillar": true,
+      "log": "fallthrough",
+      "preleagueDoor": false,
+      "pillarSuccessAllowed": false,
+      "logWrites": 0
+    },
+    {
+      "id": "C19-2",
+      "debrief": false,
+      "pyre": true,
+      "pillar": false,
+      "log": "fallthrough",
+      "preleagueDoor": false,
+      "pillarSuccessAllowed": false,
+      "logWrites": 0
+    },
+    {
+      "id": "C19-3",
+      "debrief": false,
+      "pyre": true,
+      "pillar": true,
+      "log": "fallthrough",
+      "preleagueDoor": false,
+      "pillarSuccessAllowed": false,
+      "logWrites": 0
+    },
+    {
+      "id": "C19-4",
+      "debrief": true,
+      "pyre": false,
+      "pillar": false,
+      "log": "pyre",
+      "preleagueDoor": false,
+      "pillarSuccessAllowed": false,
+      "logWrites": 0
+    },
+    {
+      "id": "C19-5",
+      "debrief": true,
+      "pyre": false,
+      "pillar": true,
+      "log": "pyre",
+      "preleagueDoor": false,
+      "pillarSuccessAllowed": false,
+      "logWrites": 0
+    },
+    {
+      "id": "C19-6",
+      "debrief": true,
+      "pyre": true,
+      "pillar": false,
+      "log": "pillar",
+      "preleagueDoor": true,
+      "pillarSuccessAllowed": true,
+      "logWrites": 0
+    },
+    {
+      "id": "C19-7",
+      "debrief": true,
+      "pyre": true,
+      "pillar": true,
+      "log": "report",
+      "preleagueDoor": true,
+      "pillarSuccessAllowed": false,
+      "logWrites": 0
+    }
+  ],
+  "additionalFixtures": [
+    {
+      "id": "C19-loss",
+      "event": "loss or retreat",
+      "expected": "no completion writes; reciprocal exit available"
+    },
+    {
+      "id": "C19-legacy",
+      "event": "import save with history flag only",
+      "expected": "no confrontation completion inferred"
+    },
+    {
+      "id": "C19-later",
+      "event": "later campaign objective active",
+      "expected": "later dispatcher wins"
+    },
+    {
+      "id": "C19-reload",
+      "event": "save and reload after approved success",
+      "expected": "completion persists; no repeat reward"
+    }
+  ],
+  "integration": {
+    "callbacks": [
+      "NeoC17_CommitPyreSuccess",
+      "NeoC18_CommitPillarSuccess",
+      "NeoC18_LogDispatch"
+    ],
+    "unresolved": [
+      "actual Field Log dispatcher",
+      "approved administrator objects and trainer bindings",
+      "adult Phoebe asset",
+      "historical flag audit",
+      "consolidated continuity"
+    ],
+    "prohibitions": [
+      "no numeric allocation in this package",
+      "no ritual or legendary spawn",
+      "no identity assumptions",
+      "no runtime inclusion before bindings resolve"
+    ]
+  }
+}
