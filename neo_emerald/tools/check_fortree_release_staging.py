@@ -41,7 +41,7 @@ assert len(warps) == 3
 assert all(w["dest_map"] == "MAP_FORTREE_CITY" for w in warps[:2])
 assert warps[2] == dict(x=15, y=2, elevation=0, dest_map="MAP_FORTREE_NULL_BASE_B1F", dest_warp_id="0")
 assert map_data("FortreeNullBase_B1F")["warp_events"][0]["dest_warp_id"] == "2"
-assert "#define NEO_FORTREE_DESCENT_RELEASED FALSE" in (ROOT / "include/constants/neo_ranger.h").read_text()
+assert "#define NEO_FORTREE_DESCENT_RELEASED TRUE" in (ROOT / "include/constants/neo_ranger.h").read_text()
 control = (ROOT / "src/field_control_avatar.c").read_text()
 assert "LAYOUT_FORTREE_CITY_GYM && i == 2" in control
 assert "LAYOUT_FORTREE_NULL_BASE_B1F && warpEventId == 0" in control
