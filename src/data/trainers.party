@@ -18393,14 +18393,13 @@ Pic: May
 Gender: Female
 Music: Cool
 Double Battle: No
+Items: Full Restore / Full Restore / Max Revive
 AI: Basic Trainer / Smart Switching
 
 Roserade @ Black Sludge
 Level: 95
 Nature: Timid
 EVs: 252 SpA / 252 Spe / 4 HP
-EVs: 252 SpA / 252 Spe / 4 HP
-Nature: Timid
 Ability: Natural Cure
 - Toxic Spikes
 - Sludge Bomb
@@ -18409,10 +18408,8 @@ Ability: Natural Cure
 
 Togekiss @ Leftovers
 Level: 96
-Nature: Timid
-EVs: 252 SpA / 252 Spe / 4 HP
-EVs: 252 HP / 252 Def / 4 SpD
 Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
 Ability: Serene Grace
 - Air Slash
 - Aura Sphere
@@ -18423,8 +18420,6 @@ Milotic @ Flame Orb
 Level: 97
 Nature: Bold
 EVs: 252 HP / 252 Def / 4 SpD
-EVs: 252 HP / 252 Def / 4 SpD
-Nature: Bold
 Ability: Marvel Scale
 - Scald
 - Ice Beam
@@ -18435,8 +18430,6 @@ Froslass @ Focus Sash
 Level: 98
 Nature: Timid
 EVs: 252 SpA / 252 Spe / 4 HP
-EVs: 252 SpA / 252 Spe / 4 HP
-Nature: Timid
 Ability: Cursed Body
 - Shadow Ball
 - Ice Beam
@@ -18445,8 +18438,8 @@ Ability: Cursed Body
 
 Lopunny @ Lopunnite
 Level: 100
-EVs: 252 Atk / 252 Spe / 4 HP
 Nature: Jolly
+EVs: 252 Atk / 252 Spe / 4 HP
 Ability: Limber
 Happiness: 255
 - Fake Out
@@ -18456,8 +18449,8 @@ Happiness: 255
 
 Slaking @ Choice Band
 Level: 100
-EVs: 252 Atk / 252 Spe / 4 HP
 Nature: Adamant
+EVs: 252 Atk / 252 Spe / 4 HP
 Ability: Truant
 - Return
 - Earthquake
