@@ -67,6 +67,8 @@ LilycoveCity_DepartmentStore_3F_Text_WantMoreEndurance:
 	.string "DEFENSE with IRON, or SP. DEF with ZINC.$"
 
 LilycoveCity_DepartmentStore_3F_Text_GaveCarbosToSpeedUpMon:
-	.string "I gave a CARBOS to my POKéMON,\n"
-	.string "and its SPEED went up.$"
+	.string "3F: TRAINING ITEMS\p"
+	.string "Left counter: vitamins.\n"
+	.string "Right: temporary battle boosts.\p"
+	.string "Go to 4F for TMs.$"
 
