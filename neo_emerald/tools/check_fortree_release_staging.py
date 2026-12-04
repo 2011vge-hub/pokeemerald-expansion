@@ -140,3 +140,12 @@ assert sha1(b"blob 3248\0" + mt[:3248]).hexdigest() == "f89ed3d808f2ca0a8b92ae94
 assert sha1(b"blob 406\0" + attrs[:406]).hexdigest() == "ab0dd0712665e7ef5a91ecbc682aeca8b75e0254"
 assert [int.from_bytes(mt[i:i+2], "little") & 1023 for i in list(range(3248+8,3248+16,2))+list(range(3248+24,3248+32,2))] == list(range(1016,1024))
 print("PASS: native staged Water Bell metatiles and original metatile prefix integrity")
+
+# The next chapter remains staged; no synthetic completion flag or ritual credit.
+assert "setflag FLAG_NEO_PYRE_INVESTIGATION_COMPLETE" not in mt
+assert "goto_if_set FLAG_NEO_PYRE_INVESTIGATION_COMPLETE, MtPyre_Summit_NeoPhoebeAfterInvestigation" in mt
+outside = scripts("SkyPillar_Outside")
+assert "goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, SkyPillar_Outside_NeoKeepClosed" in outside
+assert "goto_if_unset FLAG_NEO_PYRE_INVESTIGATION_COMPLETE, SkyPillar_Outside_NeoKeepClosed" in outside
+assert "sRankNames" in panel and "RANGER_RANK_ROOKIE" in panel
+print("PASS: staged Sky Pillar clearance and named rank display (source only)")

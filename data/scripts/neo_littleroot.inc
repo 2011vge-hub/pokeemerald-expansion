@@ -265,8 +265,15 @@ NeoArchive_NullHQLog:
 	msgbox NeoArchive_NullHQText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoArchive_NullDebriefLog:
+	goto_if_set FLAG_NEO_PYRE_INVESTIGATION_COMPLETE, NeoArchive_SkyAssignment
 	msgbox NeoArchive_NullDebriefText, MSGBOX_DEFAULT
 	goto NeoLog_Close
+NeoArchive_SkyAssignment:
+	msgbox NeoArchive_SkyAssignmentText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoArchive_SkyAssignmentText:
+	.string "PHOEBE traced the transmissions.\n"
+	.string "Investigate SKY PILLAR.$"
 NeoArchive_NullHQText:
 	.string "BIRCH rescued. Report to MOSSDEEP\nRANGER HQ for the briefing.$"
 NeoArchive_NullDebriefText:

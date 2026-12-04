@@ -702,7 +702,7 @@
 #define FLAG_NEO_NULL_DEBRIEF_DONE 0x285 // Fortree rescue state
 #define FLAG_NEO_NULL_ENTRY_GUARD1 0x286 // Fortree independent entrance victory
 #define FLAG_NEO_NULL_ENTRY_GUARD2 0x287 // Fortree independent entrance victory
-#define FLAG_UNUSED_0x288  0x288 // Unused Flag
+#define FLAG_NEO_PYRE_INVESTIGATION_COMPLETE 0x288 // Earned preliminary incident only; not ritual completion
 #define FLAG_UNUSED_0x289  0x289 // Unused Flag
 #define FLAG_UNUSED_0x28A  0x28A // Unused Flag
 #define FLAG_UNUSED_0x28B  0x28B // Unused Flag

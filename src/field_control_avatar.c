@@ -1173,6 +1173,15 @@ static s8 GetWarpEventAtPosition(struct MapHeader *mapHeader, u16 x, u16 y, u8 e
                 return WARP_ID_NONE;
 
 #if !IS_FRLG
+            // The preliminary Sky Pillar assignment is distinct from the later
+            // ritual. Preserve postgame access; block stale open tiles otherwise.
+            if (mapHeader == &gMapHeader
+                && mapHeader->mapLayoutId == LAYOUT_SKY_PILLAR_OUTSIDE && i == 1
+                && !FlagGet(FLAG_SYS_GAME_CLEAR)
+                && (!FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE)
+                    || !FlagGet(FLAG_NEO_PYRE_INVESTIGATION_COMPLETE)))
+                return WARP_ID_NONE;
+
             // Also gate the warp itself; stale/open cached tiles cannot bypass clearance.
             if (mapHeader == &gMapHeader
                 && mapHeader->mapLayoutId == LAYOUT_FORTREE_CITY_GYM && i == 2

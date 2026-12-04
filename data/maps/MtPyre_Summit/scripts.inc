@@ -634,6 +634,7 @@ MtPyre_Summit_NeoPhoebe::
 	end
 
 MtPyre_Summit_NeoPhoebeInvestigation:
+	goto_if_set FLAG_NEO_PYRE_INVESTIGATION_COMPLETE, MtPyre_Summit_NeoPhoebeAfterInvestigation
 	msgbox MtPyre_Summit_NeoPhoebeInvestigationText, MSGBOX_DEFAULT
 	release
 	end
@@ -650,3 +651,14 @@ MtPyre_Summit_NeoPhoebeInvestigationText:
 	.string "unusually restless.\p"
 	.string "I'll help you investigate.\n"
 	.string "We must protect this place.$"
+
+@ Reserved aftermath; only the approved double-agent resolution may set the flag.
+MtPyre_Summit_NeoPhoebeAfterInvestigation:
+	msgbox MtPyre_Summit_NeoPhoebeSkyText, MSGBOX_DEFAULT
+	release
+	end
+
+MtPyre_Summit_NeoPhoebeSkyText:
+	.string "PHOEBE: The transmissions lead\n"
+	.string "to SKY PILLAR.\p"
+	.string "Follow that lead, RANGER.$"

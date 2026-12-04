@@ -22,6 +22,7 @@
 #include "constants/items.h"
 #include "constants/script_menu.h"
 #include "constants/vars.h"
+#include "constants/neo_ranger.h"
 #include "constants/seagallop.h"
 #include "constants/songs.h"
 
@@ -487,7 +488,16 @@ static void DrawNeoNavPanel(u8 id, bool8 ignoreBPress, u8 cursorPos, const struc
 {
     static const u8 sHeaderColors[] = {TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY};
     const u8 *title = COMPOUND_STRING("RANGER NAV");
-    u8 rank[6], missions[6];
+    static const u8 *const sRankNames[] = {
+        [RANGER_RANK_ROOKIE] = COMPOUND_STRING("ROOKIE"),
+        [RANGER_RANK_RANGER] = COMPOUND_STRING("RANGER"),
+        [RANGER_RANK_SENIOR] = COMPOUND_STRING("SENIOR"),
+        [RANGER_RANK_AREA] = COMPOUND_STRING("AREA"),
+        [RANGER_RANK_TOP] = COMPOUND_STRING("TOP"),
+    };
+    u16 rankValue = VarGet(VAR_NEO_RANGER_RANK);
+    const u8 *rank = rankValue < ARRAY_COUNT(sRankNames) ? sRankNames[rankValue] : COMPOUND_STRING("UNKNOWN");
+    u8 missions[6];
     u8 windowId = CreateWindowFromRect(1, 1, 24, 4 + count * 2);
     if (id == MULTI_NEO_NAV_COMMS_NESSA || id == MULTI_NEO_NAV_COMMS_VERN)
         title = COMPOUND_STRING("COMMUNICATIONS");
@@ -501,7 +511,6 @@ static void DrawNeoNavPanel(u8 id, bool8 ignoreBPress, u8 cursorPos, const struc
     for (u8 i = 0; i < 4; i++)
         FillWindowPixelRect(windowId, PIXEL_FILL(1), 176 + i * 3, 12 - i * 2, 2, 2 + i * 2);
     AddTextPrinterParameterized3(windowId, FONT_NORMAL, 5, 1, sHeaderColors, TEXT_SKIP_DRAW, title);
-    ConvertUIntToDecimalStringN(rank, VarGet(VAR_NEO_RANGER_RANK), STR_CONV_MODE_LEFT_ALIGN, 5);
     ConvertUIntToDecimalStringN(missions, VarGet(VAR_NEO_RANGER_MISSIONS), STR_CONV_MODE_LEFT_ALIGN, 5);
     AddTextPrinterParameterized(windowId, FONT_SMALL, COMPOUND_STRING("RANK"), 5, 18, TEXT_SKIP_DRAW, NULL);
     AddTextPrinterParameterized(windowId, FONT_SMALL, rank, 40, 18, TEXT_SKIP_DRAW, NULL);

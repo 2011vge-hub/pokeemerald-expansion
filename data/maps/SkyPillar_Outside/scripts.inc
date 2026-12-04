@@ -1,6 +1,7 @@
 SkyPillar_Outside_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SkyPillar_Outside_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, SkyPillar_Outside_OnLoad
+	map_script MAP_SCRIPT_ON_RESUME, SkyPillar_Outside_OnLoad
 	.byte 0
 
 SkyPillar_Outside_OnTransition:
@@ -15,7 +16,12 @@ SkyPillar_Outside_EventScript_CheckSetAbnormalWeather::
 	return
 
 SkyPillar_Outside_OnLoad:
-	call_if_set FLAG_SYS_GAME_CLEAR, SkyPillar_Outside_EventScript_OpenDoor
+	goto_if_set FLAG_SYS_GAME_CLEAR, SkyPillar_Outside_NeoOpen
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, SkyPillar_Outside_NeoKeepClosed
+	goto_if_unset FLAG_NEO_PYRE_INVESTIGATION_COMPLETE, SkyPillar_Outside_NeoKeepClosed
+SkyPillar_Outside_NeoOpen:
+	call SkyPillar_Outside_EventScript_OpenDoor
+SkyPillar_Outside_NeoKeepClosed:
 	end
 
 SkyPillar_Outside_EventScript_OpenDoor::
@@ -78,6 +84,9 @@ SkyPillar_Outside_EventScript_Wallace::
 	lock
 	faceplayer
 	goto_if_set FLAG_SYS_GAME_CLEAR, SkyPillar_NeoGuideReady
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, SkyPillar_NeoGuideWait
+	goto_if_set FLAG_NEO_PYRE_INVESTIGATION_COMPLETE, SkyPillar_NeoGuideReady
+SkyPillar_NeoGuideWait:
 	msgbox SkyPillar_NeoGuideWaitText, MSGBOX_DEFAULT
 	release
 	end
