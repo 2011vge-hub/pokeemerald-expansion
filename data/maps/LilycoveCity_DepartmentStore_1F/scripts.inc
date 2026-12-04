@@ -139,7 +139,15 @@ LilycoveCity_DepartmentStore_1F_EventScript_FloorNamesSign::
 	end
 
 LilycoveCity_DepartmentStore_1F_Text_WelcomeToDeptStore:
-	.string "Welcome to LILYCOVE DEPARTMENT STORE.$"
+	.string "Welcome to LILYCOVE DEPT. STORE!\p"
+	.string "1F: SERVICE and LOTTERY\n"
+	.string "2F: TRAVEL SUPPLIES\p"
+	.string "3F: TRAINING ITEMS\n"
+	.string "4F: TMs\p"
+	.string "5F: DOLLS and DECORATIONS\n"
+	.string "ROOF: PLAZA and DRINKS\p"
+	.string "Take the lift on the west side\n"
+	.string "or the stairs to the east.$"
 
 LilycoveCity_DepartmentStore_1F_Text_IBuyAllSortsOfThings:
 	.string "Whenever I come to the DEPARTMENT\n"
