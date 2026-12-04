@@ -438,19 +438,40 @@ NeoNav_StevenDewfordText:
 @ Contact menu uses a transient region selector set by the Start menu. No persistent contact flags.
 NeoNav_Contacts::
 	lockall
-	multichoice 11, 0, MULTI_NEO_RANGER_CONTACTS, FALSE
+NeoNav_Home:
+	multichoice 0, 0, MULTI_NEO_NAV_HOME, FALSE
 	switch VAR_RESULT
 	case 0, NeoNav_MissionLog
-	case 1, NeoNav_Hale
-	case 2, NeoNav_Partner
-	case 3, NeoNav_Steven
-	case 4, NeoNav_May
+	case 1, NeoNav_Comms
+	case 2, NeoNav_Tips
 	goto NeoLog_Close
+
+NeoNav_Comms:
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, NeoNav_CommsNessa
+	multichoice 0, 0, MULTI_NEO_NAV_COMMS_VERN, FALSE
+	goto NeoNav_CommsChoice
+NeoNav_CommsNessa:
+	multichoice 0, 0, MULTI_NEO_NAV_COMMS_NESSA, FALSE
+NeoNav_CommsChoice:
+	switch VAR_RESULT
+	case 0, NeoNav_Hale
+	case 1, NeoNav_Partner
+	goto NeoNav_Home
+
+NeoNav_Tips:
+	multichoice 0, 0, MULTI_NEO_NAV_TIPS, FALSE
+	switch VAR_RESULT
+	case 0, NeoNav_Steven
+	case 1, NeoNav_May
+	goto NeoNav_Home
 NeoNav_MissionLog:
+	goto_if_set FLAG_NEO_LILYCOVE_REPORT, NeoNav_NullStatus
 	goto_if_set FLAG_NEO_MAUVILLE_BRIEFED, NeoLog_SummitStatus
 	releaseall
 	goto NeoRanger_FieldLog
 NeoNav_Hale:
+	goto_if_set FLAG_NEO_LILYCOVE_REPORT, NeoNav_NullHale
 	goto_if_set FLAG_NEO_MAUVILLE_BRIEFED, NeoLog_CallHale
 	goto NeoNav_MissionLog
 NeoNav_Steven:
@@ -480,6 +501,7 @@ NeoNav_PartnerNessa:
 NeoNav_PartnerStatus:
 	waitmessage
 	closemessage
+	goto_if_set FLAG_NEO_NULL_BIRCH_RESCUED, NeoNav_PartnerHQCheck
 	goto_if_unset FLAG_DEFEATED_RIVAL_ROUTE_104, NeoNav_PartnerEarlyCheck
 	goto_if_unset FLAG_NEO_VS_SEEKER_RECEIVED, NeoNav_PartnerGiftCheck
 	goto NeoNav_PartnerTraining
@@ -498,6 +520,7 @@ NeoNav_PartnerUnavailable:
 	msgbox NeoNav_PartnerUnavailableText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoNav_May:
+	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, NeoNav_NoSignal
 	goto_if_set FLAG_NEO_MAY_REVEALED, NeoNav_NoSignal
 	goto_if_unset FLAG_NEO_ARCHIVE_MAY_MET, NeoNav_NoSignal
 	pokenavcall NeoNav_MayText
@@ -586,3 +609,77 @@ NeoNav_StevenRoute120Text:
 	.string "Keep an eye on the weather.\p"
 	.string "If you want SCYTHER, try ROUTE\n"
 	.string "119, just west of FORTREE.$"
+
+NeoNav_PartnerHQCheck:
+	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, NeoNav_PartnerTraining
+	msgbox NeoNav_PartnerHQText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_PartnerHQText:
+	.string "I'm heading to RANGER HQ.\\n"
+	.string "Meet us on the second floor.$"
+
+NeoNav_NullHale:
+	playse SE_PIN
+	goto NeoNav_NullStatus
+
+@ Read-only objective selection. Never grant security flags from a call.
+NeoNav_NullStatus:
+	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, NeoArchive_Log
+	goto_if_set FLAG_NEO_NULL_BIRCH_RESCUED, NeoArchive_Log
+	goto_if_eq VAR_0x8004, 15, NeoNav_NullB3
+	goto_if_eq VAR_0x8004, 14, NeoNav_NullB2
+	goto_if_eq VAR_0x8004, 13, NeoNav_NullB1
+	goto NeoEast_LogAfterArchive
+NeoNav_NullB1:
+	goto_if_unset FLAG_NEO_NULL_B1F_BLUE, NeoNav_NullCircuits
+	goto_if_unset FLAG_NEO_NULL_B1F_GREEN, NeoNav_NullCircuits
+	goto_if_unset FLAG_NEO_NULL_B1F_KEY, NeoNav_NullKey
+	goto_if_unset FLAG_NEO_NULL_B1F_DOOR, NeoNav_NullKey
+	goto_if_unset FLAG_NEO_NULL_B1F_WAVE1, NeoNav_NullWaves
+	goto_if_unset FLAG_NEO_NULL_B1F_WAVE2, NeoNav_NullWaves
+	msgbox NeoNav_NullB1ExitText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_NullB2:
+	goto_if_unset FLAG_NEO_NULL_B2F_KEY, NeoNav_NullKey
+	goto_if_unset FLAG_NEO_NULL_B2F_DOOR, NeoNav_NullKey
+	goto_if_unset FLAG_NEO_NULL_B2F_WAVE1, NeoNav_NullWaves
+	goto_if_unset FLAG_NEO_NULL_B2F_WAVE2, NeoNav_NullWaves
+	msgbox NeoNav_NullB2ExitText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_NullB3:
+	goto_if_unset FLAG_NEO_NULL_B3F_GUARD, NeoNav_NullGuard
+	msgbox NeoNav_NullBirchText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_NullCircuits:
+	msgbox NeoNav_NullCircuitsText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_NullKey:
+	msgbox NeoNav_NullKeyText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_NullWaves:
+	msgbox NeoNav_NullWavesText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_NullGuard:
+	msgbox NeoNav_NullGuardText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_NullCircuitsText:
+	.string "B1F: Activate both security\\n"
+	.string "circuits, blue and green.$"
+NeoNav_NullKeyText:
+	.string "Obtain this floor's keycard.\\p"
+	.string "Use it at the security door.$"
+NeoNav_NullWavesText:
+	.string "Clear both battle checkpoints.\\p"
+	.string "Keep two POKéMON fit to battle.$"
+NeoNav_NullB1ExitText:
+	.string "B1F clearance confirmed.\\n"
+	.string "Take the stairs down to B2F.$"
+NeoNav_NullB2ExitText:
+	.string "B2F clearance confirmed.\\n"
+	.string "Descend to the detention level.$"
+NeoNav_NullGuardText:
+	.string "B3F: Defeat the detention guard.\\n"
+	.string "Then search the cells.$"
+NeoNav_NullBirchText:
+	.string "Detention security is clear.\\n"
+	.string "Locate BIRCH in the west cell.$"
