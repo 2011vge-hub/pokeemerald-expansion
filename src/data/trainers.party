@@ -457,6 +457,7 @@ Class: Pkmn Trainer 1
 Pic: Neo Null M
 Gender: Male
 Music: Suspicious
+Items: Full Restore
 Double Battle: No
 AI: Basic Trainer / Smart Switching
 
@@ -465,7 +466,7 @@ Level: 48
 - Flamethrower
 - Dark Pulse
 - Nasty Plot
-- Will-O-Wisp
+- Sludge Bomb
 
 Hypno
 Level: 49
@@ -479,15 +480,14 @@ Level: 50
 - Shadow Claw
 - Shadow Sneak
 - Will-O-Wisp
-- Knock Off
+- Destiny Bond
 
-Drapion @ Sitrus Berry
+Krookodile @ Sitrus Berry
 Level: 51
-- Poison Jab
-- Crunch
 - Earthquake
-- Swords Dance
-
+- Crunch
+- Rock Slide
+- Brick Break
 
 === TRAINER_GRUNT_MT_PYRE_2 ===
 Name: NULL GRUNT
@@ -495,6 +495,7 @@ Class: Pkmn Trainer 1
 Pic: Neo Null M
 Gender: Male
 Music: Suspicious
+Items: Full Restore
 Double Battle: No
 AI: Basic Trainer / Smart Switching
 
@@ -517,15 +518,14 @@ Level: 51
 - Psychic
 - Air Slash
 - Roost
-- Reflect
+- Thunder Wave
 
-Spiritomb @ Leftovers
+Bisharp
 Level: 52
-- Dark Pulse
-- Shadow Ball
-- Calm Mind
-- Will-O-Wisp
-
+- Iron Head
+- Night Slash
+- Sucker Punch
+- Swords Dance
 
 === TRAINER_GRUNT_MT_PYRE_3 ===
 Name: GRUNT
@@ -4604,13 +4604,12 @@ Level: 57
 - Thunder Wave
 - Focus Blast
 
-Krookodile @ Sitrus Berry
+Chandelure
 Level: 58
-- Earthquake
-- Crunch
-- Rock Slide
-- Brick Break
-
+- Shadow Ball
+- Flamethrower
+- Energy Ball
+- Calm Mind
 
 === TRAINER_MAURA ===
 Name: NULL GRUNT
@@ -4625,15 +4624,15 @@ Froslass
 Level: 57
 - Ice Beam
 - Shadow Ball
-- Spikes
+- Will-O-Wisp
 - Destiny Bond
 
 Dusknoir
 Level: 58
 - Shadow Punch
-- Ice Punch
 - Will-O-Wisp
 - Pain Split
+- Ice Punch
 
 Gallade
 Level: 58
@@ -4642,13 +4641,12 @@ Level: 58
 - Leaf Blade
 - Swords Dance
 
-Zoroark @ Sitrus Berry
+Krookodile
 Level: 59
-- Dark Pulse
-- Flamethrower
-- Focus Blast
-- Nasty Plot
-
+- Earthquake
+- Crunch
+- Rock Slide
+- Brick Break
 
 === TRAINER_KAYLA ===
 Name: KAYLA
@@ -8004,34 +8002,33 @@ Music: Suspicious
 Double Battle: No
 AI: Basic Trainer / Smart Switching
 
-Mightyena
+Mightyena @ Sitrus Berry
 Level: 50
 - Crunch
 - Ice Fang
-- Play Rough
-- Sucker Punch
+- Fire Fang
+- Howl
 
 Sableye
 Level: 51
-- Knock Off
 - Will-O-Wisp
 - Recover
-- Taunt
+- Knock Off
+- Shadow Sneak
 
 Grumpig
 Level: 52
 - Psychic
 - Power Gem
 - Thunder Wave
-- Shadow Ball
+- Focus Blast
 
-Weavile @ Sitrus Berry
+Weavile
 Level: 52
 - Ice Punch
 - Night Slash
 - Low Kick
 - Ice Shard
-
 
 === TRAINER_HUMBERTO ===
 Name: NULL GRUNT
@@ -8045,9 +8042,9 @@ AI: Basic Trainer / Smart Switching
 Banette
 Level: 51
 - Shadow Claw
-- Shadow Sneak
 - Will-O-Wisp
-- Knock Off
+- Shadow Sneak
+- Destiny Bond
 
 Absol
 Level: 52
@@ -8061,15 +8058,14 @@ Level: 53
 - Psychic
 - Air Slash
 - Roost
-- Light Screen
+- Thunder Wave
 
-Malamar
+Krookodile
 Level: 53
-- Superpower
-- Psycho Cut
-- Knock Off
-- Rest
-
+- Earthquake
+- Crunch
+- Rock Slide
+- Brick Break
 
 === TRAINER_PRESLEY ===
 Name: PRESLEY
@@ -8109,7 +8105,7 @@ Level: 53
 - Crunch
 - Ice Fang
 - Thunder Fang
-- Sucker Punch
+- Fire Fang
 
 Gardevoir
 Level: 54
@@ -8118,13 +8114,12 @@ Level: 54
 - Thunderbolt
 - Calm Mind
 
-Mismagius
+Bisharp
 Level: 54
-- Shadow Ball
-- Mystical Fire
-- Nasty Plot
-- Power Gem
-
+- Iron Head
+- Night Slash
+- Sucker Punch
+- Swords Dance
 
 === TRAINER_COLIN ===
 Name: COLIN
@@ -11530,6 +11525,7 @@ Class: Pkmn Trainer 1
 Pic: Neo Null M
 Gender: Male
 Music: Suspicious
+Items: Full Restore
 Double Battle: No
 AI: Basic Trainer / Smart Switching
 
@@ -11538,7 +11534,7 @@ Level: 57
 - Shadow Claw
 - Shadow Sneak
 - Will-O-Wisp
-- Knock Off
+- Destiny Bond
 
 Absol
 Level: 58
@@ -11561,13 +11557,12 @@ Level: 59
 - Will-O-Wisp
 - Pain Split
 
-Metagross @ Sitrus Berry
+Bisharp @ Sitrus Berry
 Level: 60
-- Meteor Mash
-- Zen Headbutt
-- Bullet Punch
-- Earthquake
-
+- Iron Head
+- Night Slash
+- Sucker Punch
+- Swords Dance
 
 === TRAINER_LEONARDO ===
 Name: LEONARDO
@@ -11671,6 +11666,7 @@ Class: Pkmn Trainer 1
 Pic: Neo Null M
 Gender: Male
 Music: Suspicious
+Items: Full Restore
 Double Battle: Yes
 AI: Basic Trainer / Smart Switching
 
@@ -11679,36 +11675,35 @@ Level: 58
 - Trick Room
 - Night Shade
 - Will-O-Wisp
-- Pain Split
+- Protect
 
 Grimmsnarl
 Level: 59
 - Reflect
 - Light Screen
 - Spirit Break
-- Fake Out
+- Protect
 
 Houndoom
 Level: 59
-- Heat Wave
+- Flamethrower
 - Dark Pulse
-- Protect
 - Sludge Bomb
+- Protect
 
 Xatu
 Level: 60
 - Psychic
 - Air Slash
-- Tailwind
+- Roost
 - Protect
 
-Reuniclus @ Sitrus Berry
+Chandelure
 Level: 60
-- Psychic
 - Shadow Ball
-- Focus Blast
+- Heat Wave
+- Energy Ball
 - Protect
-
 
 === TRAINER_KATHLEEN ===
 Name: NULL GRUNT
@@ -11716,6 +11711,7 @@ Class: Pkmn Trainer 1
 Pic: Neo Null M
 Gender: Male
 Music: Suspicious
+Items: Full Restore
 Double Battle: Yes
 AI: Basic Trainer / Smart Switching
 
@@ -11724,36 +11720,35 @@ Level: 59
 - Trick Room
 - Shadow Punch
 - Will-O-Wisp
-- Pain Split
+- Protect
 
 Gallade
 Level: 60
 - Psycho Cut
 - Close Combat
-- Wide Guard
+- Leaf Blade
 - Protect
 
 Spiritomb
 Level: 60
 - Dark Pulse
 - Shadow Ball
-- Will-O-Wisp
+- Pain Split
 - Protect
 
 Froslass
 Level: 61
 - Ice Beam
 - Shadow Ball
-- Destiny Bond
+- Will-O-Wisp
 - Protect
 
-Chandelure @ Sitrus Berry
+Bisharp
 Level: 61
-- Heat Wave
-- Shadow Ball
-- Energy Ball
+- Iron Head
+- Night Slash
+- Sucker Punch
 - Protect
-
 
 === TRAINER_CLIFFORD ===
 Name: NULL GRUNT
@@ -11761,51 +11756,51 @@ Class: Pkmn Trainer 1
 Pic: Neo Null M
 Gender: Male
 Music: Suspicious
+Items: Full Restore / Max Revive
 Double Battle: Yes
 AI: Basic Trainer / Smart Switching
-
-Grimmsnarl @ Light Clay
-Level: 61
-- Reflect
-- Light Screen
-- Spirit Break
-- Fake Out
 
 Dusknoir
 Level: 60
 - Trick Room
 - Shadow Punch
 - Will-O-Wisp
-- Pain Split
+- Protect
+
+Grimmsnarl @ Light Clay
+Level: 61
+- Reflect
+- Light Screen
+- Spirit Break
+- Protect
 
 Houndoom
 Level: 61
 - Heat Wave
 - Dark Pulse
-- Protect
 - Sludge Bomb
+- Protect
 
 Gardevoir
 Level: 62
-- Psychic
 - Moonblast
+- Psychic
 - Thunderbolt
 - Protect
 
-Bisharp @ Sitrus Berry
+Krookodile
 Level: 62
-- Iron Head
-- Knock Off
-- Sucker Punch
+- Earthquake
+- Crunch
+- Rock Slide
 - Protect
 
-Metagross @ Leftovers
+Chandelure @ Sitrus Berry
 Level: 63
-- Meteor Mash
-- Zen Headbutt
-- Bullet Punch
+- Shadow Ball
+- Heat Wave
+- Energy Ball
 - Protect
-
 
 === TRAINER_NICHOLAS ===
 Name: STAN
@@ -13162,22 +13157,23 @@ Class: Pkmn Trainer 1
 Pic: Neo Null M
 Gender: Male
 Music: Suspicious
+Items: Full Restore
 Double Battle: No
 AI: Basic Trainer / Smart Switching
 
 Sableye
 Level: 52
-- Knock Off
+- Fake Out
 - Will-O-Wisp
 - Recover
-- Taunt
+- Knock Off
 
 Banette
 Level: 53
 - Shadow Claw
 - Shadow Sneak
-- Knock Off
-- Thunder Wave
+- Will-O-Wisp
+- Destiny Bond
 
 Absol
 Level: 54
@@ -13193,13 +13189,12 @@ Level: 55
 - Thunder Wave
 - Focus Blast
 
-Bisharp @ Sitrus Berry
+Chandelure @ Sitrus Berry
 Level: 55
-- Iron Head
-- Night Slash
-- Sucker Punch
-- Swords Dance
-
+- Shadow Ball
+- Flamethrower
+- Energy Ball
+- Calm Mind
 
 === TRAINER_ASHLEY ===
 Name: NULL GRUNT
@@ -13207,6 +13202,7 @@ Class: Pkmn Trainer 1
 Pic: Neo Null M
 Gender: Male
 Music: Suspicious
+Items: Full Restore
 Double Battle: Yes
 AI: Basic Trainer / Smart Switching
 
@@ -13215,36 +13211,35 @@ Level: 54
 - Trick Room
 - Night Shade
 - Will-O-Wisp
-- Pain Split
+- Protect
 
 Mightyena
 Level: 55
 - Crunch
 - Ice Fang
+- Fire Fang
 - Protect
-- Thunder Fang
 
 Absol
 Level: 55
 - Night Slash
 - Sucker Punch
+- Psycho Cut
 - Protect
-- Rock Slide
 
 Banette
 Level: 56
 - Shadow Claw
 - Shadow Sneak
+- Will-O-Wisp
 - Protect
-- Knock Off
 
-Crawdaunt @ Sitrus Berry
+Spiritomb
 Level: 56
-- Crabhammer
-- Knock Off
-- Aqua Jet
+- Dark Pulse
+- Shadow Ball
+- Pain Split
 - Protect
-
 
 === TRAINER_WALLY_MAUVILLE ===
 Name: WALLY
@@ -17212,6 +17207,7 @@ Class: Pkmn Trainer 1
 Pic: Neo Null M
 Gender: Male
 Music: Suspicious
+Items: Full Restore
 Double Battle: Yes
 AI: Basic Trainer / Smart Switching
 
@@ -17224,8 +17220,8 @@ Level: 55
 
 Gardevoir
 Level: 56
-- Psychic
 - Moonblast
+- Psychic
 - Thunderbolt
 - Protect
 
@@ -17233,7 +17229,7 @@ Grumpig
 Level: 56
 - Psychic
 - Power Gem
-- Light Screen
+- Thunder Wave
 - Protect
 
 Sableye
@@ -17241,15 +17237,14 @@ Level: 57
 - Fake Out
 - Will-O-Wisp
 - Knock Off
-- Recover
-
-Houndoom @ Sitrus Berry
-Level: 57
-- Heat Wave
-- Dark Pulse
 - Protect
-- Nasty Plot
 
+Weavile
+Level: 57
+- Ice Punch
+- Night Slash
+- Ice Shard
+- Protect
 
 === TRAINER_STEVEN ===
 Name: STEVEN
@@ -18402,6 +18397,8 @@ AI: Basic Trainer / Smart Switching
 
 Roserade @ Black Sludge
 Level: 95
+Nature: Timid
+EVs: 252 SpA / 252 Spe / 4 HP
 EVs: 252 SpA / 252 Spe / 4 HP
 Nature: Timid
 Ability: Natural Cure
@@ -18412,6 +18409,8 @@ Ability: Natural Cure
 
 Togekiss @ Leftovers
 Level: 96
+Nature: Timid
+EVs: 252 SpA / 252 Spe / 4 HP
 EVs: 252 HP / 252 Def / 4 SpD
 Nature: Bold
 Ability: Serene Grace
@@ -18422,6 +18421,8 @@ Ability: Serene Grace
 
 Milotic @ Flame Orb
 Level: 97
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
 EVs: 252 HP / 252 Def / 4 SpD
 Nature: Bold
 Ability: Marvel Scale
@@ -18432,6 +18433,8 @@ Ability: Marvel Scale
 
 Froslass @ Focus Sash
 Level: 98
+Nature: Timid
+EVs: 252 SpA / 252 Spe / 4 HP
 EVs: 252 SpA / 252 Spe / 4 HP
 Nature: Timid
 Ability: Cursed Body
@@ -18441,7 +18444,7 @@ Ability: Cursed Body
 - Destiny Bond
 
 Lopunny @ Lopunnite
-Level: 99
+Level: 100
 EVs: 252 Atk / 252 Spe / 4 HP
 Nature: Jolly
 Ability: Limber

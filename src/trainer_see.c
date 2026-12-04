@@ -21,6 +21,8 @@
 #include "constants/field_effects.h"
 #include "constants/script_commands.h"
 #include "constants/trainer_types.h"
+#include "constants/maps.h"
+#include "constants/flags.h"
 #include "constants/flags.h"
 #include "constants/maps.h"
 
@@ -515,6 +517,34 @@ bool8 CheckForTrainersWantingBattle(void)
     }
 }
 
+#if !IS_FRLG
+// Reused trainer slots require the full custom object script, not the
+// vanilla trainer fast path, to preserve independent Neo victory flags.
+static u16 NeoNullPatrolClearFlag(const struct ObjectEvent *obj)
+{
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_FORTREE_NULL_BASE_B1F)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FORTREE_NULL_BASE_B1F))
+    {
+        switch (obj->localId)
+        {
+        case 1: return FLAG_NEO_NULL_B1F_SCOUT_CLEAR;
+        case 2: return FLAG_NEO_NULL_B1F_PATROL_CLEAR;
+        case 3: return FLAG_NEO_NULL_B1F_TECH_CLEAR;
+        }
+    }
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_FORTREE_NULL_BASE_B2F)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FORTREE_NULL_BASE_B2F))
+    {
+        switch (obj->localId)
+        {
+        case 1: return FLAG_NEO_NULL_B2F_SCOUT;
+        case 2: return FLAG_NEO_NULL_B2F_PATROL;
+        }
+    }
+    return 0;
+}
+#endif
+
 static u8 CheckTrainer(u8 objectEventId)
 {
     const u8 *trainerBattlePtr;
@@ -539,6 +569,21 @@ static u8 CheckTrainer(u8 objectEventId)
         InitTrainerApproachTask(&gObjectEvents[objectEventId], approachDistance - 1);
         gNoOfApproachingTrainers++;
         return 0xFF;
+    }
+#endif
+
+#if !IS_FRLG
+    u16 neoClearFlag = NeoNullPatrolClearFlag(&gObjectEvents[objectEventId]);
+    if (neoClearFlag != 0)
+    {
+        if (FlagGet(neoClearFlag))
+            return 0;
+        gApproachingTrainers[gNoOfApproachingTrainers].objectEventId = objectEventId;
+        gApproachingTrainers[gNoOfApproachingTrainers].trainerScriptPtr = NULL;
+        gApproachingTrainers[gNoOfApproachingTrainers].radius = approachDistance;
+        InitTrainerApproachTask(&gObjectEvents[objectEventId], approachDistance - 1);
+        gNoOfApproachingTrainers++;
+        return 0xFF; // Ordinary object approach invokes the complete script.
     }
 #endif
 
