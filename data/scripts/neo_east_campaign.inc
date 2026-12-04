@@ -146,8 +146,9 @@ NeoEast_ScoutText:
 	.string "watching this path all morning.$"
 
 NeoEast_FortreeNext:
-	.string "The tags list a relay contact\n"
-	.string "on LILYCOVE's west plaza.$"
+	.string "Find the girl in LILYCOVE, west\n"
+	.string "of the POKéMON CENTER.\p"
+	.string "She is our relay contact.$"
 
 NeoEast_LilycoveEvidence:
 	.string "The patrol hid a message here.\p"
@@ -192,5 +193,6 @@ NeoEast_BridgeText:
 
 NeoEast_HalePatrolCallText:
 	.string "HALE: Good work finding the tags.\p"
-	.string "Check the west plaza in LILYCOVE.\n"
+	.string "Find the girl west of LILYCOVE's\n"
+	.string "POKéMON CENTER.\p"
 	.string "Watch for scouts on ROUTE 120.$"
