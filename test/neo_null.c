@@ -211,6 +211,9 @@ TEST("Neo Fortree entrance native warp pair and clearance conditions")
         EXPECT(!NeoFortreeCanDescend());
         FlagSet(flags[i]);
     }
+    LoadNullMap(MAP_FORTREE_CITY_GYM);
+    MapGridSetMetatileIdAt(15 + MAP_OFFSET, 2 + MAP_OFFSET, 0x251);
+    EXPECT_EQ(Behavior(15, 2), MB_LADDER);
     CheckWarp(MAP_FORTREE_CITY_GYM, 2, MAP_FORTREE_NULL_BASE_B1F, 0, 32, 33);
     CheckWarp(MAP_FORTREE_NULL_BASE_B1F, 0, MAP_FORTREE_CITY_GYM, 2, 15, 2);
     for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
