@@ -134,18 +134,18 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 8,
+      "x": 7,
       "y": 1,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "FortreeNullBase_B2F_UpSign"
     },
     {
       "type": "sign",
-      "x": 8,
-      "y": 10,
+      "x": 9,
+      "y": 9,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "FortreeNullBase_B2F_DownSign"
     }
   ]
