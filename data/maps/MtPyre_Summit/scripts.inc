@@ -3,7 +3,24 @@ MtPyre_Summit_MapScripts::
 	.byte 0
 
 MtPyre_Summit_OnTransition:
-	call_if_eq VAR_MT_PYRE_STATE, 2, MtPyre_Summit_EventScript_SetArchieMaxiePositions
+	@ Retire original-era actors. Preserve historical quest variables and reward flags.
+	setflag FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE
+	setflag FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE
+	setflag FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA
+	end
+
+MtPyre_Summit_NeoRetiredScene:
+	lockall
+	setflag FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE
+	setflag FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE
+	setflag FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA
+	removeobject LOCALID_MT_PYRE_SUMMIT_ARCHIE
+	removeobject LOCALID_MT_PYRE_SUMMIT_MAXIE
+	removeobject LOCALID_MT_PYRE_SUMMIT_GRUNT_1
+	removeobject LOCALID_MT_PYRE_SUMMIT_GRUNT_2
+	removeobject LOCALID_MT_PYRE_SUMMIT_GRUNT_3
+	removeobject LOCALID_MT_PYRE_SUMMIT_GRUNT_4
+	releaseall
 	end
 
 MtPyre_Summit_EventScript_SetArchieMaxiePositions::
@@ -12,21 +29,15 @@ MtPyre_Summit_EventScript_SetArchieMaxiePositions::
 	end
 
 MtPyre_Summit_EventScript_TeamAquaTrigger0::
-	lockall
-	setvar VAR_0x8008, 0
-	goto MtPyre_Summit_EventScript_TeamAquaExits
+	goto MtPyre_Summit_NeoRetiredScene
 	end
 
 MtPyre_Summit_EventScript_TeamAquaTrigger1::
-	lockall
-	setvar VAR_0x8008, 1
-	goto MtPyre_Summit_EventScript_TeamAquaExits
+	goto MtPyre_Summit_NeoRetiredScene
 	end
 
 MtPyre_Summit_EventScript_TeamAquaTrigger2::
-	lockall
-	setvar VAR_0x8008, 2
-	goto MtPyre_Summit_EventScript_TeamAquaExits
+	goto MtPyre_Summit_NeoRetiredScene
 	end
 
 MtPyre_Summit_EventScript_TeamAquaExits::
@@ -152,13 +163,7 @@ MtPyre_Summit_EventScript_OldManNewTale::
 	return
 
 MtPyre_Summit_EventScript_OldLady::
-	lock
-	faceplayer
-	goto_if_set FLAG_RETURNED_RED_OR_BLUE_ORB, MtPyre_Summit_EventScript_OldLadyAfterOrbsReturned
-	call_if_ge VAR_MT_PYRE_STATE, 3, MtPyre_Summit_EventScript_OldLadyOrbsReturned
-	goto_if_set FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, MtPyre_Summit_EventScript_OldLadyLegendariesAwake
-	msgbox MtPyre_Summit_Text_OrbsHaveBeenTaken, MSGBOX_DEFAULT
-	release
+	msgbox MtPyre_Summit_NeoKeeperText, MSGBOX_NPC
 	end
 
 MtPyre_Summit_EventScript_OldLadyOrbsReturned::
@@ -178,21 +183,15 @@ MtPyre_Summit_EventScript_OldLadyAfterOrbsReturned::
 	end
 
 MtPyre_Summit_EventScript_ArchieMaxieTrigger0::
-	lockall
-	setvar VAR_0x8008, 0
-	goto MtPyre_Summit_EventScript_ArchieMaxieReturnOrbs
+	goto MtPyre_Summit_NeoRetiredScene
 	end
 
 MtPyre_Summit_EventScript_ArchieMaxieTrigger1::
-	lockall
-	setvar VAR_0x8008, 1
-	goto MtPyre_Summit_EventScript_ArchieMaxieReturnOrbs
+	goto MtPyre_Summit_NeoRetiredScene
 	end
 
 MtPyre_Summit_EventScript_ArchieMaxieTrigger2::
-	lockall
-	setvar VAR_0x8008, 2
-	goto MtPyre_Summit_EventScript_ArchieMaxieReturnOrbs
+	goto MtPyre_Summit_NeoRetiredScene
 	end
 
 MtPyre_Summit_EventScript_ArchieMaxieReturnOrbs::
@@ -402,23 +401,19 @@ MtPyre_Summit_Movement_MaxieApproachArchie2:
 	step_end
 
 MtPyre_Summit_EventScript_Grunt1::
-	trainerbattle_single TRAINER_GRUNT_MT_PYRE_1, MtPyre_Summit_Text_Grunt1Intro, MtPyre_Summit_Text_Grunt1Defeat
-	msgbox MtPyre_Summit_Text_Grunt1PostBattle, MSGBOX_AUTOCLOSE
+	goto MtPyre_Summit_NeoRetiredScene
 	end
 
 MtPyre_Summit_EventScript_Grunt2::
-	trainerbattle_single TRAINER_GRUNT_MT_PYRE_2, MtPyre_Summit_Text_Grunt2Intro, MtPyre_Summit_Text_Grunt2Defeat
-	msgbox MtPyre_Summit_Text_Grunt2PostBattle, MSGBOX_AUTOCLOSE
+	goto MtPyre_Summit_NeoRetiredScene
 	end
 
 MtPyre_Summit_EventScript_Grunt3::
-	trainerbattle_single TRAINER_GRUNT_MT_PYRE_3, MtPyre_Summit_Text_Grunt3Intro, MtPyre_Summit_Text_Grunt3Defeat
-	msgbox MtPyre_Summit_Text_Grunt3PostBattle, MSGBOX_AUTOCLOSE
+	goto MtPyre_Summit_NeoRetiredScene
 	end
 
 MtPyre_Summit_EventScript_Grunt4::
-	trainerbattle_single TRAINER_GRUNT_MT_PYRE_4, MtPyre_Summit_Text_Grunt4Intro, MtPyre_Summit_Text_Grunt4Defeat
-	msgbox MtPyre_Summit_Text_Grunt4PostBattle, MSGBOX_AUTOCLOSE
+	goto MtPyre_Summit_NeoRetiredScene
 	end
 
 MtPyre_Summit_Text_Grunt1Intro:
@@ -615,3 +610,7 @@ MtPyre_Summit_Text_HoennTrioTale:
 	.string "Then, its duty done, the green POKéMON\n"
 	.string "flew off into the wild blue yonder…$"
 
+
+MtPyre_Summit_NeoKeeperText:
+	.string "This is a place of remembrance.\p"
+	.string "Please tread with care.$"
