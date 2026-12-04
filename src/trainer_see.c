@@ -21,6 +21,8 @@
 #include "constants/field_effects.h"
 #include "constants/script_commands.h"
 #include "constants/trainer_types.h"
+#include "constants/flags.h"
+#include "constants/maps.h"
 
 // this file's functions
 static u8 CheckTrainer(u8 objectEventId);
@@ -521,6 +523,24 @@ static u8 CheckTrainer(u8 objectEventId)
     u8 approachDistance = GetTrainerApproachDistance(&gObjectEvents[objectEventId]);
     if (approachDistance == 0)
         return 0;
+
+#if !IS_FRLG
+    // This retired trainer slot uses its independent victory flag. Dispatch
+    // the full object script on sight so legacy defeat-bit cleanup still runs.
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_FORTREE_NULL_BASE_B1F)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FORTREE_NULL_BASE_B1F)
+        && gObjectEvents[objectEventId].localId == 1)
+    {
+        if (FlagGet(FLAG_NEO_NULL_B1F_SCOUT_CLEAR))
+            return 0;
+        gApproachingTrainers[gNoOfApproachingTrainers].objectEventId = objectEventId;
+        gApproachingTrainers[gNoOfApproachingTrainers].trainerScriptPtr = NULL;
+        gApproachingTrainers[gNoOfApproachingTrainers].radius = approachDistance;
+        InitTrainerApproachTask(&gObjectEvents[objectEventId], approachDistance - 1);
+        gNoOfApproachingTrainers++;
+        return 0xFF;
+    }
+#endif
 
     if (InTrainerHill())
     {

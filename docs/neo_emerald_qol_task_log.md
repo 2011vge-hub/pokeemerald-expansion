@@ -265,3 +265,8 @@ Retrieve current CI and fix failures; qualify Running Shoes, native Ranger conta
 - Previous working environment checkpoint qa273/session7/circuit-save/post-run.sav not present in this session's working directory; no substitute debug completion claimed. Production public descent remains disabled. Original eight rotating gates, maps, trainer/flag IDs, approved scripts and teams untouched. Do not merge the isolated QA branch or distribute a player ROM.
 - Preserve existing objective states pending full runtime evidence; no status promotions.
 - Companion counts: GREEN 5, YELLOW 49, RED 1, WHITE 45.
+
+
+### Build 27.3 — Delta playtest feedback: patrol and Null battle escalation (2026-12-04)
+- Player screenshots show B1F scout victory, Gabite Lv45 at 31/124 HP; user reports static scout bypass and repetitive easy teams. Scout retains local ID 1 and (32,25), now vertical patrol range one tile, directional sight three. Scoped automatic approach dispatches full object script using the independent clear flag. Stealth from behind remains possible; verify actual sight, retreat and save reload.
+- Curated 13 existing Fortree entrance/dungeon teams (4–6 members) with explicit moves, more Ghost/Dark/Psychic diversity, held items, smart switching, and doubles synergy. No new trainer IDs or flag changes. May retains approved six species, Mega Lopunny, Lv95–100, EVs/natures and smart switching, Choice Band Slaking; exhibition untouched. Admins Nox/Nihl/Vex require champion-caliber six-mon tactical teams; identities and allocations must be audited before implementation. Changes are source-only pending compilation and balance testing, no release gate changes. Both trackers retain existing status counts.
