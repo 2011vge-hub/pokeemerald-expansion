@@ -586,10 +586,11 @@ NeoNav_StevenLilycove:
 	pokenavcall NeoNav_StevenLilycoveText
 	goto NeoNav_EndCall
 NeoNav_StevenLilycoveText:
-	.string "STEVEN: Visit LILYCOVE's shops\n"
-	.string "when you have a moment.\p"
-	.string "The coast has changed a great\n"
-	.string "deal. Stay alert near the harbor.$"
+	.string "STEVEN: Visit the DEPT. STORE.\p"
+	.string "2F sells travel supplies.\n"
+	.string "3F sells training items.\p"
+	.string "4F is the TM counter.\n"
+	.string "The lift serves floors 1 to 5.$"
 
 NeoNav_StevenInstitute:
 	pokenavcall NeoNav_StevenInstituteText
@@ -615,7 +616,7 @@ NeoNav_PartnerHQCheck:
 	msgbox NeoNav_PartnerHQText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoNav_PartnerHQText:
-	.string "I'm heading to RANGER HQ.\\n"
+	.string "I'm heading to RANGER HQ.\n"
 	.string "Meet us on the second floor.$"
 
 NeoNav_NullHale:
@@ -663,23 +664,23 @@ NeoNav_NullGuard:
 	msgbox NeoNav_NullGuardText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoNav_NullCircuitsText:
-	.string "B1F: Activate both security\\n"
+	.string "B1F: Activate both security\n"
 	.string "circuits, blue and green.$"
 NeoNav_NullKeyText:
-	.string "Obtain this floor's keycard.\\p"
+	.string "Obtain this floor's keycard.\p"
 	.string "Use it at the security door.$"
 NeoNav_NullWavesText:
-	.string "Clear both battle checkpoints.\\p"
+	.string "Clear both battle checkpoints.\p"
 	.string "Keep two POKéMON fit to battle.$"
 NeoNav_NullB1ExitText:
-	.string "B1F clearance confirmed.\\n"
+	.string "B1F clearance confirmed.\n"
 	.string "Take the stairs down to B2F.$"
 NeoNav_NullB2ExitText:
-	.string "B2F clearance confirmed.\\n"
+	.string "B2F clearance confirmed.\n"
 	.string "Descend to the detention level.$"
 NeoNav_NullGuardText:
-	.string "B3F: Defeat the detention guard.\\n"
+	.string "B3F: Defeat the detention guard.\n"
 	.string "Then search the cells.$"
 NeoNav_NullBirchText:
-	.string "Detention security is clear.\\n"
+	.string "Detention security is clear.\n"
 	.string "Locate BIRCH in the west cell.$"
