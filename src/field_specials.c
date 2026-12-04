@@ -5792,3 +5792,18 @@ void NeoRangerCreditMissionTraining(void)
     ConvertIntToDecimalStringN(gStringVar1, amount, STR_CONV_MODE_LEFT_ALIGN, 4);
     gSpecialVar_Result = amount;
 }
+
+bool8 NeoFortreeHasClearance(void)
+{
+    return FlagGet(FLAG_BADGE06_GET)
+        && FlagGet(FLAG_NEO_ARCHIVE_REPORTED)
+        && FlagGet(FLAG_NEO_FORTREE_REPORT)
+        && FlagGet(FLAG_NEO_LILYCOVE_REPORT)
+        && FlagGet(FLAG_NEO_NULL_ENTRY_GUARD1)
+        && FlagGet(FLAG_NEO_NULL_ENTRY_GUARD2);
+}
+
+bool8 NeoFortreeCanDescend(void)
+{
+    return NEO_FORTREE_DESCENT_RELEASED && NeoFortreeHasClearance();
+}

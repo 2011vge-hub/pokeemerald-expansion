@@ -41,4 +41,8 @@
 #define NEO_RANGER_TRAINING_XP_STEP     50
 #define NEO_RANGER_TRAINING_XP_MAJOR 1000
 
+// Keep disabled until earned entrance and full dungeon traversal are qualified.
+// Build-time release control, not a persistent player flag or hidden cheat.
+#define NEO_FORTREE_DESCENT_RELEASED FALSE
+
 #endif // GUARD_CONSTANTS_NEO_RANGER_H

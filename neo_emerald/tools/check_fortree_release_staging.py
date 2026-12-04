@@ -35,10 +35,19 @@ assert "warp " not in hatch
 assert "setmetatile 15, 2, 0x250, TRUE" in gym
 assert len((ROOT / "data/tilesets/secondary/fortree_gym/metatiles.bin").read_bytes()) == 82 * 16
 assert len((ROOT / "data/tilesets/secondary/fortree_gym/metatile_attributes.bin").read_bytes()) == 82 * 2
-# This is the current release hold; replace with earned-guard and reciprocal
-# warp assertions when the public entrance is intentionally qualified.
-assert all(w["dest_map"] == "MAP_FORTREE_CITY"
-           for w in map_data("FortreeCity_Gym")["warp_events"])
+# Staged physical pair; release remains explicitly false.
+warps = map_data("FortreeCity_Gym")["warp_events"]
+assert len(warps) == 3
+assert all(w["dest_map"] == "MAP_FORTREE_CITY" for w in warps[:2])
+assert warps[2] == dict(x=15, y=2, elevation=0, dest_map="MAP_FORTREE_NULL_BASE_B1F", dest_warp_id="0")
+assert map_data("FortreeNullBase_B1F")["warp_events"][0]["dest_warp_id"] == "2"
+assert "#define NEO_FORTREE_DESCENT_RELEASED FALSE" in (ROOT / "include/constants/neo_ranger.h").read_text()
+control = (ROOT / "src/field_control_avatar.c").read_text()
+assert "LAYOUT_FORTREE_CITY_GYM && i == 2" in control
+assert "LAYOUT_FORTREE_NULL_BASE_B1F && warpEventId == 0" in control
+assert "setmetatile 15, 2, 0x251, FALSE" in gym
+attrs = (ROOT / "data/tilesets/secondary/fortree_gym/metatile_attributes.bin").read_bytes()
+assert int.from_bytes(attrs[-2:], "little") == 0x1062
 b1 = scripts("FortreeNullBase_B1F")
 door = block(b1, "FortreeNullBase_B1F_Gate::")
 for flag in ("FLAG_NEO_NULL_B1F_BLUE", "FLAG_NEO_NULL_B1F_GREEN",

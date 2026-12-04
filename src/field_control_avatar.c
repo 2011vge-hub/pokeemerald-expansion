@@ -1095,6 +1095,18 @@ static void SetupWarp(struct MapHeader *unused, s8 warpEventId, struct MapPositi
         warpEvent = &gMapHeader.events->warps[warpEventId];
     }
 
+#if !IS_FRLG
+    // Keep the proven lower Gym escape for diagnostic / older underground saves
+    // while the new reciprocal hatch is closed. Never strand those players.
+    if (gMapHeader.mapLayoutId == LAYOUT_FORTREE_NULL_BASE_B1F && warpEventId == 0
+        && !NeoFortreeCanDescend())
+    {
+        SetWarpDestinationToMapWarp(MAP_GROUP(MAP_FORTREE_CITY_GYM), MAP_NUM(MAP_FORTREE_CITY_GYM), 0);
+        UpdateEscapeWarp(position->x, position->y);
+        return;
+    }
+#endif
+
     if (warpEvent->mapNum == MAP_NUM(MAP_DYNAMIC))
     {
         SetWarpDestinationToDynamicWarp(warpEvent->warpId);
@@ -1161,6 +1173,12 @@ static s8 GetWarpEventAtPosition(struct MapHeader *mapHeader, u16 x, u16 y, u8 e
                 return WARP_ID_NONE;
 
 #if !IS_FRLG
+            // Also gate the warp itself; stale/open cached tiles cannot bypass clearance.
+            if (mapHeader == &gMapHeader
+                && mapHeader->mapLayoutId == LAYOUT_FORTREE_CITY_GYM && i == 2
+                && !NeoFortreeCanDescend())
+                return WARP_ID_NONE;
+
             // Retain the two legacy house warp indices for old saves, but
             // never permit entry into their retired intro scenes.
             if (mapHeader == &gMapHeader

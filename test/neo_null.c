@@ -7,6 +7,8 @@
 #include "constants/trainers.h"
 #include "event_data.h"
 #include "fieldmap.h"
+#include "field_specials.h"
+#include "constants/neo_ranger.h"
 #include "map_name_popup.h"
 #include "string_util.h"
 #include "text.h"
@@ -191,6 +193,28 @@ TEST("Neo Null lower floors reclose stale unlocked tiles without earned flags")
     EXPECT_EQ(VarGet(VAR_TEMP_1), 0);
     EXPECT(!Blocked(8, 1));
     ClearNullFlags();
+}
+
+TEST("Neo Fortree entrance native warp pair and clearance conditions")
+{
+    static const u16 flags[] = {FLAG_BADGE06_GET, FLAG_NEO_ARCHIVE_REPORTED,
+        FLAG_NEO_FORTREE_REPORT, FLAG_NEO_LILYCOVE_REPORT,
+        FLAG_NEO_NULL_ENTRY_GUARD1, FLAG_NEO_NULL_ENTRY_GUARD2};
+    for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+        FlagSet(flags[i]);
+    EXPECT(NeoFortreeHasClearance());
+    EXPECT_EQ(NeoFortreeCanDescend(), NEO_FORTREE_DESCENT_RELEASED);
+    for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+    {
+        FlagClear(flags[i]);
+        EXPECT(!NeoFortreeHasClearance());
+        EXPECT(!NeoFortreeCanDescend());
+        FlagSet(flags[i]);
+    }
+    CheckWarp(MAP_FORTREE_CITY_GYM, 2, MAP_FORTREE_NULL_BASE_B1F, 0, 32, 33);
+    CheckWarp(MAP_FORTREE_NULL_BASE_B1F, 0, MAP_FORTREE_CITY_GYM, 2, 15, 2);
+    for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+        FlagClear(flags[i]);
 }
 
 TEST("Neo Null compiled internal warp destinations resolve reciprocally")

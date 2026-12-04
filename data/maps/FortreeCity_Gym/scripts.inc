@@ -327,12 +327,22 @@ FortreeCity_Gym_NeoMemorialPlaque:
 @ Retain the original eight rotating gates. Entrance encounters use no TEMP vars.
 @ Public hatch stays sealed until the underground campaign is qualified.
 FortreeCity_Gym_NeoHatchRestore:
-	setmetatile 15, 2, 0x250, TRUE
+	call FortreeCity_Gym_NeoRefreshHatch
 	end
 
-FortreeCity_Gym_NeoResume:
-	@ Restore the sealed hatch even when resuming a pre-hatch save.
+FortreeCity_Gym_NeoRefreshHatch:
 	setmetatile 15, 2, 0x250, TRUE
+	specialvar VAR_RESULT, NeoFortreeCanDescend
+	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_NeoOpenHatch
+	return
+
+FortreeCity_Gym_NeoOpenHatch:
+	setmetatile 15, 2, 0x251, FALSE
+	return
+
+FortreeCity_Gym_NeoResume:
+	@ Restore hatch from release and earned flags, not cached map tiles.
+	call FortreeCity_Gym_NeoRefreshHatch
 	call_if_set FLAG_NEO_NULL_ENTRY_GUARD1, FortreeCity_Gym_NeoRemoveGuard1
 	call_if_set FLAG_NEO_NULL_ENTRY_GUARD2, FortreeCity_Gym_NeoRemoveGuard2
 	end
@@ -360,6 +370,8 @@ FortreeCity_Gym_NeoGuard1Victory:
 	goto_if_not_defeated TRAINER_NEO_NULL_ENTRY_GUARD1, FortreeCity_Gym_NeoRelease
 	setflag FLAG_NEO_NULL_ENTRY_GUARD1
 	call FortreeCity_Gym_NeoRemoveGuard1
+	call FortreeCity_Gym_NeoRefreshHatch
+	special DrawWholeMapView
 	goto FortreeCity_Gym_NeoRelease
 
 FortreeCity_Gym_NeoNullGuard2::
@@ -377,6 +389,8 @@ FortreeCity_Gym_NeoGuard2Victory:
 	goto_if_not_defeated TRAINER_NEO_NULL_ENTRY_GUARD2, FortreeCity_Gym_NeoRelease
 	setflag FLAG_NEO_NULL_ENTRY_GUARD2
 	call FortreeCity_Gym_NeoRemoveGuard2
+	call FortreeCity_Gym_NeoRefreshHatch
+	special DrawWholeMapView
 	goto FortreeCity_Gym_NeoRelease
 
 FortreeCity_Gym_NeoNullPrerequisites:
@@ -410,7 +424,14 @@ FortreeCity_Gym_NeoHatch::
 	goto_if_ne VAR_RESULT, TRUE, FortreeCity_Gym_NeoRelease
 	goto_if_unset FLAG_NEO_NULL_ENTRY_GUARD1, FortreeCity_Gym_NeoHatchGuarded
 	goto_if_unset FLAG_NEO_NULL_ENTRY_GUARD2, FortreeCity_Gym_NeoHatchGuarded
+	call FortreeCity_Gym_NeoRefreshHatch
+	special DrawWholeMapView
+	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_NeoHatchReady
 	msgbox FortreeCity_Gym_NeoHatchSealedText, MSGBOX_DEFAULT
+	goto FortreeCity_Gym_NeoRelease
+
+FortreeCity_Gym_NeoHatchReady:
+	msgbox FortreeCity_Gym_NeoHatchReadyText, MSGBOX_DEFAULT
 	goto FortreeCity_Gym_NeoRelease
 
 FortreeCity_Gym_NeoHatchGuarded:
@@ -446,3 +467,7 @@ FortreeCity_Gym_NeoHatchGuardedText:
 FortreeCity_Gym_NeoHatchSealedText:
 	.string "The hatch is still sealed.\n"
 	.string "The security lock is engaged.$"
+
+FortreeCity_Gym_NeoHatchReadyText:
+	.string "The security hatch is unlocked.\n"
+	.string "Step onto the stairs to descend.$"
