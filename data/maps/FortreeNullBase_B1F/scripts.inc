@@ -146,12 +146,18 @@ FortreeNullBase_B1F_OpenGate:
 FortreeNullBase_B1F_Gate::
 	lockall
 	goto_if_set FLAG_NEO_NULL_B1F_DOOR, FortreeNullBase_B1F_Release
+	goto_if_unset FLAG_NEO_NULL_B1F_BLUE, FortreeNullBase_B1F_CircuitPending
+	goto_if_unset FLAG_NEO_NULL_B1F_GREEN, FortreeNullBase_B1F_CircuitPending
 	goto_if_unset FLAG_NEO_NULL_B1F_KEY, FortreeNullBase_B1F_Locked
 	setflag FLAG_NEO_NULL_B1F_DOOR
 	call FortreeNullBase_B1F_OpenGate
 	playse SE_PIN
 	special DrawWholeMapView
 	msgbox FortreeNullBase_B1F_GateOpenText, MSGBOX_DEFAULT
+	goto FortreeNullBase_B1F_Release
+
+FortreeNullBase_B1F_CircuitPending:
+	msgbox FortreeNullBase_B1F_CircuitPendingText, MSGBOX_DEFAULT
 	goto FortreeNullBase_B1F_Release
 
 FortreeNullBase_B1F_Locked:
@@ -184,6 +190,11 @@ FortreeNullBase_B1F_Release:
 FortreeNullBase_B1F_StairSign::
 	msgbox FortreeNullBase_B1F_StairText, MSGBOX_SIGN
 	end
+
+FortreeNullBase_B1F_CircuitPendingText:
+	.string "SECURITY LOCKED.\p"
+	.string "Activate the blue and green\n"
+	.string "circuits before using the card.$"
 
 FortreeNullBase_B1F_LockedText:
 	.string "SECURITY LOCKED.\nB1F KEYCARD REQUIRED.$"
