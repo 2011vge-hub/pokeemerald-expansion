@@ -17,6 +17,10 @@ FortreeNullBase_B3F_StanRestorePosition:
 	return
 
 FortreeNullBase_B3F_Restore:
+	@ Directory and cell-identification displays on original wall blocks.
+	setmetatile 7, 1, 0x2D6, TRUE
+	setmetatile 3, 5, 0x2D7, TRUE
+	setmetatile 13, 5, 0x2D7, TRUE
 	call_if_unset FLAG_NEO_NULL_B3F_GUARD, FortreeNullBase_B3F_CloseCells
 	call_if_set FLAG_NEO_NULL_B3F_GUARD, FortreeNullBase_B3F_OpenCells
 	end
