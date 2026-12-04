@@ -3082,3 +3082,5 @@ const u16 gTilesetPalettes_University[][16] =
     INCGFX_U16("data/tilesets/secondary/university/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/university/palettes/15.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_NeoNullFacility[] = INCGFX_U32("data/tilesets/secondary/neo_null_facility/tiles.png", ".4bpp.fastSmol");

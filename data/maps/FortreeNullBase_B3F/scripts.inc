@@ -17,6 +17,10 @@ FortreeNullBase_B3F_StanRestorePosition:
 	return
 
 FortreeNullBase_B3F_Restore:
+	@ Dedicated detention furniture, on existing blocked prop positions.
+	setmetatile 10, 8, 0x2FA, TRUE
+	setmetatile 14, 8, 0x2FB, TRUE
+	setmetatile 10, 10, 0x2FC, TRUE
 	@ Directory and cell-identification displays on original wall blocks.
 	setmetatile 7, 1, 0x2D6, TRUE
 	setmetatile 3, 5, 0x2D7, TRUE

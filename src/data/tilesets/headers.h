@@ -1568,7 +1568,7 @@ const struct Tileset gTileset_NeoNullFacility =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_BikeShop,
+    .tiles = gTilesetTiles_NeoNullFacility,
     .palettes = gTilesetPalettes_BikeShop,
     .metatiles = gMetatiles_NeoNullFacility,
     .metatileAttributes = gMetatileAttributes_NeoNullFacility,
