@@ -949,6 +949,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     {
         if (gMapHeader.regionMapSectionId != sLastMapSectionId
 #if !IS_FRLG
+         || NeoHasFloorPopup(&gMapHeader)
          || (gMapHeader.regionMapSectionId == MAPSEC_GRANITE_CAVE && gMapHeader.showMapName)
 #endif
         )
@@ -2141,7 +2142,7 @@ void CB2_ReturnToFieldFadeFromBlack(void)
 
 static void FieldCB_FadeTryShowMapPopup(void)
 {
-    if (gMapHeader.showMapName == TRUE && SecretBaseMapPopupEnabled() == TRUE)
+    if ((gMapHeader.showMapName == TRUE || NeoHasFloorPopup(&gMapHeader)) && SecretBaseMapPopupEnabled() == TRUE)
         ShowMapNamePopup();
     FieldCB_WarpExitFadeFromBlack();
 }
@@ -2425,7 +2426,7 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
             MapPreview_LoadGfx(gMapHeader.regionMapSectionId);
             RunMapPreviewScreenFadeIn(gMapHeader.regionMapSectionId);
         }
-        else if (gMapHeader.showMapName == TRUE && SecretBaseMapPopupEnabled() == TRUE)
+        else if ((gMapHeader.showMapName == TRUE || NeoHasFloorPopup(&gMapHeader)) && SecretBaseMapPopupEnabled() == TRUE)
             ShowMapNamePopup();
         (*state)++;
         break;
