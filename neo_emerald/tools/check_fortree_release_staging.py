@@ -35,7 +35,11 @@ for n in range(1, 4):
 summit = map_data("MtPyre_Summit")
 assert not summit["coord_events"]
 assert len(summit["warp_events"]) == 3
-assert len(summit["object_events"]) == 8
+assert len(summit["object_events"]) == 9
+phoebe = summit["object_events"][-1]
+assert phoebe["local_id"] == "LOCALID_NEO_MT_PYRE_PHOEBE"
+assert phoebe["graphics_id"] == "OBJ_EVENT_GFX_PHOEBE"
+assert phoebe["script"] == "MtPyre_Summit_NeoPhoebe"
 for o in summit["object_events"]:
     if o.get("local_id", "").startswith("LOCALID_MT_PYRE_SUMMIT_GRUNT_"):
         assert o["trainer_type"] == "TRAINER_TYPE_NONE"
@@ -47,3 +51,34 @@ for family in ("TeamAquaTrigger", "ArchieMaxieTrigger"):
         assert "goto MtPyre_Summit_NeoRetiredScene" in entry
         assert "giveitem" not in entry
 print("PASS: Fortree release staging, B1F door prerequisites and retired eastern scenes (source only)")
+
+# Scope: source contracts only; do not interpret this as native traversal or earned combat.
+assert "goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoPhoebeInvestigation" in mt
+assert "setflag" not in block(mt, "MtPyre_Summit_NeoPhoebe::")
+nav = (ROOT / "data/scripts/neo_field_log.inc").read_text()
+menus = (ROOT / "src/data/script_menu.h").read_text()
+start = (ROOT / "src/start_menu.c").read_text()
+for menu in ("HOME", "COMMS_NESSA", "COMMS_VERN", "TIPS"):
+    assert "MULTI_NEO_NAV_" + menu in menus
+    assert "MULTI_NEO_NAV_" + menu in nav
+assert "case 1, NeoNav_Comms" in nav
+assert "case 2, NeoNav_Tips" in nav
+assert "goto_if_eq VAR_RESULT, MALE, NeoNav_CommsNessa" in nav
+assert "goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, NeoNav_NoSignal" in nav
+status = nav.split("NeoNav_NullStatus:\n", 1)[1]
+for command in ("setflag ", "clearflag ", "cleartrainerflag ", "giveitem ", "setvar ", "warp "):
+    assert "\n\t" + command not in status, command
+for number in (1, 2, 3):
+    assert f"case MAP_FORTREE_NULL_BASE_B{number}F: region = {12 + number};" in start
+for n in range(1, 6):
+    name = f"LilycoveCity_DepartmentStore_{n}F"
+    m = map_data(name)
+    directory = [e for e in m["bg_events"] if (e["x"], e["y"]) == (2, 2)]
+    assert len(directory) == 1 and directory[0]["type"] == "sign"
+    assert directory[0]["script"] + "::" in scripts(name)
+    assert m["show_map_name"]
+    assert not any((w["x"], w["y"]) == (2, 2) for w in m["warp_events"])
+    native = (ROOT / f"data/layouts/{name}/map.bin").read_bytes()
+    assert len(native) == 18 * 8 * 2
+    assert int.from_bytes(native[2*(3*18+2):2*(3*18+2)+2], "little") & 0xc00 == 0
+print("PASS: staged Nav submenus, read-only Null objectives, Phoebe and lift-side store directories (source only)")
