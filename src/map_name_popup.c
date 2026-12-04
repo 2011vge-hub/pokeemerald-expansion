@@ -840,6 +840,10 @@ static bool32 GetNeoFloorPopupName(u8 *dest, const struct MapHeader *mapHeader)
         if (dest != NULL)
             StringCopy(dest, COMPOUND_STRING("MT. PYRE TOP"));
         return TRUE;
+    case LAYOUT_MAUVILLE_CITY_GAME_CORNER:
+        if (dest != NULL)
+            StringCopy(dest, COMPOUND_STRING("GAME CORNER 1F"));
+        return TRUE;
     case LAYOUT_MOSSDEEP_CITY_GAME_CORNER_1F:
         if (dest != NULL)
             StringCopy(dest, COMPOUND_STRING("GAME CORNER 1F"));
