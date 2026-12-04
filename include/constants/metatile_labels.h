@@ -455,6 +455,8 @@
 #define METATILE_Pacifidlog_SubmergedLogs_HorizontalRight      0x255
 #define METATILE_Pacifidlog_SubmergedLogs_VerticalBottom       0x262
 #define METATILE_Pacifidlog_SubmergedLogs_VerticalTop          0x25A
+#define METATILE_Pacifidlog_NeoWaterBellTop 0x2CB
+#define METATILE_Pacifidlog_NeoWaterBellPedestal 0x2CC
 
 // gTileset_PalletTown
 #define METATILE_PalletTown_Door         0x2A3

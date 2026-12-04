@@ -129,3 +129,14 @@ for symbol in ("TRAINER_GRUNT_MT_PYRE_1", "TRAINER_GRUNT_MT_PYRE_2"):
                 if needle.search(line):
                     refs.append(f"{file.relative_to(ROOT)}:{number}")
     print(f"Candidate {symbol}: {', '.join(refs) or 'no symbolic references'}; stale-save and indirect-ID audit still required")
+
+# Native bell assets are staged only: no premature quest or map activation.
+from hashlib import sha1
+bell_dir = ROOT / "data/tilesets/secondary/pacifidlog"
+mt = (bell_dir / "metatiles.bin").read_bytes()
+attrs = (bell_dir / "metatile_attributes.bin").read_bytes()
+assert len(mt) == 205 * 16 and len(attrs) == 205 * 2
+assert sha1(b"blob 3248\0" + mt[:3248]).hexdigest() == "f89ed3d808f2ca0a8b92ae947a45de95fb7309f6"
+assert sha1(b"blob 406\0" + attrs[:406]).hexdigest() == "ab0dd0712665e7ef5a91ecbc682aeca8b75e0254"
+assert [int.from_bytes(mt[i:i+2], "little") & 1023 for i in list(range(3248+8,3248+16,2))+list(range(3248+24,3248+32,2))] == list(range(1016,1024))
+print("PASS: native staged Water Bell metatiles and original metatile prefix integrity")
