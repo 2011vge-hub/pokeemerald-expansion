@@ -127,26 +127,26 @@
     },
     {
       "type": "sign",
-      "x": 8,
+      "x": 7,
       "y": 1,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "FortreeNullBase_B3F_UpSign"
     },
     {
       "type": "sign",
       "x": 3,
-      "y": 7,
+      "y": 5,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "FortreeNullBase_B3F_CellWestSign"
     },
     {
       "type": "sign",
       "x": 13,
-      "y": 7,
+      "y": 5,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "FortreeNullBase_B3F_CellEastSign"
     }
   ]
