@@ -160,3 +160,14 @@ LilycoveCity_DepartmentStore_5F_Text_SellManyCuteMatsHere:
 LilycoveCity_DepartmentStore_5F_Text_ClosedRooftopForWeather:
 	.string "I think they closed the rooftop\n"
 	.string "because the weather is wild today.$"
+
+LilycoveCity_DepartmentStore_5F_NeoDirectory::
+	msgbox LilycoveCity_DepartmentStore_5F_NeoDirectoryText, MSGBOX_SIGN
+	end
+
+LilycoveCity_DepartmentStore_5F_NeoDirectoryText:
+	.string "5F: DECORATIONS\p"
+	.string "North: DOLLS and CUSHIONS.\n"
+	.string "East: POSTERS and MATS.\p"
+	.string "East stair pair:\n"
+	.string "Left stair: 4F. Right: ROOF.$"
