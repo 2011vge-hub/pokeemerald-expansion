@@ -1,9 +1,8 @@
-name: Neo Emerald Build 26 Experimental
+name: Neo Emerald Fortree Descent Session 9 QA ONLY
 on:
   push:
     branches:
-      - neo-emerald/build-25-preview
-      - neo-emerald/build-26-production-sprint
+      - neo-emerald/qa-fortree-descent-session9
   workflow_dispatch:
 permissions:
   contents: read
@@ -44,13 +43,13 @@ jobs:
         run: |
           test -s pokeemerald.gba
           mkdir -p preview-artifact
-          cp pokeemerald.gba preview-artifact/Pokemon-Neo-Emerald-Build-26-Experimental.gba
+          cp pokeemerald.gba preview-artifact/Pokemon-Neo-Emerald-Fortree-Descent-QA-ONLY.gba
           cd preview-artifact
-          sha256sum Pokemon-Neo-Emerald-Build-26-Experimental.gba > SHA256SUMS.txt
+          sha256sum Pokemon-Neo-Emerald-Fortree-Descent-QA-ONLY.gba > SHA256SUMS.txt
           printf '%s\n' "$GITHUB_SHA" > SOURCE-COMMIT.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Neo-Emerald-Build-26-Experimental
+          name: Neo-Emerald-Fortree-Descent-QA-ONLY
           path: preview-artifact/
           if-no-files-found: error
           retention-days: 7
@@ -83,7 +82,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: Neo-Emerald-Build-26-Experimental
+          name: Neo-Emerald-Fortree-Descent-QA-ONLY
           path: qa-rom
       - name: Install input-capable mGBA libretro core
         run: |
@@ -107,7 +106,7 @@ jobs:
           cp neo_emerald/tools/gba_input_qa.py qa-emulator/
           python3 -m py_compile qa-emulator/gba_input_qa.py
           LD_LIBRARY_PATH="$PWD/qa-emulator/lib" python3 qa-emulator/gba_input_qa.py \
-            --core qa-emulator/mgba_libretro.so --rom qa-rom/Pokemon-Neo-Emerald-Build-26-Experimental.gba \
+            --core qa-emulator/mgba_libretro.so --rom qa-rom/Pokemon-Neo-Emerald-Fortree-Descent-QA-ONLY.gba \
             --out qa-smoke --require-changing-video
           mkdir -p qa-emulator/smoke
           cp qa-smoke/report.json qa-smoke/frame-*.ppm qa-emulator/smoke/
