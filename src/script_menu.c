@@ -21,6 +21,7 @@
 #include "constants/field_specials.h"
 #include "constants/items.h"
 #include "constants/script_menu.h"
+#include "constants/vars.h"
 #include "constants/seagallop.h"
 #include "constants/songs.h"
 
@@ -449,12 +450,90 @@ static void DrawMultichoiceMenuDynamic(u8 left, u8 top, u8 argc, struct ListMenu
     }
 }
 
+// Native Ranger Nav field panel: use the existing window allocator, cursor and
+// cleanup task. No independent palette load, sprite allocation or save data.
+static bool32 IsNeoNavPanel(u8 id)
+{
+    return id == MULTI_NEO_NAV_HOME || id == MULTI_NEO_NAV_COMMS_NESSA
+        || id == MULTI_NEO_NAV_COMMS_VERN || id == MULTI_NEO_NAV_TIPS;
+}
+
+static void DrawNeoNavIcon(u8 windowId, u8 row, u8 kind)
+{
+    u8 y = 36 + row * 16;
+    FillWindowPixelRect(windowId, PIXEL_FILL(2), 16, y, 8, 8);
+    FillWindowPixelRect(windowId, PIXEL_FILL(1), 17, y + 1, 6, 6);
+    switch (kind)
+    {
+    case 0: // document
+        FillWindowPixelRect(windowId, PIXEL_FILL(2), 18, y + 2, 4, 1);
+        FillWindowPixelRect(windowId, PIXEL_FILL(2), 18, y + 4, 3, 1);
+        break;
+    case 1: // radio
+        FillWindowPixelRect(windowId, PIXEL_FILL(2), 19, y + 2, 2, 4);
+        FillWindowPixelRect(windowId, PIXEL_FILL(2), 18, y + 4, 4, 1);
+        break;
+    case 2: // location
+        FillWindowPixelRect(windowId, PIXEL_FILL(2), 19, y + 2, 2, 2);
+        FillWindowPixelRect(windowId, PIXEL_FILL(2), 19, y + 5, 2, 1);
+        break;
+    default: // return
+        FillWindowPixelRect(windowId, PIXEL_FILL(2), 18, y + 3, 4, 2);
+        break;
+    }
+}
+
+static void DrawNeoNavPanel(u8 id, bool8 ignoreBPress, u8 cursorPos, const struct MenuAction *actions, u8 count)
+{
+    static const u8 sHeaderColors[] = {TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY};
+    const u8 *title = COMPOUND_STRING("RANGER NAV");
+    u8 rank[6], missions[6];
+    u8 windowId = CreateWindowFromRect(1, 1, 24, 4 + count * 2);
+    if (id == MULTI_NEO_NAV_COMMS_NESSA || id == MULTI_NEO_NAV_COMMS_VERN)
+        title = COMPOUND_STRING("COMMUNICATIONS");
+    else if (id == MULTI_NEO_NAV_TIPS)
+        title = COMPOUND_STRING("REGIONAL TIPS");
+
+    SetStandardWindowBorderStyle(windowId, FALSE);
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+    FillWindowPixelRect(windowId, PIXEL_FILL(2), 0, 0, 192, 16);
+    // Four native signal bars; no extra OBJ sprites or palette changes.
+    for (u8 i = 0; i < 4; i++)
+        FillWindowPixelRect(windowId, PIXEL_FILL(1), 176 + i * 3, 12 - i * 2, 2, 2 + i * 2);
+    AddTextPrinterParameterized3(windowId, FONT_NORMAL, 5, 1, sHeaderColors, TEXT_SKIP_DRAW, title);
+    ConvertUIntToDecimalStringN(rank, VarGet(VAR_NEO_RANGER_RANK), STR_CONV_MODE_LEFT_ALIGN, 5);
+    ConvertUIntToDecimalStringN(missions, VarGet(VAR_NEO_RANGER_MISSIONS), STR_CONV_MODE_LEFT_ALIGN, 5);
+    AddTextPrinterParameterized(windowId, FONT_SMALL, COMPOUND_STRING("RANK"), 5, 18, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(windowId, FONT_SMALL, rank, 40, 18, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(windowId, FONT_SMALL, COMPOUND_STRING("MISSIONS"), 90, 18, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(windowId, FONT_SMALL, missions, 150, 18, TEXT_SKIP_DRAW, NULL);
+    FillWindowPixelRect(windowId, PIXEL_FILL(3), 0, 30, 192, 1);
+
+    for (u8 i = 0; i < count; i++)
+    {
+        u8 kind = i == count - 1 ? 3 : id == MULTI_NEO_NAV_HOME ? i
+            : id == MULTI_NEO_NAV_TIPS ? 2 : 1;
+        DrawNeoNavIcon(windowId, i, kind);
+        AddTextPrinterParameterized(windowId, FONT_NORMAL, actions[i].text, 29, 33 + i * 16, TEXT_SKIP_DRAW, NULL);
+    }
+    InitMenuNormal(windowId, FONT_NORMAL, 3, 33, 16, count, cursorPos);
+    CopyWindowToVram(windowId, COPYWIN_GFX);
+    ScheduleBgCopyTilemapToVram(0);
+    InitMultichoiceCheckWrap(ignoreBPress, count, windowId, id);
+}
+
 void DrawMultichoiceMenuInternal(u8 left, u8 top, u8 multichoiceId, bool8 ignoreBPress, u8 cursorPos, const struct MenuAction *actions, int count)
 {
     int i;
     u8 windowId;
     int width = 0;
     u8 newWidth;
+
+    if (IsNeoNavPanel(multichoiceId))
+    {
+        DrawNeoNavPanel(multichoiceId, ignoreBPress, cursorPos, actions, count);
+        return;
+    }
 
     for (i = 0; i < count; i++)
     {

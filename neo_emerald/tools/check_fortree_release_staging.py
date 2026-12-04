@@ -80,6 +80,10 @@ start = (ROOT / "src/start_menu.c").read_text()
 for menu in ("HOME", "COMMS_NESSA", "COMMS_VERN", "TIPS"):
     assert "MULTI_NEO_NAV_" + menu in menus
     assert "MULTI_NEO_NAV_" + menu in nav
+panel = (ROOT / "src/script_menu.c").read_text()
+assert "DrawNeoNavPanel" in panel and "InitMenuNormal(windowId, FONT_NORMAL, 3, 33" in panel
+assert "VarGet(VAR_NEO_RANGER_RANK)" in panel and "VarGet(VAR_NEO_RANGER_MISSIONS)" in panel
+assert "case MAP_FORTREE_CITY_GYM: region = 16;" in start
 assert "case 1, NeoNav_Comms" in nav
 assert "case 2, NeoNav_Tips" in nav
 assert "goto_if_eq VAR_RESULT, MALE, NeoNav_CommsNessa" in nav

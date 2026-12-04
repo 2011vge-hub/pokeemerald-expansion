@@ -620,17 +620,38 @@ NeoNav_PartnerHQText:
 	.string "Meet us on the second floor.$"
 
 NeoNav_NullHale:
-	playse SE_PIN
+	pokenavcall NeoNav_NullHaleText
+	waitmessage
+	closemessage
 	goto NeoNav_NullStatus
+
+NeoNav_NullHaleText:
+	.string "HALE: I read you, RANGER.\n"
+	.string "Here is your current objective.$"
 
 @ Read-only objective selection. Never grant security flags from a call.
 NeoNav_NullStatus:
 	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, NeoArchive_Log
 	goto_if_set FLAG_NEO_NULL_BIRCH_RESCUED, NeoArchive_Log
+	goto_if_eq VAR_0x8004, 16, NeoNav_NullEntrance
 	goto_if_eq VAR_0x8004, 15, NeoNav_NullB3
 	goto_if_eq VAR_0x8004, 14, NeoNav_NullB2
 	goto_if_eq VAR_0x8004, 13, NeoNav_NullB1
 	goto NeoEast_LogAfterArchive
+NeoNav_NullEntrance:
+	goto_if_unset FLAG_NEO_NULL_ENTRY_GUARD1, NeoNav_NullEntryGuards
+	goto_if_unset FLAG_NEO_NULL_ENTRY_GUARD2, NeoNav_NullEntryGuards
+	msgbox NeoNav_NullEntrySealedText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_NullEntryGuards:
+	msgbox NeoNav_NullEntryGuardsText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_NullEntryGuardsText:
+	.string "Navigate the rotating gates.\n"
+	.string "Defeat both guards at the hatch.$"
+NeoNav_NullEntrySealedText:
+	.string "Perimeter guards defeated.\n"
+	.string "Inspect the security hatch.$"
 NeoNav_NullB1:
 	goto_if_unset FLAG_NEO_NULL_B1F_BLUE, NeoNav_NullCircuits
 	goto_if_unset FLAG_NEO_NULL_B1F_GREEN, NeoNav_NullCircuits

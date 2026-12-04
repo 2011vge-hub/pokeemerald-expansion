@@ -832,6 +832,7 @@ static bool8 StartMenuFieldLogCallback(void)
         break;
     case MAP_SLATEPORT_CITY: region = 4; break;
     case MAP_FORTREE_CITY: region = 5; break;
+    case MAP_FORTREE_CITY_GYM: region = 16; break;
     case MAP_FORTREE_NULL_BASE_B1F: region = 13; break;
     case MAP_FORTREE_NULL_BASE_B2F: region = 14; break;
     case MAP_FORTREE_NULL_BASE_B3F: region = 15; break;
