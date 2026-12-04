@@ -1,5 +1,6 @@
 MtPyre_Summit_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, MtPyre_Summit_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, MtPyre_Summit_NeoResume
 	.byte 0
 
 MtPyre_Summit_OnTransition:
@@ -9,8 +10,17 @@ MtPyre_Summit_OnTransition:
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA
 	end
 
+MtPyre_Summit_NeoResume:
+	call MtPyre_Summit_NeoRemoveLegacyActors
+	end
+
 MtPyre_Summit_NeoRetiredScene:
 	lockall
+	call MtPyre_Summit_NeoRemoveLegacyActors
+	releaseall
+	end
+
+MtPyre_Summit_NeoRemoveLegacyActors:
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA
@@ -20,8 +30,7 @@ MtPyre_Summit_NeoRetiredScene:
 	removeobject LOCALID_MT_PYRE_SUMMIT_GRUNT_2
 	removeobject LOCALID_MT_PYRE_SUMMIT_GRUNT_3
 	removeobject LOCALID_MT_PYRE_SUMMIT_GRUNT_4
-	releaseall
-	end
+	return
 
 MtPyre_Summit_EventScript_SetArchieMaxiePositions::
 	setobjectxyperm LOCALID_MT_PYRE_SUMMIT_MAXIE, 23, 6
