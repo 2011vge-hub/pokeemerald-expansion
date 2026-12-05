@@ -3343,7 +3343,7 @@ Hitmonlee
 Level: 49
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - High Jump Kick
-- Fire Punch
+- Blaze Kick
 - Rock Slide
 - Mach Punch
 
@@ -8626,7 +8626,7 @@ Medicham @ Sitrus Berry
 Level: 50
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Drain Punch
-- Psychic
+- Zen Headbutt
 - Ice Punch
 - Fake Out
 
@@ -8643,7 +8643,7 @@ Breloom
 Level: 48
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Mach Punch
-- Bullet Seed
+- Seed Bomb
 - Rock Tomb
 - Spore
 
@@ -11300,7 +11300,7 @@ Gender: Female
 Music: Cool
 Items: Full Restore
 Double Battle: No
-AI: Basic Trainer / Try To Faint / Force Setup First Turn
+AI: Basic Trainer / Smart Switching
 
 Vileplume
 Level: 43
@@ -11326,7 +11326,7 @@ Gender: Female
 Music: Cool
 Items: Full Restore
 Double Battle: No
-AI: Basic Trainer / Try To Faint / Force Setup First Turn
+AI: Basic Trainer / Smart Switching
 
 Ludicolo
 Level: 44
@@ -11560,7 +11560,7 @@ AI: Basic Trainer / Smart Switching
 Poliwrath
 Level: 48
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Waterfall
+- Liquidation
 - Drain Punch
 - Ice Punch
 - Bulk Up
@@ -11568,7 +11568,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 Crabominable
 Level: 49
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Ice Punch
+- Ice Hammer
 - Drain Punch
 - Thunder Punch
 - Rock Slide
@@ -11594,7 +11594,7 @@ Hawlucha
 Level: 48
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Acrobatics
-- Brick Break
+- Flying Press
 - Rock Slide
 - Swords Dance
 
@@ -11612,7 +11612,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Aura Sphere
 - Flash Cannon
 - Dark Pulse
-- Quick Attack
+- Vacuum Wave
 
 === TRAINER_CRISTIAN ===
 Name: CRISTIAN
@@ -11637,7 +11637,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Close Combat
 - U Turn
 - Rock Slide
-- Earthquake
+- Stomping Tantrum
 
 Toxicroak @ Black Belt
 Level: 50

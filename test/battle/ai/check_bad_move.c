@@ -419,3 +419,30 @@ AI_SINGLE_BATTLE_TEST("AI avoids toxic when it can not poison target")
         TURN { SCORE_EQ(opponent, MOVE_CELEBRATE, MOVE_TOXIC); } // Both get -10
     }
 }
+
+
+// Neo Emerald player report: do not waste turns reapplying existing field effects.
+AI_SINGLE_BATTLE_TEST("Neo AI avoids Sunny Day while Drought sun is already active")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER);
+        PLAYER(SPECIES_TORKOAL) { Ability(ABILITY_DROUGHT); Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_CHARIZARD) { Moves(MOVE_SUNNY_DAY, MOVE_FLAMETHROWER); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, MOVE_FLAMETHROWER); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Neo AI does not repeat Tailwind immediately after setting it")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_POWERFUL_STATUS);
+        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); HP(1); }
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_SKARMORY) { Moves(MOVE_TAILWIND, MOVE_AERIAL_ACE); }
+        OPPONENT(SPECIES_MAGNETON);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, MOVE_TAILWIND); }
+        TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, MOVE_AERIAL_ACE); SEND_OUT(player, 1); }
+    }
+}
