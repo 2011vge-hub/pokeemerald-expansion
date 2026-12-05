@@ -4,6 +4,7 @@ on:
     branches:
       - neo-emerald/build-25-preview
       - neo-emerald/build-26-production-sprint
+      - neo-emerald/gameplay-expansion
   workflow_dispatch:
 permissions:
   contents: read
