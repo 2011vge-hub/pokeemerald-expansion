@@ -21,6 +21,23 @@ static bool32 IsAlwaysTrue(enum FieldMove fieldMove)
 
 static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
 {
+    if (!IS_FRLG)
+    {
+        switch (fieldMove)
+        {
+        case FIELD_MOVE_STRENGTH:
+        case FIELD_MOVE_SURF:
+        case FIELD_MOVE_FLY:
+            return FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE);
+        case FIELD_MOVE_FLASH:
+        case FIELD_MOVE_WATERFALL:
+            // Badge seven release: the later Briney reward is not implemented.
+            // Do not silently grant either ability through a vanilla badge.
+            return FALSE;
+        default:
+            break;
+        }
+    }
     return FlagGet(gFieldMoveInfo[fieldMove].arg + FLAG_BADGE01_GET);
 }
 

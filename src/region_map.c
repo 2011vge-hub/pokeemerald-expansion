@@ -1960,16 +1960,19 @@ void NeoRanger_OpenFlyMap(struct ScriptContext *ctx)
     SetMainCallback2(CB2_OpenFlyMap);
 }
 
-static bool32 RangerFlyDestinationAllowed(const struct RegionMap *map)
+static bool32 NeoFlyProgressionAllowed(const struct RegionMap *map)
 {
-    if (map->mapSecType != MAPSECTYPE_CITY_CANFLY)
-        return FALSE;
     if (map->mapSecId == MAPSEC_PACIFIDLOG_TOWN && !FlagGet(FLAG_BADGE07_GET))
         return FALSE;
     if ((map->mapSecId == MAPSEC_SOOTOPOLIS_CITY || map->mapSecId == MAPSEC_EVER_GRANDE_CITY)
         && !FlagGet(FLAG_BADGE08_GET))
         return FALSE;
     return TRUE;
+}
+
+static bool32 RangerFlyDestinationAllowed(const struct RegionMap *map)
+{
+    return map->mapSecType == MAPSECTYPE_CITY_CANFLY && NeoFlyProgressionAllowed(map);
 }
 
 void CB2_OpenFlyMap(void)
@@ -2491,7 +2494,8 @@ static void CB_HandleFlyMapInput(void)
             break;
         case MAP_INPUT_A_BUTTON:
             if (sRangerFlyMap ? RangerFlyDestinationAllowed(&sFlyMap->regionMap)
-                : (sFlyMap->regionMap.mapSecType == MAPSECTYPE_CITY_CANFLY || sFlyMap->regionMap.mapSecType == MAPSECTYPE_BATTLE_FRONTIER))
+                : ((sFlyMap->regionMap.mapSecType == MAPSECTYPE_CITY_CANFLY || sFlyMap->regionMap.mapSecType == MAPSECTYPE_BATTLE_FRONTIER)
+                   && (IS_FRLG || NeoFlyProgressionAllowed(&sFlyMap->regionMap))))
             {
                 m4aSongNumStart(SE_SELECT);
                 sFlyMap->choseFlyLocation = TRUE;

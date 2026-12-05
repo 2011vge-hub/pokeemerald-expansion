@@ -8,6 +8,7 @@
 #include "event_data.h"
 #include "fieldmap.h"
 #include "field_control_avatar.h"
+#include "field_move.h"
 #include "constants/layouts.h"
 #include "field_specials.h"
 #include "constants/neo_ranger.h"
@@ -23,6 +24,27 @@
 #include "test/test.h"
 
 #if !IS_FRLG
+TEST("Neo Ranger legacy field moves respect debrief and pending Briney reward")
+{
+    FlagClear(FLAG_NEO_NULL_DEBRIEF_DONE);
+    for (u16 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE08_GET; badge++)
+        FlagSet(badge);
+    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_STRENGTH));
+    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_SURF));
+    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_FLY));
+    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_FLASH));
+    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_WATERFALL));
+    FlagSet(FLAG_NEO_NULL_DEBRIEF_DONE);
+    EXPECT(IsFieldMoveUnlocked(FIELD_MOVE_STRENGTH));
+    EXPECT(IsFieldMoveUnlocked(FIELD_MOVE_SURF));
+    EXPECT(IsFieldMoveUnlocked(FIELD_MOVE_FLY));
+    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_FLASH));
+    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_WATERFALL));
+    FlagClear(FLAG_NEO_NULL_DEBRIEF_DONE);
+    for (u16 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE08_GET; badge++)
+        FlagClear(badge);
+}
+
 // These tests exercise compiled map data, actual event bytecode and engine
 // collision/warp APIs in the mGBA ROM test runner. They do not simulate player
 // inputs, battle victories, a battery save/load, or the full overworld UI.
