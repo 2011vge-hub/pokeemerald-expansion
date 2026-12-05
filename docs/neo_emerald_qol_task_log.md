@@ -139,7 +139,7 @@ Created December 3, 2026. Companion to [Build 27 master tracker](neo_emerald_bui
 | Q085 | YELLOW | P0 | Null B3F detention | Verify Stan's approved party/genders, refusals, return-to-cell, furnishings, guard and Birch interaction. |
 | Q086 | YELLOW | P0 | Emergency extraction and debrief | Verify one-time rescue, Mossdeep destination, correct cast, flags and Mt. Pyre handoff. |
 | Q087 | YELLOW | P0 | Post-rescue campaign continuity | Audit approved Sky Pillar/Mt. Pyre sequence and return paths, without rewriting May's lore or ritual. |
-| Q088 | WHITE | P0 | Seventh and eighth Gym progression | Verify Brawly six-badge requirement, Coral and correct badge/reward order; test alternate travel. |
+| Q088 | YELLOW | P0 | Seventh and eighth Gym progression | Verify Brawly six-badge requirement, Coral and correct badge/reward order; test alternate travel. |
 | Q089 | WHITE | P0 | League qualification | Verify Victory Road, Elite Four and Champion access, approved teams, retreat and save continuity. |
 | Q090 | WHITE | P1 | Postgame unlock audit | Verify approved rematch leads, final Ranger gear, sealed locations and May confrontation without premature access. |
 
@@ -358,3 +358,10 @@ CI 47535036533 on 9aba5e7 passed all three jobs. Named Sunny Day and Tailwind te
 ### Build 27.4 Session 3 evidence
 
 47537442436 compile/emulator passed; full and focused engine jobs failed only the new saturated-Spikes fixture (FINALLY without PARAMETRIZE, unmatched ability popup diagnostic). Replace FINALLY with THEN as in native starting-status tests, explicitly choose non-popup active abilities; do not change battle AI. Add native Dewford destination predicate matching the script authorization and test all 512 combinations, legacy badge access and reciprocal Gym destinations. Add Sky Pillar access predicate and test 16 combinations including history-only and postgame, plus summit retreat pair. Diagnostic engine tests are not earned progression. CI pending. Do not promote Q001 on latest failure.
+
+### Build 27.4 Production Session 4
+
+- Q001 remains RED: 47542163473 compile and emulator passed; focused engine step failed again, full suite pending when inspected. 47542281642 independent gameplay compile, focused engine and emulator passed; full suite pending. No green promotion.
+- Q003: 2a1d119 pins the existing trainer/system flag ABI; 6d0f1a9 adds a frozen ID/party/reference inventory. No identity was reclaimed or save layout changed. Actual old-save verification remains pending.
+- Q088: 312853e suppresses unauthorized Gym sight battles; 63d50e3 and 8286a1d gate all six trainee interactions; defb005 adds an engine regression for six compiled trainee scripts and eight authorization combinations, plus sight suppression. No campaign authorization setter or new victory flags. Physical retreat and actual old-save checks remain pending.
+- Latest code qualification: workflow 47543223813, in progress at inspection. No diagnostic warp was counted as earned completion.
