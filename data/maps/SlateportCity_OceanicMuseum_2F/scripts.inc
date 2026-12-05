@@ -220,8 +220,34 @@ SlateportCity_OceanicMuseum_2F_EventScript_WaterQualitySample2::
 	end
 
 SlateportCity_OceanicMuseum_2F_EventScript_PressureExperiment::
-	msgbox SlateportCity_OceanicMuseum_2F_Text_PressureExperiment, MSGBOX_SIGN
+	lockall
+	msgbox SlateportCity_OceanicMuseum_2F_Text_PressureExperiment, MSGBOX_DEFAULT
+	msgbox NeoMuseum_PressureQuestion, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, NeoMuseum_PressureCorrect
+	msgbox NeoMuseum_PressureExplain, MSGBOX_DEFAULT
+	releaseall
 	end
+
+NeoMuseum_PressureCorrect:
+	msgbox NeoMuseum_PressureCorrectText, MSGBOX_DEFAULT
+	releaseall
+	end
+
+NeoMuseum_PressureQuestion:
+	.string "RANGER FIELD CHECK:\p"
+	.string "Does water pressure increase\n"
+	.string "as you dive deeper?$"
+
+NeoMuseum_PressureCorrectText:
+	.string "Correct! More water lies above\n"
+	.string "you as you descend.\p"
+	.string "Check your equipment and plan\n"
+	.string "a safe return to the surface.$"
+
+NeoMuseum_PressureExplain:
+	.string "Pressure rises with depth.\p"
+	.string "A RANGER plans for the descent\n"
+	.string "and a safe return to the surface.$"
 
 SlateportCity_OceanicMuseum_2F_EventScript_HoennModel::
 	msgbox SlateportCity_OceanicMuseum_2F_Text_HoennModel, MSGBOX_SIGN
