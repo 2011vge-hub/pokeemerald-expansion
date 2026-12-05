@@ -94,3 +94,11 @@ Session 1 CI 47535036533 passed compile, regression and emulator-harness jobs; m
 - W016 remains YELLOW: all six trainee scripts now require the same earned authorization as entry (63d50e3/8286a1d); unauthorized automatic sight battles suppressed (312853e), native regression added (defb005). Runtime and old-save retreat pending.
 - W001 remains YELLOW: gameplay branch 5c87c27, run 47542281642 compile/focused engine/emulator pass, full suite not yet confirmed; no merge or original-art completion claimed.
 - All 47 objective statuses retained. No new trainer ID or Mega Stone allocated pending qualification.
+
+
+### Build 27.4 Production Session 5
+
+- W001 remains YELLOW: independently qualified gameplay branch 5c87c27 (47542281642 all three jobs passed); a8b33d2 and f23d342 integrate dedicated Grimyena learnset and Fire Fang regression only. Actual evolution acquisition, original graphics/cry/icon/dex and new production qualification pending.
+- W016 remains YELLOW: six legacy Gym script guards and entry predicates executed successfully; 7f3ad61 removes obsolete Petalburg mutation. Legitimate final handoff and physical retreat still outstanding.
+- W021 remains YELLOW: 3dc3042 adds replayable Oceanic Museum pressure exhibit field check, both response branches release player, no new flags or repeatable rewards. Compilation/runtime pending. No major canon or relationship reveal changed.
+- All 47 objectives preserved. Grimyenite remains RED; no new species/item IDs, allocation, or placeholder art completion claimed.
