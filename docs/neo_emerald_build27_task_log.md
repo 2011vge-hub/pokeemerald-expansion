@@ -748,3 +748,9 @@ Scope: targeted playability/polish candidate, preserve completed Wattson/grid an
 ### Build 27.4 Session 3 evidence
 
 Session 2 CI 47537442436 failed focused and full regression due to the newly added Spikes fixture cleanup, not a confirmed AI behavior defect; compilation and emulator harness passed. Correct fixture and harden Dewford destination warp; add native Sky Pillar preliminary predicate and reciprocal summit warp tests. Trainer ID table is full (864/864); do not expand MAX_TRAINERS_COUNT and shift system flags or reuse existing identities without an audited migration/binding. Fortree release gate remains closed; no final authorization setter or new battle victory flag. Existing master statuses unchanged.
+
+### Build 27.4 Production Session 4 — source qualification only
+
+- 2a1d119 freezes the existing Emerald trainer/system flag ABI. 6d0f1a9 adds the identity audit; 570e23e requires it in CI and publishes the reference inventory. No trainer slots or flags were reassigned.
+- 312853e, 63d50e3, 8286a1d and defb005 cover legacy Brawly Gym sight/direct trainee authorization and add compiled-script regression coverage. Runtime acceptance pending. Existing objective statuses retained.
+- Session 3 run 47542163473 focused step failed again; Q001 stays RED in companion tracker. No new earned Fortree, Sky Pillar or Mt. Pyre completion asserted.
