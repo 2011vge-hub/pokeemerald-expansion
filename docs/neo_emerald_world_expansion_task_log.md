@@ -51,8 +51,8 @@ GREEN = executable acceptance; YELLOW = partial source/evidence; RED = confirmed
 
 | ID | Status | Objective | Acceptance evidence |
 | --- | --- | --- | --- |
-| W029 | WHITE | Ranger Nav mission state and reward idempotency | Audit source, implement approved scope, compile and verify runtime acceptance |
-| W030 | WHITE | Pokémon rescue and missing-person missions | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W029 | YELLOW | Ranger Nav mission state and reward idempotency | Contract 001 induction and read-only HQ receipt use existing ferry state and single reward path; Nav reconstruction and runtime pending |
+| W030 | YELLOW | Pokémon rescue and missing-person missions | First native Mossdeep rescue contract wraps existing earned ferry boarding state; repeat/reload and ordinary-input qualification pending |
 | W031 | WHITE | Ecology and rare sighting contracts | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W032 | WHITE | Rogue trainer investigations | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W033 | WHITE | Archaeological research contracts | Audit source, implement approved scope, compile and verify runtime acceptance |
@@ -109,3 +109,10 @@ Session 1 CI 47535036533 passed compile, regression and emulator-harness jobs; m
 - W021 remains YELLOW: Oceanic Museum pressure exhibit included in successfully compiled e3cc33e (47544495667); interaction/retreat still need input-level testing.
 - W022 remains YELLOW: ebd53c8 adds replayable stone tablet conservation question to existing Lilycove exhibit. Both paths release all objects, no persistent reward or new flag. Compilation/runtime pending.
 - W016 remains YELLOW: native authorization regressions passed, no earned campaign handoff or physical legacy-save proof. Preserve all 47 objectives; no original asset completion or new ID claimed.
+
+### Operation Hoenn Reborn Master Initiative — Session 1
+- Authoritative specification: storyboarding d37a65e2ae9a8e77a3d9bac158e6321587292752; mirrored without rewriting earlier canon. All 252 objective IDs retained.
+- W029/W030 source partial: existing Mossdeep evacuation is Contract 001, induction dialogue, stage board and read-only completion receipt. Merit is existing career XP; no new save fields or reward setters. Existing partner EXP mechanism unchanged. Static guard extended; CI and ordinary-input acceptance pending.
+- W025/W031/W036–W041 and reserve overlay assigned in master spec; no native facility/Nav/ecology or map prototype completion claimed. No new flags/trainer IDs; Fortree release remains closed until earned evidence.
+- Prior continuation workflows 47546698924, 47546760438, 47546787934, 47546922703, 47546983642 all completed successfully; none alone establishes current-head executable acceptance.
+- World tracker G0/Y6/R1/W40 (47). Original G12/Y91/R1/W1; QoL G4/Y56/R1/W39 at inspected baseline; combined G16/Y153/R3/W80 (252). Preserve row status unless current evidence justifies change.

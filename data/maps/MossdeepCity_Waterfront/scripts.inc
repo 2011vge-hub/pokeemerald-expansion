@@ -106,10 +106,10 @@ MossdeepCity_Waterfront_Text_FerryDeparts:
 	.string "The last evacuees are aboard!$"
 
 MossdeepCity_Waterfront_Text_MissionComplete:
-	.string "MISSION COMPLETE:\n"
+	.string "CONTRACT 001 COMPLETE:\n"
 	.string "MOSSDEEP EVACUATION\p"
 	.string "+1 RANGER MISSION\n"
-	.string "+100 RANGER XP$"
+	.string "+100 RANGER MERIT$"
 
 MossdeepCity_Waterfront_Text_PartnerTraining:
 	.string "RANGER PARTNER TRAINING:\n"
