@@ -17,6 +17,9 @@
 #include "text.h"
 #include "overworld.h"
 #include "script.h"
+#include "trainer_see.h"
+#include "constants/trainer_types.h"
+#include "constants/script_commands.h"
 #include "constants/flags.h"
 #include "constants/maps.h"
 #include "constants/metatile_behaviors.h"
@@ -239,6 +242,56 @@ TEST("Neo Brawly entry requires earned authorization and preserves seventh badge
     CheckWarp(MAP_GRANITE_CAVE_B2F, 6, MAP_DEWFORD_TOWN_GYM, 0, 5, 27);
     CheckWarp(MAP_DEWFORD_TOWN_GYM, 0, MAP_GRANITE_CAVE_B2F, 6, 20, 14);
     CheckWarp(MAP_DEWFORD_TOWN_GYM, 1, MAP_GRANITE_CAVE_B2F, 6, 20, 14);
+}
+
+TEST("Neo legacy Dewford Gym trainees honor campaign authorization")
+{
+    const struct MapHeader *header = Overworld_GetMapHeaderByGroupAndId(
+        MAP_GROUP(MAP_DEWFORD_TOWN_GYM), MAP_NUM(MAP_DEWFORD_TOWN_GYM));
+    u8 oldGroup = gSaveBlock1Ptr->location.mapGroup;
+    u8 oldNum = gSaveBlock1Ptr->location.mapNum;
+    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_DEWFORD_TOWN_GYM);
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_DEWFORD_TOWN_GYM);
+    for (u16 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE07_GET; badge++)
+        FlagClear(badge);
+    FlagClear(FLAG_NEO_NULL_DEBRIEF_DONE);
+    FlagClear(FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED);
+    EXPECT(!CheckForTrainersWantingBattle());
+    for (u16 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE06_GET; badge++)
+        FlagSet(badge);
+    u32 count = 0;
+    for (u32 i = 0; i < header->events->objectEventCount; i++)
+    {
+        const struct ObjectEventTemplate *obj = &header->events->objectEvents[i];
+        if (obj->trainerType != TRAINER_TYPE_NORMAL)
+            continue;
+        count++;
+        for (u32 mask = 0; mask < 8; mask++)
+        {
+            static const u16 flags[] = {FLAG_BADGE07_GET, FLAG_NEO_NULL_DEBRIEF_DONE,
+                FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED};
+            for (u32 j = 0; j < ARRAY_COUNT(flags); j++)
+            {
+                if (mask & (1u << j))
+                    FlagSet(flags[j]);
+                else
+                    FlagClear(flags[j]);
+            }
+            struct ScriptContext ctx;
+            bool32 effect = RunScriptImmediatelyUntilEffect(
+                SCREFF_V1 | SCREFF_SAVE | SCREFF_HARDWARE | SCREFF_TRAINERBATTLE,
+                obj->script, &ctx);
+            bool32 battle = effect && *ctx.scriptPtr == SCR_OP_TRAINERBATTLE;
+            EXPECT_EQ(battle, (mask & 1) != 0 || (mask & 6) == 6);
+        }
+    }
+    EXPECT_EQ(count, 6);
+    for (u16 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE07_GET; badge++)
+        FlagClear(badge);
+    FlagClear(FLAG_NEO_NULL_DEBRIEF_DONE);
+    FlagClear(FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED);
+    gSaveBlock1Ptr->location.mapGroup = oldGroup;
+    gSaveBlock1Ptr->location.mapNum = oldNum;
 }
 
 TEST("Neo Sky Pillar preliminary access ignores history and preserves postgame")
