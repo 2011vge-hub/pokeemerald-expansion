@@ -39,6 +39,60 @@ def parse_ids(source):
     return ids
 
 
+
+def capacity_inventory(paths, destination):
+    """Report candidate flags and namespace dependencies, not permission to allocate.
+
+    Numeric mentions may be unrelated tile/species values; absence of lexical
+    references does not establish historical or runtime safety.
+    """
+    flag_header = read("include/constants/flags.h")
+    candidates = {i: f"FLAG_UNUSED_0x{i:03X}" for i in range(0x28A, 0x2A0)}
+    names = {name: i for i, name in candidates.items()}
+    symbol_refs = defaultdict(set)
+    number_refs = defaultdict(set)
+    dependencies = []
+    dependency_pattern = re.compile(r"\b(?:TRAINERS_COUNT(?:_EMERALD|_FRLG)?|MAX_TRAINERS_COUNT(?:_EMERALD|_FRLG)?|TRAINER_PARTNER|TRAINER_FLAGS_START|TRAINER_FLAGS_END|SYSTEM_FLAGS|SanitizeTrainerId|IsPartnerTrainerId|TrainerIdToDefeatFlag)\b")
+    flag_pattern = re.compile(r"\bFLAG_UNUSED_0x[0-9A-Fa-f]+\b")
+    hex_pattern = re.compile(r"\b0[xX]([0-9A-Fa-f]+)\b")
+    for path in paths:
+        if not path.startswith(("data/", "src/", "include/", "asm/", "tools/", "test/")):
+            continue
+        if Path(path).suffix not in (".c", ".h", ".inc", ".s", ".json", ".pory", ".party", ".cpp", ".py"):
+            continue
+        for line_no, line in enumerate(read(path).splitlines(), 1):
+            if dependency_pattern.search(line):
+                dependencies.append((path, line_no, line.strip()))
+            if path == "include/constants/flags.h":
+                continue
+            for name in set(flag_pattern.findall(line)):
+                if name in names:
+                    symbol_refs[names[name]].add(f"{path}:{line_no}")
+            for number in set(hex_pattern.findall(line)):
+                value = int(number, 16)
+                if value in candidates:
+                    number_refs[value].add(f"{path}:{line_no}")
+
+    rows = []
+    for address, name in candidates.items():
+        declared = bool(re.search(rf"^#define\s+{name}\s+0x{address:03X}\b", flag_header, re.M))
+        rows.append([f"0x{address:03X}", name, declared,
+                     ";".join(sorted(symbol_refs[address])),
+                     ";".join(sorted(number_refs[address])),
+                     "REVIEW_ONLY"])
+    print(f"Capacity candidate flags: {sum(row[2] for row in rows)}/{len(rows)} still named unused")
+    print(f"Namespace dependency lines: {len(dependencies)}; no flag allocation authorized")
+    if destination:
+        with destination.with_name("TRAINER-CAPACITY-CANDIDATES.csv").open("w", newline="", encoding="utf-8") as out:
+            writer = csv.writer(out)
+            writer.writerow(["flag", "symbol", "declared_unused", "symbol_mentions", "hex_literal_mentions", "status"])
+            writer.writerows(rows)
+        with destination.with_name("TRAINER-CAPACITY-DEPENDENCIES.csv").open("w", newline="", encoding="utf-8") as out:
+            writer = csv.writer(out)
+            writer.writerow(["path", "line", "source"])
+            writer.writerows(dependencies)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", type=Path, help="write full inventory to this path")
@@ -64,6 +118,7 @@ def main():
                     "test" if path.startswith("test/") else "other")
         for name in set(TOKEN.findall(read(path))):
             refs[name][category].add(path)
+    capacity_inventory(paths, args.csv)
     rows = []
     for i, name in sorted(ids.items()):
         ref = refs[name]
