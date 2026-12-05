@@ -170,6 +170,8 @@ TEST("Neo Null B3F cell restoration and Stan cleared position")
     EXPECT_EQ(gSaveBlock1Ptr->objectEventTemplates[2].x, 12);
     EXPECT_EQ(gSaveBlock1Ptr->objectEventTemplates[2].y, 10);
     EXPECT(!Blocked(12, 10));
+    // Southern interaction must have a clear step-aside tile before Stan moves.
+    EXPECT(!Blocked(11, 10));
     ClearNullFlags();
 }
 
