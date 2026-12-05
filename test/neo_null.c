@@ -95,11 +95,32 @@ TEST("Neo ecological survey aggregates native land slots and rejects missing tab
     EXPECT(!NeoSummarizeLandTable(NULL, &survey));
     EXPECT(!NeoSummarizeLandTable(&empty, &survey));
     EXPECT(NeoSummarizeLandTable(&info, &survey));
-    EXPECT_EQ(survey.total, ENCOUNTER_CHANCE_LAND_MONS_TOTAL);
-    u16 first = ENCOUNTER_CHANCE_LAND_MONS_SLOT_1;
-    u16 other = ENCOUNTER_CHANCE_LAND_MONS_TOTAL - first;
-    EXPECT_EQ(survey.weight, max(first, other));
-    EXPECT_EQ(survey.species, first >= other ? SPECIES_POOCHYENA : SPECIES_ZIGZAGOON);
+    // The thresholds are private to the generated encounter implementation.
+    // Isolate each species in the same slot positions; the two weights must
+    // partition the actual denominator and the combined result must be the larger.
+    struct WildPokemon isolated[NUM_LAND_MONS_ENCOUNTER_SLOTS];
+    struct WildPokemonInfo isolatedInfo = {20, isolated};
+    struct NeoLandSurvey first, other;
+    for (u32 i = 0; i < ARRAY_COUNT(isolated); i++)
+    {
+        isolated[i] = mons[i];
+        if (isolated[i].species != SPECIES_POOCHYENA)
+            isolated[i].species = SPECIES_NONE;
+    }
+    EXPECT(NeoSummarizeLandTable(&isolatedInfo, &first));
+    for (u32 i = 0; i < ARRAY_COUNT(isolated); i++)
+    {
+        isolated[i] = mons[i];
+        if (isolated[i].species != SPECIES_ZIGZAGOON)
+            isolated[i].species = SPECIES_NONE;
+    }
+    EXPECT(NeoSummarizeLandTable(&isolatedInfo, &other));
+    EXPECT(survey.total > 0);
+    EXPECT_EQ(first.total, survey.total);
+    EXPECT_EQ(other.total, survey.total);
+    EXPECT_EQ(first.weight + other.weight, survey.total);
+    EXPECT_EQ(survey.weight, max(first.weight, other.weight));
+    EXPECT_EQ(survey.species, first.weight >= other.weight ? SPECIES_POOCHYENA : SPECIES_ZIGZAGOON);
 }
 
 TEST("Neo Ranger legacy field moves respect debrief and pending Briney reward")

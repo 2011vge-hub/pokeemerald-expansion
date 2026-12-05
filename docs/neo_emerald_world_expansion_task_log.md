@@ -127,3 +127,5 @@ Session 1 CI 47535036533 passed compile, regression and emulator-harness jobs; m
 - W001 remains YELLOW: independently qualified gameplay revision 7c7cf4782f84d04aaf9db0d4f21c5615677bbe04 (workflow 47554555310 success) supplies only level-40 Flame Charge; integrate that scoped learnset change and add native level-up regression. Original art, form, cry, dex and Grimyenite remain incomplete; W003 RED and Littleroot vault acquisition unchanged.
 
 - W029/W030 remain YELLOW: export original guarded boarding label solely for native stale-entry regression, testing seven invalid/completed states with no saved reward changes. Repair exact-name matching in check_rescue_once.py (the new BoardingUnavailable suffix previously inflated the count); this is not ordinary-input completion. All 47 world rows preserved.
+
+- Workflow 47573619511 engine focused/full builds failed at test/neo_null.c:54–55: generated encounter thresholds are private, not accessible to test translation unit. Replace test-only macro references with API-based disjoint slot partition check; no encounter behavior change. New workflow pending; Q001 remains YELLOW at recorded baseline, release HOLD.
