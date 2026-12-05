@@ -562,6 +562,6 @@ DewfordTown_Gym_NeoTraineeClosed:
 	end
 
 DewfordTown_Gym_NeoTraineeClosedText:
-	.string "The GYM is closed to challengers.\\p"
+	.string "The GYM is closed to challengers.\p"
 	.string "Return when your RANGER mission\n"
 	.string "is complete.$"
