@@ -83,7 +83,7 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 6.7 | YELLOW | Keep Pokémon Center operational |
 | 6.8 | YELLOW | Remove inappropriate civilian interior dialogue |
 | 6.9 | YELLOW | Verify entrances, exits and collision |
-| 6.10 | YELLOW | Verify two Null guards inside former Gym |
+| 6.10 | GREEN | Verify two Null guards inside former Gym |
 
 ## 7. Wally and Petalburg
 
@@ -701,3 +701,5 @@ Scope: targeted playability/polish candidate, preserve completed Wattson/grid an
 - Keep 6.10 and campaign/release/Stan objectives unchanged: second guard, eight-gate normal traversal, lower floors/keycards/waves/detention commander and full Stan battle/south-side retreat/furnishings remain unqualified. No production descent activation or broad branch merge. All 205 IDs preserved. Counts unchanged: original G12/Y91/R1/W1; companion G4/Y50/R3/W43; combined G16/Y141/R4/W44, progressed 76.6%, verified 7.8%.
 
 - Session 12 final CI update: production run 47459745555 on c8ef86076bbe3d47b2ca0f06ec0bde221e06926f has now completed all three jobs SUCCESS: engine-regression 145482057906 (focused and full unfiltered), compile 145482058342, emulator-harness 145484408895. Q001 and Q095 GREEN for this qualified production code baseline; subsequent tracker-only commits do not constitute fresh release candidates. Isolated QA 47459464411 also fully passes. No campaign acceptance implied. Original G12/Y91/R1/W1; companion G6/Y50/R1/W43; combined G18/Y141/R2/W44, 159/205 progressed (77.6%), 18/205 verified (8.8%).
+
+- Session 12 earned entrance continuation: resumed the private Guard 1 native save (counter 88) after fresh restart, defeated Guard 2 by ordinary controller inputs: Lucario Aura Sphere defeated Absol Lv49 and Bisharp Lv52; Chandelure Shadow Ball defeated Xatu Lv51 and Dusclops Lv50, using two existing Full Restores during the latter fight. Observed victory dialogue, 1040 reward, both guards removed and hatch open. Native save counter 89 at Gym (16,5), map (12,1), checksum-validated sectors 1/2; both entry flags 0x286/0x287 true, all 0x273–0x285 underground victory/security/rescue flags clear. Ordinary movement then triggered the QA hatch warp into NULL BASE B1F without setting any additional flags or diagnostic floor teleport. Same exact QA ROM SHA 6551b4acb57ea27ea4c468a1183fbdb866c9afd425490f18c5765ba5e0046f8d. Private checkpoints and native save remain local, no personal data or ROM published. Initial diagnostic Gym placement and relay report mean eight rotating gates and Lilycove relay are not qualified. Both guard encounters verified (6.10 GREEN); B1F native save after arrival not yet confirmed, retain the Gym battery save and B1F emulator checkpoint. Full unfiltered suite 5492 passed with 419 upstream TODOs; focused 34 passed. Original G13/Y90/R1/W1; companion G6/Y50/R1/W43; combined G19/Y140/R2/W44, 159/205 progressed (77.6%), 19/205 verified (9.3%). Production descent remains sealed; no release candidate distributed.
