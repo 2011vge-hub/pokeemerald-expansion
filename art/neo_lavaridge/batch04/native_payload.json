@@ -1,0 +1,41 @@
+{
+  "status": "staging only",
+  "source": "Batch03 design; rasterized independently, not guaranteed pixel-identical",
+  "tile_bytes": 512,
+  "palette_bytes": 32,
+  "roundtrip_pixels": 1024,
+  "graphics_base64": "AAAAAAAAAAAAAAAAAAAREQARVVURREREEURERBFEREQAAAAAAAAAAAAAAAARERERVVVVVURERERERERERERERAAAAAAAAAAAAAAAABERERFVVVVVREREREREREREREREAAAAAAAAAAAAAAAAEREAAFVVEQBEREQRREREEURERBERESEiEBFBJAAAQCQAAEAkAFVVVQAiIiIAIiIiACIiIhIRETMSEREzAgAAMwIAADNVVVUzIiIiMyIiIjMiIiIiMxERETMREREzAAAAMwAAADNVVVUzIiIiMyIiIiIiIiIiIhERRCIRAUQiAABEIgAAVVVVACIiIgAiIiIAIiIiAAAAQCQAAEAkAABAJAAAQCQAAEAkAABAJAAAQCQAAEAkAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQiAABEIgAARCIAAEQiAABEIgAARCIAAEQiAABEIgAAAABAJAAAQCQAAEAkAABAJAAAmZkAAHd3AAB3dwAAd3cCAAAAAgAAAAIAAAACAAAAmQAAAHcAAAB3AAAAdwAAAAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAcAAAAHAAAABwRCIAAEQiAABEIgAARCIAAJmZCQB3dwcAd3cHAHd3BwA=",
+  "palette_base64": "AACmFMoUEBl3ITwuHkNJLe5BtFZ7Z0YdCiawMtlF3mI=",
+  "metatiles": [
+    [
+      0,
+      1,
+      4,
+      5
+    ],
+    [
+      2,
+      3,
+      6,
+      7
+    ],
+    [
+      8,
+      9,
+      12,
+      13
+    ],
+    [
+      10,
+      11,
+      14,
+      15
+    ]
+  ],
+  "collision": "unallocated; 2x2 footprint cannot represent narrow opening safely",
+  "warps": [],
+  "blob_shas": [
+    "5938dfd9979a8d9b77258effcd0eea12828c96a0",
+    "d2a512505bca22db24c9a3266ee21d44a7739886"
+  ]
+}
