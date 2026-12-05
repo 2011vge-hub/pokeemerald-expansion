@@ -49,3 +49,18 @@ SINGLE_BATTLE_TEST("Dual Fang repeats Fire Fang half the time")
         MESSAGE("The Pokémon was hit 2 times!");
     }
 }
+
+SINGLE_BATTLE_TEST("Dual Fang does not repeat non-biting Fire moves")
+{
+    GIVEN {
+        ASSUME(!IsBitingMove(MOVE_FLAME_WHEEL));
+        ASSUME(GetMoveStrikeCount(MOVE_FLAME_WHEEL) < 2);
+        PLAYER(SPECIES_GRIMYENA) { Level(20); Ability(ABILITY_DUAL_FANG); }
+        OPPONENT(SPECIES_WOBBUFFET) { Level(100); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_FLAME_WHEEL); }
+    } SCENE {
+        HP_BAR(opponent);
+        NOT MESSAGE("The Pokémon was hit 2 times!");
+    }
+}
