@@ -764,3 +764,11 @@ Session 2 CI 47537442436 failed focused and full regression due to the newly add
 - 7738889 corrects saturated status hazard scoring in the shared AI helper; 71d21e6 bounds trainer flag mapping, 8632279 adds all-864-ID roundtrip and invalid alias regression. New revision execution pending.
 - 7f3ad61 removes obsolete Petalburg progression mutations from Brawly's victory; no campaign authorization setter, no earned campaign completion claimed.
 - Existing objective statuses retained pending latest execution.
+
+### Build 27.4 Session 5 continuation — recovered regression baseline
+
+- Workflow 47544495667 at e3cc33e94734582fdfa2abd978f2707ba3b9bcf1 completed all three jobs successfully: 5501 passed, 23 known failing, 419 TODO, 9 expected failing, 5952 total, zero unexpected failures. Verified artifact 15942878479: SHA-256 140c4390f5370797ee3a4252d21b05fb569d11bceb4bf6aef873119d1996987f, 22 validators passed, none failed.
+- 47544113861 and 47544293397 passed full regression; logs confirm all-864 trainer mapping, saturated Spikes, Brawly/Sky Pillar predicates and legacy trainee authorization. This is not proof of physical old-save retreat or earned campaign completion.
+- 8ee586e adds capped Toxic Spikes, Stealth Rock and Sticky Web regressions; c23afa9 exercises actual Grimyena evolution selection and move-learning routine. New tests require execution.
+- 3705b43 pins original partner IDs 864/865; cb471d3 adds current-source capacity candidate and namespace dependency inventories. Candidate flags 0x28A–0x29F remain named unused in inspected historical headers 01e2852, 757a574, aa7cb55 and current header, not proof of historical save safety. No new IDs/flags allocated.
+- No original tracker status changes; no diagnostic warps counted as earned progression.
