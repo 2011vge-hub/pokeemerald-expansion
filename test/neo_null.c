@@ -216,6 +216,39 @@ static void CheckWarp(u16 fromMap, u8 index, u16 expectedMap, u8 expectedIndex, 
     EXPECT_EQ(gSaveBlock1Ptr->pos.y, y);
 }
 
+TEST("Neo trainer victory flags preserve all legacy IDs and reject invalid aliases")
+{
+    // Restore each original saved bit after testing its mapping.
+    for (u16 id = 0; id < MAX_TRAINERS_COUNT_EMERALD; id++)
+    {
+        u16 flag = TRAINER_FLAGS_START + id;
+        bool8 previous = FlagGet(flag);
+        ClearTrainerFlag(id);
+        EXPECT(!FlagGet(flag));
+        EXPECT(!HasTrainerBeenFought(id));
+        SetTrainerFlag(id);
+        EXPECT(FlagGet(flag));
+        EXPECT(HasTrainerBeenFought(id));
+        if (!previous)
+            ClearTrainerFlag(id);
+    }
+
+    // The first out-of-range ID formerly aliased FLAG_SYS_POKEMON_GET.
+    bool8 old = FlagGet(FLAG_SYS_POKEMON_GET);
+    FlagClear(FLAG_SYS_POKEMON_GET);
+    SetTrainerFlag(MAX_TRAINERS_COUNT_EMERALD);
+    EXPECT(!FlagGet(FLAG_SYS_POKEMON_GET));
+    FlagSet(FLAG_SYS_POKEMON_GET);
+    EXPECT(!HasTrainerBeenFought(MAX_TRAINERS_COUNT_EMERALD));
+    ClearTrainerFlag(MAX_TRAINERS_COUNT_EMERALD);
+    EXPECT(FlagGet(FLAG_SYS_POKEMON_GET));
+    SetTrainerFlag(TRAINER_SECRET_BASE);
+    ClearTrainerFlag(TRAINER_LINK_OPPONENT);
+    EXPECT(!HasTrainerBeenFought(TRAINER_UNION_ROOM));
+    if (!old)
+        FlagClear(FLAG_SYS_POKEMON_GET);
+}
+
 TEST("Neo Brawly entry requires earned authorization and preserves seventh badge saves")
 {
     static const u16 flags[] = {
