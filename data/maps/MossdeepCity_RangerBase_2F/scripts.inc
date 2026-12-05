@@ -325,7 +325,11 @@ MossdeepCity_RangerBase_2F_NullDebrief:
 	msgbox MossdeepCity_RangerBase_2F_NullWallace, MSGBOX_DEFAULT
 	msgbox MossdeepCity_RangerBase_2F_NullLeagueSafe, MSGBOX_DEFAULT
 	msgbox MossdeepCity_RangerBase_2F_NullLeagueSteven, MSGBOX_DEFAULT
+	closemessage
 	playse SE_PIN
+	delay 20
+	turnobject LOCALID_NULL_DEBRIEF_WALLACE, DIR_EAST
+	turnobject LOCALID_NULL_DEBRIEF_STEVEN, DIR_EAST
 	msgbox MossdeepCity_RangerBase_2F_NullLeagueRing, MSGBOX_DEFAULT
 	msgbox MossdeepCity_RangerBase_2F_NullLeagueAnswer, MSGBOX_DEFAULT
 	msgbox MossdeepCity_RangerBase_2F_NullLeagueAttack, MSGBOX_DEFAULT
@@ -336,6 +340,11 @@ MossdeepCity_RangerBase_2F_NullDebrief:
 	msgbox MossdeepCity_RangerBase_2F_NullLeaguePower, MSGBOX_DEFAULT
 	msgbox MossdeepCity_RangerBase_2F_NullLeagueWallace, MSGBOX_DEFAULT
 	msgbox MossdeepCity_RangerBase_2F_NullLeagueMeet, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	turnobject LOCALID_NULL_DEBRIEF_WALLACE, DIR_WEST
+	turnobject LOCALID_NULL_DEBRIEF_STEVEN, DIR_WEST
+	turnobject LOCALID_NULL_DEBRIEF_BIRCH, DIR_EAST
 	msgbox MossdeepCity_RangerBase_2F_NullLeagueSilence, MSGBOX_DEFAULT
 	msgbox MossdeepCity_RangerBase_2F_NullLeagueBirch, MSGBOX_DEFAULT
 	msgbox MossdeepCity_RangerBase_2F_NullLeagueStevenQuestion, MSGBOX_DEFAULT
