@@ -88,3 +88,9 @@ Baseline cf5f1684b6a81e9c5146998e3d9ebb31f63ac1b9: CI 47529761477 passed all thr
 ## Session 2 evidence
 
 Session 1 CI 47535036533 passed compile, regression and emulator-harness jobs; museum interaction and retreat still need dedicated ROM acceptance. W001 partial native implementation verified by source; gameplay branch ec72fc1 adds Fire Fang at evolution and Flare Blitz at 57, not yet integrated. W003 confirmed missing registration, RED. W016 remains YELLOW: gate visibility now also requires debrief and final authorization for six-badge players; seventh-badge legacy bypass preserved. No authorization setter added. World tracker G0/Y4/R1/W42 (47); original and refinement unchanged G17/Y145/R2/W41 (205). New CI and in-game gate/retreat tests pending.
+
+### Build 27.4 Production Session 4
+
+- W016 remains YELLOW: all six trainee scripts now require the same earned authorization as entry (63d50e3/8286a1d); unauthorized automatic sight battles suppressed (312853e), native regression added (defb005). Runtime and old-save retreat pending.
+- W001 remains YELLOW: gameplay branch 5c87c27, run 47542281642 compile/focused engine/emulator pass, full suite not yet confirmed; no merge or original-art completion claimed.
+- All 47 objective statuses retained. No new trainer ID or Mega Stone allocated pending qualification.
