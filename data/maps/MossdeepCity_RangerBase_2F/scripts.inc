@@ -323,6 +323,24 @@ MossdeepCity_RangerBase_2F_NullDebrief:
 	msgbox MossdeepCity_RangerBase_2F_NullRitual, MSGBOX_DEFAULT
 	msgbox MossdeepCity_RangerBase_2F_NullMay, MSGBOX_DEFAULT
 	msgbox MossdeepCity_RangerBase_2F_NullWallace, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullLeagueSafe, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullLeagueSteven, MSGBOX_DEFAULT
+	playse SE_PIN
+	msgbox MossdeepCity_RangerBase_2F_NullLeagueRing, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullLeagueAnswer, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullLeagueAttack, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullLeagueKyogre, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullLeagueInjuries, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullLeagueThree, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullLeagueRetreat, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullLeaguePower, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullLeagueWallace, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullLeagueMeet, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullLeagueSilence, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullLeagueBirch, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullLeagueStevenQuestion, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullLeagueBell, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_2F_NullLeagueUrgency, MSGBOX_DEFAULT
 	msgbox MossdeepCity_RangerBase_2F_NullOrders, MSGBOX_DEFAULT
 	setflag FLAG_NEO_NULL_DEBRIEF_DONE
 	call NeoOffice_MissionCredit
@@ -399,3 +417,85 @@ MossdeepCity_RangerBase_2F_NullOrders:
 	.string "We'll coordinate the response.\n"
 	.string "The remaining badges are still\p"
 	.string "part of your field qualification.$"
+
+
+@ User-approved League attack during the one-time Null debrief.
+MossdeepCity_RangerBase_2F_NullLeagueSafe:
+	.string "WALLACE: KYOGRE is safe at\n"
+	.string "EVER GRANDE. With the LEAGUE's\p"
+	.string "security, I cannot imagine anyone\n"
+	.string "getting anywhere near it.$"
+
+MossdeepCity_RangerBase_2F_NullLeagueSteven:
+	.string "STEVEN: Let's hope you're right,\n"
+	.string "WALLACE.$"
+
+MossdeepCity_RangerBase_2F_NullLeagueRing:
+	.string "WALLACE: BRENDAN? That's odd...\n"
+	.string "Excuse me.$"
+
+MossdeepCity_RangerBase_2F_NullLeagueAnswer:
+	.string "WALLACE: BRENDAN! What's the\n"
+	.string "matter?$"
+
+MossdeepCity_RangerBase_2F_NullLeagueAttack:
+	.string "BRENDAN: WALLACE, the POKéMON\n"
+	.string "LEAGUE has come under attack.$"
+
+MossdeepCity_RangerBase_2F_NullLeagueKyogre:
+	.string "WALLACE: What?! KYOGRE?!$"
+
+MossdeepCity_RangerBase_2F_NullLeagueInjuries:
+	.string "BRENDAN: KYOGRE is safe, but it's\n"
+	.string "sustained a serious wound.\p"
+	.string "GIOVANNI's GROUDON and my\n"
+	.string "RAYQUAZA have been injured as well.$"
+
+MossdeepCity_RangerBase_2F_NullLeagueThree:
+	.string "BRENDAN: They identified themselves\n"
+	.string "as TEAM NULL.\p"
+	.string "There were dozens of them, but\n"
+	.string "three in particular were\p"
+	.string "extraordinarily powerful.$"
+
+MossdeepCity_RangerBase_2F_NullLeagueRetreat:
+	.string "BRENDAN: They seemed almost\n"
+	.string "single-mindedly fixated on GROUDON\p"
+	.string "and RAYQUAZA.\p"
+	.string "Once they'd injured them, they\n"
+	.string "simply withdrew.$"
+
+MossdeepCity_RangerBase_2F_NullLeaguePower:
+	.string "BRENDAN: WALLACE... I believe they\n"
+	.string "could have wiped us all out had\p"
+	.string "they chosen to.$"
+
+MossdeepCity_RangerBase_2F_NullLeagueWallace:
+	.string "WALLACE: Yes... Unfortunately,\n"
+	.string "that fits exactly with what's\p"
+	.string "going on here.$"
+
+MossdeepCity_RangerBase_2F_NullLeagueMeet:
+	.string "WALLACE: I'll catch you up to speed.\n"
+	.string "Meet me in MOSSDEEP as soon as\p"
+	.string "you can.$"
+
+MossdeepCity_RangerBase_2F_NullLeagueSilence:
+	.string "… … …$"
+
+MossdeepCity_RangerBase_2F_NullLeagueBirch:
+	.string "BIRCH: They weren't trying to\n"
+	.string "defeat the LEAGUE...\p"
+	.string "They were collecting the blood.$"
+
+MossdeepCity_RangerBase_2F_NullLeagueStevenQuestion:
+	.string "STEVEN: Then they already have\n"
+	.string "everything they need?$"
+
+MossdeepCity_RangerBase_2F_NullLeagueBell:
+	.string "BIRCH: Everything except the\n"
+	.string "WATER BELL.$"
+
+MossdeepCity_RangerBase_2F_NullLeagueUrgency:
+	.string "BIRCH: MT. PYRE! We must contact\n"
+	.string "PHOEBE immediately!$"
