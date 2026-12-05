@@ -703,7 +703,7 @@
 #define FLAG_NEO_NULL_ENTRY_GUARD1 0x286 // Fortree independent entrance victory
 #define FLAG_NEO_NULL_ENTRY_GUARD2 0x287 // Fortree independent entrance victory
 #define FLAG_NEO_PYRE_INVESTIGATION_COMPLETE 0x288 // Earned preliminary incident only; not ritual completion
-#define FLAG_UNUSED_0x289  0x289 // Unused Flag
+#define FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED 0x289 // Set only by final Mt. Pyre handoff; never by preliminary investigation
 #define FLAG_UNUSED_0x28A  0x28A // Unused Flag
 #define FLAG_UNUSED_0x28B  0x28B // Unused Flag
 #define FLAG_UNUSED_0x28C  0x28C // Unused Flag

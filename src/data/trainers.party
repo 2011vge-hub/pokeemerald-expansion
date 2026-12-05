@@ -3329,11 +3329,31 @@ Pic: Black Belt
 Gender: Male
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Switching
 
-Machop
-Level: 13
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Machoke
+Level: 48
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Brick Break
+- Rock Slide
+- Knock Off
+- Bulk Up
+
+Hitmonlee
+Level: 49
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- High Jump Kick
+- Fire Punch
+- Rock Slide
+- Mach Punch
+
+Machamp @ Sitrus Berry
+Level: 50
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Cross Chop
+- Knock Off
+- Ice Punch
+- Bullet Punch
 
 === TRAINER_HITOSHI ===
 Name: HITOSHI
@@ -7135,9 +7155,17 @@ AI: Basic Trainer
 
 Skarmory
 Level: 46
+- Brave Bird
+- Steel Wing
+- Spikes
+- Roost
 
 Magneton
 Level: 47
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Thunder Wave
 
 === TRAINER_BENJAMIN_2 ===
 Name: BENJAMIN
@@ -8576,11 +8604,31 @@ Pic: Battle Girl
 Gender: Female
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Switching
 
-Meditite
-Level: 13
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Hitmonchan
+Level: 48
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Drain Punch
+- Ice Punch
+- Thunder Punch
+- Mach Punch
+
+Mienshao
+Level: 49
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- High Jump Kick
+- U Turn
+- Fake Out
+- Knock Off
+
+Medicham @ Sitrus Berry
+Level: 50
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Drain Punch
+- Psychic
+- Ice Punch
+- Fake Out
 
 === TRAINER_LAURA ===
 Name: LAURA
@@ -8589,11 +8637,31 @@ Pic: Battle Girl
 Gender: Female
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Switching
 
-Meditite
-Level: 13
+Breloom
+Level: 48
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Mach Punch
+- Bullet Seed
+- Rock Tomb
+- Spore
+
+Scrafty
+Level: 49
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Drain Punch
+- Crunch
+- Ice Punch
+- Bulk Up
+
+Pangoro @ Black Belt
+Level: 50
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Drain Punch
+- Knock Off
+- Poison Jab
+- Bullet Punch
 
 === TRAINER_CYNDY_1 ===
 Name: CYNDY
@@ -11487,11 +11555,31 @@ Pic: Sailor
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Switching
 
-Machop
-Level: 13
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Poliwrath
+Level: 48
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Waterfall
+- Drain Punch
+- Ice Punch
+- Bulk Up
+
+Crabominable
+Level: 49
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Punch
+- Drain Punch
+- Thunder Punch
+- Rock Slide
+
+Hariyama @ Sitrus Berry
+Level: 50
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Fake Out
+- Drain Punch
+- Knock Off
+- Bullet Punch
 
 === TRAINER_LILITH ===
 Name: LILITH
@@ -11500,11 +11588,31 @@ Pic: Battle Girl
 Gender: Female
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Switching
 
-Meditite
-Level: 13
+Hawlucha
+Level: 48
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Acrobatics
+- Brick Break
+- Rock Slide
+- Swords Dance
+
+Gallade
+Level: 49
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psycho Cut
+- Close Combat
+- Leaf Blade
+- Night Slash
+
+Lucario @ Sitrus Berry
+Level: 50
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Aura Sphere
+- Flash Cannon
+- Dark Pulse
+- Quick Attack
 
 === TRAINER_CRISTIAN ===
 Name: CRISTIAN
@@ -11513,11 +11621,31 @@ Pic: Black Belt
 Gender: Male
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Switching
 
-Makuhita
-Level: 13
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Hitmontop
+Level: 49
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Triple Kick
+- Close Combat
+- Mach Punch
+- Rock Slide
+
+Primeape
+Level: 49
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Close Combat
+- U Turn
+- Rock Slide
+- Earthquake
+
+Toxicroak @ Black Belt
+Level: 50
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Drain Punch
+- Poison Jab
+- Sucker Punch
+- Ice Punch
 
 === TRAINER_SYLVIA ===
 Name: NULL GRUNT

@@ -146,6 +146,10 @@ DewfordTown_Gym_NeoCheckBadges:
 	goto_if_unset FLAG_BADGE04_GET, DewfordTown_Gym_NeoNotReady
 	goto_if_unset FLAG_BADGE05_GET, DewfordTown_Gym_NeoNotReady
 	goto_if_unset FLAG_BADGE06_GET, DewfordTown_Gym_NeoNotReady
+	goto_if_set FLAG_BADGE07_GET, DewfordTown_Gym_NeoBattleReady
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, DewfordTown_Gym_NeoMissionPending
+	goto_if_unset FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, DewfordTown_Gym_NeoMissionPending
+DewfordTown_Gym_NeoBattleReady:
 	trainerbattle_single TRAINER_BRAWLY_1, DewfordTown_Gym_Text_BrawlyIntro, DewfordTown_Gym_Text_BrawlyDefeat, DewfordTown_Gym_EventScript_BrawlyDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, DewfordTown_Gym_EventScript_BrawlyRematch
@@ -478,3 +482,12 @@ DewfordTown_Gym_NeoNotReadyText:
 	.string "BRAWLY: You are not ready yet.\p"
 	.string "Earn six BADGES and grow\n"
 	.string "stronger. Then come back!$"
+
+DewfordTown_Gym_NeoMissionPending:
+	msgbox DewfordTown_Gym_NeoMissionPendingText, MSGBOX_DEFAULT
+	release
+	end
+DewfordTown_Gym_NeoMissionPendingText:
+	.string "BRAWLY: Six BADGES! Impressive.\p"
+	.string "But your RANGER mission comes first.\n"
+	.string "Return when HALE clears you.$"
