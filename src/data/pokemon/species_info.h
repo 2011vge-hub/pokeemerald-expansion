@@ -241,6 +241,7 @@ const struct SpeciesInfo gSpeciesInfo[] =
             LEVEL_UP_MOVE(27, MOVE_SWAGGER),
             LEVEL_UP_MOVE(32, MOVE_SCARY_FACE),
             LEVEL_UP_MOVE(37, MOVE_TAKE_DOWN),
+            LEVEL_UP_MOVE(40, MOVE_FLAME_CHARGE),
             LEVEL_UP_MOVE(42, MOVE_TAUNT),
             LEVEL_UP_MOVE(47, MOVE_CRUNCH),
             LEVEL_UP_MOVE(52, MOVE_THIEF),

@@ -774,3 +774,17 @@ TEST("Neo Grimyena evolves at level 38 and learns Fire Fang through the evolutio
     EXPECT_EQ(GetMonData(&mon, MON_DATA_MOVE1), MOVE_FIRE_FANG);
 }
 #endif
+
+#if !IS_FRLG
+TEST("Neo Grimyena learns Flame Charge at level 40 through native level-up routine")
+{
+    struct Pokemon mon;
+    u16 emptyMove = MOVE_NONE;
+    CreateRandomMonWithIVs(&mon, SPECIES_GRIMYENA, 39, 0);
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        SetMonData(&mon, MON_DATA_MOVE1 + i, &emptyMove);
+    EXPECT_EQ(MonTryLearningNewMoveAtLevel(&mon, TRUE, 39), MOVE_NONE);
+    EXPECT_EQ(MonTryLearningNewMoveAtLevel(&mon, TRUE, 40), MOVE_FLAME_CHARGE);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_MOVE1), MOVE_FLAME_CHARGE);
+}
+#endif
