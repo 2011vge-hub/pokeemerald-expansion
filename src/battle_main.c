@@ -4159,6 +4159,8 @@ static void HandleTurnActionSelectionState(void)
                         if (GetItemPocket(gLastUsedItem) == POCKET_POKE_BALLS)
                             gBattleStruct->throwingPokeBall = TRUE;
                         gBattleCommunication[battler]++;
+                        if (gTestRunnerEnabled)
+                            TestRunner_Battle_CheckChosenItem(battler);
                     }
                     break;
                 case B_ACTION_SWITCH:

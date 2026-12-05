@@ -1462,6 +1462,24 @@ void TestRunner_Battle_CheckSwitch(enum BattlerId battlerId, u32 partyIndex)
     DATA.trial.aiActionsPlayed[battlerId]++;
 }
 
+// Item actions have no move-selection callback. Consume their AI expectation
+// at confirmed item selection, just as move and switch callbacks do.
+void TestRunner_Battle_CheckChosenItem(enum BattlerId battlerId)
+{
+    const char *filename = gTestRunnerState.test->filename;
+    u32 id = DATA.trial.aiActionsPlayed[battlerId];
+    struct ExpectedAIAction *expectedAction = &DATA.expectedAiActions[battlerId][id];
+
+    if (!expectedAction->actionSet)
+        return;
+
+    DATA.trial.lastActionTurn = gBattleResults.battleTurnCounter;
+    if (!expectedAction->pass && expectedAction->type != B_ACTION_USE_ITEM)
+        Test_ExitWithResult(TEST_RESULT_FAIL, SourceLine(0), "%s:%d: Expected %s, got USE_ITEM", filename, expectedAction->sourceLine, sBattleActionNames[expectedAction->type]);
+
+    DATA.trial.aiActionsPlayed[battlerId]++;
+}
+
 static bool32 CheckComparision(s32 val1, s32 val2, u32 cmp)
 {
     switch (cmp)
