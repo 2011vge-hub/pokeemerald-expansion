@@ -12,7 +12,7 @@ Created December 3, 2026. Companion to [Build 27 master tracker](neo_emerald_bui
 
 | ID | Status | Priority | Objective | Acceptance criteria |
 | --- | --- | --- | --- | --- |
-| Q001 | RED | P0 | Qualify latest production CI | Retrieve runs 47156224024 and 47157729035; resolve compile, linker, test, validator and emulator failures; record job IDs. |
+| Q001 | YELLOW | P0 | Qualify latest production CI | Retrieve runs 47156224024 and 47157729035; resolve compile, linker, test, validator and emulator failures; record job IDs. |
 | Q002 | WHITE | P0 | Fresh-start campaign traversal | Execute Mossdeep through six badges, archive and Fortree without debug flags or impossible warps. |
 | Q003 | YELLOW | P0 | Existing-save compatibility | Load private Build 26/27 saves in current ROM; preserve party, PC, inventory, badges, location and mission credit. |
 | Q004 | WHITE | P0 | Mission dependency graph | Enumerate all required flags, variables, trainer victories and map gates; identify unreachable and circular states. |
@@ -373,3 +373,10 @@ CI 47535036533 on 9aba5e7 passed all three jobs. Named Sunny Day and Tailwind te
 - Q003/Q092 remain YELLOW: 47543319875 inventory/ABI validation passed; 71d21e6 prevents out-of-range trainer defeat aliases and 8632279 adds native regression. Old battery save qualification and extended allocation outstanding.
 - Q088 remains YELLOW: Brawly and Sky Pillar entry predicates passed; legacy Gym 48-case compiled-script test passed in 47543223813. 7f3ad61 removes vanilla Wally/Petalburg mutation. Physical retreat, earned handoff and Coral qualification pending.
 - No Q001 GREEN promotion, private-save publication, new ID allocation or diagnostic-warp victory claims.
+
+### Build 27.4 Session 5 continuation
+
+- Q001: prior final Session 5 production revision e3cc33e is CI-qualified (47544495667; 5501 passes, zero unexpected failures, compile/emulator success). Verified artifact 15942878479, 22 validators passed, exact ROM SHA-256 140c4390f5370797ee3a4252d21b05fb569d11bceb4bf6aef873119d1996987f. Move RED to YELLOW because the newly advanced code head is awaiting CI; do not assert latest-head GREEN based on an older build.
+- Q003/Q092: 47544113861 and 47544293397 confirm bounded trainer defeat mapping for all 864 IDs and invalid aliases. Partner namespace explicitly pinned (3705b43); candidate and dependency CSV audit expanded (cb471d3). Existing-save runtime and safe extension allocation pending.
+- Q088 remains YELLOW: entry and legacy trainee regressions passed, physical retreat and earned authorization setter not yet qualified.
+- New code workflows 47546698924, 47546760438, 47546787934, 47546922703, 47546983642 were started; retrieve actual outcomes. No private save publication or new victory flag allocations.
