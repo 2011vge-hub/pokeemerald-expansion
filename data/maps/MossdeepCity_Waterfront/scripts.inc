@@ -16,7 +16,7 @@ MossdeepCity_Waterfront_FerryVisibilityDone:
 	end
 
 @ Crew-triggered boarding scene. State 5 is set before paying +1 mission and +100 XP.
-MossdeepCity_Waterfront_EventScript_Boarding:
+MossdeepCity_Waterfront_EventScript_Boarding::
 	@ Recheck earned boarding state at the reward scene entry, not only at the crew dispatcher.
 	goto_if_ne VAR_NEO_FERRY_DISPATCH, 4, MossdeepCity_Waterfront_EventScript_BoardingUnavailable
 	lockall

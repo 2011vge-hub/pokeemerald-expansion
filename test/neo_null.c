@@ -29,6 +29,24 @@
 #include "battle_tent.h"
 
 #if !IS_FRLG
+extern const u8 MossdeepCity_Waterfront_EventScript_Boarding[];
+TEST("Neo Contract 001 stale boarding entry cannot mutate saved rewards")
+{
+    static const u16 stale[] = {0, 1, 2, 3, 5, 6, 0xFFFF};
+    VarSet(VAR_NEO_RANGER_MISSIONS, 7);
+    VarSet(VAR_NEO_RANGER_XP, 900);
+    VarSet(VAR_NEO_PARTNER_EXP_PENDING, 321);
+    for (u32 i = 0; i < ARRAY_COUNT(stale); i++)
+    {
+        VarSet(VAR_NEO_FERRY_DISPATCH, stale[i]);
+        EXPECT(Script_HasNoEffect(MossdeepCity_Waterfront_EventScript_Boarding));
+        EXPECT_EQ(VarGet(VAR_NEO_FERRY_DISPATCH), stale[i]);
+        EXPECT_EQ(VarGet(VAR_NEO_RANGER_MISSIONS), 7);
+        EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 900);
+        EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 321);
+    }
+}
+
 TEST("Neo Slateport training prize consumes receipt and credits bounded Merit and EXP once")
 {
     SetBagItemsPointers();
