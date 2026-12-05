@@ -80,12 +80,24 @@ FortreeNullBase_B3F_StanVictory:
 	closemessage
 	getplayerxy VAR_0x8004, VAR_0x8005
 	goto_if_ne VAR_0x8004, 12, FortreeNullBase_B3F_StanReturn
-	goto_if_eq VAR_0x8005, 10, FortreeNullBase_B3F_Release
+	goto_if_eq VAR_0x8005, 10, FortreeNullBase_B3F_StanClearReturnTile
 FortreeNullBase_B3F_StanReturn:
 	applymovement LOCALID_FORTREE_NULL_B3F_STAN, FortreeNullBase_B3F_StanBack
 	waitmovement 0
 	copyobjectxytoperm LOCALID_FORTREE_NULL_B3F_STAN
 	goto FortreeNullBase_B3F_Release
+
+@ The southern approach occupies Stan's destination. Move the player onto
+@ the adjacent clear floor before his return, rather than skipping it.
+FortreeNullBase_B3F_StanClearReturnTile:
+	applymovement LOCALID_PLAYER, FortreeNullBase_B3F_StanPlayerStepAside
+	waitmovement 0
+	goto FortreeNullBase_B3F_StanReturn
+
+FortreeNullBase_B3F_StanPlayerStepAside:
+	walk_left
+	face_right
+	step_end
 
 FortreeNullBase_B3F_StanAfter:
 	msgbox FortreeNullBase_B3F_StanAfterText, MSGBOX_DEFAULT
