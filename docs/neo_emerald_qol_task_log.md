@@ -365,3 +365,11 @@ CI 47535036533 on 9aba5e7 passed all three jobs. Named Sunny Day and Tailwind te
 - Q003: 2a1d119 pins the existing trainer/system flag ABI; 6d0f1a9 adds a frozen ID/party/reference inventory. No identity was reclaimed or save layout changed. Actual old-save verification remains pending.
 - Q088: 312853e suppresses unauthorized Gym sight battles; 63d50e3 and 8286a1d gate all six trainee interactions; defb005 adds an engine regression for six compiled trainee scripts and eight authorization combinations, plus sight suppression. No campaign authorization setter or new victory flags. Physical retreat and actual old-save checks remain pending.
 - Latest code qualification: workflow 47543223813, in progress at inspection. No diagnostic warp was counted as earned completion.
+
+
+### Build 27.4 Production Session 5
+
+- Q001 remains RED until the current production full regression qualifies. Run 47542163473 failed saturated Spikes; 7738889 fixes shared hazard setup eligibility without changing expected move. Gameplay run 47542281642 independently passed compile, focused/full engine (5496 passed, 23 known failing, 419 TODO, 9 expected failing) and emulator smoke.
+- Q003/Q092 remain YELLOW: 47543319875 inventory/ABI validation passed; 71d21e6 prevents out-of-range trainer defeat aliases and 8632279 adds native regression. Old battery save qualification and extended allocation outstanding.
+- Q088 remains YELLOW: Brawly and Sky Pillar entry predicates passed; legacy Gym 48-case compiled-script test passed in 47543223813. 7f3ad61 removes vanilla Wally/Petalburg mutation. Physical retreat, earned handoff and Coral qualification pending.
+- No Q001 GREEN promotion, private-save publication, new ID allocation or diagnostic-warp victory claims.
