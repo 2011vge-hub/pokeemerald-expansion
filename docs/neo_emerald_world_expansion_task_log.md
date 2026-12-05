@@ -102,3 +102,10 @@ Session 1 CI 47535036533 passed compile, regression and emulator-harness jobs; m
 - W016 remains YELLOW: six legacy Gym script guards and entry predicates executed successfully; 7f3ad61 removes obsolete Petalburg mutation. Legitimate final handoff and physical retreat still outstanding.
 - W021 remains YELLOW: 3dc3042 adds replayable Oceanic Museum pressure exhibit field check, both response branches release player, no new flags or repeatable rewards. Compilation/runtime pending. No major canon or relationship reveal changed.
 - All 47 objectives preserved. Grimyenite remains RED; no new species/item IDs, allocation, or placeholder art completion claimed.
+
+### Build 27.4 Session 5 continuation
+
+- W001 remains YELLOW: integrated Grimyena Dual Fang tests passed in 47544293397 and 47544495667; c23afa9 adds level-37/38 evolution threshold and Fire Fang learning routine regression, awaiting execution. Original graphics/cry/icon/dex remain incomplete.
+- W021 remains YELLOW: Oceanic Museum pressure exhibit included in successfully compiled e3cc33e (47544495667); interaction/retreat still need input-level testing.
+- W022 remains YELLOW: ebd53c8 adds replayable stone tablet conservation question to existing Lilycove exhibit. Both paths release all objects, no persistent reward or new flag. Compilation/runtime pending.
+- W016 remains YELLOW: native authorization regressions passed, no earned campaign handoff or physical legacy-save proof. Preserve all 47 objectives; no original asset completion or new ID claimed.
