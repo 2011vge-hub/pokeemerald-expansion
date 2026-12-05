@@ -262,6 +262,7 @@ Text_CantSmash:
 EventScript_StrengthBoulder::
 	lockall
 	goto_if_set FLAG_SYS_USE_STRENGTH, EventScript_CheckActivatedBoulder
+	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, NeoRanger_StrengthGear
 	checkfieldmove FIELD_MOVE_STRENGTH, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantStrength
 	setfieldeffectargument 0, VAR_RESULT
@@ -272,6 +273,22 @@ EventScript_StrengthBoulder::
 	waitstate
 	goto EventScript_ActivateStrength
 	end
+
+@ Post-debrief Ranger equipment uses the native per-map Strength state.
+@ No party move, field-effect party index, or new persistent save flag required.
+NeoRanger_StrengthGear:
+	msgbox NeoRanger_StrengthGearPrompt, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, EventScript_CancelStrength
+	setflag FLAG_SYS_USE_STRENGTH
+	msgbox NeoRanger_StrengthGearUsed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+NeoRanger_StrengthGearPrompt:
+	.string "Activate your RANGER STRENGTH gear?$"
+NeoRanger_StrengthGearUsed:
+	.string "The RANGER gear is active!\p"
+	.string "You can now push boulders.$"
 
 EventScript_UseStrength::
 	lockall
