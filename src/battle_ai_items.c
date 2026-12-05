@@ -23,7 +23,7 @@
 
 // this file's functions
 static bool32 AI_ShouldHeal(enum BattlerId battler, u32 healAmount);
-static u32 GetHPHealAmount(u8 itemEffectParam, struct Pokemon *mon);
+static u32 GetHPHealAmount(u32 itemEffectParam, struct Pokemon *mon);
 
 bool32 ShouldUseItem(enum BattlerId battler)
 {
@@ -230,7 +230,7 @@ static bool32 AI_ShouldHeal(enum BattlerId battler, u32 healAmount)
     return shouldHeal;
 }
 
-static u32 GetHPHealAmount(u8 itemEffectParam, struct Pokemon *mon)
+static u32 GetHPHealAmount(u32 itemEffectParam, struct Pokemon *mon)
 {
     switch (itemEffectParam)
     {

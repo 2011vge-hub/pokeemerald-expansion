@@ -306,3 +306,26 @@ SINGLE_BATTLE_TEST("Neo enemy Max Revive restores the selected fainted opponent 
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT][1], MON_DATA_HP), 150);
     }
 }
+
+// Unlike recorded-controller item tests, the opponent chooses the action itself.
+AI_SINGLE_BATTLE_TEST("Neo autonomous enemy Max Revive chooses fainted bench mon and consumes item")
+{
+    GIVEN {
+        ASSUME(gItemsInfo[ITEM_MAX_REVIVE].battleUsage == EFFECT_ITEM_REVIVE);
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
+        gBattleTestRunnerState->data.opponentItems[0] = ITEM_MAX_REVIVE;
+        gBattleTestRunnerState->data.opponentItems[1] = ITEM_FULL_RESTORE;
+        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_SPLASH); }
+        OPPONENT(SPECIES_WOBBUFFET) { HP(200); MaxHP(200); Moves(MOVE_SPLASH); }
+        OPPONENT(SPECIES_WYNAUT) { HP(0); MaxHP(200); }
+        OPPONENT(SPECIES_WOBBUFFET) { HP(150); MaxHP(200); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SPLASH); }
+    } THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT][1], MON_DATA_HP), 200);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT][2], MON_DATA_HP), 150);
+        EXPECT_EQ(opponent->hp, 200);
+        EXPECT_EQ(gBattleHistory->trainerItems[0], ITEM_NONE);
+        EXPECT_EQ(gBattleHistory->trainerItems[1], ITEM_FULL_RESTORE);
+    }
+}

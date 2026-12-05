@@ -240,3 +240,23 @@ SINGLE_BATTLE_TEST("Neo enemy Full Restore restores HP and clears primary status
         EXPECT_EQ(opponent->status1, STATUS1_NONE);
     }
 }
+
+AI_SINGLE_BATTLE_TEST("Neo autonomous enemy Full Restore heals active target and consumes item")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
+        gBattleTestRunnerState->data.opponentItems[0] = ITEM_FULL_RESTORE;
+        gBattleTestRunnerState->data.opponentItems[1] = ITEM_MAX_REVIVE;
+        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_SPLASH); }
+        OPPONENT(SPECIES_WYNAUT) { HP(10); MaxHP(400); Status1(STATUS1_PARALYSIS); Moves(MOVE_SPLASH); }
+        OPPONENT(SPECIES_WOBBUFFET) { HP(150); MaxHP(200); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SPLASH); }
+    } THEN {
+        EXPECT_EQ(opponent->hp, 400);
+        EXPECT_EQ(opponent->status1, STATUS1_NONE);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT][1], MON_DATA_HP), 150);
+        EXPECT_EQ(gBattleHistory->trainerItems[0], ITEM_NONE);
+        EXPECT_EQ(gBattleHistory->trainerItems[1], ITEM_MAX_REVIVE);
+    }
+}
