@@ -2,6 +2,9 @@
 #include "battle_tent.h"
 #include "overworld.h"
 #include "event_data.h"
+#include "field_specials.h"
+#include "constants/neo_ranger.h"
+#include "constants/vars.h"
 #include "region_map.h"
 #include "battle.h"
 #include "battle_setup.h"
@@ -258,18 +261,28 @@ static void SetRandomSlateportTentPrize(void)
     gSaveBlock2Ptr->frontier.slateportTentPrize = sSlateportTentRewards[Random() % ARRAY_COUNT(sSlateportTentRewards)];
 }
 
+// A pending native prize is the existing earned completion receipt. Consume
+// it only after successful item delivery; a full bag or repeated call pays nothing.
+bool8 NeoClaimSlateportTrainingPrize(void)
+{
+    u16 prize = gSaveBlock2Ptr->frontier.slateportTentPrize;
+    u16 merit = 0, exp = 0;
+    if (prize == ITEM_NONE || !AddBagItem(prize, 1))
+        return FALSE;
+    CopyItemName(prize, gStringVar1);
+    gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_NONE;
+    if (VarGet(VAR_NEO_FERRY_DISPATCH) >= 5)
+    {
+        merit = NeoRangerCreditMerit(NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+        exp = NeoRangerCreditPartnerTraining(NEO_RANGER_SLATEPORT_TRAINING_EXP);
+    }
+    ConvertIntToDecimalStringN(gStringVar2, merit, STR_CONV_MODE_LEFT_ALIGN, 5);
+    ConvertIntToDecimalStringN(gStringVar3, exp, STR_CONV_MODE_LEFT_ALIGN, 5);
+    return TRUE;
+}
 static void GiveSlateportTentPrize(void)
 {
-    if (AddBagItem(gSaveBlock2Ptr->frontier.slateportTentPrize, 1) == TRUE)
-    {
-        CopyItemName(gSaveBlock2Ptr->frontier.slateportTentPrize, gStringVar1);
-        gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_NONE;
-        gSpecialVar_Result = TRUE;
-    }
-    else
-    {
-        gSpecialVar_Result = FALSE;
-    }
+    gSpecialVar_Result = NeoClaimSlateportTrainingPrize();
 }
 
 static void SelectInitialRentalMons(void)

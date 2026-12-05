@@ -42,7 +42,7 @@ GREEN = executable acceptance; YELLOW = partial source/evidence; RED = confirmed
 | W022 | YELLOW | Lilycove Art Museum exhibit refresh | Existing text revised; verify interaction and retreat in ROM |
 | W023 | WHITE | Museum commissions and one-time rewards | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W024 | WHITE | Stern and Coral post-Champion museum doubles | Audit source, implement approved scope, compile and verify runtime acceptance |
-| W025 | WHITE | Battle Tents and Frontier reuse | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W025 | YELLOW | Battle Tents and Frontier reuse | Slateport native three-win rental drill claims existing prize with bounded Merit and registered partner EXP; no extra missions or new IDs; certification, AI overhaul and input-level tests pending |
 | W026 | WHITE | Unused buildings and interiors inventory | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W027 | WHITE | Unused forms/items/battle mechanics audit | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W028 | WHITE | Collectibles and optional encounters | Audit source, implement approved scope, compile and verify runtime acceptance |
@@ -121,3 +121,5 @@ Session 1 CI 47535036533 passed compile, regression and emulator-harness jobs; m
 - Session 1 production 47568475336 and QA 47568572508 both passed all three jobs. Concurrent fa606bf boarding state guard retained. No ordinary-input acceptance claimed.
 - W031 source partial: native land-table survey, exact cumulative weights and denominator, restricted public routes, earned Roxanne channel and native aggregation regression. Hale contact requires first debrief or later earned clearance. Other methods, menu hiding and input-level testing remain pending. No persistent allocations.
 - World G0/Y7/R1/W39; original and QoL unchanged at inspected baseline.
+
+- W025 source partial: native Slateport rental course reuses existing three-win prize receipt; item delivery precedes clearing receipt and granting capped Merit/EXP. 25 Merit and 100 partner EXP are provisional tuning, not a permanent certification. Native claim test covers repeat and cap, no new flags or missions. Full bag and input-level win/loss/save verification pending. World G0/Y8/R1/W38; combined G16/Y155/R3/W78 (252).

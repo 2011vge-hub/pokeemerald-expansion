@@ -5773,11 +5773,27 @@ bool8 CheckAddCoins(void)
 // The normal battle controller awards it during the starter's next
 // eligible battle, so move-learning, evolution, and level-up UI all
 // remain identical to battle-earned experience.
+// Credit existing 16-bit career counters without overflow or save layout changes.
+static u16 NeoRangerCreditCounter(u16 var, u16 requested)
+{
+    u16 old = VarGet(var);
+    u16 actual = min((u32)requested, 0xFFFFu - old);
+    VarSet(var, old + actual);
+    return actual;
+}
+u16 NeoRangerCreditMerit(u16 amount)
+{
+    return NeoRangerCreditCounter(VAR_NEO_RANGER_XP, amount);
+}
+u16 NeoRangerCreditPartnerTraining(u16 amount)
+{
+    return NeoRangerCreditCounter(VAR_NEO_PARTNER_EXP_PENDING, amount);
+}
+
 void NeoRangerCreditMissionTraining(void)
 {
     u16 rank = VarGet(VAR_NEO_RANGER_RANK);
     u16 amount;
-    u32 total;
 
     if (gSpecialVar_0x8004 == 1) // Major story mission
         amount = NEO_RANGER_TRAINING_XP_MAJOR;
@@ -5785,11 +5801,7 @@ void NeoRangerCreditMissionTraining(void)
         amount = NEO_RANGER_TRAINING_XP_ROOKIE
                + min(rank, RANGER_RANK_TOP) * NEO_RANGER_TRAINING_XP_STEP;
 
-    total = VarGet(VAR_NEO_PARTNER_EXP_PENDING) + amount;
-    if (total > 0xFFFF)
-        total = 0xFFFF;
-
-    VarSet(VAR_NEO_PARTNER_EXP_PENDING, total);
+    amount = NeoRangerCreditPartnerTraining(amount);
     ConvertIntToDecimalStringN(gStringVar1, amount, STR_CONV_MODE_LEFT_ALIGN, 4);
     gSpecialVar_Result = amount;
 }

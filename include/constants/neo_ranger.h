@@ -41,6 +41,9 @@
 #define NEO_RANGER_TRAINING_XP_ROOKIE 250
 #define NEO_RANGER_TRAINING_XP_STEP     50
 #define NEO_RANGER_TRAINING_XP_MAJOR 1000
+// Provisional repeatable Slateport rental-course award; no mission count.
+#define NEO_RANGER_SLATEPORT_TRAINING_MERIT 25
+#define NEO_RANGER_SLATEPORT_TRAINING_EXP 100
 
 // Keep disabled until earned entrance and full dungeon traversal are qualified.
 // Build-time release control, not a persistent player flag or hidden cheat.

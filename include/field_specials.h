@@ -41,6 +41,8 @@ bool32 CheckPartyHasSpecies(enum Species);
 bool8 CutMoveRuinValleyCheck(void);
 void CutMoveOpenDottedHoleDoor(void);
 
+u16 NeoRangerCreditMerit(u16 amount);
+u16 NeoRangerCreditPartnerTraining(u16 amount);
 bool8 NeoFortreeHasClearance(void);
 bool8 NeoFortreeCanDescend(void);
 

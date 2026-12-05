@@ -26,8 +26,34 @@
 #include "constants/vars.h"
 #include "test/test.h"
 #include "wild_encounter.h"
+#include "battle_tent.h"
 
 #if !IS_FRLG
+TEST("Neo Slateport training prize consumes receipt and credits bounded Merit and EXP once")
+{
+    SetBagItemsPointers();
+    ClearBag();
+    VarSet(VAR_NEO_FERRY_DISPATCH, 5);
+    VarSet(VAR_NEO_RANGER_XP, 0xFFFF - 10);
+    VarSet(VAR_NEO_PARTNER_EXP_PENDING, 0xFFFF - 20);
+    VarSet(VAR_NEO_RANGER_MISSIONS, 1);
+    gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_FULL_HEAL;
+    EXPECT(NeoClaimSlateportTrainingPrize());
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.slateportTentPrize, ITEM_NONE);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 0xFFFF);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 0xFFFF);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_MISSIONS), 1);
+    VarSet(VAR_NEO_RANGER_XP, 0);
+    VarSet(VAR_NEO_PARTNER_EXP_PENDING, 0);
+    EXPECT(!NeoClaimSlateportTrainingPrize());
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 0);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 0);
+    gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_FULL_HEAL;
+    EXPECT(NeoClaimSlateportTrainingPrize());
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), NEO_RANGER_SLATEPORT_TRAINING_EXP);
+}
+
 TEST("Neo ecological survey aggregates native land slots and rejects missing tables")
 {
     static const struct WildPokemon mons[NUM_LAND_MONS_ENCOUNTER_SLOTS] =
