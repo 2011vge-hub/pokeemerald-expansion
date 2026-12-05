@@ -556,26 +556,44 @@ NeoNav_Roxanne:
 	pokenavcall NeoNav_RoxanneIntroText
 	waitmessage
 	closemessage
-	special NeoRangerBufferLandSurvey
-	goto_if_eq VAR_RESULT, FALSE, NeoNav_RoxanneNoData
+NeoNav_RoxanneMethod:
+	multichoice 0, 0, MULTI_NEO_SURVEY_METHOD, FALSE
+	goto_if_ge VAR_RESULT, 5, NeoNav_Home
+	copyvar VAR_0x8005, VAR_RESULT
+	setvar VAR_0x8006, 0
+NeoNav_RoxanneNext:
+	special NeoRangerBufferSurveyRow
+	goto_if_eq VAR_RESULT, FALSE, NeoNav_RoxanneEnd
 	msgbox NeoNav_RoxanneSurveyText, MSGBOX_DEFAULT
-	goto NeoLog_Close
+	msgbox NeoNav_RoxanneMoreText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, NeoNav_RoxanneMethod
+	addvar VAR_0x8006, 1
+	goto NeoNav_RoxanneNext
+NeoNav_RoxanneEnd:
+	goto_if_eq VAR_0x8006, 0, NeoNav_RoxanneNoData
+	msgbox NeoNav_RoxanneFinishedText, MSGBOX_DEFAULT
+	goto NeoNav_RoxanneMethod
 NeoNav_RoxanneNoData:
 	msgbox NeoNav_RoxanneNoDataText, MSGBOX_DEFAULT
-	goto NeoLog_Close
+	goto NeoNav_RoxanneMethod
 NeoNav_RoxanneIntroText:
-	.string "ROXANNE: Field survey service.\n"
-	.string "Let me check the local records.$"
+	.string "ROXANNE: Field survey service.\p"
+	.string "Choose an encounter method.\n"
+	.string "Rates are base slot weights.$"
 NeoNav_RoxanneSurveyText:
-	.string "Common land encounter:\n"
-	.string "{STR_VAR_1}\p"
-	.string "Base table weight: {STR_VAR_2}/{STR_VAR_3}\p"
+	.string "{STR_VAR_1}\n"
+	.string "Levels: {STR_VAR_3}\p"
+	.string "Base weight: {STR_VAR_2}\p"
 	.string "Lures and abilities can change\n"
-	.string "the actual encounters.$"
+	.string "actual encounters.$"
+NeoNav_RoxanneMoreText:
+	.string "Read the next species?$"
+NeoNav_RoxanneFinishedText:
+	.string "End of this method's survey.$"
 NeoNav_RoxanneNoDataText:
-	.string "No public land survey for here.\p"
-	.string "Try an open route with wild\n"
-	.string "POKéMON on land.$"
+	.string "No accessible public data here.\p"
+	.string "Check your gear or try another\n"
+	.string "route or encounter method.$"
 NeoNav_May:
 	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, NeoNav_NoSignal
 	goto_if_set FLAG_NEO_MAY_REVEALED, NeoNav_NoSignal

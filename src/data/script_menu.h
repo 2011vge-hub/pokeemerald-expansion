@@ -1173,6 +1173,14 @@ static const struct MenuAction sNeoNavTips[] = {
     {gText_Exit},
 };
 
+static const struct MenuAction sNeoSurveyMethod[] = {
+    {COMPOUND_STRING("LAND")},
+    {COMPOUND_STRING("SURF")},
+    {COMPOUND_STRING("OLD ROD")},
+    {COMPOUND_STRING("GOOD ROD")},
+    {COMPOUND_STRING("SUPER ROD")},
+    {gText_Exit},
+};
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
@@ -1340,6 +1348,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_NEO_NAV_COMMS_NESSA] = MULTICHOICE(sNeoNavCommsNessa),
     [MULTI_NEO_NAV_COMMS_VERN] = MULTICHOICE(sNeoNavCommsVern),
     [MULTI_NEO_NAV_TIPS] = MULTICHOICE(sNeoNavTips),
+    [MULTI_NEO_SURVEY_METHOD] = MULTICHOICE(sNeoSurveyMethod),
 };
 
 const u8 *const gStdStrings[] =

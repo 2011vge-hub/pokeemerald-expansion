@@ -97,6 +97,32 @@ TEST("Neo Slateport training prize consumes receipt and credits bounded Merit an
     EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), NEO_RANGER_SLATEPORT_TRAINING_EXP);
 }
 
+TEST("Neo ecological survey lists unique species level ranges and rod-specific slots")
+{
+    static const struct WildPokemon mons[NUM_LAND_MONS_ENCOUNTER_SLOTS] =
+    {
+        {2, 5, SPECIES_POOCHYENA}, {7, 4, SPECIES_POOCHYENA},
+        {10, 12, SPECIES_ZIGZAGOON}, {11, 14, SPECIES_ZIGZAGOON},
+        {15, 18, SPECIES_MAGIKARP}, {20, 22, SPECIES_GOLDEEN},
+        {20, 22, SPECIES_GOLDEEN}, {20, 22, SPECIES_GOLDEEN},
+        {20, 22, SPECIES_GOLDEEN}, {20, 22, SPECIES_GOLDEEN}
+    };
+    const struct WildPokemonInfo info = {20, mons};
+    struct NeoSurveyRow row;
+    EXPECT(NeoGetSurveyTableRow(&info, NEO_SURVEY_LAND, 0, &row));
+    EXPECT_EQ(row.species, SPECIES_POOCHYENA);
+    EXPECT_EQ(row.minLevel, 2);
+    EXPECT_EQ(row.maxLevel, 7);
+    EXPECT(NeoGetSurveyTableRow(&info, NEO_SURVEY_LAND, 1, &row));
+    EXPECT_EQ(row.species, SPECIES_ZIGZAGOON);
+    EXPECT_EQ(row.maxLevel, 14);
+    EXPECT(NeoGetSurveyTableRow(&info, NEO_SURVEY_OLD_ROD, 0, &row));
+    EXPECT_EQ(row.species, SPECIES_POOCHYENA);
+    EXPECT_EQ(row.weight, row.total);
+    EXPECT(!NeoGetSurveyTableRow(&info, NEO_SURVEY_OLD_ROD, 1, &row));
+    EXPECT(!NeoGetSurveyTableRow(&info, 255, 0, &row));
+}
+
 TEST("Neo ecological survey aggregates native land slots and rejects missing tables")
 {
     static const struct WildPokemon mons[NUM_LAND_MONS_ENCOUNTER_SLOTS] =

@@ -133,3 +133,5 @@ Session 1 CI 47535036533 passed compile, regression and emulator-harness jobs; m
 ### Master Initiative Session 3 — earned contact filtering
 - Baseline f94734b corrective run 47574009435 passed compile, engine regression and emulator harness; 47572872310 also passed; earlier 47573844833/47573946214 failed engine regression. No ordinary-input acceptance inferred.
 - W029 remains YELLOW: native contact panel filters unavailable entries while mapping visible row to original script index; Steven registration uses existing flag after actual Devon dialogue, with earned Null debrief recovery. May is removed after reveal or debrief, not merely unreachable on call. Added 512-mask regression. No new save fields, flag numbers or trainer allocations.
+
+- W031 remains YELLOW: native row iterator aggregates unique species and level ranges across land/water/individual rod tables with engine thresholds; equipment and public-route checks, method selector and paged species display. Water deliberately gated to actual Neo debrief authorization; rock/hidden/special encounters excluded. New native fixture pending CI. No new persistent state.

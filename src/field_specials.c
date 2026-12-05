@@ -5817,6 +5817,24 @@ void NeoRangerBufferLandSurvey(void)
     ConvertIntToDecimalStringN(gStringVar3, survey.total, STR_CONV_MODE_LEFT_ALIGN, 5);
     gSpecialVar_Result = TRUE;
 }
+void NeoRangerBufferSurveyRow(void)
+{
+    struct NeoSurveyRow row;
+    u8 buf[6];
+    gSpecialVar_Result = FALSE;
+    if (!NeoGetCurrentSurveyRow(gSpecialVar_0x8005, gSpecialVar_0x8006, &row))
+        return;
+    StringCopy(gStringVar1, gSpeciesInfo[row.species].speciesName);
+    ConvertIntToDecimalStringN(gStringVar2, row.weight, STR_CONV_MODE_LEFT_ALIGN, 5);
+    StringAppend(gStringVar2, COMPOUND_STRING("/"));
+    ConvertIntToDecimalStringN(buf, row.total, STR_CONV_MODE_LEFT_ALIGN, 5);
+    StringAppend(gStringVar2, buf);
+    ConvertIntToDecimalStringN(gStringVar3, row.minLevel, STR_CONV_MODE_LEFT_ALIGN, 3);
+    StringAppend(gStringVar3, COMPOUND_STRING("-"));
+    ConvertIntToDecimalStringN(buf, row.maxLevel, STR_CONV_MODE_LEFT_ALIGN, 3);
+    StringAppend(gStringVar3, buf);
+    gSpecialVar_Result = TRUE;
+}
 bool8 NeoFortreeHasClearance(void)
 {
     return FlagGet(FLAG_BADGE06_GET)
