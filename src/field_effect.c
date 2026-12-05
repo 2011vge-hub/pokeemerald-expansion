@@ -1485,6 +1485,13 @@ void ReturnToFieldFromFlyMapSelect(void)
     gFieldCallback = FieldCallback_UseFly;
 }
 
+void ReturnToFieldFromRangerFlyMapSelect(void)
+{
+    // The native flight animation works without presenting a party Pokémon.
+    gSkipShowMonAnim = TRUE;
+    ReturnToFieldFromFlyMapSelect();
+}
+
 void FieldCallback_UseFly(void)
 {
     FadeInFromBlack();

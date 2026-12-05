@@ -439,12 +439,36 @@ NeoNav_StevenDewfordText:
 NeoNav_Contacts::
 	lockall
 NeoNav_Home:
+	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, NeoNav_HomeWithFly
 	multichoice 0, 0, MULTI_NEO_NAV_HOME, FALSE
 	switch VAR_RESULT
 	case 0, NeoNav_MissionLog
 	case 1, NeoNav_Comms
 	case 2, NeoNav_Tips
 	goto NeoLog_Close
+
+NeoNav_HomeWithFly:
+	multichoice 0, 0, MULTI_NEO_NAV_HOME_FLY, FALSE
+	switch VAR_RESULT
+	case 0, NeoNav_MissionLog
+	case 1, NeoNav_Comms
+	case 2, NeoNav_Tips
+	case 3, NeoNav_Fly
+	goto NeoLog_Close
+
+NeoNav_Fly:
+	callnative NeoRanger_CheckFly
+	goto_if_eq VAR_RESULT, FALSE, NeoNav_FlyUnavailable
+	fadescreen FADE_TO_BLACK
+	releaseall
+	callnative NeoRanger_OpenFlyMap
+	end
+
+NeoNav_FlyUnavailable:
+	msgbox NeoNav_FlyUnavailableText, MSGBOX_DEFAULT
+	goto NeoNav_Home
+NeoNav_FlyUnavailableText:
+	.string "FLY cannot be used here.$"
 
 NeoNav_Comms:
 	checkplayergender

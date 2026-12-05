@@ -1149,6 +1149,13 @@ static const struct MenuAction sNeoNavHome[] = {
     {COMPOUND_STRING("REGIONAL TIPS")},
     {gText_Exit},
 };
+static const struct MenuAction sNeoNavHomeFly[] = {
+    {COMPOUND_STRING("MISSION LOG")},
+    {COMPOUND_STRING("COMMUNICATIONS")},
+    {COMPOUND_STRING("REGIONAL TIPS")},
+    {COMPOUND_STRING("FLY")},
+    {gText_Exit},
+};
 static const struct MenuAction sNeoNavCommsNessa[] = {
     {COMPOUND_STRING("CMDR. HALE")},
     {COMPOUND_STRING("NESSA")},
@@ -1328,6 +1335,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_HOF_EGGS_VICTORIES_QUIT]                    = MULTICHOICE(sMultichoiceList_HOF_Eggs_Victories_Quit),
     [MULTI_NEO_RANGER_CONTACTS]                        = MULTICHOICE(sNeoRangerContacts),
     [MULTI_NEO_NAV_HOME] = MULTICHOICE(sNeoNavHome),
+    [MULTI_NEO_NAV_HOME_FLY] = MULTICHOICE(sNeoNavHomeFly),
     [MULTI_NEO_NAV_COMMS_NESSA] = MULTICHOICE(sNeoNavCommsNessa),
     [MULTI_NEO_NAV_COMMS_VERN] = MULTICHOICE(sNeoNavCommsVern),
     [MULTI_NEO_NAV_TIPS] = MULTICHOICE(sNeoNavTips),

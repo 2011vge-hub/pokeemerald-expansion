@@ -455,7 +455,7 @@ static void DrawMultichoiceMenuDynamic(u8 left, u8 top, u8 argc, struct ListMenu
 // cleanup task. No independent palette load, sprite allocation or save data.
 static bool32 IsNeoNavPanel(u8 id)
 {
-    return id == MULTI_NEO_NAV_HOME || id == MULTI_NEO_NAV_COMMS_NESSA
+    return id == MULTI_NEO_NAV_HOME || id == MULTI_NEO_NAV_HOME_FLY || id == MULTI_NEO_NAV_COMMS_NESSA
         || id == MULTI_NEO_NAV_COMMS_VERN || id == MULTI_NEO_NAV_TIPS;
 }
 
@@ -520,7 +520,7 @@ static void DrawNeoNavPanel(u8 id, bool8 ignoreBPress, u8 cursorPos, const struc
 
     for (u8 i = 0; i < count; i++)
     {
-        u8 kind = i == count - 1 ? 3 : id == MULTI_NEO_NAV_HOME ? i
+        u8 kind = i == count - 1 ? 3 : (id == MULTI_NEO_NAV_HOME || id == MULTI_NEO_NAV_HOME_FLY) ? min(i, 2)
             : id == MULTI_NEO_NAV_TIPS ? 2 : 1;
         DrawNeoNavIcon(windowId, i, kind);
         AddTextPrinterParameterized(windowId, FONT_NORMAL, actions[i].text, 29, 33 + i * 16, TEXT_SKIP_DRAW, NULL);

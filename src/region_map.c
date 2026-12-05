@@ -21,6 +21,7 @@
 #include "fldeff.h"
 #include "regions.h"
 #include "region_map.h"
+#include "script.h"
 #include "decompress.h"
 #include "constants/region_map_sections.h"
 #include "heal_location.h"
@@ -81,6 +82,7 @@ static EWRAM_DATA struct {
 } *sFlyMap = NULL;
 
 static bool32 sDrawFlyDestTextWindow;
+static EWRAM_DATA bool8 sRangerFlyMap = FALSE;
 
 static u8 ProcessRegionMapInput_Full(void);
 static u8 MoveRegionMapCursor_Full(void);
@@ -1942,6 +1944,34 @@ bool32 IsEventIslandMapSecId(mapsec_u8_t mapSecId)
     return FALSE;
 }
 
+void NeoRanger_CheckFly(struct ScriptContext *ctx)
+{
+    (void)ctx;
+    gSpecialVar_Result = !IS_FRLG && FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE)
+        && SetUpFieldMove_Fly() && !IsOverworldLinkActive()
+        && GetRegionMapType(gMapHeader.regionMapSectionId) == REGION_MAP_HOENN;
+}
+
+void NeoRanger_OpenFlyMap(struct ScriptContext *ctx)
+{
+    (void)ctx;
+    sRangerFlyMap = TRUE;
+    CleanupOverworldWindowsAndTilemaps();
+    SetMainCallback2(CB2_OpenFlyMap);
+}
+
+static bool32 RangerFlyDestinationAllowed(const struct RegionMap *map)
+{
+    if (map->mapSecType != MAPSECTYPE_CITY_CANFLY)
+        return FALSE;
+    if (map->mapSecId == MAPSEC_PACIFIDLOG_TOWN && !FlagGet(FLAG_BADGE07_GET))
+        return FALSE;
+    if ((map->mapSecId == MAPSEC_SOOTOPOLIS_CITY || map->mapSecId == MAPSEC_EVER_GRANDE_CITY)
+        && !FlagGet(FLAG_BADGE08_GET))
+        return FALSE;
+    return TRUE;
+}
+
 void CB2_OpenFlyMap(void)
 {
     switch (gMain.state)
@@ -1960,7 +1990,8 @@ void CB2_OpenFlyMap(void)
         sFlyMap = Alloc(sizeof(*sFlyMap));
         if (sFlyMap == NULL)
         {
-            SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);
+            SetMainCallback2(sRangerFlyMap ? CB2_ReturnToFieldFadeFromBlack : CB2_ReturnToFieldWithOpenMenu);
+            sRangerFlyMap = FALSE;
         }
         else
         {
@@ -2459,7 +2490,8 @@ static void CB_HandleFlyMapInput(void)
             DrawFlyDestTextWindow();
             break;
         case MAP_INPUT_A_BUTTON:
-            if (sFlyMap->regionMap.mapSecType == MAPSECTYPE_CITY_CANFLY || sFlyMap->regionMap.mapSecType == MAPSECTYPE_BATTLE_FRONTIER)
+            if (sRangerFlyMap ? RangerFlyDestinationAllowed(&sFlyMap->regionMap)
+                : (sFlyMap->regionMap.mapSecType == MAPSECTYPE_CITY_CANFLY || sFlyMap->regionMap.mapSecType == MAPSECTYPE_BATTLE_FRONTIER))
             {
                 m4aSongNumStart(SE_SELECT);
                 sFlyMap->choseFlyLocation = TRUE;
@@ -2492,12 +2524,16 @@ static void CB_ExitFlyMap(void)
                 struct RegionMap* tempRegionMap = &sFlyMap->regionMap;
 
                 SetFlyDestination(tempRegionMap);
-                ReturnToFieldFromFlyMapSelect();
+                if (sRangerFlyMap)
+                    ReturnToFieldFromRangerFlyMapSelect();
+                else
+                    ReturnToFieldFromFlyMapSelect();
             }
             else
             {
-                SetMainCallback2(CB2_ReturnToPartyMenuFromFlyMap);
+                SetMainCallback2(sRangerFlyMap ? CB2_ReturnToFieldFadeFromBlack : CB2_ReturnToPartyMenuFromFlyMap);
             }
+            sRangerFlyMap = FALSE;
             TRY_FREE_AND_SET_NULL(sFlyMap);
             FreeAllWindowBuffers();
         }
