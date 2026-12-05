@@ -12,7 +12,7 @@ Created December 3, 2026. Companion to [Build 27 master tracker](neo_emerald_bui
 
 | ID | Status | Priority | Objective | Acceptance criteria |
 | --- | --- | --- | --- | --- |
-| Q001 | GREEN | P0 | Qualify latest production CI | Retrieve runs 47156224024 and 47157729035; resolve compile, linker, test, validator and emulator failures; record job IDs. |
+| Q001 | RED | P0 | Qualify latest production CI | Retrieve runs 47156224024 and 47157729035; resolve compile, linker, test, validator and emulator failures; record job IDs. |
 | Q002 | WHITE | P0 | Fresh-start campaign traversal | Execute Mossdeep through six badges, archive and Fortree without debug flags or impossible warps. |
 | Q003 | YELLOW | P0 | Existing-save compatibility | Load private Build 26/27 saves in current ROM; preserve party, PC, inventory, badges, location and mission credit. |
 | Q004 | WHITE | P0 | Mission dependency graph | Enumerate all required flags, variables, trainer victories and map gates; identify unreachable and circular states. |
@@ -354,3 +354,7 @@ Retrieve current CI and fix failures; qualify Running Shoes, native Ranger conta
 ### Build 27.4 Session 2 evidence
 
 CI 47535036533 on 9aba5e7 passed all three jobs. Named Sunny Day and Tailwind tests passed in targeted and full suites; full regression 5495 passed. Existing AI bad-move branch already penalizes a fourth Spikes layer; add a test using native player-side starting hazards and Basic Trainer plus Powerful Status. Dewford shared entrance visibility previously required only six badges; now requires debrief and final campaign authorization, retaining existing seventh-badge access and early survey dialogue. No final authorization setter; native entrance/legacy inside-Gym retreat remains to qualify. No row status changes pending objective acceptance.
+
+### Build 27.4 Session 3 evidence
+
+47537442436 compile/emulator passed; full and focused engine jobs failed only the new saturated-Spikes fixture (FINALLY without PARAMETRIZE, unmatched ability popup diagnostic). Replace FINALLY with THEN as in native starting-status tests, explicitly choose non-popup active abilities; do not change battle AI. Add native Dewford destination predicate matching the script authorization and test all 512 combinations, legacy badge access and reciprocal Gym destinations. Add Sky Pillar access predicate and test 16 combinations including history-only and postgame, plus summit retreat pair. Diagnostic engine tests are not earned progression. CI pending. Do not promote Q001 on latest failure.

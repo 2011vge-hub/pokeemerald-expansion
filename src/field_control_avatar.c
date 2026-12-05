@@ -1154,6 +1154,25 @@ static bool8 TryDoorWarp(struct MapPosition *position, u16 metatileBehavior, enu
 }
 
 #if !IS_FRLG
+// Authorization is required at the actual destination warp, not only at its door.
+bool32 NeoCanEnterBrawlyGym(void)
+{
+    return FlagGet(FLAG_BADGE01_GET) && FlagGet(FLAG_BADGE02_GET)
+        && FlagGet(FLAG_BADGE03_GET) && FlagGet(FLAG_BADGE04_GET)
+        && FlagGet(FLAG_BADGE05_GET) && FlagGet(FLAG_BADGE06_GET)
+        && (FlagGet(FLAG_BADGE07_GET)
+            || (FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE)
+                && FlagGet(FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED)));
+}
+
+// Preliminary assignment access is not earned summit or ritual completion.
+bool32 NeoCanEnterSkyPillar(void)
+{
+    return FlagGet(FLAG_SYS_GAME_CLEAR)
+        || (FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE)
+            && FlagGet(FLAG_NEO_PYRE_INVESTIGATION_COMPLETE));
+}
+
 // Downward security warps must agree with the persistent door and wave state.
 // Upward retreat is intentionally unrestricted, including older save files.
 bool32 NeoNullCanUseFloorWarp(u16 layoutId, u8 warpId)
@@ -1184,23 +1203,24 @@ static s8 GetWarpEventAtPosition(struct MapHeader *mapHeader, u16 x, u16 y, u8 e
         if ((u16)warpEvent->x == x && (u16)warpEvent->y == y
             && (warpEvent->elevation == elevation || warpEvent->elevation == ELEVATION_TRANSITION))
         {
-            // Dewford is the seventh Gym. Gate the destination, including its underground entrance.
+            // Dewford is the seventh Gym. Gate only entry, never retreat.
             if (mapHeader == &gMapHeader
                 && warpEvent->mapGroup == MAP_GROUP(MAP_DEWFORD_TOWN_GYM)
                 && warpEvent->mapNum == MAP_NUM(MAP_DEWFORD_TOWN_GYM)
+#if !IS_FRLG
+                && !NeoCanEnterBrawlyGym())
+#else
                 && (!FlagGet(FLAG_BADGE01_GET) || !FlagGet(FLAG_BADGE02_GET)
                     || !FlagGet(FLAG_BADGE03_GET) || !FlagGet(FLAG_BADGE04_GET)
                     || !FlagGet(FLAG_BADGE05_GET) || !FlagGet(FLAG_BADGE06_GET)))
+#endif
                 return WARP_ID_NONE;
 
 #if !IS_FRLG
-            // The preliminary Sky Pillar assignment is distinct from the later
-            // ritual. Preserve postgame access; block stale open tiles otherwise.
+            // Block stale open tiles; a history interaction is not authorization.
             if (mapHeader == &gMapHeader
                 && mapHeader->mapLayoutId == LAYOUT_SKY_PILLAR_OUTSIDE && i == 1
-                && !FlagGet(FLAG_SYS_GAME_CLEAR)
-                && (!FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE)
-                    || !FlagGet(FLAG_NEO_PYRE_INVESTIGATION_COMPLETE)))
+                && !NeoCanEnterSkyPillar())
                 return WARP_ID_NONE;
 
             // Also gate the warp itself; stale/open cached tiles cannot bypass clearance.

@@ -456,12 +456,12 @@ AI_SINGLE_BATTLE_TEST("Neo AI attacks instead of adding a fourth layer of Spikes
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SPIKES) == EFFECT_SPIKES);
         AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_POWERFUL_STATUS);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MAGIKARP) { Ability(ABILITY_SWIFT_SWIM); Moves(MOVE_CELEBRATE); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_SKARMORY) { Moves(MOVE_SPIKES, MOVE_AERIAL_ACE); }
+        OPPONENT(SPECIES_SKARMORY) { Ability(ABILITY_KEEN_EYE); Moves(MOVE_SPIKES, MOVE_AERIAL_ACE); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, MOVE_AERIAL_ACE); }
-    } FINALLY {
+    } THEN {
         ResetStartingStatuses();
     }
 }

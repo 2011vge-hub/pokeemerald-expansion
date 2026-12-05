@@ -213,6 +213,57 @@ static void CheckWarp(u16 fromMap, u8 index, u16 expectedMap, u8 expectedIndex, 
     EXPECT_EQ(gSaveBlock1Ptr->pos.y, y);
 }
 
+TEST("Neo Brawly entry requires earned authorization and preserves seventh badge saves")
+{
+    static const u16 flags[] = {
+        FLAG_BADGE01_GET, FLAG_BADGE02_GET, FLAG_BADGE03_GET,
+        FLAG_BADGE04_GET, FLAG_BADGE05_GET, FLAG_BADGE06_GET,
+        FLAG_BADGE07_GET, FLAG_NEO_NULL_DEBRIEF_DONE,
+        FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED,
+    };
+    for (u32 mask = 0; mask < (1u << ARRAY_COUNT(flags)); mask++)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+        {
+            if (mask & (1u << i))
+                FlagSet(flags[i]);
+            else
+                FlagClear(flags[i]);
+        }
+        EXPECT_EQ(NeoCanEnterBrawlyGym(),
+            (mask & 63) == 63 && ((mask & 64) || (mask & 384) == 384));
+    }
+    for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+        FlagClear(flags[i]);
+    // Verify destination indices without interpreting diagnostic warps as gameplay.
+    CheckWarp(MAP_GRANITE_CAVE_B2F, 6, MAP_DEWFORD_TOWN_GYM, 0, 5, 27);
+    CheckWarp(MAP_DEWFORD_TOWN_GYM, 0, MAP_GRANITE_CAVE_B2F, 6, 20, 14);
+    CheckWarp(MAP_DEWFORD_TOWN_GYM, 1, MAP_GRANITE_CAVE_B2F, 6, 20, 14);
+}
+
+TEST("Neo Sky Pillar preliminary access ignores history and preserves postgame")
+{
+    static const u16 flags[] = {
+        FLAG_NEO_NULL_DEBRIEF_DONE, FLAG_NEO_PYRE_INVESTIGATION_COMPLETE,
+        FLAG_SYS_GAME_CLEAR, FLAG_NEO_SKY_HISTORY_READ,
+    };
+    for (u32 mask = 0; mask < (1u << ARRAY_COUNT(flags)); mask++)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+        {
+            if (mask & (1u << i))
+                FlagSet(flags[i]);
+            else
+                FlagClear(flags[i]);
+        }
+        EXPECT_EQ(NeoCanEnterSkyPillar(), (mask & 4) != 0 || (mask & 3) == 3);
+    }
+    for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+        FlagClear(flags[i]);
+    CheckWarp(MAP_SKY_PILLAR_5F, 1, MAP_SKY_PILLAR_TOP, 0, 16, 14);
+    CheckWarp(MAP_SKY_PILLAR_TOP, 0, MAP_SKY_PILLAR_5F, 1, 10, 1);
+}
+
 TEST("Neo Null floor arrival names distinguish all three floors")
 {
     static const u16 maps[] = {MAP_FORTREE_NULL_BASE_B1F, MAP_FORTREE_NULL_BASE_B2F, MAP_FORTREE_NULL_BASE_B3F};
