@@ -5640,6 +5640,31 @@ bool32 AI_ShouldSetUpHazards(enum BattlerId battlerAtk, enum BattlerId battlerDe
 
     if (IsBattleMoveStatus(move))
     {
+        // A hazard that cannot add another layer must not receive a setup
+        // bonus (including AI_FLAG_POWERFUL_STATUS). Use the actual target
+        // side, independent of the active defender or ability bypass.
+        enum BattleSide targetSide = GetBattlerSide(GetOppositeBattler(battlerAtk));
+        switch (GetMoveEffect(move))
+        {
+        case EFFECT_SPIKES:
+            if (gSideTimers[targetSide].spikesAmount >= 3)
+                return FALSE;
+            break;
+        case EFFECT_TOXIC_SPIKES:
+            if (gSideTimers[targetSide].toxicSpikesAmount >= 2)
+                return FALSE;
+            break;
+        case EFFECT_STEALTH_ROCK:
+            if (IsHazardOnSide(targetSide, HAZARDS_STEALTH_ROCK))
+                return FALSE;
+            break;
+        case EFFECT_STICKY_WEB:
+            if (IsHazardOnSide(targetSide, HAZARDS_STICKY_WEB))
+                return FALSE;
+            break;
+        default:
+            break;
+        }
         if (HasMoveWithEffect(battlerDef, EFFECT_MAGIC_COAT))
             return FALSE;
         if (DoesBattlerIgnoreAbilityChecks(battlerAtk, aiData->abilities[battlerAtk], move))
