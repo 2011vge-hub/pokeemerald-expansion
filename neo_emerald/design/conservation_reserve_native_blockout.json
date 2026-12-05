@@ -1,0 +1,65 @@
+{
+  "status": "isolated native terrain blockout, not release",
+  "source": "a7871bea93bbccecb9dd17b75353b79f69fbd2c4",
+  "baseline": [
+    {
+      "zone": "Northwest",
+      "cells": 1600,
+      "zeroCollision": 820,
+      "elevation3ZeroCollision": 344
+    },
+    {
+      "zone": "North",
+      "cells": 1600,
+      "zeroCollision": 959,
+      "elevation3ZeroCollision": 689
+    },
+    {
+      "zone": "Southwest",
+      "cells": 1600,
+      "zeroCollision": 847,
+      "elevation3ZeroCollision": 715
+    },
+    {
+      "zone": "South",
+      "cells": 1600,
+      "zeroCollision": 771,
+      "elevation3ZeroCollision": 686
+    },
+    {
+      "zone": "Northeast",
+      "cells": 1600,
+      "zeroCollision": 886,
+      "elevation3ZeroCollision": 733
+    },
+    {
+      "zone": "Southeast",
+      "cells": 1600,
+      "zeroCollision": 808,
+      "elevation3ZeroCollision": 593
+    }
+  ],
+  "baselineZeroCollision": 5091,
+  "newTotalZeroCollision": 5899,
+  "oldSoutheastWidth": 40,
+  "newSoutheastWidth": 80,
+  "height": 40,
+  "newElevation3CellsReachableFromSeam": 344,
+  "seam": {
+    "x": [
+      32,
+      47
+    ],
+    "y": [
+      12,
+      13
+    ]
+  },
+  "method": "zero collision bits are a geometric proxy, not proof of traversal; cloned native Southwest terrain without its events, closed perimeter; existing Southeast map ID, event coordinates, connections, encounter table and warp indices unchanged",
+  "pending": [
+    "Native compile and emulator traversal",
+    "Terrain polish and unique habitat encounter tables",
+    "Staged access audit",
+    "Complete three-times-area expansion"
+  ]
+}
