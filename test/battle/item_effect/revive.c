@@ -303,7 +303,7 @@ SINGLE_BATTLE_TEST("Neo enemy Max Revive restores the selected fainted opponent 
     } THEN {
         EXPECT_EQ(opponent->species, SPECIES_WYNAUT);
         EXPECT_EQ(opponent->hp, 200);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT][1], MON_DATA_HP), 150);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT_A][1], MON_DATA_HP), 150);
     }
 }
 
@@ -322,8 +322,8 @@ AI_SINGLE_BATTLE_TEST("Neo autonomous enemy Max Revive chooses fainted bench mon
     } WHEN {
         TURN { MOVE(player, MOVE_SPLASH); }
     } THEN {
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT][1], MON_DATA_HP), 200);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT][2], MON_DATA_HP), 150);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT_A][1], MON_DATA_HP), 200);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT_A][2], MON_DATA_HP), 150);
         EXPECT_EQ(opponent->hp, 200);
         EXPECT_EQ(gBattleHistory->trainerItems[0], ITEM_NONE);
         EXPECT_EQ(gBattleHistory->trainerItems[1], ITEM_FULL_RESTORE);

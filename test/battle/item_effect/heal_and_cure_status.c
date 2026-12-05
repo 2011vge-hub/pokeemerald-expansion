@@ -255,7 +255,7 @@ AI_SINGLE_BATTLE_TEST("Neo autonomous enemy Full Restore heals active target and
     } THEN {
         EXPECT_EQ(opponent->hp, 400);
         EXPECT_EQ(opponent->status1, STATUS1_NONE);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT][1], MON_DATA_HP), 150);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT_A][1], MON_DATA_HP), 150);
         EXPECT_EQ(gBattleHistory->trainerItems[0], ITEM_NONE);
         EXPECT_EQ(gBattleHistory->trainerItems[1], ITEM_MAX_REVIVE);
     }
