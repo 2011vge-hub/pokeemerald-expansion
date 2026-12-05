@@ -205,6 +205,16 @@ DewfordTown_Gym_EventScript_BrawlyRematch::
 	end
 
 DewfordTown_Gym_EventScript_Takao::
+	goto_if_unset FLAG_BADGE01_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE02_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE03_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE04_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE05_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE06_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_set FLAG_BADGE07_GET, DewfordTown_Gym_NeoTakaoReady
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, DewfordTown_Gym_NeoTraineeClosed
+DewfordTown_Gym_NeoTakaoReady:
 	trainerbattle_single TRAINER_TAKAO, DewfordTown_Gym_Text_TakaoIntro, DewfordTown_Gym_Text_TakaoDefeat, DewfordTown_Gym_EventScript_TakaoBrightenRoom
 	msgbox DewfordTown_Gym_Text_TakaoPostBattle, MSGBOX_AUTOCLOSE
 	end
@@ -215,6 +225,16 @@ DewfordTown_Gym_EventScript_TakaoBrightenRoom::
 	end
 
 DewfordTown_Gym_EventScript_Jocelyn::
+	goto_if_unset FLAG_BADGE01_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE02_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE03_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE04_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE05_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE06_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_set FLAG_BADGE07_GET, DewfordTown_Gym_NeoJocelynReady
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, DewfordTown_Gym_NeoTraineeClosed
+DewfordTown_Gym_NeoJocelynReady:
 	trainerbattle_single TRAINER_JOCELYN, DewfordTown_Gym_Text_JocelynIntro, DewfordTown_Gym_Text_JocelynDefeat, DewfordTown_Gym_EventScript_JocelynBrightenRoom
 	msgbox DewfordTown_Gym_Text_JocelynPostBattle, MSGBOX_AUTOCLOSE
 	end
@@ -225,6 +245,16 @@ DewfordTown_Gym_EventScript_JocelynBrightenRoom::
 	end
 
 DewfordTown_Gym_EventScript_Laura::
+	goto_if_unset FLAG_BADGE01_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE02_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE03_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE04_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE05_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE06_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_set FLAG_BADGE07_GET, DewfordTown_Gym_NeoLauraReady
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, DewfordTown_Gym_NeoTraineeClosed
+DewfordTown_Gym_NeoLauraReady:
 	trainerbattle_single TRAINER_LAURA, DewfordTown_Gym_Text_LauraIntro, DewfordTown_Gym_Text_LauraDefeat, DewfordTown_Gym_EventScript_LauraBrightenRoom
 	msgbox DewfordTown_Gym_Text_LauraPostBattle, MSGBOX_AUTOCLOSE
 	end
@@ -235,6 +265,16 @@ DewfordTown_Gym_EventScript_LauraBrightenRoom::
 	end
 
 DewfordTown_Gym_EventScript_Brenden::
+	goto_if_unset FLAG_BADGE01_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE02_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE03_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE04_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE05_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE06_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_set FLAG_BADGE07_GET, DewfordTown_Gym_NeoBrendenReady
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, DewfordTown_Gym_NeoTraineeClosed
+DewfordTown_Gym_NeoBrendenReady:
 	trainerbattle_single TRAINER_BRENDEN, DewfordTown_Gym_Text_BrendenIntro, DewfordTown_Gym_Text_BrendenDefeat, DewfordTown_Gym_EventScript_BrendenBrightenRoom
 	msgbox DewfordTown_Gym_Text_BrendenPostBattle, MSGBOX_AUTOCLOSE
 	end
@@ -245,6 +285,16 @@ DewfordTown_Gym_EventScript_BrendenBrightenRoom::
 	end
 
 DewfordTown_Gym_EventScript_Cristian::
+	goto_if_unset FLAG_BADGE01_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE02_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE03_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE04_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE05_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE06_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_set FLAG_BADGE07_GET, DewfordTown_Gym_NeoCristianReady
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, DewfordTown_Gym_NeoTraineeClosed
+DewfordTown_Gym_NeoCristianReady:
 	trainerbattle_single TRAINER_CRISTIAN, DewfordTown_Gym_Text_CristianIntro, DewfordTown_Gym_Text_CristianDefeat, DewfordTown_Gym_EventScript_CristianBrightenRoom
 	msgbox DewfordTown_Gym_Text_CristianPostBattle, MSGBOX_AUTOCLOSE
 	end
@@ -255,6 +305,16 @@ DewfordTown_Gym_EventScript_CristianBrightenRoom::
 	end
 
 DewfordTown_Gym_EventScript_Lilith::
+	goto_if_unset FLAG_BADGE01_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE02_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE03_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE04_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE05_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_BADGE06_GET, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_set FLAG_BADGE07_GET, DewfordTown_Gym_NeoLilithReady
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, DewfordTown_Gym_NeoTraineeClosed
+	goto_if_unset FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, DewfordTown_Gym_NeoTraineeClosed
+DewfordTown_Gym_NeoLilithReady:
 	trainerbattle_single TRAINER_LILITH, DewfordTown_Gym_Text_LilithIntro, DewfordTown_Gym_Text_LilithDefeat, DewfordTown_Gym_EventScript_LilithBrightenRoom
 	msgbox DewfordTown_Gym_Text_LilithPostBattle, MSGBOX_AUTOCLOSE
 	end
@@ -491,3 +551,17 @@ DewfordTown_Gym_NeoMissionPendingText:
 	.string "BRAWLY: Six BADGES! Impressive.\p"
 	.string "But your RANGER mission comes first.\n"
 	.string "Return when HALE clears you.$"
+
+
+@ Direct interactions from older saves must honor the same authorization as the entrance.
+DewfordTown_Gym_NeoTraineeClosed:
+	lock
+	faceplayer
+	msgbox DewfordTown_Gym_NeoTraineeClosedText, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_Gym_NeoTraineeClosedText:
+	.string "The GYM is closed to challengers.\\p"
+	.string "Return when your RANGER mission\n"
+	.string "is complete.$"
