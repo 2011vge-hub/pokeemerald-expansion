@@ -800,13 +800,17 @@ DewfordTown_NeoGateVisibility:
 	goto_if_unset FLAG_BADGE04_GET, DewfordTown_NeoGateDone
 	goto_if_unset FLAG_BADGE05_GET, DewfordTown_NeoGateDone
 	goto_if_unset FLAG_BADGE06_GET, DewfordTown_NeoGateDone
+	goto_if_set FLAG_BADGE07_GET, DewfordTown_NeoGateOpen
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, DewfordTown_NeoGateDone
+	goto_if_unset FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, DewfordTown_NeoGateDone
+DewfordTown_NeoGateOpen:
 	setflag FLAG_TEMP_1
 DewfordTown_NeoGateDone:
 	return
 DewfordTown_EventScript_NeoBrawlyGate::
 	lock
 	faceplayer
-	msgbox DewfordTown_NeoGateText, MSGBOX_DEFAULT
+	call DewfordTown_NeoGateExplain
 	goto_if_ne VAR_NEO_CH3_STEP, 9, DewfordTown_NeoBriefEnd
 	goto_if_set FLAG_NEO_C4_REPORTED, DewfordTown_NeoBriefEnd
 	goto_if_set FLAG_NEO_C4_SURVEY, DewfordTown_NeoSurveyDone
@@ -818,6 +822,19 @@ DewfordTown_NeoSurveyDone:
 DewfordTown_NeoBriefEnd:
 	release
 	end
+DewfordTown_NeoGateExplain:
+	goto_if_unset FLAG_BADGE06_GET, DewfordTown_NeoGateExplainBadges
+	msgbox DewfordTown_NeoGateMissionText, MSGBOX_DEFAULT
+	return
+DewfordTown_NeoGateExplainBadges:
+	msgbox DewfordTown_NeoGateText, MSGBOX_DEFAULT
+	return
+DewfordTown_NeoGateMissionText:
+	.string "BRAWLY: Your field mission\n"
+	.string "comes first, RANGER.\p"
+	.string "Return when HALE authorizes\n"
+	.string "your next Gym challenge.$"
+
 DewfordTown_NeoGateText:
 	.string "BRAWLY: Strength takes time.\p"
 	.string "You're not ready for this\n"

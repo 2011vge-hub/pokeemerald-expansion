@@ -8,9 +8,9 @@ GREEN = executable acceptance; YELLOW = partial source/evidence; RED = confirmed
 
 | ID | Status | Objective | Acceptance evidence |
 | --- | --- | --- | --- |
-| W001 | WHITE | Grimyena full species assets and evolution | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W001 | YELLOW | Grimyena full species assets and evolution | Native species and Lv38 evolution exist; Mightyena assets/cry and no dex number remain; gameplay branch Fire learnset prototype ec72fc1 requires CI and runtime review |
 | W002 | WHITE | Mega Grimyena full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
-| W003 | WHITE | Grimyenite acquisition and missed reward recovery | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W003 | RED | Grimyenite acquisition and missed reward recovery | Approved Littleroot vault; native item constants and definitions absent at 9aba5e7; register stone, Mega form and one-time recovery, verify old saves |
 | W004 | WHITE | Mega Breloom full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W005 | WHITE | Mega Walrein full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W006 | WHITE | Other approved custom Megas | Audit source, implement approved scope, compile and verify runtime acceptance |
@@ -84,3 +84,7 @@ GREEN = executable acceptance; YELLOW = partial source/evidence; RED = confirmed
 ## Session 1 evidence
 
 Baseline cf5f1684b6a81e9c5146998e3d9ebb31f63ac1b9: CI 47529761477 passed all three jobs. Existing trackers G17/Y145/R2/W41 (205). This batch only changes existing exhibit and patron text; no new flags, warps, inventory, species or battle mechanics. New ROM compilation and exhibit interaction verification pending. World tracker G0/Y3/R0/W44 (47 objectives).
+
+## Session 2 evidence
+
+Session 1 CI 47535036533 passed compile, regression and emulator-harness jobs; museum interaction and retreat still need dedicated ROM acceptance. W001 partial native implementation verified by source; gameplay branch ec72fc1 adds Fire Fang at evolution and Flare Blitz at 57, not yet integrated. W003 confirmed missing registration, RED. W016 remains YELLOW: gate visibility now also requires debrief and final authorization for six-badge players; seventh-badge legacy bypass preserved. No authorization setter added. World tracker G0/Y4/R1/W42 (47); original and refinement unchanged G17/Y145/R2/W41 (205). New CI and in-game gate/retreat tests pending.

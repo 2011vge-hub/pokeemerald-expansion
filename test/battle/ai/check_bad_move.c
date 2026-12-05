@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_data.h"
 #include "test/battle.h"
 #include "battle_ai_util.h"
 #include "move.h"
@@ -444,5 +445,23 @@ AI_SINGLE_BATTLE_TEST("Neo AI does not repeat Tailwind immediately after setting
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, MOVE_TAILWIND); }
         TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, MOVE_AERIAL_ACE); SEND_OUT(player, 1); }
+    }
+}
+
+// A full hazard stack must not consume another turn when an attack is available.
+AI_SINGLE_BATTLE_TEST("Neo AI attacks instead of adding a fourth layer of Spikes")
+{
+    SetStartingStatus(STARTING_STATUS_SPIKES_PLAYER_L3);
+
+    GIVEN {
+        ASSUME(GetMoveEffect(MOVE_SPIKES) == EFFECT_SPIKES);
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_POWERFUL_STATUS);
+        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_SKARMORY) { Moves(MOVE_SPIKES, MOVE_AERIAL_ACE); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, MOVE_AERIAL_ACE); }
+    } FINALLY {
+        ResetStartingStatuses();
     }
 }
