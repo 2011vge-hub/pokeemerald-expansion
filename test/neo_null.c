@@ -462,7 +462,7 @@ TEST("Neo Null saved patrol metadata updates without moving saved actors")
             const struct ObjectEventTemplate *src = &gMapHeader.events->objectEvents[i];
             const struct ObjectEventTemplate *dst = &gSaveBlock1Ptr->objectEventTemplates[i];
             EXPECT_EQ(dst->movementType, src->movementType);
-            EXPECT_EQ(dst->movementRangeY, src->movementRangeY);
+            EXPECT_EQ((u32)dst->movementRangeY, (u32)src->movementRangeY);
             EXPECT_EQ(dst->trainerType, src->trainerType);
             EXPECT_EQ(dst->trainerRange_berryTreeId, 3);
         }
