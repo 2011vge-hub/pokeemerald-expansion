@@ -1,0 +1,86 @@
+# Neo Emerald — Build 27.4 world-expansion tracker
+
+Created 2026-12-05. Companion to the 105 master and 100 QoL objectives, neither replaced nor shortened. Overlaps are intentional; do not sum these into a whole-game percentage. Director estimate: 25–30% full-game completion, subjective and unaudited.
+
+GREEN = executable acceptance; YELLOW = partial source/evidence; RED = confirmed defect; WHITE = pending or unaudited. Preserve approved canon, save compatibility, existing IDs and earned progression. No permanent battle-system changes or substantial new lore without approval.
+
+## Original Pokémon
+
+| ID | Status | Objective | Acceptance evidence |
+| --- | --- | --- | --- |
+| W001 | WHITE | Grimyena full species assets and evolution | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W002 | WHITE | Mega Grimyena full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W003 | WHITE | Grimyenite acquisition and missed reward recovery | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W004 | WHITE | Mega Breloom full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W005 | WHITE | Mega Walrein full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W006 | WHITE | Other approved custom Megas | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W007 | WHITE | Hoennian Corsola design and native assets | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W008 | WHITE | Hoennian Cursola design and native assets | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W009 | WHITE | Regional variant prototypes and approval | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W010 | WHITE | Species ID and old-save compatibility | Audit source, implement approved scope, compile and verify runtime acceptance |
+
+## Gyms
+
+| ID | Status | Objective | Acceptance evidence |
+| --- | --- | --- | --- |
+| W011 | WHITE | Cayton fossil research puzzle | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W012 | WHITE | Cayton thematic trainees and rewards | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W013 | WHITE | Stern floodgate and cargo puzzle | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W014 | WHITE | Stern maritime trainees and rewards | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W015 | WHITE | Wally tactical doubles trials | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W016 | YELLOW | Brawly trainer and authorization qualification | 641a8dd/cf5f168 roster and gate; earn authorization and verify trainers |
+| W017 | WHITE | Coral tidal laboratory map and current reset | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W018 | WHITE | Coral veteran Poison trainers and leader encounter | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W019 | WHITE | Coral research exhibits and Corsola habitat | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W020 | WHITE | Boss-only second Mega proposal (approval required) | Audit source, implement approved scope, compile and verify runtime acceptance |
+
+## Facilities
+
+| ID | Status | Objective | Acceptance evidence |
+| --- | --- | --- | --- |
+| W021 | YELLOW | Slateport Oceanic Museum exhibit refresh | Existing text revised; verify interaction and retreat in ROM |
+| W022 | YELLOW | Lilycove Art Museum exhibit refresh | Existing text revised; verify interaction and retreat in ROM |
+| W023 | WHITE | Museum commissions and one-time rewards | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W024 | WHITE | Stern and Coral post-Champion museum doubles | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W025 | WHITE | Battle Tents and Frontier reuse | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W026 | WHITE | Unused buildings and interiors inventory | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W027 | WHITE | Unused forms/items/battle mechanics audit | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W028 | WHITE | Collectibles and optional encounters | Audit source, implement approved scope, compile and verify runtime acceptance |
+
+## Ranger contracts
+
+| ID | Status | Objective | Acceptance evidence |
+| --- | --- | --- | --- |
+| W029 | WHITE | Ranger Nav mission state and reward idempotency | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W030 | WHITE | Pokémon rescue and missing-person missions | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W031 | WHITE | Ecology and rare sighting contracts | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W032 | WHITE | Rogue trainer investigations | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W033 | WHITE | Archaeological research contracts | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W034 | WHITE | Marine research and underwater rescue contracts | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W035 | WHITE | Advanced rank and postgame contracts | Audit source, implement approved scope, compile and verify runtime acceptance |
+
+## Underwater
+
+| ID | Status | Objective | Acceptance evidence |
+| --- | --- | --- | --- |
+| W036 | WHITE | Dive and surface reciprocal transition audit | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W037 | WHITE | Coral reefs and native habitats | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W038 | WHITE | Submerged ruins and shipwrecks | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W039 | WHITE | Deep-sea caves and facilities | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W040 | WHITE | Underwater legendary investigations | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W041 | WHITE | Dive access, collision and retreat verification | Audit source, implement approved scope, compile and verify runtime acceptance |
+
+## Postgame
+
+| ID | Status | Objective | Acceptance evidence |
+| --- | --- | --- | --- |
+| W042 | WHITE | Nox, Nihl and Vex earned encounters | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W043 | WHITE | Commander Hale battle | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W044 | WHITE | May finale and approved reward | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W045 | WHITE | Legendary encounter qualification | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W046 | WHITE | Gym/E4/Champion rematches | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W047 | WHITE | Postgame exploration and facility rewards | Audit source, implement approved scope, compile and verify runtime acceptance |
+
+## Session 1 evidence
+
+Baseline cf5f1684b6a81e9c5146998e3d9ebb31f63ac1b9: CI 47529761477 passed all three jobs. Existing trackers G17/Y145/R2/W41 (205). This batch only changes existing exhibit and patron text; no new flags, warps, inventory, species or battle mechanics. New ROM compilation and exhibit interaction verification pending. World tracker G0/Y3/R0/W44 (47 objectives).

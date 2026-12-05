@@ -376,16 +376,18 @@ SlateportCity_OceanicMuseum_2F_Text_WantToRideSubmarine:
 	.string "I want to go for a ride!$"
 
 SlateportCity_OceanicMuseum_2F_Text_WaterQualitySample1:
-	.string "“WATER QUALITY SAMPLE 1,” the\n"
-	.string "label says.\p"
-	.string "The sea is all connected, but the\n"
-	.string "water seems to differ by region.$"
+	.string "COASTAL WATER SAMPLE\n"
+	.string "Water carries nutrients from land\n"
+	.string "into coastal habitats.\p"
+	.string "Researchers compare samples to\n"
+	.string "study changes in the ecosystem.$"
 
 SlateportCity_OceanicMuseum_2F_Text_WaterQualitySample2:
-	.string "“WATER QUALITY SAMPLE 2,” the\n"
-	.string "label says.\p"
-	.string "Does the saltiness of seawater differ\n"
-	.string "by region, too?$"
+	.string "OFFSHORE WATER SAMPLE\n"
+	.string "Salinity and temperature vary\n"
+	.string "between marine habitats.\p"
+	.string "Different POKéMON thrive under\n"
+	.string "different conditions.$"
 
 SlateportCity_OceanicMuseum_2F_Text_PressureExperiment:
 	.string "A rubber ball is expanding and\n"
@@ -399,10 +401,11 @@ SlateportCity_OceanicMuseum_2F_Text_PressureExperiment:
 	.string "thousands of tons on a small area.”$"
 
 SlateportCity_OceanicMuseum_2F_Text_HoennModel:
-	.string "“MODEL OF HOENN REGION”\p"
-	.string "It's a miniature diorama of the\n"
-	.string "HOENN region.\p"
-	.string "Where is LITTLEROOT TOWN on this?$"
+	.string "HOENN: LAND AND SEA\n"
+	.string "Compare the coastline of old Hoenn\n"
+	.string "with the region we know today.\p"
+	.string "The ocean connects our towns,\n"
+	.string "but it also shapes their futures.$"
 
 SlateportCity_OceanicMuseum_2F_Text_DeepSeawaterDisplay:
 	.string "It's a display on the flow of seawater.\p"
@@ -411,14 +414,17 @@ SlateportCity_OceanicMuseum_2F_Text_DeepSeawaterDisplay:
 	.string "factors as temperature and salinity.”$"
 
 SlateportCity_OceanicMuseum_2F_Text_SurfaceSeawaterDisplay:
-	.string "It's a display on the flow of seawater.\p"
-	.string "“Toward the surface, seawater flows\n"
-	.string "as currents driven by the winds.”$"
+	.string "SURFACE CURRENTS\n"
+	.string "Wind and tides move surface water.\p"
+	.string "On routes west of PACIFIDLOG,\n"
+	.string "a current can carry you off course.$"
 
 SlateportCity_OceanicMuseum_2F_Text_SSTidalReplica:
-	.string "“THE FERRY S.S. TIDAL\p"
-	.string "“A scale replica of the ship under\n"
-	.string "construction at STERN'S SHIPYARD.”$"
+	.string "S.S. TIDAL\n"
+	.string "A model of the ferry built\n"
+	.string "at STERN'S SHIPYARD.\p"
+	.string "Safe sea travel depends on both\n"
+	.string "engineering and skilled crews.$"
 
 SlateportCity_OceanicMuseum_2F_Text_SubmarineReplica:
 	.string "“SUBMARINE EXPLORER 1\p"

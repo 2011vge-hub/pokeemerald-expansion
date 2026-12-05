@@ -193,8 +193,11 @@ LilycoveCity_LilycoveMuseum_1F_Text_ExcellentCanYouComeWithMe:
 	.string "Then, may I ask you to come with me?$"
 
 LilycoveCity_LilycoveMuseum_1F_Text_VeryOldPainting:
-	.string "It's a very old painting.\n"
-	.string "The paint is peeling here and there.$"
+	.string "HOENN IN MEMORY\n"
+	.string "A painting of an old coastal town.\n"
+	.string "The shoreline looks unfamiliar.\p"
+	.string "Art preserves a view of the world\n"
+	.string "that maps alone cannot capture.$"
 
 LilycoveCity_LilycoveMuseum_1F_Text_OddLandscapeFantasticScenery:
 	.string "It's an odd landscape with bizarre\n"
@@ -205,16 +208,17 @@ LilycoveCity_LilycoveMuseum_1F_Text_PaintingOfBeautifulWoman:
 	.string "woman with a POKéMON on her lap.$"
 
 LilycoveCity_LilycoveMuseum_1F_Text_PaintingOfLegendaryPokemon:
-	.string "It's a painting of a legendary POKéMON\n"
-	.string "from long ago.\p"
-	.string "The artist painted this from\n"
-	.string "imagination.$"
+	.string "LEGENDS OF HOENN\n"
+	.string "An artist's interpretation of a\n"
+	.string "legendary POKéMON from long ago.\p"
+	.string "The museum distinguishes legend\n"
+	.string "from proven historical evidence.$"
 
 LilycoveCity_LilycoveMuseum_1F_Text_PaintingOfGrassPokemon:
-	.string "It's a painting of GRASS POKéMON\n"
-	.string "swaying in a breeze.\p"
-	.string "They appear to be enjoying the wind's\n"
-	.string "gentle caress.$"
+	.string "LIVING LANDSCAPES\n"
+	.string "GRASS POKéMON sway in the wind.\p"
+	.string "The artist studied the ways they\n"
+	.string "interact with their environment.$"
 
 LilycoveCity_LilycoveMuseum_1F_Text_PaintingOfBerries:
 	.string "It's a delicious-looking painting\n"
@@ -232,10 +236,11 @@ LilycoveCity_LilycoveMuseum_1F_Text_BigPokeBallCarvedFromStone:
 	.string "in the olden days.$"
 
 LilycoveCity_LilycoveMuseum_1F_Text_StoneTabletWithAncientText:
-	.string "It's a huge stone tablet inscribed\n"
-	.string "with POKéMON and dense text in the\l"
-	.string "small characters of an ancient,\l"
-	.string "unreadable language.$"
+	.string "ANCIENT STONE TABLET\n"
+	.string "Carvings depict POKéMON beside\n"
+	.string "a script no one here can read.\p"
+	.string "Archaeologists study artifacts\n"
+	.string "without damaging their surfaces.$"
 
 LilycoveCity_LilycoveMuseum_1F_Text_WorksOfMagnificence:
 	.string "Hmmm…\n"
@@ -282,10 +287,8 @@ LilycoveCity_LilycoveMuseum_1F_Text_AimToSeeGreatPaintings:
 	.string "my artwork exhibited here.$"
 
 LilycoveCity_LilycoveMuseum_1F_Text_MuseumTouristDestination:
-	.string "The ART MUSEUM has become a favorite\n"
-	.string "tourist destination.\p"
-	.string "It's great for LILYCOVE…\n"
-	.string "No, great for the HOENN region!\p"
-	.string "This is what I've heard--a lone TRAINER\n"
-	.string "procured all the paintings upstairs.$"
+	.string "This museum preserves more than\n"
+	.string "beautiful paintings.\p"
+	.string "It helps us remember the Hoenn\n"
+	.string "that came before us.$"
 

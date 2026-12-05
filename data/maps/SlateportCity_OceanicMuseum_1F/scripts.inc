@@ -279,10 +279,10 @@ SlateportCity_OceanicMuseum_1F_Text_LearnAboutSeaForBattling:
 	.string "use that knowledge for battling.$"
 
 SlateportCity_OceanicMuseum_1F_Text_SternIsRoleModel:
-	.string "I get all giddy and gooey when\n"
-	.string "I see the sea!\p"
-	.string "For me, CAPT. STERN is the number\n"
-	.string "one role model!$"
+	.string "Captain Stern taught me to respect\n"
+	.string "the sea, not just admire it.\p"
+	.string "A good sailor knows when to turn\n"
+	.string "back from a dangerous current.$"
 
 SlateportCity_OceanicMuseum_1F_Text_MustBePokemonWeDontKnow:
 	.string "The sea is vast without end, and\n"
@@ -315,10 +315,10 @@ SlateportCity_OceanicMuseum_1F_Text_YouHaveToTakeThis:
 	.string "You have to take this and let me go!$"
 
 SlateportCity_OceanicMuseum_1F_Text_WhirlpoolExperiment:
-	.string "A blue fluid is spiraling inside\n"
-	.string "a glass vessel.\p"
-	.string "“This is an experiment to create a\n"
-	.string "WHIRLPOOL artificially using wind.”$"
+	.string "CURRENT RESEARCH\n"
+	.string "Water can form rotating currents.\p"
+	.string "Watch the direction of the flow\n"
+	.string "before entering moving water.$"
 
 SlateportCity_OceanicMuseum_1F_Text_WaterfallExperiment:
 	.string "A red ball is bobbing up and down\n"
@@ -327,13 +327,11 @@ SlateportCity_OceanicMuseum_1F_Text_WaterfallExperiment:
 	.string "WATERFALL using the ball's buoyancy.”$"
 
 SlateportCity_OceanicMuseum_1F_Text_OceanSoilDisplay:
-	.string "It's a sample of soil from the ocean\n"
-	.string "floor.\p"
-	.string "“Over many years, the remains of\n"
-	.string "life-forms settle at the bottom of\l"
-	.string "the sea, making sedimentary layers.\p"
-	.string "“By analyzing these layers, the\n"
-	.string "ancient past is revealed.”$"
+	.string "SEAFLOOR SEDIMENTS\n"
+	.string "Each layer records a different age\n"
+	.string "of the ocean.\p"
+	.string "Fossils and sediment reveal\n"
+	.string "ancient habitats.$"
 
 SlateportCity_OceanicMuseum_1F_Text_BeachSandDisplay:
 	.string "It's a sample of beach sand.\p"
@@ -371,17 +369,14 @@ SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact3:
 	.string "the size of land.”$"
 
 SlateportCity_OceanicMuseum_1F_Text_FossilDisplay:
-	.string "It's a fossil with wavy ridges on it.\p"
-	.string "“Soil on the ocean floor gets scoured\n"
-	.string "by the tide.\p"
-	.string "“The flowing seawater marks the soil\n"
-	.string "with small ridges and valleys.\p"
-	.string "“If this soil becomes fossilized, it is\n"
-	.string "called a ripple mark.”$"
+	.string "FOSSIL RIPPLE MARKS\n"
+	.string "Water formed these ancient ridges.\p"
+	.string "Relicrest's fossil research helps\n"
+	.string "us understand ancient Hoenn.$"
 
 SlateportCity_OceanicMuseum_1F_Text_DepthMeasuringMachine:
-	.string "A strange machine is rotating under\n"
-	.string "a glass dome.\p"
-	.string "Maybe it's for measuring the depth\n"
-	.string "of something…$"
+	.string "DEPTH SOUNDER\n"
+	.string "Sound echoes from the seafloor.\p"
+	.string "Knowing the depth helps a Ranger\n"
+	.string "plan a safe route underwater.$"
 
