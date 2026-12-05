@@ -380,3 +380,7 @@ CI 47535036533 on 9aba5e7 passed all three jobs. Named Sunny Day and Tailwind te
 - Q003/Q092: 47544113861 and 47544293397 confirm bounded trainer defeat mapping for all 864 IDs and invalid aliases. Partner namespace explicitly pinned (3705b43); candidate and dependency CSV audit expanded (cb471d3). Existing-save runtime and safe extension allocation pending.
 - Q088 remains YELLOW: entry and legacy trainee regressions passed, physical retreat and earned authorization setter not yet qualified.
 - New code workflows 47546698924, 47546760438, 47546787934, 47546922703, 47546983642 were started; retrieve actual outcomes. No private save publication or new victory flag allocations.
+
+### Master Initiative Session 3 — regression qualification and new work
+- Q001 remains YELLOW: corrective run 47574009435 at f94734b passed compile, engine regression, emulator smoke; artifact 15955242491, ROM SHA256 d753a694dccdad0620984c9d77cd47f86c09755e97dd22b5f61423e70caf4dbf. New contact/survey revisions 47582453175 and 47582616623 require CI. No release qualification, old battery or ordinary-input campaign evidence.
+- Q003/Q092 no change: existing bounded mapping and partner IDs preserved; no newly allocated trainer/flag addresses.

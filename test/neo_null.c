@@ -97,6 +97,39 @@ TEST("Neo Slateport training prize consumes receipt and credits bounded Merit an
     EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), NEO_RANGER_SLATEPORT_TRAINING_EXP);
 }
 
+TEST("Neo Slateport training full bag preserves receipt and non-Rangers receive no career credit")
+{
+    SetBagItemsPointers();
+    ClearBag();
+    VarSet(VAR_NEO_FERRY_DISPATCH, 5);
+    VarSet(VAR_NEO_RANGER_XP, 20);
+    VarSet(VAR_NEO_PARTNER_EXP_PENDING, 30);
+    VarSet(VAR_NEO_RANGER_MISSIONS, 2);
+    struct BagPocket *pocket = &gBagPockets[GetItemPocket(ITEM_FULL_HEAL)];
+    for (u32 i = 0; i < pocket->capacity; i++)
+        BagPocket_SetSlotItemIdAndCount(pocket, i, ITEM_POTION, 1);
+    gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_FULL_HEAL;
+    EXPECT(!CheckBagHasSpace(ITEM_FULL_HEAL, 1));
+    EXPECT(!NeoClaimSlateportTrainingPrize());
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.slateportTentPrize, ITEM_FULL_HEAL);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 20);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 30);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_MISSIONS), 2);
+    ClearBag();
+    EXPECT(NeoClaimSlateportTrainingPrize());
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 20 + NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 30 + NEO_RANGER_SLATEPORT_TRAINING_EXP);
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.slateportTentPrize, ITEM_NONE);
+    VarSet(VAR_NEO_FERRY_DISPATCH, 3);
+    VarSet(VAR_NEO_RANGER_XP, 0);
+    VarSet(VAR_NEO_PARTNER_EXP_PENDING, 0);
+    gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_FULL_HEAL;
+    EXPECT(NeoClaimSlateportTrainingPrize());
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 0);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 0);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_MISSIONS), 2);
+}
+
 TEST("Neo ecological survey lists unique species level ranges and rod-specific slots")
 {
     static const struct WildPokemon mons[NUM_LAND_MONS_ENCOUNTER_SLOTS] =
