@@ -70,8 +70,14 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
-      - name: Run upstream headless engine tests
-        run: make -j$(nproc) check
+      - name: Run focused Neo headless engine tests
+        run: make -j$(nproc) check TESTS=Neo
+      - name: Run upstream headless engine tests (unfiltered)
+        if: ${{ success() || failure() }}
+        run: |
+          # Force a fresh link so the focused test filter cannot leak into the full suite.
+          rm -f pokeemerald-test.elf pokeemerald-test-headless.elf
+          make -j$(nproc) check TESTS=
 
   emulator-harness:
     needs: compile
