@@ -203,6 +203,11 @@ void BattleAI_SetupItems(void)
     if (IsSpecialTrainer(trainerId))
         trainerId = TRAINER_NONE;
     const enum Item *items = GetTrainerItemsFromId(trainerId);
+#if TESTING
+    if (gTestRunnerEnabled && gTestRunnerState.test->runner == &gBattleTestRunner
+        && IsAITest() && gBattleTestRunnerState->data.opponentItems[0] != ITEM_NONE)
+        items = gBattleTestRunnerState->data.opponentItems;
+#endif
 
     for (u32 i = 0; i < sizeof(struct BattleHistory); i++)
         data[i] = 0;

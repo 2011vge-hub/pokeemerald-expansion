@@ -806,6 +806,7 @@ struct BattleTestData
     bool8 explicitInventory:1;
 
     struct ItemSlot inventory[TEST_ITEM_SLOTS];
+    enum Item opponentItems[MAX_TRAINER_ITEMS]; // Explicit AI test inventory; zero leaves trainer data unchanged.
     struct RecordedBattleSave recordedBattle;
     u8 battleRecordTypes[MAX_BATTLERS_COUNT][BATTLER_RECORD_SIZE];
     u8 battleRecordTurnNumbers[MAX_BATTLERS_COUNT][BATTLER_RECORD_SIZE];
