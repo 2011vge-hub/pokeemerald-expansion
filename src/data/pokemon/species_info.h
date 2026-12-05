@@ -227,7 +227,26 @@ const struct SpeciesInfo gSpeciesInfo[] =
             gOverworldPalette_Mightyena,
             gShinyOverworldPalette_Mightyena
         )
-        .levelUpLearnset = sMightyenaLevelUpLearnset,
+        .levelUpLearnset = (const struct LevelUpMove[]) {
+            LEVEL_UP_MOVE(0, MOVE_FIRE_FANG),
+            LEVEL_UP_MOVE(1, MOVE_TACKLE),
+            LEVEL_UP_MOVE(1, MOVE_HOWL),
+            LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
+            LEVEL_UP_MOVE(1, MOVE_BITE),
+            LEVEL_UP_MOVE(5, MOVE_HOWL),
+            LEVEL_UP_MOVE(9, MOVE_SAND_ATTACK),
+            LEVEL_UP_MOVE(13, MOVE_BITE),
+            LEVEL_UP_MOVE(17, MOVE_ODOR_SLEUTH),
+            LEVEL_UP_MOVE(22, MOVE_ROAR),
+            LEVEL_UP_MOVE(27, MOVE_SWAGGER),
+            LEVEL_UP_MOVE(32, MOVE_SCARY_FACE),
+            LEVEL_UP_MOVE(37, MOVE_TAKE_DOWN),
+            LEVEL_UP_MOVE(42, MOVE_TAUNT),
+            LEVEL_UP_MOVE(47, MOVE_CRUNCH),
+            LEVEL_UP_MOVE(52, MOVE_THIEF),
+            LEVEL_UP_MOVE(57, MOVE_FLARE_BLITZ),
+            LEVEL_UP_END
+        },
         .teachableLearnset = sMightyenaTeachableLearnset,
         .eggMoveLearnset = sPoochyenaEggMoveLearnset,
     },
