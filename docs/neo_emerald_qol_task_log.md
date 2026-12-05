@@ -12,7 +12,7 @@ Created December 3, 2026. Companion to [Build 27 master tracker](neo_emerald_bui
 
 | ID | Status | Priority | Objective | Acceptance criteria |
 | --- | --- | --- | --- | --- |
-| Q001 | GREEN | P0 | Qualify latest production CI | Retrieve runs 47156224024 and 47157729035; resolve compile, linker, test, validator and emulator failures; record job IDs. |
+| Q001 | RED | P0 | Qualify latest production CI | Retrieve runs 47156224024 and 47157729035; resolve compile, linker, test, validator and emulator failures; record job IDs. |
 | Q002 | WHITE | P0 | Fresh-start campaign traversal | Execute Mossdeep through six badges, archive and Fortree without debug flags or impossible warps. |
 | Q003 | YELLOW | P0 | Existing-save compatibility | Load private Build 26/27 saves in current ROM; preserve party, PC, inventory, badges, location and mission credit. |
 | Q004 | WHITE | P0 | Mission dependency graph | Enumerate all required flags, variables, trainer victories and map gates; identify unreachable and circular states. |
@@ -151,11 +151,11 @@ Created December 3, 2026. Companion to [Build 27 master tracker](neo_emerald_bui
 | Q092 | YELLOW | P0 | Persistent ID audit | Audit flag/var/trainer/map/menu IDs and save layout; no shifting existing IDs or reused occupied storage. |
 | Q093 | YELLOW | P0 | Runtime state invariants | Add focused tests for movement unlock, mission flags, lock cleanup, menu cancel, shop transaction and call one-shot behavior. |
 | Q094 | YELLOW | P0 | Native map validation | Validate warp pairs, collisions, elevations, object event capacity, map bounds and saved position migration. |
-| Q095 | GREEN | P0 | Build and regression qualification | Run full Emerald compile/link, engine regression, campaign validators and emulator harness; inspect actual individual results. |
+| Q095 | RED | P0 | Build and regression qualification | Run full Emerald compile/link, engine regression, campaign validators and emulator harness; inspect actual individual results. |
 | Q096 | GREEN | P0 | Executable evidence capture | Run native ROM input sequences; capture screenshots/frame traces and record actual vs expected, not source-only claims. |
 | Q097 | WHITE | P0 | Private save handling | Test copies only; never publish personal saves or save-derived sensitive data; preserve original and verify checksums. |
 | Q098 | WHITE | P1 | Delta/Lemuroid playtest matrix | Publish revision-specific human checklist for both playtesters; separate verified, failed and untested. |
-| Q099 | GREEN | P0 | ROM release artifact | Retrieve successful immutable compiled GBA and SHA-256, verify provenance, no unqualified release claim. |
+| Q099 | YELLOW | P0 | ROM release artifact | Retrieve successful immutable compiled GBA and SHA-256, verify provenance, no unqualified release claim. |
 | Q100 | WHITE | P1 | Session handoff and tracker | Maintain both logs, counts, exact commits and evidence; every response ends with next copy-ready continuation prompt. |
 
 ## Initial snapshot
@@ -283,3 +283,10 @@ Retrieve current CI and fix failures; qualify Running Shoes, native Ranger conta
 - Enemy item AI source contains revive targeting of the first fainted party member and consumption of the chosen inventory slot. Actual Max Revive/Full Restore battle execution and target HP still unverified. No private checkpoint recovered in active workspace; no earned victories fabricated. Preserve all 205 objectives, approved story, rotating gates, trainer IDs and Stan.
 
 - Session 9 follow-up: verified baseline engine logs include passing player-side Max Revive full-HP and Full Restore HP/status regressions. Added separate scripted enemy-controller tests for Max Revive selected fainted opponent full HP (other party member unchanged) and Full Restore HP/status. These test item execution, not autonomous inventory selection or decrement; latter remains separate. New tests pending CI. Isolated QA branch neo-emerald/qa-fortree-descent-session9 at 71fa6fd559f3330f1692ba55e5639f359c23f894 derives from production patrol migration 7207e820d9f775f651482b7512c90951e1e21706 with only release-on header, QA-only validator expectation and artifact workflow changes. QA workflow 47445386718 pending; no new player ROM issued. Production branch remains release-off.
+
+### Build 27.3 — Production Session 10 release qualification (2026-12-04)
+- Reconciled baseline 1de0c364afd95a82f5a546b3fc7febb9926239b8; latest attempts of 47445632432, 47445289818 and 47445386718 reproduce the same typeof bit-field failure at test/neo_null.c:465. Heal-location JSON generation and heal_location.c compilation succeeded in these logs; no speculative generator change. Production bd8a0156aafdbac3677ef18f25fecc3ab1c259e3 and isolated QA a2c92ccee16013ac402d7c0f18f94c27955d2cef cast both movementRangeY operands to u32 without dropping assertions. Production run 47456084457 compiled and passed harness, then exposed undeclared B_TRAINER_OPPONENT in enemy Revive test; corrected canonical B_TRAINER_OPPONENT_A at 33b70c4a4863098ba67ab21a71037821b0842538. Replacement run 47457022170 pending.
+- Production 1ab0cce851b371b0d804fcd9b699a200f99bb57d widened GetHPHealAmount's working value to u32 and added two independent autonomous AI item fixtures with test-only opponent inventory override, targeted HP/status and per-slot consumption assertions. Run 47456763513 pending; no enemy AI pass claimed. Isolated QA 64784d9b2d087a085ebbac60233701cebcdb4c2a syncs these code files; run 47457113912 pending. Production gate remains closed.
+- Recovered private local mGBA harness artifact 15899209752 and isolated QA ROM artifact 15899957080 (71fa6fd559f3330f1692ba55e5639f359c23f894), checksum verified. Ordinary-input Continue of a private Build 27.1 battery save reached Route 120 with six badges, opened Bag and six-member party, completed in-game save and fresh emulator restart from the new battery save. This is earlier QA ROM compatibility evidence only, not latest production qualification or an earned Fortree victory. No user saves or checkpoints uploaded; prior earned guard checkpoint not recovered.
+- B2F/B3F scripts already contain security/keycard/wave flags, insufficient-party handling, reciprocal return warps, detention props, optional Stan battle and Birch extraction. Runtime proof of patrol sight, all earned battles, Stan obedience/return, both rival variants, full debrief and Mt. Pyre handoff remains mandatory. No new gameplay GREEN promotions; companion Q001/Q095 RED for known latest CI regression and Q099 YELLOW pending final qualified artifact. All 205 objectives retained. Combined 12 GREEN / 143 YELLOW / 4 RED / 46 WHITE; progressed 75.6%, verified 5.9%. No player ROM distributed.
+- Companion counts: GREEN 2, YELLOW 50, RED 3, WHITE 45.
