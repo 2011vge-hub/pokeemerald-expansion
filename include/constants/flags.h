@@ -1349,6 +1349,19 @@
 
 #define SYSTEM_FLAGS                                   (TRAINER_FLAGS_END + 1) // 0x860
 
+// Neo Emerald persistent trainer flag ABI: existing battery saves encode these
+// addresses directly. New trainer capacity requires a separately audited mapping,
+// not an increase to MAX_TRAINERS_COUNT that relocates every system flag.
+#if !IS_FRLG
+#if TRAINER_FLAGS_START != 0x500 || TRAINER_FLAGS_END != 0x85F || SYSTEM_FLAGS != 0x860
+#error "Neo Emerald trainer/system flag ABI changed; existing saves would be incompatible"
+#endif
+#if TRAINERS_COUNT_EMERALD > MAX_TRAINERS_COUNT_EMERALD
+#error "Neo Emerald trainer count exceeds its reserved defeat flag capacity"
+#endif
+#endif
+
+
 #define FLAG_SYS_POKEMON_GET                         (SYSTEM_FLAGS + 0x0) // FLAG_0x860
 #define FLAG_SYS_POKEDEX_GET                         (SYSTEM_FLAGS + 0x1)
 #define FLAG_SYS_POKENAV_GET                         (SYSTEM_FLAGS + 0x2)
