@@ -129,3 +129,7 @@ Session 1 CI 47535036533 passed compile, regression and emulator-harness jobs; m
 - W029/W030 remain YELLOW: export original guarded boarding label solely for native stale-entry regression, testing seven invalid/completed states with no saved reward changes. Repair exact-name matching in check_rescue_once.py (the new BoardingUnavailable suffix previously inflated the count); this is not ordinary-input completion. All 47 world rows preserved.
 
 - Workflow 47573619511 engine focused/full builds failed at test/neo_null.c:54–55: generated encounter thresholds are private, not accessible to test translation unit. Replace test-only macro references with API-based disjoint slot partition check; no encounter behavior change. New workflow pending; Q001 remains YELLOW at recorded baseline, release HOLD.
+
+### Master Initiative Session 3 — earned contact filtering
+- Baseline f94734b corrective run 47574009435 passed compile, engine regression and emulator harness; 47572872310 also passed; earlier 47573844833/47573946214 failed engine regression. No ordinary-input acceptance inferred.
+- W029 remains YELLOW: native contact panel filters unavailable entries while mapping visible row to original script index; Steven registration uses existing flag after actual Devon dialogue, with earned Null debrief recovery. May is removed after reveal or debrief, not merely unreachable on call. Added 512-mask regression. No new save fields, flag numbers or trainer allocations.

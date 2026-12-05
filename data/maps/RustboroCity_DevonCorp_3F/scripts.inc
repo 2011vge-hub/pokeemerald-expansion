@@ -148,6 +148,7 @@ RustboroCity_DevonCorp_3F_EventScript_MrStone::
 	faceplayer
 	goto_if_set FLAG_NEO_C2_DEBRIEF_DONE, RustboroCity_DevonCorp_3F_NeoStevenBriefed
 	msgbox RustboroCity_DevonCorp_3F_Text_NeoSteven, MSGBOX_DEFAULT
+	setflag FLAG_REGISTERED_STEVEN_POKENAV
 	release
 	end
 
@@ -296,6 +297,7 @@ RustboroCity_DevonCorp_3F_Text_RareRocksDisplay:
 
 RustboroCity_DevonCorp_3F_NeoStevenBriefed:
 	msgbox RustboroCity_DevonCorp_3F_Text_NeoStevenBriefed, MSGBOX_DEFAULT
+	setflag FLAG_REGISTERED_STEVEN_POKENAV
 	release
 	end
 RustboroCity_DevonCorp_3F_Text_NeoSteven:

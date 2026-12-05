@@ -503,6 +503,9 @@ NeoNav_HaleRegistered:
 	goto_if_set FLAG_NEO_MAUVILLE_BRIEFED, NeoLog_CallHale
 	goto NeoNav_MissionLog
 NeoNav_Steven:
+	goto_if_set FLAG_REGISTERED_STEVEN_POKENAV, NeoNav_StevenRegistered
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, NeoNav_NoSignal
+NeoNav_StevenRegistered:
 	switch VAR_0x8004
 	case 1, NeoNav_StevenRelicrest
 	case 2, NeoNav_StevenLavaridge

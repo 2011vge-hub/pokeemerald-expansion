@@ -27,8 +27,33 @@
 #include "test/test.h"
 #include "wild_encounter.h"
 #include "battle_tent.h"
+#include "script_menu.h"
 
 #if !IS_FRLG
+TEST("Neo Ranger Nav hides unearned and compromised contacts without shifting script choices")
+{
+    static const u16 flags[] = {FLAG_NEO_C1_FLIGHT_RUSTBORO, FLAG_NEO_MAUVILLE_BRIEFED,
+        FLAG_NEO_C2_RIVAL_MET, FLAG_REGISTERED_STEVEN_POKENAV, FLAG_NEO_NULL_DEBRIEF_DONE,
+        FLAG_NEO_ARCHIVE_MAY_MET, FLAG_NEO_MAY_REVEALED, FLAG_BADGE01_GET, FLAG_NEO_PLAYER_CUTTER};
+    for (u32 mask = 0; mask < (1u << ARRAY_COUNT(flags)); mask++)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+            if (mask & (1u << i)) FlagSet(flags[i]); else FlagClear(flags[i]);
+        bool8 expected[] = {(mask & 24) != 0, (mask & 32) && !(mask & 80), (mask & 384) == 384, TRUE};
+        u8 row = 0;
+        for (u32 i = 0; i < ARRAY_COUNT(expected); i++)
+        {
+            EXPECT_EQ(NeoNavChoiceAvailable(MULTI_NEO_NAV_TIPS, i), expected[i]);
+            if (expected[i]) EXPECT_EQ(NeoNavResolveChoice(MULTI_NEO_NAV_TIPS, row++), i);
+        }
+        EXPECT_EQ(NeoNavResolveChoice(MULTI_NEO_NAV_TIPS, row), MULTI_B_PRESSED);
+        EXPECT_EQ(NeoNavChoiceAvailable(MULTI_NEO_NAV_COMMS_NESSA, 0), (mask & 3) != 0);
+        EXPECT_EQ(NeoNavChoiceAvailable(MULTI_NEO_NAV_COMMS_VERN, 1), (mask & 4) != 0);
+        EXPECT(NeoNavChoiceAvailable(MULTI_NEO_NAV_COMMS_NESSA, 2));
+    }
+    for (u32 i = 0; i < ARRAY_COUNT(flags); i++) FlagClear(flags[i]);
+}
+
 extern const u8 MossdeepCity_Waterfront_EventScript_Boarding[];
 TEST("Neo Contract 001 stale boarding entry cannot mutate saved rewards")
 {
