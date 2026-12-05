@@ -53,6 +53,8 @@ RustboroCity_University_4F_Text_RoxanneGreeting:
 
 RustboroCity_University_4F_Text_RoxanneWithBadge:
 	.string "ROXANNE: Your CUTTER is ready.\p"
+	.string "My field survey channel is open\n"
+	.string "on your RANGER NAV.\p"
 	.string "Report to HALE at the west\n"
 	.string "field office for your next duty.$"
 

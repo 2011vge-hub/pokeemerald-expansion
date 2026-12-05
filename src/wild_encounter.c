@@ -485,6 +485,52 @@ enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area
         return GenConfigTimeOfDay(timeOfDay);
 }
 
+// Use the engine's cumulative slot thresholds; no independent rate table.
+bool8 NeoSummarizeLandTable(const struct WildPokemonInfo *info, struct NeoLandSurvey *survey)
+{
+    static const u16 ends[] = {ENCOUNTER_CHANCE_LAND_MONS_SLOT_0, ENCOUNTER_CHANCE_LAND_MONS_SLOT_1, ENCOUNTER_CHANCE_LAND_MONS_SLOT_2, ENCOUNTER_CHANCE_LAND_MONS_SLOT_3, ENCOUNTER_CHANCE_LAND_MONS_SLOT_4, ENCOUNTER_CHANCE_LAND_MONS_SLOT_5, ENCOUNTER_CHANCE_LAND_MONS_SLOT_6, ENCOUNTER_CHANCE_LAND_MONS_SLOT_7, ENCOUNTER_CHANCE_LAND_MONS_SLOT_8, ENCOUNTER_CHANCE_LAND_MONS_SLOT_9, ENCOUNTER_CHANCE_LAND_MONS_SLOT_10, ENCOUNTER_CHANCE_LAND_MONS_TOTAL};
+    if (info == NULL || info->wildPokemon == NULL || info->encounterRate == 0 || survey == NULL)
+        return FALSE;
+    survey->species = SPECIES_NONE;
+    survey->weight = 0;
+    survey->total = ENCOUNTER_CHANCE_LAND_MONS_TOTAL;
+    for (u32 i = 0; i < ARRAY_COUNT(ends); i++)
+    {
+        enum Species species = info->wildPokemon[i].species;
+        u16 weight = 0;
+        if (species == SPECIES_NONE)
+            continue;
+        for (u32 j = 0; j < ARRAY_COUNT(ends); j++)
+            if (info->wildPokemon[j].species == species)
+                weight += ends[j] - (j == 0 ? 0 : ends[j - 1]);
+        if (weight > survey->weight)
+        {
+            survey->species = species;
+            survey->weight = weight;
+        }
+    }
+    return survey->species != SPECIES_NONE;
+}
+bool8 NeoGetCurrentLandSurvey(struct NeoLandSurvey *survey)
+{
+    // Public surface routes only; no hidden or story-sensitive maps.
+    u16 map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    switch (map)
+    {
+    case MAP_ROUTE101: case MAP_ROUTE102: case MAP_ROUTE103: case MAP_ROUTE104:
+    case MAP_ROUTE110: case MAP_ROUTE111: case MAP_ROUTE112: case MAP_ROUTE113:
+    case MAP_ROUTE114: case MAP_ROUTE115: case MAP_ROUTE116: case MAP_ROUTE117:
+    case MAP_ROUTE118: case MAP_ROUTE119: case MAP_ROUTE120:
+        break;
+    default:
+        return FALSE;
+    }
+    u16 header = GetCurrentMapWildMonHeaderId();
+    if (header == HEADER_NONE)
+        return FALSE;
+    enum TimeOfDay time = GetTimeOfDayForEncounters(header, WILD_AREA_LAND);
+    return NeoSummarizeLandTable(gWildMonHeaders[header].encounterTypes[time].landMonsInfo, survey);
+}
 static u8 PickWildMonNature(enum Species species)
 {
     u8 i;

@@ -53,7 +53,7 @@ GREEN = executable acceptance; YELLOW = partial source/evidence; RED = confirmed
 | --- | --- | --- | --- |
 | W029 | YELLOW | Ranger Nav mission state and reward idempotency | Contract 001 induction and read-only HQ receipt use existing ferry state and single reward path; Nav reconstruction and runtime pending |
 | W030 | YELLOW | Pokémon rescue and missing-person missions | First native Mossdeep rescue contract wraps existing earned ferry boarding state; repeat/reload and ordinary-input qualification pending |
-| W031 | WHITE | Ecology and rare sighting contracts | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W031 | YELLOW | Ecology and rare sighting contracts | Native base land survey reads current public surface route and aggregates species slot weights; Roxanne gated by earned Cutter and badge; other methods and executable acceptance pending |
 | W032 | WHITE | Rogue trainer investigations | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W033 | WHITE | Archaeological research contracts | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W034 | WHITE | Marine research and underwater rescue contracts | Audit source, implement approved scope, compile and verify runtime acceptance |
@@ -116,3 +116,8 @@ Session 1 CI 47535036533 passed compile, regression and emulator-harness jobs; m
 - W025/W031/W036–W041 and reserve overlay assigned in master spec; no native facility/Nav/ecology or map prototype completion claimed. No new flags/trainer IDs; Fortree release remains closed until earned evidence.
 - Prior continuation workflows 47546698924, 47546760438, 47546787934, 47546922703, 47546983642 all completed successfully; none alone establishes current-head executable acceptance.
 - World tracker G0/Y6/R1/W40 (47). Original G12/Y91/R1/W1; QoL G4/Y56/R1/W39 at inspected baseline; combined G16/Y153/R3/W80 (252). Preserve row status unless current evidence justifies change.
+
+### Master Initiative Session 2 — native ecology and contact eligibility
+- Session 1 production 47568475336 and QA 47568572508 both passed all three jobs. Concurrent fa606bf boarding state guard retained. No ordinary-input acceptance claimed.
+- W031 source partial: native land-table survey, exact cumulative weights and denominator, restricted public routes, earned Roxanne channel and native aggregation regression. Hale contact requires first debrief or later earned clearance. Other methods, menu hiding and input-level testing remain pending. No persistent allocations.
+- World G0/Y7/R1/W39; original and QoL unchanged at inspected baseline.

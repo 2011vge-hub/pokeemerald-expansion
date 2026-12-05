@@ -25,8 +25,39 @@
 #include "constants/metatile_behaviors.h"
 #include "constants/vars.h"
 #include "test/test.h"
+#include "wild_encounter.h"
 
 #if !IS_FRLG
+TEST("Neo ecological survey aggregates native land slots and rejects missing tables")
+{
+    static const struct WildPokemon mons[NUM_LAND_MONS_ENCOUNTER_SLOTS] =
+    {
+        {2, 3, SPECIES_POOCHYENA},
+        {2, 3, SPECIES_POOCHYENA},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+    };
+    const struct WildPokemonInfo info = {20, mons};
+    const struct WildPokemonInfo empty = {0, mons};
+    struct NeoLandSurvey survey;
+    EXPECT(!NeoSummarizeLandTable(NULL, &survey));
+    EXPECT(!NeoSummarizeLandTable(&empty, &survey));
+    EXPECT(NeoSummarizeLandTable(&info, &survey));
+    EXPECT_EQ(survey.total, ENCOUNTER_CHANCE_LAND_MONS_TOTAL);
+    u16 first = ENCOUNTER_CHANCE_LAND_MONS_SLOT_1;
+    u16 other = ENCOUNTER_CHANCE_LAND_MONS_TOTAL - first;
+    EXPECT_EQ(survey.weight, max(first, other));
+    EXPECT_EQ(survey.species, first >= other ? SPECIES_POOCHYENA : SPECIES_ZIGZAGOON);
+}
+
 TEST("Neo Ranger legacy field moves respect debrief and pending Briney reward")
 {
     FlagClear(FLAG_NEO_NULL_DEBRIEF_DONE);

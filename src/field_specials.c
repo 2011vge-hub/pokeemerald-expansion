@@ -56,6 +56,7 @@
 #include "tv.h"
 #include "wallclock.h"
 #include "window.h"
+#include "wild_encounter.h"
 #include "constants/battle_frontier.h"
 #include "constants/battle_pyramid.h"
 #include "constants/battle_tower.h"
@@ -5793,6 +5794,17 @@ void NeoRangerCreditMissionTraining(void)
     gSpecialVar_Result = amount;
 }
 
+void NeoRangerBufferLandSurvey(void)
+{
+    struct NeoLandSurvey survey;
+    gSpecialVar_Result = FALSE;
+    if (!NeoGetCurrentLandSurvey(&survey))
+        return;
+    StringCopy(gStringVar1, gSpeciesInfo[survey.species].speciesName);
+    ConvertIntToDecimalStringN(gStringVar2, survey.weight, STR_CONV_MODE_LEFT_ALIGN, 5);
+    ConvertIntToDecimalStringN(gStringVar3, survey.total, STR_CONV_MODE_LEFT_ALIGN, 5);
+    gSpecialVar_Result = TRUE;
+}
 bool8 NeoFortreeHasClearance(void)
 {
     return FlagGet(FLAG_BADGE06_GET)

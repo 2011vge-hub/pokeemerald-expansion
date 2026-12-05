@@ -1169,6 +1169,7 @@ static const struct MenuAction sNeoNavCommsVern[] = {
 static const struct MenuAction sNeoNavTips[] = {
     {COMPOUND_STRING("STEVEN")},
     {COMPOUND_STRING("MAY")},
+    {COMPOUND_STRING("ROXANNE")},
     {gText_Exit},
 };
 

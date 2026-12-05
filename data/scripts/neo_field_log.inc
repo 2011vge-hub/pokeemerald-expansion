@@ -488,6 +488,7 @@ NeoNav_Tips:
 	switch VAR_RESULT
 	case 0, NeoNav_Steven
 	case 1, NeoNav_May
+	case 2, NeoNav_Roxanne
 	goto NeoNav_Home
 NeoNav_MissionLog:
 	goto_if_set FLAG_NEO_LILYCOVE_REPORT, NeoNav_NullStatus
@@ -495,6 +496,9 @@ NeoNav_MissionLog:
 	releaseall
 	goto NeoRanger_FieldLog
 NeoNav_Hale:
+	goto_if_set FLAG_NEO_C1_FLIGHT_RUSTBORO, NeoNav_HaleRegistered
+	goto_if_unset FLAG_NEO_MAUVILLE_BRIEFED, NeoNav_NoSignal
+NeoNav_HaleRegistered:
 	goto_if_set FLAG_NEO_LILYCOVE_REPORT, NeoNav_NullHale
 	goto_if_set FLAG_NEO_MAUVILLE_BRIEFED, NeoLog_CallHale
 	goto NeoNav_MissionLog
@@ -543,6 +547,32 @@ NeoNav_PartnerTraining:
 NeoNav_PartnerUnavailable:
 	msgbox NeoNav_PartnerUnavailableText, MSGBOX_DEFAULT
 	goto NeoLog_Close
+NeoNav_Roxanne:
+	goto_if_unset FLAG_BADGE01_GET, NeoNav_NoSignal
+	goto_if_unset FLAG_NEO_PLAYER_CUTTER, NeoNav_NoSignal
+	pokenavcall NeoNav_RoxanneIntroText
+	waitmessage
+	closemessage
+	special NeoRangerBufferLandSurvey
+	goto_if_eq VAR_RESULT, FALSE, NeoNav_RoxanneNoData
+	msgbox NeoNav_RoxanneSurveyText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_RoxanneNoData:
+	msgbox NeoNav_RoxanneNoDataText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoNav_RoxanneIntroText:
+	.string "ROXANNE: Field survey service.\n"
+	.string "Let me check the local records.$"
+NeoNav_RoxanneSurveyText:
+	.string "Common land encounter:\n"
+	.string "{STR_VAR_1}\p"
+	.string "Base table weight: {STR_VAR_2}/{STR_VAR_3}\p"
+	.string "Lures and abilities can change\n"
+	.string "the actual encounters.$"
+NeoNav_RoxanneNoDataText:
+	.string "No public land survey for here.\p"
+	.string "Try an open route with wild\n"
+	.string "POKéMON on land.$"
 NeoNav_May:
 	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, NeoNav_NoSignal
 	goto_if_set FLAG_NEO_MAY_REVEALED, NeoNav_NoSignal
