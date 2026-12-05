@@ -754,3 +754,13 @@ Session 2 CI 47537442436 failed focused and full regression due to the newly add
 - 2a1d119 freezes the existing Emerald trainer/system flag ABI. 6d0f1a9 adds the identity audit; 570e23e requires it in CI and publishes the reference inventory. No trainer slots or flags were reassigned.
 - 312853e, 63d50e3, 8286a1d and defb005 cover legacy Brawly Gym sight/direct trainee authorization and add compiled-script regression coverage. Runtime acceptance pending. Existing objective statuses retained.
 - Session 3 run 47542163473 focused step failed again; Q001 stays RED in companion tracker. No new earned Fortree, Sky Pillar or Mt. Pyre completion asserted.
+
+
+### Build 27.4 Production Session 5 — trainer bounds and regression recovery
+
+- Session 3 run 47542163473: Brawly 512-case and Sky Pillar 16-case predicate tests passed; saturated Spikes failed at check_bad_move.c:463 (expected Aerial Ace, got Spikes).
+- 47543223813: compiled six legacy Dewford trainee scripts passed the 48-case authorization regression. Physical legacy-save retreat remains unverified.
+- 47543319875: mandatory ABI inventory passed, 864 unique IDs/864 parties, 25 lexical review-only identities. Both GRUNT_UNUSED and BRENDAN_PLACEHOLDER have live campaign references (Dewford rescue and Champion). No identity reclaimed.
+- 7738889 corrects saturated status hazard scoring in the shared AI helper; 71d21e6 bounds trainer flag mapping, 8632279 adds all-864-ID roundtrip and invalid alias regression. New revision execution pending.
+- 7f3ad61 removes obsolete Petalburg progression mutations from Brawly's victory; no campaign authorization setter, no earned campaign completion claimed.
+- Existing objective statuses retained pending latest execution.
