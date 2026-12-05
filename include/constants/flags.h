@@ -1359,6 +1359,11 @@
 #if TRAINERS_COUNT_EMERALD > MAX_TRAINERS_COUNT_EMERALD
 #error "Neo Emerald trainer count exceeds its reserved defeat flag capacity"
 #endif
+
+// Keep the existing partner namespace distinct from future overworld IDs.
+#if TRAINER_PARTNER(PARTNER_NONE) != 864 || TRAINER_PARTNER(PARTNER_STEVEN) != 865
+#error "Neo Emerald existing battle partner IDs changed; audit trainer allocation"
+#endif
 #endif
 
 
