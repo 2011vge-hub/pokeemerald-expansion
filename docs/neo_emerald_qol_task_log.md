@@ -14,7 +14,7 @@ Created December 3, 2026. Companion to [Build 27 master tracker](neo_emerald_bui
 | --- | --- | --- | --- | --- |
 | Q001 | YELLOW | P0 | Qualify latest production CI | Retrieve runs 47156224024 and 47157729035; resolve compile, linker, test, validator and emulator failures; record job IDs. |
 | Q002 | WHITE | P0 | Fresh-start campaign traversal | Execute Mossdeep through six badges, archive and Fortree without debug flags or impossible warps. |
-| Q003 | YELLOW | P0 | Existing-save compatibility | Load private Build 26/27 saves in current ROM; preserve party, PC, inventory, badges, location and mission credit. |
+| Q003 | YELLOW | P0 | Existing-save compatibility | Load private Build 26/27 saves in current ROM; preserve party, PC, inventory, badges, location and mission credit. Session 9 earned B1F save cold-loaded in ebc1d5d; full comparison pending. |
 | Q004 | WHITE | P0 | Mission dependency graph | Enumerate all required flags, variables, trainer victories and map gates; identify unreachable and circular states. |
 | Q005 | YELLOW | P0 | Alternate entry and bypass tests | Test walking, cycling, Surf, Fly, ferry, whiteout, Escape Rope and saved-position entry against each gate. |
 | Q006 | WHITE | P0 | Mandatory battle failure recovery | Test insufficient usable Pokémon, loss, retreat, retry and victory persistence for mandatory double battles. |

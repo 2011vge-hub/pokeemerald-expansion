@@ -163,7 +163,7 @@ Baseline: 105 items; 1 green, 51 yellow, 43 red, 10 white.
 | 12.3 | YELLOW | Audit trainer IDs, flags and map registrations |
 | 12.4 | YELLOW | Verify reciprocal warps and story gates |
 | 12.5 | YELLOW | Audit ROM and RAM |
-| 12.6 | YELLOW | Verify Build 26 save compatibility |
+| 12.6 | YELLOW | Verify Build 26 save compatibility; Session 9 earned B1F battery save cold-loaded into historical and production ebc1d5d; full field/reentry matrix pending |
 | 12.7 | GREEN | Compile consolidated Emerald ROM |
 | 12.8 | GREEN | Run automated regression checks |
 | 12.9 | YELLOW | Complete targeted emulator verification |
@@ -796,3 +796,9 @@ Session 2 CI 47537442436 failed focused and full regression due to the newly add
 - Ordinary controller traversal from saved green circuit through native corridors triggered B1F live patrol, correct TEAM NULL GRUNT label and Lv51 Banette. Rampardos, Chandelure and Lucario fainted; Gabite active, encounter still in progress. No victory, keycard, lower floor or rescue qualified. Private archive with pre-patrol native save, live emulator state, 41 replay reports and evidence sheet retained in conversation only, not repository. No private save, state or personal data committed.
 - Recovered earned Contract 001 battery save from f94734b; normal cold Continue on f1fb59d into Mossdeep. Read-only checksum-valid saved data retains 250 pending EXP, one mission, 100 Merit and both partner personality halves unchanged. Actual native EXP test passed, but ordinary campaign EXP consumption after this load still pending. Historical compatibility partial, not full migration acceptance.
 - All 252 objective rows retained; no promotions, no new assets or story integration. Release HOLD. Next: use recovered private checkpoint and exact ROM/core, finish earned patrol or retry from native save, heal legitimately, then keycard and mandatory doubles. Inspect complete corrective CI before further changes.
+
+
+### Session 9 evidence (2026-12-06)
+- Historical f1fb59d, artifact 15968711208, emulator 15969371944: native controller inputs defeated B1F patrol Banette/Absol/Xatu/Krookodile. Gabite Lv45, Breloom Lv47. Native save completed; historical and ebc1d5d production cold Continue returned to B1F. Diagnostic placement provenance remains; reentry credit, circuits, keycard, double battles, lower floors and continuous campaign not yet qualified. Private checkpoint retained outside repo.
+- Production run 47623959080 passed compile, engine regression and emulator harness. Release HOLD.
+- Underwater recovery run 47702278515 exported verified bytes, artifact 16009810897. Prototype 476fbd9 static run 47705947412 passed; artifact 16011024309. No production merge, no executable underwater qualification.

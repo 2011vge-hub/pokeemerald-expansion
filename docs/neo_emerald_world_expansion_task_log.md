@@ -63,12 +63,12 @@ GREEN = executable acceptance; YELLOW = partial source/evidence; RED = confirmed
 
 | ID | Status | Objective | Acceptance evidence |
 | --- | --- | --- | --- |
-| W036 | WHITE | Dive and surface reciprocal transition audit | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W036 | YELLOW | Dive and surface reciprocal transition audit | Native Route124 reciprocal surface mappings recovered and statically audited (47705947412); runtime Dive/emerge pending. |
 | W037 | WHITE | Coral reefs and native habitats | Audit source, implement approved scope, compile and verify runtime acceptance |
-| W038 | WHITE | Submerged ruins and shipwrecks | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W038 | YELLOW | Submerged ruins and shipwrecks | Isolated reef-to-wreck reciprocal scripted prototype 476fbd9, static CI 47705947412; compile and runtime pending. |
 | W039 | WHITE | Deep-sea caves and facilities | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W040 | WHITE | Underwater legendary investigations | Audit source, implement approved scope, compile and verify runtime acceptance |
-| W041 | WHITE | Dive access, collision and retreat verification | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W041 | YELLOW | Dive access, collision and retreat verification | Native passage destination/collision words and reciprocal gated coordinates statically validated in 476fbd9; field access, retreat and reload pending. |
 
 ## Postgame
 
