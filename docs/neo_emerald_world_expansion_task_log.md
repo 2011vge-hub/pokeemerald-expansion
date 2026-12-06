@@ -8,7 +8,7 @@ GREEN = executable acceptance; YELLOW = partial source/evidence; RED = confirmed
 
 | ID | Status | Objective | Acceptance evidence |
 | --- | --- | --- | --- |
-| W001 | YELLOW | Grimyena full species assets and evolution | Native species and Lv38 evolution exist; Mightyena assets/cry and no dex number remain; gameplay branch Fire learnset prototype ec72fc1 requires CI and runtime review |
+| W001 | YELLOW | Grimyena full species assets and evolution | Native species and Lv38 evolution exist; Mightyena assets/cry and no dex number remain. Production Fire learnset matches gameplay blob e22381e; five Dual Fang tests reconciled in 28e62ad, execution pending. |
 | W002 | WHITE | Mega Grimyena full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W003 | RED | Grimyenite acquisition and missed reward recovery | Approved Littleroot vault; native item constants and definitions absent at 9aba5e7; register stone, Mega form and one-time recovery, verify old saves |
 | W004 | WHITE | Mega Breloom full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
@@ -28,7 +28,7 @@ GREEN = executable acceptance; YELLOW = partial source/evidence; RED = confirmed
 | W013 | WHITE | Stern floodgate and cargo puzzle | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W014 | WHITE | Stern maritime trainees and rewards | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W015 | WHITE | Wally tactical doubles trials | Audit source, implement approved scope, compile and verify runtime acceptance |
-| W016 | YELLOW | Brawly trainer and authorization qualification | 641a8dd/cf5f168 roster and gate; earn authorization and verify trainers |
+| W016 | YELLOW | Brawly trainer and authorization qualification | 641a8dd/cf5f168 roster and gate; Session 10 source audit confirms all six trainees Lv48–50, leader Lv54–59; earn authorization and verify trainers |
 | W017 | WHITE | Coral tidal laboratory map and current reset | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W018 | WHITE | Coral veteran Poison trainers and leader encounter | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W019 | WHITE | Coral research exhibits and Corsola habitat | Audit source, implement approved scope, compile and verify runtime acceptance |
@@ -42,7 +42,7 @@ GREEN = executable acceptance; YELLOW = partial source/evidence; RED = confirmed
 | W022 | YELLOW | Lilycove Art Museum exhibit refresh | Existing text revised; verify interaction and retreat in ROM |
 | W023 | WHITE | Museum commissions and one-time rewards | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W024 | WHITE | Stern and Coral post-Champion museum doubles | Audit source, implement approved scope, compile and verify runtime acceptance |
-| W025 | YELLOW | Battle Tents and Frontier reuse | Slateport native three-win rental drill claims existing prize with bounded Merit and registered partner EXP; no extra missions or new IDs; certification, AI overhaul and input-level tests pending |
+| W025 | YELLOW | Battle Tents and Frontier reuse | Slateport native three-win rental drill claims existing prize with bounded Merit and registered partner EXP; three weighted pools implemented in 9591343; no extra missions or new IDs; certification, AI overhaul and input-level tests pending |
 | W026 | WHITE | Unused buildings and interiors inventory | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W027 | WHITE | Unused forms/items/battle mechanics audit | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W028 | WHITE | Collectibles and optional encounters | Audit source, implement approved scope, compile and verify runtime acceptance |
@@ -80,6 +80,15 @@ GREEN = executable acceptance; YELLOW = partial source/evidence; RED = confirmed
 | W045 | WHITE | Legendary encounter qualification | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W046 | WHITE | Gym/E4/Champion rematches | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W047 | WHITE | Postgame exploration and facility rewards | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W048 | YELLOW | Weighted training-facility prize pools | 9591343 implements three native pools, badge gates and pending receipt guards; d8d8ff3 adds native regression; CI and ordinary-input acceptance pending |
+| W049 | WHITE | Persistent previous-prize exclusion | Audit save allocation; prevent consecutive identical successful-run awards across save and reload |
+| W050 | WHITE | Facility completion and milestone rewards | Persist 5/10/25/50 completions and idempotent milestone claims with full-bag recovery |
+| W051 | WHITE | Network-wide Ranger Merit and partner EXP | Extend bounded earned credit beyond Slateport; verify rank and no duplicate mission or reward credit |
+| W052 | WHITE | Lilycove Ranger Combat Academy native facility | Distinct exterior/interior, safe map IDs and bidirectional warps; native asset and executable acceptance |
+| W053 | WHITE | Academy competitive formats and certifications | Singles/doubles, 3/5/10 battles, gated competitive teams and advanced certificates |
+| W054 | WHITE | Hoenn Ranger Championship and Master Ranger challenges | Cross-facility qualification and postgame replay; persistent earned achievements |
+| W055 | WHITE | Exclusive and unique training rewards | Audit existing acquisition, progression and item IDs; prevent duplicate unique rewards |
+| W056 | YELLOW | Wildlife Conservation Reserve expansion | Isolated prototype changes two native map binaries, visit rules, entrance and engine code; reconcile and qualify traversable habitats, starters and conservation contracts before integration |
 
 ## Session 1 evidence
 
@@ -162,3 +171,9 @@ Session 1 CI 47535036533 passed compile, regression and emulator-harness jobs; m
 - Ordinary controller traversal from saved green circuit through native corridors triggered B1F live patrol, correct TEAM NULL GRUNT label and Lv51 Banette. Rampardos, Chandelure and Lucario fainted; Gabite active, encounter still in progress. No victory, keycard, lower floor or rescue qualified. Private archive with pre-patrol native save, live emulator state, 41 replay reports and evidence sheet retained in conversation only, not repository. No private save, state or personal data committed.
 - Recovered earned Contract 001 battery save from f94734b; normal cold Continue on f1fb59d into Mossdeep. Read-only checksum-valid saved data retains 250 pending EXP, one mission, 100 Merit and both partner personality halves unchanged. Actual native EXP test passed, but ordinary campaign EXP consumption after this load still pending. Historical compatibility partial, not full migration acceptance.
 - All 252 objective rows retained; no promotions, no new assets or story integration. Release HOLD. Next: use recovered private checkpoint and exact ROM/core, finish earned patrol or retry from native save, heal legitimately, then keycard and mandatory doubles. Inspect complete corrective CI before further changes.
+
+
+### Session 10 evidence (2026-12-06)
+- Reconciled six branches against 27d6a357. Historical successful run 47706756560: compile, engine-regression, emulator-harness all passed; ROM artifact 16011069961, input harness 16011503475. New changes are not covered by this run.
+- Recovered Session 9 private checkpoint with exact historical ROM/core/state/save hashes. Ordinary controller input resumed B1F, walked north past prior patrol area without retriggering during this traversal. Native battery save also cold-continued on 27d6a357. Diagnostic-placement provenance remains; keycard, lower floors and whole campaign are unqualified.
+- Integrated Dual Fang cases in 28e62ad, prize pools in 9591343, native prize regression in d8d8ff3. Runs 47712164445, 47712545161 and 47712593310 respectively were in progress at observation. No GREEN promotions. Existing 252 objectives preserved, nine new rows; combined 261: GREEN 16, YELLOW 160, RED 3, WHITE 82. Progressed 179/261 (68.6%), fully verified 16/261 (6.1%). Release HOLD.
