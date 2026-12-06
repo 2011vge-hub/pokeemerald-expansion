@@ -307,3 +307,15 @@ Battle Type: Singles
 Party Size: 1
 
 Wynaut
+
+=== 23 ===
+Name: GRUNT
+Class: Pkmn Trainer 1
+Pic: Neo Null M
+Gender: Male
+Music: Suspicious
+Battle Type: Singles
+AI: Basic Trainer / Smart Switching
+
+Houndoom
+Level: 48
