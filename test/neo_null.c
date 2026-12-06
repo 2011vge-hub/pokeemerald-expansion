@@ -227,6 +227,38 @@ TEST("Neo Verdanturf and Fallarbor training receipts grant bounded career reward
     EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 2 * NEO_RANGER_SLATEPORT_TRAINING_EXP);
 }
 
+TEST("Neo persistent training prototype excludes the previous prize and counts only successful delivery")
+{
+    SetBagItemsPointers();
+    ClearBag();
+    memset(gSaveBlock1Ptr->filler1, 0, sizeof(gSaveBlock1Ptr->filler1));
+    for (u32 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE08_GET; badge++)
+        FlagClear(badge);
+    VarSet(VAR_NEO_FERRY_DISPATCH, 3);
+    for (u16 n = 0; n < 12; n++)
+    {
+        u16 last = NeoTrainingGetPreviousPrize(NEO_TRAINING_SLATEPORT);
+        gSpecialVar_0x8004 = SLATEPORT_TENT_FUNC_SET_RANDOM_PRIZE;
+        CallSlateportTentFunction();
+        u16 prize = gSaveBlock2Ptr->frontier.slateportTentPrize;
+        EXPECT(prize == ITEM_FULL_HEAL || prize == ITEM_GREAT_BALL);
+        EXPECT(prize != last);
+        EXPECT(NeoClaimSlateportTrainingPrize());
+        EXPECT_EQ(NeoTrainingGetPreviousPrize(NEO_TRAINING_SLATEPORT), prize);
+        EXPECT_EQ(NeoTrainingGetCompletions(NEO_TRAINING_SLATEPORT), n + 1);
+        EXPECT(!NeoClaimSlateportTrainingPrize());
+        EXPECT_EQ(NeoTrainingGetCompletions(NEO_TRAINING_SLATEPORT), n + 1);
+        EXPECT_EQ(NeoTrainingGetCompletions(NEO_TRAINING_VERDANTURF), 0);
+    }
+    // Unknown historical bytes must not be rewritten.
+    memset(gSaveBlock1Ptr->filler1, 0xA5, sizeof(gSaveBlock1Ptr->filler1));
+    gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_FULL_HEAL;
+    EXPECT(NeoClaimSlateportTrainingPrize());
+    for (u32 i = 0; i < sizeof(gSaveBlock1Ptr->filler1); i++)
+        EXPECT_EQ(gSaveBlock1Ptr->filler1[i], 0xA5);
+    EXPECT_EQ(NeoTrainingGetCompletions(NEO_TRAINING_SLATEPORT), 0);
+}
+
 TEST("Neo ecological survey lists unique species level ranges and rod-specific slots")
 {
     static const struct WildPokemon mons[NUM_LAND_MONS_ENCOUNTER_SLOTS] =

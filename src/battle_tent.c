@@ -61,7 +61,7 @@ static void GenerateInitialRentalMons(void);
  */
 
 static u16 sRandMonId;
-static bool8 ClaimNeoTrainingPrize(u16 *receipt);
+static bool8 ClaimNeoTrainingPrize(u16 *receipt, u8 facility);
 
 void static (*const sVerdanturfTentFuncs[])(void) =
 {
@@ -133,14 +133,74 @@ static const struct NeoTentReward sSlateportTentRewards[] =
     {ITEM_RARE_CANDY, 5, 7},
 };
 
-static u16 SelectNeoTentPrize(const struct NeoTentReward *pool, u32 count)
+// Isolated candidate: retired SaveBlock1 seen flags. The original field and
+// save layout remain unchanged. Never write unknown historical contents.
+#define NEO_TRAINING_RECORD_BYTES (4 + NEO_TRAINING_FACILITY_COUNT * 4)
+STATIC_ASSERT(sizeof(((struct SaveBlock1 *)0)->filler1) >= NEO_TRAINING_RECORD_BYTES, NeoTrainingRecordFits);
+
+static const u8 sNeoTrainingMagic[] = {'N', 'R', 'T', '1'};
+
+static bool8 NeoTrainingRecordValid(void)
 {
+    const u8 *p = gSaveBlock1Ptr->filler1;
+    for (u32 i = 0; i < sizeof(sNeoTrainingMagic); i++)
+        if (p[i] != sNeoTrainingMagic[i])
+            return FALSE;
+    return TRUE;
+}
+
+static u16 ReadNeoTrainingRecord(u8 facility, u8 field)
+{
+    if (facility >= NEO_TRAINING_FACILITY_COUNT || !NeoTrainingRecordValid())
+        return 0;
+    const u8 *p = gSaveBlock1Ptr->filler1 + 4 + facility * 4 + field;
+    return p[0] | (p[1] << 8);
+}
+
+u16 NeoTrainingGetCompletions(u8 facility)
+{
+    return ReadNeoTrainingRecord(facility, 2);
+}
+
+u16 NeoTrainingGetPreviousPrize(u8 facility)
+{
+    return ReadNeoTrainingRecord(facility, 0);
+}
+
+static void RecordNeoTrainingClaim(u8 facility, u16 item)
+{
+    u8 *p = gSaveBlock1Ptr->filler1;
+    if (facility >= NEO_TRAINING_FACILITY_COUNT)
+        return;
+    if (!NeoTrainingRecordValid())
+    {
+        // Only an entirely blank retired field is eligible for initialization.
+        // Nonblank legacy saves retain their bytes and normal reward behavior.
+        for (u32 i = 0; i < sizeof(gSaveBlock1Ptr->filler1); i++)
+            if (p[i] != 0)
+                return;
+        for (u32 i = 0; i < sizeof(sNeoTrainingMagic); i++)
+            p[i] = sNeoTrainingMagic[i];
+    }
+    u16 count = NeoTrainingGetCompletions(facility);
+    if (count != 0xFFFF)
+        count++;
+    p += 4 + facility * 4;
+    p[0] = item & 0xFF;
+    p[1] = item >> 8;
+    p[2] = count & 0xFF;
+    p[3] = count >> 8;
+}
+
+static u16 SelectNeoTentPrize(const struct NeoTentReward *pool, u32 count, u8 facility)
+{
+    u16 previous = NeoTrainingGetPreviousPrize(facility);
     u32 i, badges = 0, totalWeight = 0, roll;
     for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE08_GET; i++)
         if (FlagGet(i))
             badges++;
     for (i = 0; i < count; i++)
-        if (badges >= pool[i].minBadges)
+        if (badges >= pool[i].minBadges && pool[i].item != previous)
             totalWeight += pool[i].weight;
     // Each pool has unconditional entries; fail closed if a future pool does not.
     if (totalWeight == 0)
@@ -148,7 +208,7 @@ static u16 SelectNeoTentPrize(const struct NeoTentReward *pool, u32 count)
     roll = Random() % totalWeight;
     for (i = 0; i < count; i++)
     {
-        if (badges < pool[i].minBadges)
+        if (badges < pool[i].minBadges || pool[i].item == previous)
             continue;
         if (roll < pool[i].weight)
             return pool[i].item;
@@ -206,12 +266,12 @@ static void SetRandomVerdanturfTentPrize(void)
 {
     // Never reroll or overwrite an earned but unclaimed prize (including old saves).
     if (gSaveBlock2Ptr->frontier.verdanturfTentPrize == ITEM_NONE)
-        gSaveBlock2Ptr->frontier.verdanturfTentPrize = SelectNeoTentPrize(sVerdanturfTentRewards, ARRAY_COUNT(sVerdanturfTentRewards));
+        gSaveBlock2Ptr->frontier.verdanturfTentPrize = SelectNeoTentPrize(sVerdanturfTentRewards, ARRAY_COUNT(sVerdanturfTentRewards), NEO_TRAINING_VERDANTURF);
 }
 
 static void GiveVerdanturfTentPrize(void)
 {
-    gSpecialVar_Result = ClaimNeoTrainingPrize(&gSaveBlock2Ptr->frontier.verdanturfTentPrize);
+    gSpecialVar_Result = ClaimNeoTrainingPrize(&gSaveBlock2Ptr->frontier.verdanturfTentPrize, NEO_TRAINING_VERDANTURF);
 }
 
 void CallFallarborTentFunction(void)
@@ -250,12 +310,12 @@ static void SetRandomFallarborTentPrize(void)
 {
     // Never reroll or overwrite an earned but unclaimed prize (including old saves).
     if (gSaveBlock2Ptr->frontier.fallarborTentPrize == ITEM_NONE)
-        gSaveBlock2Ptr->frontier.fallarborTentPrize = SelectNeoTentPrize(sFallarborTentRewards, ARRAY_COUNT(sFallarborTentRewards));
+        gSaveBlock2Ptr->frontier.fallarborTentPrize = SelectNeoTentPrize(sFallarborTentRewards, ARRAY_COUNT(sFallarborTentRewards), NEO_TRAINING_FALLARBOR);
 }
 
 static void GiveFallarborTentPrize(void)
 {
-    gSpecialVar_Result = ClaimNeoTrainingPrize(&gSaveBlock2Ptr->frontier.fallarborTentPrize);
+    gSpecialVar_Result = ClaimNeoTrainingPrize(&gSaveBlock2Ptr->frontier.fallarborTentPrize, NEO_TRAINING_FALLARBOR);
 }
 
 static void BufferFallarborTentTrainerName(void)
@@ -299,12 +359,12 @@ static void SetRandomSlateportTentPrize(void)
 {
     // Never reroll or overwrite an earned but unclaimed prize (including old saves).
     if (gSaveBlock2Ptr->frontier.slateportTentPrize == ITEM_NONE)
-        gSaveBlock2Ptr->frontier.slateportTentPrize = SelectNeoTentPrize(sSlateportTentRewards, ARRAY_COUNT(sSlateportTentRewards));
+        gSaveBlock2Ptr->frontier.slateportTentPrize = SelectNeoTentPrize(sSlateportTentRewards, ARRAY_COUNT(sSlateportTentRewards), NEO_TRAINING_SLATEPORT);
 }
 
 // A pending native prize is the existing earned completion receipt. Consume
 // it only after successful item delivery; a full bag or repeated call pays nothing.
-static bool8 ClaimNeoTrainingPrize(u16 *receipt)
+static bool8 ClaimNeoTrainingPrize(u16 *receipt, u8 facility)
 {
     u16 prize = *receipt;
     u16 merit = 0, exp = 0;
@@ -312,6 +372,7 @@ static bool8 ClaimNeoTrainingPrize(u16 *receipt)
         return FALSE;
     CopyItemName(prize, gStringVar1);
     *receipt = ITEM_NONE;
+    RecordNeoTrainingClaim(facility, prize);
     if (VarGet(VAR_NEO_FERRY_DISPATCH) >= 5)
     {
         merit = NeoRangerCreditMerit(NEO_RANGER_SLATEPORT_TRAINING_MERIT);
@@ -323,7 +384,7 @@ static bool8 ClaimNeoTrainingPrize(u16 *receipt)
 }
 bool8 NeoClaimSlateportTrainingPrize(void)
 {
-    return ClaimNeoTrainingPrize(&gSaveBlock2Ptr->frontier.slateportTentPrize);
+    return ClaimNeoTrainingPrize(&gSaveBlock2Ptr->frontier.slateportTentPrize, NEO_TRAINING_SLATEPORT);
 }
 
 static void GiveSlateportTentPrize(void)
