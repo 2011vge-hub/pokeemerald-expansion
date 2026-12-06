@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle_setup.h"
+#include "battle.h"
 #include "match_call.h"
 #include "vs_seeker.h"
 #include "item.h"
@@ -447,6 +448,8 @@ TEST("Neo Fortree trainer victory persistence requires an explicit win")
         B_OUTCOME_MON_TELEPORTED, B_OUTCOME_LINK_BATTLE_RAN,
     };
     TrainerBattleParameter saved = gTrainerBattleParameter;
+    u32 oldBattleType = gBattleTypeFlags;
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
     bool8 previous[ARRAY_COUNT(ids)];
     bool8 nonePrevious = HasTrainerBeenFought(TRAINER_NONE);
 
@@ -472,9 +475,17 @@ TEST("Neo Fortree trainer victory persistence requires an explicit win")
             EXPECT_EQ(HasTrainerBeenFought(ids[j]), i == j);
         ClearTrainerFlag(ids[i]);
     }
-    // A two-trainer win must mark exactly both identities, not a third.
+    // A double battle against one trainer must not mark a stale second ID.
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE;
     TRAINER_BATTLE_PARAM.opponentA = ids[0];
     TRAINER_BATTLE_PARAM.opponentB = ids[1];
+    EXPECT(TryRecordTrainerBattleVictory(B_OUTCOME_WON));
+    EXPECT(HasTrainerBeenFought(ids[0]));
+    EXPECT(!HasTrainerBeenFought(ids[1]));
+    ClearTrainerFlag(ids[0]);
+
+    // A two-trainer win must mark exactly both identities, not a third.
+    gBattleTypeFlags |= BATTLE_TYPE_TWO_OPPONENTS;
     EXPECT(!TryRecordTrainerBattleVictory(B_OUTCOME_LOST));
     EXPECT(!HasTrainerBeenFought(ids[0]));
     EXPECT(!HasTrainerBeenFought(ids[1]));
@@ -497,6 +508,7 @@ TEST("Neo Fortree trainer victory persistence requires an explicit win")
     if (nonePrevious)
         SetTrainerFlag(TRAINER_NONE);
     gTrainerBattleParameter = saved;
+    gBattleTypeFlags = oldBattleType;
 }
 
 TEST("Neo Brawly entry requires earned authorization and preserves seventh badge saves")

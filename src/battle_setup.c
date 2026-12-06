@@ -1633,7 +1633,11 @@ bool32 TryRecordTrainerBattleVictory(u32 battleOutcome)
     if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_NONE || GetTrainerAFlag() == 0)
         return FALSE;
 
-    if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE)
+    // A single-opponent double battle has only one trainer identity.
+    // Do not award a stale second identity unless the battle actually used it.
+    if ((gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
+     && !BATTLE_TWO_VS_ONE_OPPONENT
+     && TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE)
         FlagSet(GetTrainerBFlag());
     FlagSet(GetTrainerAFlag());
     return TRUE;
