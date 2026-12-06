@@ -61,6 +61,7 @@ static void GenerateInitialRentalMons(void);
  */
 
 static u16 sRandMonId;
+static bool8 ClaimNeoTrainingPrize(u16 *receipt);
 
 void static (*const sVerdanturfTentFuncs[])(void) =
 {
@@ -210,17 +211,7 @@ static void SetRandomVerdanturfTentPrize(void)
 
 static void GiveVerdanturfTentPrize(void)
 {
-    if (gSaveBlock2Ptr->frontier.verdanturfTentPrize != ITEM_NONE
-     && AddBagItem(gSaveBlock2Ptr->frontier.verdanturfTentPrize, 1) == TRUE)
-    {
-        CopyItemName(gSaveBlock2Ptr->frontier.verdanturfTentPrize, gStringVar1);
-        gSaveBlock2Ptr->frontier.verdanturfTentPrize = ITEM_NONE;
-        gSpecialVar_Result = TRUE;
-    }
-    else
-    {
-        gSpecialVar_Result = FALSE;
-    }
+    gSpecialVar_Result = ClaimNeoTrainingPrize(&gSaveBlock2Ptr->frontier.verdanturfTentPrize);
 }
 
 void CallFallarborTentFunction(void)
@@ -264,17 +255,7 @@ static void SetRandomFallarborTentPrize(void)
 
 static void GiveFallarborTentPrize(void)
 {
-    if (gSaveBlock2Ptr->frontier.fallarborTentPrize != ITEM_NONE
-     && AddBagItem(gSaveBlock2Ptr->frontier.fallarborTentPrize, 1) == TRUE)
-    {
-        CopyItemName(gSaveBlock2Ptr->frontier.fallarborTentPrize, gStringVar1);
-        gSaveBlock2Ptr->frontier.fallarborTentPrize = ITEM_NONE;
-        gSpecialVar_Result = TRUE;
-    }
-    else
-    {
-        gSpecialVar_Result = FALSE;
-    }
+    gSpecialVar_Result = ClaimNeoTrainingPrize(&gSaveBlock2Ptr->frontier.fallarborTentPrize);
 }
 
 static void BufferFallarborTentTrainerName(void)
@@ -323,14 +304,14 @@ static void SetRandomSlateportTentPrize(void)
 
 // A pending native prize is the existing earned completion receipt. Consume
 // it only after successful item delivery; a full bag or repeated call pays nothing.
-bool8 NeoClaimSlateportTrainingPrize(void)
+static bool8 ClaimNeoTrainingPrize(u16 *receipt)
 {
-    u16 prize = gSaveBlock2Ptr->frontier.slateportTentPrize;
+    u16 prize = *receipt;
     u16 merit = 0, exp = 0;
     if (prize == ITEM_NONE || !AddBagItem(prize, 1))
         return FALSE;
     CopyItemName(prize, gStringVar1);
-    gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_NONE;
+    *receipt = ITEM_NONE;
     if (VarGet(VAR_NEO_FERRY_DISPATCH) >= 5)
     {
         merit = NeoRangerCreditMerit(NEO_RANGER_SLATEPORT_TRAINING_MERIT);
@@ -340,6 +321,11 @@ bool8 NeoClaimSlateportTrainingPrize(void)
     ConvertIntToDecimalStringN(gStringVar3, exp, STR_CONV_MODE_LEFT_ALIGN, 5);
     return TRUE;
 }
+bool8 NeoClaimSlateportTrainingPrize(void)
+{
+    return ClaimNeoTrainingPrize(&gSaveBlock2Ptr->frontier.slateportTentPrize);
+}
+
 static void GiveSlateportTentPrize(void)
 {
     gSpecialVar_Result = NeoClaimSlateportTrainingPrize();
