@@ -179,6 +179,54 @@ TEST("Neo Ranger training prizes respect badge gates and preserve pending receip
     EXPECT_EQ(gSaveBlock2Ptr->frontier.slateportTentPrize, ITEM_RARE_CANDY);
 }
 
+TEST("Neo Verdanturf and Fallarbor training receipts grant bounded career rewards once")
+{
+    SetBagItemsPointers();
+    ClearBag();
+    VarSet(VAR_NEO_FERRY_DISPATCH, 5);
+    VarSet(VAR_NEO_RANGER_XP, 0);
+    VarSet(VAR_NEO_PARTNER_EXP_PENDING, 0);
+    VarSet(VAR_NEO_RANGER_MISSIONS, 2);
+    gSaveBlock2Ptr->frontier.verdanturfTentPrize = ITEM_NEST_BALL;
+    gSpecialVar_0x8004 = VERDANTURF_TENT_FUNC_GIVE_PRIZE;
+    CallVerdanturfTentFunction();
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.verdanturfTentPrize, ITEM_NONE);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), NEO_RANGER_SLATEPORT_TRAINING_EXP);
+    CallVerdanturfTentFunction();
+    EXPECT_EQ(gSpecialVar_Result, FALSE);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+
+    gSaveBlock2Ptr->frontier.fallarborTentPrize = ITEM_HYPER_POTION;
+    struct BagPocket *pocket = &gBagPockets[GetItemPocket(ITEM_HYPER_POTION)];
+    for (u32 i = 0; i < pocket->capacity; i++)
+        BagPocket_SetSlotItemIdAndCount(pocket, i, ITEM_POTION, 1);
+    gSpecialVar_0x8004 = FALLARBOR_TENT_FUNC_GIVE_PRIZE;
+    CallFallarborTentFunction();
+    EXPECT_EQ(gSpecialVar_Result, FALSE);
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.fallarborTentPrize, ITEM_HYPER_POTION);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+    ClearBag();
+    CallFallarborTentFunction();
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.fallarborTentPrize, ITEM_NONE);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 2 * NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 2 * NEO_RANGER_SLATEPORT_TRAINING_EXP);
+    CallFallarborTentFunction();
+    EXPECT_EQ(gSpecialVar_Result, FALSE);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 2 * NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_MISSIONS), 2);
+
+    VarSet(VAR_NEO_FERRY_DISPATCH, 3);
+    gSaveBlock2Ptr->frontier.verdanturfTentPrize = ITEM_NEST_BALL;
+    gSpecialVar_0x8004 = VERDANTURF_TENT_FUNC_GIVE_PRIZE;
+    CallVerdanturfTentFunction();
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 2 * NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 2 * NEO_RANGER_SLATEPORT_TRAINING_EXP);
+}
+
 TEST("Neo ecological survey lists unique species level ranges and rod-specific slots")
 {
     static const struct WildPokemon mons[NUM_LAND_MONS_ENCOUNTER_SLOTS] =
