@@ -192,10 +192,31 @@ static void RecordNeoTrainingClaim(u8 facility, u16 item)
     p[3] = count >> 8;
 }
 
+// Milestone prizes replace (rather than stack on) the normal earned receipt.
+// All are repeatable consumables, absent from the ordinary pools. Since the
+// count advances only after delivery, full-bag retries cannot skip milestones.
+static u16 NeoTrainingMilestonePrize(u16 completed)
+{
+    switch (completed)
+    {
+    case 4:  return ITEM_HP_UP;
+    case 9:  return ITEM_ZINC;
+    case 24: return ITEM_PP_UP;
+    case 49: return ITEM_PP_MAX;
+    default: return ITEM_NONE;
+    }
+}
+
 static u16 SelectNeoTentPrize(const struct NeoTentReward *pool, u32 count, u8 facility)
 {
     u16 previous = NeoTrainingGetPreviousPrize(facility);
     u32 i, badges = 0, totalWeight = 0, roll;
+    if (NeoTrainingRecordValid())
+    {
+        u16 milestone = NeoTrainingMilestonePrize(NeoTrainingGetCompletions(facility));
+        if (milestone != ITEM_NONE && milestone != previous)
+            return milestone;
+    }
     for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE08_GET; i++)
         if (FlagGet(i))
             badges++;

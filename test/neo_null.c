@@ -235,14 +235,26 @@ TEST("Neo persistent training prototype excludes the previous prize and counts o
     for (u32 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE08_GET; badge++)
         FlagClear(badge);
     VarSet(VAR_NEO_FERRY_DISPATCH, 3);
-    for (u16 n = 0; n < 12; n++)
+    gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_NONE;
+    for (u16 n = 0; n < 51; n++)
     {
         u16 last = NeoTrainingGetPreviousPrize(NEO_TRAINING_SLATEPORT);
         gSpecialVar_0x8004 = SLATEPORT_TENT_FUNC_SET_RANDOM_PRIZE;
         CallSlateportTentFunction();
         u16 prize = gSaveBlock2Ptr->frontier.slateportTentPrize;
-        EXPECT(prize == ITEM_FULL_HEAL || prize == ITEM_GREAT_BALL);
+        if (n == 4)
+            EXPECT_EQ(prize, ITEM_HP_UP);
+        else if (n == 9)
+            EXPECT_EQ(prize, ITEM_ZINC);
+        else if (n == 24)
+            EXPECT_EQ(prize, ITEM_PP_UP);
+        else if (n == 49)
+            EXPECT_EQ(prize, ITEM_PP_MAX);
+        else
+            EXPECT(prize == ITEM_FULL_HEAL || prize == ITEM_GREAT_BALL);
         EXPECT(prize != last);
+        CallSlateportTentFunction();
+        EXPECT_EQ(gSaveBlock2Ptr->frontier.slateportTentPrize, prize);
         EXPECT(NeoClaimSlateportTrainingPrize());
         EXPECT_EQ(NeoTrainingGetPreviousPrize(NEO_TRAINING_SLATEPORT), prize);
         EXPECT_EQ(NeoTrainingGetCompletions(NEO_TRAINING_SLATEPORT), n + 1);
