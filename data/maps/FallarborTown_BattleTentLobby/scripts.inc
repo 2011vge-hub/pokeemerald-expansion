@@ -55,6 +55,9 @@ FallarborTown_BattleTentLobby_EventScript_GivePrize::
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
+	goto_if_lt VAR_NEO_FERRY_DISPATCH, 5, FallarborTown_BattleTentLobby_NeoTrainingFarewell
+	msgbox FallarborTown_BattleTentLobby_Text_NeoTrainingReward, MSGBOX_DEFAULT
+FallarborTown_BattleTentLobby_NeoTrainingFarewell:
 	msgbox FallarborTown_BattleTentLobby_Text_AwaitAnotherChallenge2, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_TEMP_CHALLENGE_STATUS, 255
@@ -343,3 +346,8 @@ FallarborTown_BattleTentLobby_Text_ScottMakeChallenge:
 	.string "time with the likes of me, why not\l"
 	.string "make a challenge?$"
 
+
+FallarborTown_BattleTentLobby_Text_NeoTrainingReward:
+	.string "ENDURANCE DRILL COMPLETE\p"
+	.string "MERIT earned: {STR_VAR_2}\n"
+	.string "Partner EXP reserved: {STR_VAR_3}$"
