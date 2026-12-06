@@ -5,6 +5,7 @@
 #include "field_specials.h"
 #include "constants/neo_ranger.h"
 #include "constants/vars.h"
+#include "constants/flags.h"
 #include "region_map.h"
 #include "battle.h"
 #include "battle_setup.h"
@@ -73,7 +74,22 @@ void static (*const sVerdanturfTentFuncs[])(void) =
     [VERDANTURF_TENT_FUNC_GIVE_PRIZE]         = GiveVerdanturfTentPrize
 };
 
-static const u16 sVerdanturfTentRewards[] = {ITEM_NEST_BALL};
+// Native prize receipts remain in the existing Frontier save fields. No new
+// save bytes, IDs, or flags are allocated by this first training-network step.
+struct NeoTentReward
+{
+    u16 item;
+    u8 weight;
+    u8 minBadges;
+};
+
+static const struct NeoTentReward sVerdanturfTentRewards[] =
+{
+    {ITEM_NEST_BALL, 40, 0},
+    {ITEM_SUPER_POTION, 30, 0},
+    {ITEM_PROTEIN, 25, 3},
+    {ITEM_DUSK_STONE, 5, 6},
+};
 
 void static (*const sFallarborTentFuncs[])(void) =
 {
@@ -86,7 +102,13 @@ void static (*const sFallarborTentFuncs[])(void) =
     [FALLARBOR_TENT_FUNC_GET_OPPONENT_NAME] = BufferFallarborTentTrainerName
 };
 
-static const u16 sFallarborTentRewards[] = {ITEM_HYPER_POTION};
+static const struct NeoTentReward sFallarborTentRewards[] =
+{
+    {ITEM_SUPER_POTION, 35, 0},
+    {ITEM_HYPER_POTION, 35, 0},
+    {ITEM_FULL_HEAL, 25, 3},
+    {ITEM_RARE_CANDY, 5, 7},
+};
 
 void static (*const sSlateportTentFuncs[])(void) =
 {
@@ -102,7 +124,37 @@ void static (*const sSlateportTentFuncs[])(void) =
     [SLATEPORT_TENT_FUNC_GENERATE_RENTAL_MONS]   = GenerateInitialRentalMons
 };
 
-static const u16 sSlateportTentRewards[] = {ITEM_FULL_HEAL};
+static const struct NeoTentReward sSlateportTentRewards[] =
+{
+    {ITEM_FULL_HEAL, 40, 0},
+    {ITEM_GREAT_BALL, 30, 0},
+    {ITEM_ULTRA_BALL, 25, 3},
+    {ITEM_RARE_CANDY, 5, 7},
+};
+
+static u16 SelectNeoTentPrize(const struct NeoTentReward *pool, u32 count)
+{
+    u32 i, badges = 0, totalWeight = 0, roll;
+    for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE08_GET; i++)
+        if (FlagGet(i))
+            badges++;
+    for (i = 0; i < count; i++)
+        if (badges >= pool[i].minBadges)
+            totalWeight += pool[i].weight;
+    // Each pool has unconditional entries; fail closed if a future pool does not.
+    if (totalWeight == 0)
+        return ITEM_NONE;
+    roll = Random() % totalWeight;
+    for (i = 0; i < count; i++)
+    {
+        if (badges < pool[i].minBadges)
+            continue;
+        if (roll < pool[i].weight)
+            return pool[i].item;
+        roll -= pool[i].weight;
+    }
+    return ITEM_NONE;
+}
 
 // code
 void CallVerdanturfTentFunction(void)
@@ -151,12 +203,15 @@ static void SaveVerdanturfTentChallenge(void)
 
 static void SetRandomVerdanturfTentPrize(void)
 {
-    gSaveBlock2Ptr->frontier.verdanturfTentPrize = sVerdanturfTentRewards[Random() % ARRAY_COUNT(sVerdanturfTentRewards)];
+    // Never reroll or overwrite an earned but unclaimed prize (including old saves).
+    if (gSaveBlock2Ptr->frontier.verdanturfTentPrize == ITEM_NONE)
+        gSaveBlock2Ptr->frontier.verdanturfTentPrize = SelectNeoTentPrize(sVerdanturfTentRewards, ARRAY_COUNT(sVerdanturfTentRewards));
 }
 
 static void GiveVerdanturfTentPrize(void)
 {
-    if (AddBagItem(gSaveBlock2Ptr->frontier.verdanturfTentPrize, 1) == TRUE)
+    if (gSaveBlock2Ptr->frontier.verdanturfTentPrize != ITEM_NONE
+     && AddBagItem(gSaveBlock2Ptr->frontier.verdanturfTentPrize, 1) == TRUE)
     {
         CopyItemName(gSaveBlock2Ptr->frontier.verdanturfTentPrize, gStringVar1);
         gSaveBlock2Ptr->frontier.verdanturfTentPrize = ITEM_NONE;
@@ -202,12 +257,15 @@ static void SaveFallarborTentChallenge(void)
 
 static void SetRandomFallarborTentPrize(void)
 {
-    gSaveBlock2Ptr->frontier.fallarborTentPrize = sFallarborTentRewards[Random() % ARRAY_COUNT(sFallarborTentRewards)];
+    // Never reroll or overwrite an earned but unclaimed prize (including old saves).
+    if (gSaveBlock2Ptr->frontier.fallarborTentPrize == ITEM_NONE)
+        gSaveBlock2Ptr->frontier.fallarborTentPrize = SelectNeoTentPrize(sFallarborTentRewards, ARRAY_COUNT(sFallarborTentRewards));
 }
 
 static void GiveFallarborTentPrize(void)
 {
-    if (AddBagItem(gSaveBlock2Ptr->frontier.fallarborTentPrize, 1) == TRUE)
+    if (gSaveBlock2Ptr->frontier.fallarborTentPrize != ITEM_NONE
+     && AddBagItem(gSaveBlock2Ptr->frontier.fallarborTentPrize, 1) == TRUE)
     {
         CopyItemName(gSaveBlock2Ptr->frontier.fallarborTentPrize, gStringVar1);
         gSaveBlock2Ptr->frontier.fallarborTentPrize = ITEM_NONE;
@@ -258,7 +316,9 @@ static void SaveSlateportTentChallenge(void)
 
 static void SetRandomSlateportTentPrize(void)
 {
-    gSaveBlock2Ptr->frontier.slateportTentPrize = sSlateportTentRewards[Random() % ARRAY_COUNT(sSlateportTentRewards)];
+    // Never reroll or overwrite an earned but unclaimed prize (including old saves).
+    if (gSaveBlock2Ptr->frontier.slateportTentPrize == ITEM_NONE)
+        gSaveBlock2Ptr->frontier.slateportTentPrize = SelectNeoTentPrize(sSlateportTentRewards, ARRAY_COUNT(sSlateportTentRewards));
 }
 
 // A pending native prize is the existing earned completion receipt. Consume
