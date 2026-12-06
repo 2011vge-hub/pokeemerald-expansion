@@ -28,6 +28,8 @@ jobs:
         run: |
           mkdir -p preview-artifact
           python3 neo_emerald/tools/check_trainer_identity_abi.py --csv preview-artifact/TRAINER-REFERENCE-INVENTORY.csv
+      - name: Strict native Grimyena art check
+        run: python3 neo_emerald/tools/check_grimyena_native_art.py
       - name: Compile preview ROM
         run: make -j$(nproc) -O all
       - name: Run campaign source and ROM regression checks
