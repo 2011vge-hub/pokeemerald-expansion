@@ -30,6 +30,7 @@
 #include "test/test.h"
 #include "wild_encounter.h"
 #include "battle_tent.h"
+#include "constants/battle_tent.h"
 #include "script_menu.h"
 
 #if !IS_FRLG
@@ -131,6 +132,51 @@ TEST("Neo Slateport training full bag preserves receipt and non-Rangers receive 
     EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 0);
     EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 0);
     EXPECT_EQ(VarGet(VAR_NEO_RANGER_MISSIONS), 2);
+}
+
+// Call the native dispatchers rather than testing a duplicate reward model.
+extern void CallSlateportTentFunction(void);
+extern void CallVerdanturfTentFunction(void);
+extern void CallFallarborTentFunction(void);
+
+TEST("Neo Ranger training prizes respect badge gates and preserve pending receipts")
+{
+    for (u32 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE08_GET; badge++)
+        FlagClear(badge);
+
+    for (u32 i = 0; i < 32; i++)
+    {
+        gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_NONE;
+        gSpecialVar_0x8004 = SLATEPORT_TENT_FUNC_SET_RANDOM_PRIZE;
+        CallSlateportTentFunction();
+        u16 slateport = gSaveBlock2Ptr->frontier.slateportTentPrize;
+        EXPECT(slateport == ITEM_FULL_HEAL || slateport == ITEM_GREAT_BALL);
+        CallSlateportTentFunction();
+        EXPECT_EQ(gSaveBlock2Ptr->frontier.slateportTentPrize, slateport);
+
+        gSaveBlock2Ptr->frontier.verdanturfTentPrize = ITEM_NONE;
+        gSpecialVar_0x8004 = VERDANTURF_TENT_FUNC_SET_RANDOM_PRIZE;
+        CallVerdanturfTentFunction();
+        u16 verdanturf = gSaveBlock2Ptr->frontier.verdanturfTentPrize;
+        EXPECT(verdanturf == ITEM_NEST_BALL || verdanturf == ITEM_SUPER_POTION);
+        CallVerdanturfTentFunction();
+        EXPECT_EQ(gSaveBlock2Ptr->frontier.verdanturfTentPrize, verdanturf);
+
+        gSaveBlock2Ptr->frontier.fallarborTentPrize = ITEM_NONE;
+        gSpecialVar_0x8004 = FALLARBOR_TENT_FUNC_SET_RANDOM_PRIZE;
+        CallFallarborTentFunction();
+        u16 fallarbor = gSaveBlock2Ptr->frontier.fallarborTentPrize;
+        EXPECT(fallarbor == ITEM_SUPER_POTION || fallarbor == ITEM_HYPER_POTION);
+        CallFallarborTentFunction();
+        EXPECT_EQ(gSaveBlock2Ptr->frontier.fallarborTentPrize, fallarbor);
+    }
+
+    // A previously earned native prize must survive even if its item is no
+    // longer eligible under the player's present badge state.
+    gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_RARE_CANDY;
+    gSpecialVar_0x8004 = SLATEPORT_TENT_FUNC_SET_RANDOM_PRIZE;
+    CallSlateportTentFunction();
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.slateportTentPrize, ITEM_RARE_CANDY);
 }
 
 TEST("Neo ecological survey lists unique species level ranges and rod-specific slots")
