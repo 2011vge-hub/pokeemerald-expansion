@@ -1622,11 +1622,21 @@ bool8 GetTrainerFlag(void)
         return FlagGet(GetTrainerAFlag());
 }
 
-static void SetBattledTrainersFlags(void)
+// Ordinary overworld trainers earn persistent defeat flags only on a win.
+// Early-rival scripts intentionally retain their separate loss-handling path.
+bool32 TryRecordTrainerBattleVictory(u32 battleOutcome)
 {
-    if (TRAINER_BATTLE_PARAM.opponentB != 0)
+    if (battleOutcome != B_OUTCOME_WON)
+        return FALSE;
+
+    // A missing/special opponent A is not an earned overworld victory.
+    if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_NONE || GetTrainerAFlag() == 0)
+        return FALSE;
+
+    if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE)
         FlagSet(GetTrainerBFlag());
     FlagSet(GetTrainerAFlag());
+    return TRUE;
 }
 
 static void UNUSED SetBattledTrainerFlag(void)
@@ -1830,11 +1840,9 @@ static void CB2_EndTrainerBattle(void)
     {
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         DowngradeBadPoison();
-        if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && !InTrainerHillChallenge())
-        {
+        if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && !InTrainerHillChallenge()
+         && TryRecordTrainerBattleVictory(gBattleOutcome))
             RegisterTrainerInMatchCall();
-            SetBattledTrainersFlags();
-        }
     }
 }
 
@@ -1852,9 +1860,11 @@ static void CB2_EndRematchBattle(void)
     else
     {
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
-        RegisterTrainerInMatchCall();
-        SetBattledTrainersFlags();
-        HandleRematchVarsOnBattleEnd();
+        if (TryRecordTrainerBattleVictory(gBattleOutcome))
+        {
+            RegisterTrainerInMatchCall();
+            HandleRematchVarsOnBattleEnd();
+        }
         DowngradeBadPoison();
     }
 }
@@ -2367,7 +2377,6 @@ static void HandleRematchVarsOnBattleEnd(void)
         ClearRematchMovementByTrainerId();
 
     ClearTrainerWantRematchState(gRematchTable, TRAINER_BATTLE_PARAM.opponentA);
-    SetBattledTrainersFlags();
 }
 
 void ShouldTryGetTrainerScript(void)

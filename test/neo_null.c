@@ -4,6 +4,8 @@
 #include "vs_seeker.h"
 #include "item.h"
 #include "constants/items.h"
+#include "constants/battle.h"
+#include "constants/opponents.h"
 #include "constants/trainers.h"
 #include "event_data.h"
 #include "fieldmap.h"
@@ -427,6 +429,74 @@ TEST("Neo trainer victory flags preserve all legacy IDs and reject invalid alias
     EXPECT(!HasTrainerBeenFought(TRAINER_UNION_ROOM));
     if (!old)
         FlagClear(FLAG_SYS_POKEMON_GET);
+}
+
+TEST("Neo Fortree trainer victory persistence requires an explicit win")
+{
+    static const u16 ids[] = {
+        TRAINER_NEO_NULL_ENTRY_GUARD1, TRAINER_NEO_NULL_ENTRY_GUARD2,
+        TRAINER_NEO_NULL_B1F_KEY, TRAINER_NEO_NULL_B1F_WAVE1,
+        TRAINER_NEO_NULL_B1F_WAVE2, TRAINER_NEO_NULL_B2F_KEY,
+        TRAINER_NEO_NULL_B2F_WAVE1, TRAINER_NEO_NULL_B2F_WAVE2,
+        TRAINER_NEO_NULL_B3F_GUARD, TRAINER_NEO_MENACE_STAN,
+    };
+    static const u32 nonWins[] = {
+        0, B_OUTCOME_LOST, B_OUTCOME_DREW, B_OUTCOME_RAN,
+        B_OUTCOME_PLAYER_TELEPORTED, B_OUTCOME_MON_FLED, B_OUTCOME_CAUGHT,
+        B_OUTCOME_NO_SAFARI_BALLS, B_OUTCOME_FORFEITED,
+        B_OUTCOME_MON_TELEPORTED, B_OUTCOME_LINK_BATTLE_RAN,
+    };
+    TrainerBattleParameter saved = gTrainerBattleParameter;
+    bool8 previous[ARRAY_COUNT(ids)];
+    bool8 nonePrevious = HasTrainerBeenFought(TRAINER_NONE);
+
+    for (u32 i = 0; i < ARRAY_COUNT(ids); i++)
+    {
+        previous[i] = HasTrainerBeenFought(ids[i]);
+        ClearTrainerFlag(ids[i]);
+        for (u32 j = 0; j < i; j++)
+            EXPECT(ids[i] != ids[j]);
+    }
+    ClearTrainerFlag(TRAINER_NONE);
+    for (u32 i = 0; i < ARRAY_COUNT(ids); i++)
+    {
+        TRAINER_BATTLE_PARAM.opponentA = ids[i];
+        TRAINER_BATTLE_PARAM.opponentB = TRAINER_NONE;
+        for (u32 j = 0; j < ARRAY_COUNT(nonWins); j++)
+        {
+            EXPECT(!TryRecordTrainerBattleVictory(nonWins[j]));
+            EXPECT(!HasTrainerBeenFought(ids[i]));
+        }
+        EXPECT(TryRecordTrainerBattleVictory(B_OUTCOME_WON));
+        for (u32 j = 0; j < ARRAY_COUNT(ids); j++)
+            EXPECT_EQ(HasTrainerBeenFought(ids[j]), i == j);
+        ClearTrainerFlag(ids[i]);
+    }
+    // A two-trainer win must mark exactly both identities, not a third.
+    TRAINER_BATTLE_PARAM.opponentA = ids[0];
+    TRAINER_BATTLE_PARAM.opponentB = ids[1];
+    EXPECT(!TryRecordTrainerBattleVictory(B_OUTCOME_LOST));
+    EXPECT(!HasTrainerBeenFought(ids[0]));
+    EXPECT(!HasTrainerBeenFought(ids[1]));
+    EXPECT(TryRecordTrainerBattleVictory(B_OUTCOME_WON));
+    for (u32 i = 0; i < ARRAY_COUNT(ids); i++)
+        EXPECT_EQ(HasTrainerBeenFought(ids[i]), i < 2);
+
+    TRAINER_BATTLE_PARAM.opponentA = TRAINER_NONE;
+    TRAINER_BATTLE_PARAM.opponentB = ids[2];
+    EXPECT(!TryRecordTrainerBattleVictory(B_OUTCOME_WON));
+    EXPECT(!HasTrainerBeenFought(TRAINER_NONE));
+    EXPECT(!HasTrainerBeenFought(ids[2]));
+
+    for (u32 i = 0; i < ARRAY_COUNT(ids); i++)
+    {
+        ClearTrainerFlag(ids[i]);
+        if (previous[i])
+            SetTrainerFlag(ids[i]);
+    }
+    if (nonePrevious)
+        SetTrainerFlag(TRAINER_NONE);
+    gTrainerBattleParameter = saved;
 }
 
 TEST("Neo Brawly entry requires earned authorization and preserves seventh badge saves")
