@@ -48,11 +48,64 @@ Route121_SafariZoneEntrance_EventScript_EntranceCounterTrigger::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
 	showmoneybox 0, 0
-	msgbox Route121_SafariZoneEntrance_Text_WouldYouLikeToPlay, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, Route121_SafariZoneEntrance_EventScript_TryEnterSafariZone
+NeoReserve_CounterMenu:
+	multichoice 13, 0, MULTI_NEO_RESERVE_COUNTER, FALSE
+	switch VAR_RESULT
+	case 0, NeoReserve_ConfirmEntry
+	case 1, NeoReserve_OpenPokeblockShop
 	msgbox Route121_SafariZoneEntrance_Text_PlayAnotherTime, MSGBOX_DEFAULT
 	goto Route121_SafariZoneEntrance_EventScript_MovePlayerBackFromCounter
 	end
+
+NeoReserve_ConfirmEntry:
+	msgbox Route121_SafariZoneEntrance_Text_WouldYouLikeToPlay, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Route121_SafariZoneEntrance_EventScript_TryEnterSafariZone
+	closemessage
+	goto NeoReserve_CounterMenu
+
+NeoReserve_OpenPokeblockShop:
+	checkitem ITEM_POKEBLOCK_CASE
+	goto_if_eq VAR_RESULT, FALSE, NeoReserve_ShopNoCase
+	msgbox NeoReserve_ShopIntroText, MSGBOX_DEFAULT
+	closemessage
+NeoReserve_ShopMenu:
+	multichoice 14, 0, MULTI_NEO_RESERVE_POKEBLOCKS, FALSE
+	goto_if_ge VAR_RESULT, 5, NeoReserve_CounterMenu
+	copyvar VAR_0x8004, VAR_RESULT
+	special NeoReserveBuyPokeblock
+	switch VAR_RESULT
+	case 1, NeoReserve_ShopSuccess
+	case 2, NeoReserve_ShopNoCase
+	case 3, NeoReserve_ShopNoMoney
+	case 4, NeoReserve_ShopFull
+	goto NeoReserve_CounterMenu
+NeoReserve_ShopSuccess:
+	playse SE_SHOP
+	updatemoneybox
+	msgbox NeoReserve_ShopSuccessText, MSGBOX_DEFAULT
+	closemessage
+	goto NeoReserve_ShopMenu
+NeoReserve_ShopNoCase:
+	msgbox Route121_SafariZoneEntrance_Text_YouNeedPokeblockCase, MSGBOX_DEFAULT
+	closemessage
+	goto NeoReserve_CounterMenu
+NeoReserve_ShopNoMoney:
+	msgbox Route121_SafariZoneEntrance_Text_NotEnoughMoney, MSGBOX_DEFAULT
+	closemessage
+	goto NeoReserve_CounterMenu
+NeoReserve_ShopFull:
+	msgbox NeoReserve_ShopFullText, MSGBOX_DEFAULT
+	closemessage
+	goto NeoReserve_CounterMenu
+NeoReserve_ShopIntroText:
+	.string "Basic bait for ¥100 each.\p"
+	.string "Choose a flavor. We'll put it\n"
+	.string "straight in your {POKEBLOCK} CASE.$"
+NeoReserve_ShopSuccessText:
+	.string "One {POKEBLOCK} added to your CASE.$"
+NeoReserve_ShopFullText:
+	.string "Your {POKEBLOCK} CASE is full.\n"
+	.string "No money was taken.$"
 
 Route121_SafariZoneEntrance_EventScript_TryEnterSafariZone::
 	checkitem ITEM_POKEBLOCK_CASE

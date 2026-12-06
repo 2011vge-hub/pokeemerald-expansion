@@ -25,8 +25,58 @@
 #include "constants/metatile_behaviors.h"
 #include "constants/vars.h"
 #include "test/test.h"
+#include "safari_zone.h"
+#include "pokeblock.h"
+#include "money.h"
 
 #if !IS_FRLG
+TEST("Neo reserve walking never consumes Safari Balls or ends the visit")
+{
+    SetSafariZoneFlag();
+    gNumSafariBalls = 30;
+    gSafariZoneStepCounter = 1; // Old limit would expire immediately.
+    for (u32 i = 0; i < 2000; i++)
+        EXPECT(!SafariZoneTakeStep());
+    EXPECT(GetSafariZoneFlag());
+    EXPECT_EQ(gNumSafariBalls, 30);
+    EXPECT_EQ(gSafariZoneStepCounter, 1);
+    ResetSafariZoneFlag();
+    gNumSafariBalls = 0;
+    gSafariZoneStepCounter = 0;
+}
+
+TEST("Neo reserve counter purchases native Pokeblocks without charging failed sales")
+{
+    SetBagItemsPointers();
+    ClearBag();
+    ClearPokeblocks();
+    SetMoney(&gSaveBlock1Ptr->money, 1000);
+    EXPECT_EQ(NeoReservePurchasePokeblock(0), NEO_RESERVE_BUY_NO_CASE);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 1000);
+    EXPECT(AddBagItem(ITEM_POKEBLOCK_CASE, 1));
+    EXPECT_EQ(NeoReservePurchasePokeblock(99), NEO_RESERVE_BUY_INVALID);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 1000);
+    for (u32 i = 0; i < 5; i++)
+    {
+        EXPECT_EQ(NeoReservePurchasePokeblock(i), NEO_RESERVE_BUY_OK);
+        EXPECT_EQ(gSaveBlock1Ptr->pokeblocks[i].color, PBLOCK_CLR_RED + i);
+        EXPECT_EQ(GetPokeblockData(&gSaveBlock1Ptr->pokeblocks[i], PBLOCK_SPICY + i), 10);
+        EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 1000 - (i + 1) * NEO_RESERVE_POKEBLOCK_PRICE);
+    }
+    SetMoney(&gSaveBlock1Ptr->money, 99);
+    EXPECT_EQ(NeoReservePurchasePokeblock(0), NEO_RESERVE_BUY_NO_MONEY);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 99);
+    EXPECT_EQ(GetFirstFreePokeblockSlot(), 5);
+    SetMoney(&gSaveBlock1Ptr->money, 1000);
+    struct Pokeblock filler = {PBLOCK_CLR_RED, 10, 0, 0, 0, 0, 20};
+    while (AddPokeblock(&filler)) {}
+    EXPECT_EQ(NeoReservePurchasePokeblock(4), NEO_RESERVE_BUY_FULL);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 1000);
+    EXPECT_EQ(GetFirstFreePokeblockSlot(), -1);
+    ClearPokeblocks();
+    ClearBag();
+}
+
 TEST("Neo Ranger legacy field moves respect debrief and pending Briney reward")
 {
     FlagClear(FLAG_NEO_NULL_DEBRIEF_DONE);

@@ -1172,6 +1172,21 @@ static const struct MenuAction sNeoNavTips[] = {
     {gText_Exit},
 };
 
+static const struct MenuAction sNeoReserveCounter[] =
+{
+    {COMPOUND_STRING("ENTER RESERVE")},
+    {COMPOUND_STRING("BUY {POKEBLOCK}S")},
+    {gText_Exit},
+};
+static const struct MenuAction sNeoReservePokeblocks[] =
+{
+    {COMPOUND_STRING("RED       ¥100")},
+    {COMPOUND_STRING("BLUE      ¥100")},
+    {COMPOUND_STRING("PINK      ¥100")},
+    {COMPOUND_STRING("GREEN     ¥100")},
+    {COMPOUND_STRING("YELLOW    ¥100")},
+    {gText_Exit},
+};
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
@@ -1336,6 +1351,8 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_NEO_RANGER_CONTACTS]                        = MULTICHOICE(sNeoRangerContacts),
     [MULTI_NEO_NAV_HOME] = MULTICHOICE(sNeoNavHome),
     [MULTI_NEO_NAV_HOME_FLY] = MULTICHOICE(sNeoNavHomeFly),
+    [MULTI_NEO_RESERVE_COUNTER] = MULTICHOICE(sNeoReserveCounter),
+    [MULTI_NEO_RESERVE_POKEBLOCKS] = MULTICHOICE(sNeoReservePokeblocks),
     [MULTI_NEO_NAV_COMMS_NESSA] = MULTICHOICE(sNeoNavCommsNessa),
     [MULTI_NEO_NAV_COMMS_VERN] = MULTICHOICE(sNeoNavCommsVern),
     [MULTI_NEO_NAV_TIPS] = MULTICHOICE(sNeoNavTips),

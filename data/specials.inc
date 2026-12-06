@@ -641,3 +641,4 @@ gSpecials::
 	def_special NeoRangerCreditMissionTraining
 
 	def_special NeoFortreeCanDescend
+	def_special NeoReserveBuyPokeblock
