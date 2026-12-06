@@ -162,6 +162,22 @@
       "elevation": 3,
       "item": "ITEM_ZINC",
       "flag": "FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_EAST_ZINC"
+    },
+    {
+      "type": "sign",
+      "x": 56,
+      "y": 17,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NeoReserve_MeadowSign"
+    },
+    {
+      "type": "sign",
+      "x": 100,
+      "y": 23,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NeoReserve_WoodlandSign"
     }
   ]
 }
