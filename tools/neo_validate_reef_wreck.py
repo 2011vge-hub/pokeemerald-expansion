@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Static native layout and passage audit. Does not qualify executable gameplay."""
+import json
+import pathlib
+import struct
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+layouts = {x["id"]: x for x in json.loads((DATA / "layouts/layouts.json").read_text())["layouts"]}
+
+def load_map(name):
+    m = json.loads((DATA / "maps" / name / "map.json").read_text())
+    l = layouts[m["layout"]]
+    raw = (ROOT / l["blockdata_filepath"]).read_bytes()
+    assert len(raw) == l["width"] * l["height"] * 2, name
+    def word(x, y):
+        assert 0 <= x < l["width"] and 0 <= y < l["height"], (name, x, y)
+        return struct.unpack_from("<H", raw, 2 * (y*l["width"]+x))[0]
+    return m, word
+
+def passage(name, trigger, arrival, trigger_word, arrival_word, label, destination):
+    m, word = load_map(name)
+    assert m["map_type"] == "MAP_TYPE_UNDERWATER"
+    assert word(*trigger) == trigger_word
+    assert word(*arrival) == arrival_word
+    assert (arrival_word & 0xC00) == 0 and (arrival_word >> 12) == 3
+    assert sum(abs(x-y) for x,y in zip(trigger,arrival)) == 1
+    events = [e for e in m["bg_events"] if (e["x"],e["y"]) == trigger]
+    assert len(events) == 1 and events[0]["script"] == label and events[0]["elevation"] == 3
+    assert not any((w["x"],w["y"]) in (trigger,arrival) for w in m["warp_events"])
+    script = (DATA / "maps" / name / "scripts.inc").read_text()
+    block = script.split(label + "::",1)[1]
+    assert "goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE" in block
+    assert "goto_if_unset FLAG_BADGE07_GET" in block
+    assert destination in block and "MSGBOX_YESNO" in block
+    return m
+
+reef = passage("Underwater_Route124", (30,31), (30,32), 0x3216, 0x3216,
+               "Underwater_Route124_NeoWreckPassage", "warp MAP_ABANDONED_SHIP_UNDERWATER1, 3, 4")
+wreck = passage("AbandonedShip_Underwater1", (3,3), (3,4), 0x32D3, 0x32C9,
+                "AbandonedShip_Underwater1_NeoReefPassage", "warp MAP_UNDERWATER_ROUTE124, 30, 32")
+surface, sw = load_map("Route124")
+assert sw(30,31) == sw(30,32) == 0x114F
+assert any(c["direction"]=="dive" and c["map"]==reef["id"] for c in surface["connections"])
+assert any(c["direction"]=="emerge" and c["map"]==surface["id"] for c in reef["connections"])
+assert [(w["x"],w["y"],w["dest_map"],w["dest_warp_id"]) for w in wreck["warp_events"]] == [
+    (3,7,"MAP_ABANDONED_SHIP_UNDERWATER2","0"), (4,7,"MAP_ABANDONED_SHIP_UNDERWATER2","0")]
+print("PASS: native reef/wreck passage coordinates, reciprocal surface connections, gating and original ship warp IDs")

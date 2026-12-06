@@ -70,6 +70,8 @@ jobs:
                   export(path)
           (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
           PY
+      - name: Audit native reef-to-wreck passage
+        run: python3 tools/neo_validate_reef_wreck.py
       - uses: actions/upload-artifact@v4
         with:
           name: Neo-Emerald-underwater-native-maps
