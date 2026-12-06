@@ -75,6 +75,16 @@ AI_SINGLE_BATTLE_TEST("Neo Fortree trainer identity survives native battle victo
         EXPECT_EQ(gBattleOutcome, win ? B_OUTCOME_WON : B_OUTCOME_LOST);
         EXPECT_EQ(recorded, win);
         EXPECT_EQ(defeated, win);
+
+        // A subsequent loss must not erase an already-earned victory.
+        SetTrainerFlag(id);
+        bool32 lossRecorded = TryRecordTrainerBattleVictory(B_OUTCOME_LOST);
+        bool8 retained = HasTrainerBeenFought(id);
+        ClearTrainerFlag(id);
+        if (old)
+            SetTrainerFlag(id);
+        EXPECT(!lossRecorded);
+        EXPECT(retained);
     }
 }
 
