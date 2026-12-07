@@ -304,6 +304,39 @@ TEST("Neo ecological survey aggregates native land slots and rejects missing tab
     EXPECT_EQ(survey.species, first.weight >= other.weight ? SPECIES_POOCHYENA : SPECIES_ZIGZAGOON);
 }
 
+TEST("Neo Ranger traversal authorization cannot be earned by vanilla badges alone")
+{
+    FlagClear(FLAG_NEO_PLAYER_CUTTER);
+    FlagClear(FLAG_NEO_MAUVILLE_BRIEFED);
+    FlagClear(FLAG_NEO_NULL_DEBRIEF_DONE);
+    for (u32 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE08_GET; badge++)
+        FlagSet(badge);
+    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_CUT));
+    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_ROCK_SMASH));
+    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_DIVE));
+    EXPECT(!SetUpFieldMove(FIELD_MOVE_SURF));
+    EXPECT(!SetUpFieldMove(FIELD_MOVE_FLY));
+    EXPECT(!SetUpFieldMove(FIELD_MOVE_STRENGTH));
+    EXPECT(!SetUpFieldMove(FIELD_MOVE_DIVE));
+    EXPECT(!SetUpFieldMove(FIELD_MOVE_CUT));
+    EXPECT(!SetUpFieldMove(FIELD_MOVE_ROCK_SMASH));
+    EXPECT(!SetUpFieldMove(FIELD_MOVE_WATERFALL));
+    EXPECT(!SetUpFieldMove(FIELD_MOVE_FLASH));
+    FlagSet(FLAG_NEO_PLAYER_CUTTER);
+    EXPECT(IsFieldMoveUnlocked(FIELD_MOVE_CUT));
+    FlagSet(FLAG_NEO_MAUVILLE_BRIEFED);
+    EXPECT(IsFieldMoveUnlocked(FIELD_MOVE_ROCK_SMASH));
+    FlagSet(FLAG_NEO_NULL_DEBRIEF_DONE);
+    EXPECT(IsFieldMoveUnlocked(FIELD_MOVE_DIVE));
+    FlagClear(FLAG_BADGE07_GET);
+    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_DIVE));
+    FlagClear(FLAG_NEO_PLAYER_CUTTER);
+    FlagClear(FLAG_NEO_MAUVILLE_BRIEFED);
+    FlagClear(FLAG_NEO_NULL_DEBRIEF_DONE);
+    for (u32 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE08_GET; badge++)
+        FlagClear(badge);
+}
+
 TEST("Neo Ranger legacy field moves respect debrief and pending Briney reward")
 {
     FlagClear(FLAG_NEO_NULL_DEBRIEF_DONE);

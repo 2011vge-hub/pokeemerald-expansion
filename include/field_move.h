@@ -32,14 +32,18 @@ struct FieldMoveInfo
 extern const struct FieldMoveInfo gFieldMoveInfo[];
 extern const struct FieldMoveUnlock gFieldMoveUnlocks[];
 
-static inline bool32 SetUpFieldMove(enum FieldMove fieldMove)
-{
-    return gFieldMoveInfo[fieldMove].fieldMoveFunc();
-}
-
 static inline bool32 IsFieldMoveUnlocked(enum FieldMove fieldMove)
 {
-    return gFieldMoveUnlocks[gFieldMoveInfo[fieldMove].unlockType].isUnlockedFunc(fieldMove);
+    return (u32)fieldMove < FIELD_MOVES_COUNT
+        && gFieldMoveUnlocks[gFieldMoveInfo[fieldMove].unlockType].isUnlockedFunc(fieldMove);
+}
+
+static inline bool32 SetUpFieldMove(enum FieldMove fieldMove)
+{
+    // Do not depend solely on the caller's menu visibility or badge check.
+    return IsFieldMoveUnlocked(fieldMove)
+        && gFieldMoveInfo[fieldMove].fieldMoveFunc != NULL
+        && gFieldMoveInfo[fieldMove].fieldMoveFunc();
 }
 
 static inline const u8 *FieldMove_GetLockedMessage(enum FieldMove fieldMove)

@@ -25,6 +25,14 @@ static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
     {
         switch (fieldMove)
         {
+        case FIELD_MOVE_CUT:
+            return FlagGet(FLAG_BADGE01_GET) && FlagGet(FLAG_NEO_PLAYER_CUTTER);
+        case FIELD_MOVE_ROCK_SMASH:
+            return FlagGet(FLAG_NEO_MAUVILLE_BRIEFED);
+        case FIELD_MOVE_DIVE:
+            // Retain the existing seventh-badge boundary, but require the
+            // preceding story clearance as well. A learned move is not a permit.
+            return FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE) && FlagGet(FLAG_BADGE07_GET);
         case FIELD_MOVE_STRENGTH:
         case FIELD_MOVE_SURF:
         case FIELD_MOVE_FLY:
