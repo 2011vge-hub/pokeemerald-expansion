@@ -4,3 +4,5 @@ Converted from recovered Grimyena Pixel Sprite Sheet.png, two physical heads. In
 Session 12: second battle frame is a one-pixel vertical lift of the recovered pose, not a fully redrawn animation. Strict format/palette/index/frame check is a required compile job step. In-game battle render acceptance remains pending.
 
 Session 13: added a focused Neo engine regression that resolves the real species loaders, decompresses front and back battle graphics, checks distinct frames and Mightyena separation, and verifies normal/shiny/icon pointer selection and current mechanics. This does not establish on-screen battle acceptance.
+
+Session 13 corrective follow-up: run 47725093743 compiled the production-style ROM and passed the strict asset validator and smoke harness, but test ELF link overflowed IWRAM by 6120 bytes due to the three static test buffers. Changed only the test to allocate/free the existing engine heap as in upstream test/compression/smol.c; no production memory or artwork changes. New CI required.

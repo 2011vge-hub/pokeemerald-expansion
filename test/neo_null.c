@@ -29,6 +29,7 @@
 #include "constants/vars.h"
 #include "test/test.h"
 #include "decompress.h"
+#include "malloc.h"
 #include "pokemon_icon.h"
 #include "constants/abilities.h"
 #include "wild_encounter.h"
@@ -41,9 +42,7 @@ TEST("Neo Grimyena uses distinct native battle graphics and palettes through spe
 {
     const struct SpeciesInfo *g = &gSpeciesInfo[SPECIES_GRIMYENA];
     const struct SpeciesInfo *m = &gSpeciesInfo[SPECIES_MIGHTYENA];
-    static u32 front[1024];
-    static u32 back[512];
-    static u32 original[1024];
+    enum { FRONT_BYTES = 4096, BACK_BYTES = 2048 };
     EXPECT_EQ(GetSpeciesBaseStatTotal(SPECIES_GRIMYENA), 530);
     EXPECT_EQ(GetSpeciesType(SPECIES_GRIMYENA, 0), TYPE_DARK);
     EXPECT_EQ(GetSpeciesType(SPECIES_GRIMYENA, 1), TYPE_FIRE);
@@ -51,29 +50,33 @@ TEST("Neo Grimyena uses distinct native battle graphics and palettes through spe
     EXPECT(g->frontPic != m->frontPic);
     EXPECT(g->backPic != m->backPic);
     EXPECT(g->iconSprite != m->iconSprite);
-    EXPECT_EQ(GetDecompressedDataSize(g->frontPic), sizeof(front));
-    EXPECT_EQ(GetDecompressedDataSize(g->backPic), sizeof(back));
-    memset(front, 0, sizeof(front));
-    memset(back, 0, sizeof(back));
-    memset(original, 0, sizeof(original));
+    EXPECT_EQ(GetDecompressedDataSize(g->frontPic), FRONT_BYTES);
+    EXPECT_EQ(GetDecompressedDataSize(g->backPic), BACK_BYTES);
+    EXPECT_EQ(GetDecompressedDataSize(m->frontPic), FRONT_BYTES);
+    u32 *front = AllocZeroed(FRONT_BYTES);
+    u32 *back = AllocZeroed(BACK_BYTES);
+    u32 *original = AllocZeroed(FRONT_BYTES);
     HandleLoadSpecialPokePic(TRUE, front, SPECIES_GRIMYENA, 0);
     HandleLoadSpecialPokePic(FALSE, back, SPECIES_GRIMYENA, 0);
     HandleLoadSpecialPokePic(TRUE, original, SPECIES_MIGHTYENA, 0);
     bool32 frontNonzero = FALSE, backNonzero = FALSE;
-    for (u32 i = 0; i < ARRAY_COUNT(back); i++)
+    for (u32 i = 0; i < BACK_BYTES / sizeof(u32); i++)
     {
         frontNonzero |= front[i] != 0;
         backNonzero |= back[i] != 0;
     }
     EXPECT(frontNonzero);
     EXPECT(backNonzero);
-    EXPECT(memcmp(front, front + ARRAY_COUNT(back), sizeof(back)) != 0);
-    EXPECT(memcmp(front, original, sizeof(front)) != 0);
+    EXPECT(memcmp(front, front + BACK_BYTES / sizeof(u32), BACK_BYTES) != 0);
+    EXPECT(memcmp(front, original, FRONT_BYTES) != 0);
     EXPECT(GetMonSpritePalFromSpecies(SPECIES_GRIMYENA, FALSE, FALSE) == g->palette);
     EXPECT(GetMonSpritePalFromSpecies(SPECIES_GRIMYENA, TRUE, FALSE) == g->shinyPalette);
     EXPECT(memcmp(g->palette, g->shinyPalette, 32) != 0);
     EXPECT(GetMonIconPtr(SPECIES_GRIMYENA, 0) == g->iconSprite);
     EXPECT_EQ(GetMonIconPaletteIndexFromSpecies(SPECIES_GRIMYENA), 2);
+    Free(original);
+    Free(back);
+    Free(front);
 }
 
 TEST("Neo Ranger Nav hides unearned and compromised contacts without shifting script choices")
