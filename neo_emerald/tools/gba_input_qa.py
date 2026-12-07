@@ -37,12 +37,17 @@ def main():
     p.add_argument("--require-changing-video",action="store_true")
     p.add_argument("--steps-file",type=Path,help="Text file with comma-separated frame:button steps")
     p.add_argument("--checkpoint-every",type=int,default=0,help="Write private emulator state every N steps (0 disables)")
-    p.add_argument("--resume",type=Path,help="Checkpoint JSON from the same ROM and core")
+    p.add_argument("--resume",type=Path,help="Checkpoint JSON from the same ROM and core; never resume from a SAVING screen")
+    p.add_argument("--guard-native-save",action="store_true",help="Require one uninterrupted native save, intact backup and stable battery; publish final checkpoint only")
     p.add_argument("--inspect-memory",action="store_true",help="Report read-only memory sizes and SHA-256 at each step")
     a=p.parse_args()
     if a.checkpoint_every < 0: p.error("checkpoint interval must be nonnegative")
     if a.resume and a.save: p.error("resume and battery save are mutually exclusive")
     steps=a.steps_file.read_text().strip() if a.steps_file else a.steps
+    if a.guard_native_save:
+        if not (a.save or a.resume) or a.checkpoint_every:
+            p.error("guarded native save needs an input battery/checkpoint and no interval checkpoints")
+        from check_native_save_transition import inspect, verify
     core_hash=digest(a.core)
     resume_data=json.loads(a.resume.read_text()) if a.resume else None
     if resume_data and (resume_data.get("version")!=1 or resume_data.get("core_sha256")!=core_hash or resume_data.get("rom_sha256")!=digest(a.rom)):
@@ -144,7 +149,17 @@ def main():
                 C.memmove(addr,raw_save,n)
                 if C.string_at(addr,n)!=raw_save: raise RuntimeError("checkpoint battery restore failed")
         run=bind("retro_run",None)
-        for i,step in enumerate(steps.split(",")):
+        def read_battery():
+            n=memsize(0); addr=memdata(0)
+            if not addr or not n: raise RuntimeError("battery RAM unavailable")
+            return C.string_at(addr,n)
+        guard_before=None
+        guard_report=None
+        if a.guard_native_save:
+            guard_before=read_battery()
+            inspect(guard_before)
+        sequence=steps.split(",")
+        for i,step in enumerate(sequence):
             number,buttons=step.split(":",1)
             frames=int(number)
             if not 1<=frames<=36000:raise ValueError("invalid frame count")
@@ -152,6 +167,13 @@ def main():
             for button in buttons.upper().split("+"):
                 if button!="NONE":mask|=1<<BUTTONS[button]
             for _ in range(frames):run()
+            if a.guard_native_save and i+1==len(sequence):
+                after=read_battery()
+                mask=0
+                for _ in range(180):run()
+                settled=read_battery()
+                guard_report=verify(guard_before,after,settled)
+                guard_report["settle_frames"]=180
             if picture is None:raise RuntimeError("no video produced")
             w,h,fmt,raw=picture
             rgb=bytearray()
@@ -170,7 +192,7 @@ def main():
                     n=memsize(ident); addr=memdata(ident)
                     if n and addr:
                         results[-1]["memory"][name]={"size":n,"sha256":hashlib.sha256(C.string_at(addr,n)).hexdigest()}
-            if a.checkpoint_every and (i+1)%a.checkpoint_every==0:
+            if (a.checkpoint_every and (i+1)%a.checkpoint_every==0) or (a.guard_native_save and i+1==len(sequence)):
                 n=serialize_size()
                 if not n: raise RuntimeError("core does not support checkpoints")
                 state=C.create_string_buffer(n)
@@ -197,6 +219,7 @@ def main():
         if save and digest(save)!=before:raise RuntimeError("input save changed")
         if digest(rom)!=rom_hash:raise RuntimeError("input ROM changed")
     report={"rom_sha256":rom_hash,"input_save_sha256":before,"save_copied_into_core":save_data is not None,"steps":results,"scope":"input-driven frame execution only; inspect screenshots for gameplay semantics"}
+    if a.guard_native_save: report["native_save_guard"]=guard_report
     (work/"report.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report,indent=2))
 
