@@ -14,7 +14,7 @@ AbandonedShip_Underwater1_NeoReefPassage::
 	goto_if_unset FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, AbandonedShip_Underwater1_NeoReefLocked
 	goto_if_unset FLAG_NEO_DEEPWATER_CERTIFIED, AbandonedShip_Underwater1_NeoReefLocked
 	msgbox AbandonedShip_Underwater1_Text_NeoReefPassage, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, AbandonedShip_Underwater1_NeoReefCancel
+	goto_if_ne VAR_RESULT, YES, AbandonedShip_Underwater1_NeoReefCancel
 	closemessage
 	warp MAP_UNDERWATER_ROUTE124, 30, 32
 	waitstate
