@@ -549,3 +549,8 @@ CI 47535036533 on 9aba5e7 passed all three jobs. Named Sunny Day and Tailwind te
 ### Session 29 — authentic Fortree save baseline and guarded branch
 
 - Q003 remains YELLOW: new authentic battery cold Continue on current production de39653e and old private Fortree QA774810da succeeded; two complete structural generations94/95, original byte-identical, no new native Save performed in this session. Party/storage records inspected read-only; no full payload checksum matrix or post-save acceptance claimed. New private QA b91ad0c1 inherits guard41f881b; CI47879786596 pending at observation. Do not restore states across ROMs or mid-SAVING. All100 rows unchanged.
+
+### Session 30 — genuine guarded B1F native save and persistent scout victory
+
+- Q003 YELLOW: authentic battery counter95→96 inside B1F on b91ad0c1, then counter96→97 after ordinary scout victory on20fb8cae. Both guarded saves preserve previous newest slot byte-for-byte, complete consecutive generations, 180-frame stability, fresh cold Continue and unchanged post-cold batteries. Counter95→96 compared all nine storage section payloads unchanged, decrypted Bag, money954255, PC item region unchanged, lead secure friendship +1/checksum adjusted only, full SaveBlock1 sectors1–3 checksums match. Complete partial-sector and broader save matrix pending. Original battery unchanged.
+- Q083 YELLOW: reproduced scout lock uninterrupted on b91ad0c1; corrected selected-object lock candidate compiled, ordinary scout encounter, Mega Lucario activation, all four defeats, reward and persistent scout absence verified; other four affected encounters and keycard/wave/retreat chain not fully accepted on new ROM. Q010 YELLOW release HOLD. All100 rows preserved.
