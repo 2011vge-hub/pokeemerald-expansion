@@ -379,8 +379,10 @@ DewfordTown_Gym_Text_GymGuidePostVictory:
 	.string "Your future is bright, too!$"
 
 DewfordTown_Gym_Text_TakaoIntro:
-	.string "Might is right!\n"
-	.string "Come on!$"
+	.string "TAKAO: See that crystal?\n"
+	.string "My MACHAMP has one Z-MOVE in it.\p"
+	.string "Make me waste it, or hit me before\n"
+	.string "I can use it. Let's see your form!$"
 
 DewfordTown_Gym_Text_TakaoDefeat:
 	.string "Not enough power…$"

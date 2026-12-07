@@ -121,6 +121,7 @@ def check_text():
         ("MtPyre_Summit", "MtPyre_Summit_", ("NeoPhoebeInvestigationText", "NeoPhoebeSkyText")),
         ("SkyPillar_Outside", "SkyPillar_", ("NeoGuideReadyText",)),
         ("SkyPillar_3F", "SkyPillar_3F_", ("NeoSurveyPlaqueText",)),
+        ("DewfordTown_Gym", "DewfordTown_Gym_Text_", ("TakaoIntro",)),
         (None, "NeoArchive_", tuple(stem+"Text" for stem in ("NullDebrief", "SkyAssignment", "BrawlyAssignment",
             "DeepwaterAssignment", "CoralAssignment", "BrineyAssignment", "LeagueAssignment", "LeagueComplete"))),
     ]
@@ -159,4 +160,8 @@ check_log()
 check_plaque()
 check_text()
 check_state_contract()
+party = read("src/data/trainers.party").split("=== TRAINER_TAKAO ===\n", 1)[1].split("\n=== ", 1)[0]
+require(party.count("Fightinium Z") == 1 and "Machamp @ Fightinium Z\nLevel: 50" in party
+        and "- Cross Chop" in party, "Takao must have one compatible Z-Move user")
+require("TRAINER_TAKAO" in map_script("DewfordTown_Gym"), "Takao's native trainer is no longer connected")
 print("PASS: 128 mission-log states, native stair paths/readable plaque, dialogue widths, rescue/debrief order")
