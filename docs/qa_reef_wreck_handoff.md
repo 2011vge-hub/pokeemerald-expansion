@@ -31,3 +31,13 @@ Next acceptance: build the isolated candidate and play the optional cargo on ord
 ### Updated visual direction
 
 Use the recognizable red shell, gold claws and cyan markings from Vernon's reference. The two back arms unfold and splay outward and low rather than forming a new crown. The original red dorsal peak visibly grows into a craggy undersea volcano with an open crater and bubbles/plume; the crater is the main silhouette change. The second concept illustration applies these changes. A massive, bear-like upright variant with front paws as forelimbs is being explored; the stance is not finalized and neither version is a committed battle sprite.
+
+## Earned-save Caspian cargo playtest
+
+The gameplay tree at `349a25a0d459b411454c90203cab8c3fed170540` built locally with `make -j8 all`; the targeted validator passed. ROM SHA-256: `3b077f0d8a8d38cd78b18bacd4bff608d82d20571de30e2144d16e6005502002`. mGBA core SHA-256: `50a9a4c53a5ea8c9a308c6c67d5d945deabac4365b8c4d82f4b7cee325a8c334`.
+
+- Cold-continued from a copy of an earned, unmodified campaign battery save (counter 120; SHA-256 `20e7f41e5d3937ea7af57fdac1acdd0c219473608775ced19c694dea665e0750`). Loaded underwater Route 124 at (70,64). Surfaced, navigated 72 surface tiles and fled three wild encounters using the battle menu, then dived at (30,32). No flag injection or position edits.
+- Accepted the passage and arrived in the wreck at (3,4). From (4,4), read the full Neo Aqua log bearing Caspian's orders and the initials “V.” Both No and B dismissed the optional cargo encounter without starting combat. Interacting again reopened the prompt from both outcomes.
+- Yes launched the normal Level 42 Crawdaunt battle. Running returned control and the next Yes relaunched the battle. On a separate input branch from the same encounter, the campaign's Level 66 Lucario defeated Crawdaunt with Aura Sphere and received 936 EXP. The log and encounter prompt remained accessible afterward.
+- Returned from the victory branch via the wreck passage to the reef at (30,32), then surfaced to Route 124 at the same coordinates. This verifies the first optional story and battle loop, not challenge balance (the lead was overleveled for Crawdaunt), catch or blackout behavior, or release readiness.
+- No production changes, release, or private battery publication. The current at-level balance and a visual hint for the wreck remain follow-up design items.
