@@ -30,3 +30,25 @@ AbandonedShip_Underwater1_NeoReefLocked:
 AbandonedShip_Underwater1_Text_NeoReefPassage:
 	.string "The submerged passage leads back\n"
 	.string "to the reef. Return?$"
+
+@ Optional isolated QA encounter: Neo Aqua salvage cargo, no trainer ID or saved flag.
+@ Native scripted wild battle whiteouts normally; the cargo remains retryable.
+AbandonedShip_Underwater1_NeoAquaCargo::
+	lockall
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, AbandonedShip_Underwater1_NeoReefLocked
+	goto_if_unset FLAG_BADGE07_GET, AbandonedShip_Underwater1_NeoReefLocked
+	goto_if_unset FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, AbandonedShip_Underwater1_NeoReefLocked
+	goto_if_unset FLAG_NEO_DEEPWATER_CERTIFIED, AbandonedShip_Underwater1_NeoReefLocked
+	msgbox AbandonedShip_Underwater1_Text_NeoAquaCargo, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, AbandonedShip_Underwater1_NeoAquaCargoExit
+	closemessage
+	setwildbattle SPECIES_CRAWDAUNT, 42
+	dowildbattle
+AbandonedShip_Underwater1_NeoAquaCargoExit:
+	releaseall
+	end
+
+AbandonedShip_Underwater1_Text_NeoAquaCargo:
+	.string "NEO AQUA salvage markings.\n"
+	.string "Something is guarding the cargo.\p"
+	.string "Investigate?$"
