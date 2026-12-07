@@ -63,7 +63,18 @@ for n in range(1, 4):
 summit = map_data("MtPyre_Summit")
 assert not summit["coord_events"]
 assert len(summit["warp_events"]) == 3
-assert len(summit["object_events"]) == 11
+opponents = (ROOT / "include/constants/opponents.h").read_text()
+if "TRAINER_NEO_VESTA_MT_PYRE" in opponents:
+    assert len(summit["object_events"]) == 13
+    c17 = summit["object_events"][11:]
+    assert [(o["local_id"], o["graphics_id"]) for o in c17] == [
+        ("LOCALID_NEO_PYRE_VESTA", "OBJ_EVENT_GFX_NEO_VESTA"),
+        ("LOCALID_NEO_PYRE_CASPIAN", "OBJ_EVENT_GFX_NEO_CASPIAN"),
+    ]
+    assert all(o["script"] == "MtPyre_Summit_NeoC17Encounter" and o["flag"] == "FLAG_TEMP_2"
+               and o["trainer_type"] == "TRAINER_TYPE_NONE" for o in c17)
+else:
+    assert len(summit["object_events"]) == 11
 phoebe = summit["object_events"][8]
 assert phoebe["local_id"] == "LOCALID_NEO_MT_PYRE_PHOEBE"
 assert phoebe["graphics_id"] == "OBJ_EVENT_GFX_PHOEBE"
@@ -150,7 +161,12 @@ for actor, gfx in zip(summit["object_events"][9:], ("OBJ_EVENT_GFX_MAGMA_MEMBER_
     assert actor["graphics_id"] == gfx and actor["flag"] == "FLAG_TEMP_1"
     assert actor["trainer_type"] == "TRAINER_TYPE_NONE"
     assert actor["script"] == "MtPyre_Summit_NeoAgent"
-assert "call_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoShowAgentsFlag" in mt
+if "MtPyre_Summit_NeoCheckShowAgents:" in mt:
+    assert "call_if_unset FLAG_NEO_SKY_BELL_TAKEN, MtPyre_Summit_NeoCheckShowAgents" in mt
+    assert "goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE" in block(mt, "MtPyre_Summit_NeoCheckShowAgents:")
+    assert "goto_if_set FLAG_NEO_SKY_BELL_TAKEN, MtPyre_Summit_NeoHideAgents" in mt
+else:
+    assert "call_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoShowAgentsFlag" in mt
 assert "goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoResumeAgents" in mt
 assert "goto_if_set FLAG_NEO_PYRE_INVESTIGATION_COMPLETE, MtPyre_Summit_NeoPhoebeAfterInvestigation" in mt
 outside = scripts("SkyPillar_Outside")

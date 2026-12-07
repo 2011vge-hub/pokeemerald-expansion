@@ -88,7 +88,8 @@ FortreeNullBase_B2F_NeedTwo:
 	.string "Two healthy POKéMON are required.\nRetreat if you must.$"
 
 FortreeNullBase_B2F_SCOUT::
-	lockall
+	@ Let the moving patrol finish its current step before the battle lock.
+	lock
 	goto_if_set FLAG_NEO_NULL_B2F_SCOUT, FortreeNullBase_B2F_Release
 	cleartrainerflag TRAINER_NEO_NULL_B2F_SCOUT
 	trainerbattle LOCALID_FORTREE_NULL_B2F_SCOUT, TRAINER_NEO_NULL_B2F_SCOUT, FortreeNullBase_B2F_SCOUTIntro, FortreeNullBase_B2F_SCOUTLoss, FortreeNullBase_B2F_SCOUTVictory, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
@@ -107,7 +108,8 @@ FortreeNullBase_B2F_SCOUTLoss:
 	.string "The security line has fallen...$"
 
 FortreeNullBase_B2F_PATROL::
-	lockall
+	@ Let the moving patrol finish its current step before the battle lock.
+	lock
 	goto_if_set FLAG_NEO_NULL_B2F_PATROL, FortreeNullBase_B2F_Release
 	cleartrainerflag TRAINER_NEO_NULL_B2F_PATROL
 	trainerbattle LOCALID_FORTREE_NULL_B2F_PATROL, TRAINER_NEO_NULL_B2F_PATROL, FortreeNullBase_B2F_PATROLIntro, FortreeNullBase_B2F_PATROLLoss, FortreeNullBase_B2F_PATROLVictory, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
