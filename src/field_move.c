@@ -25,15 +25,26 @@ static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
     {
         switch (fieldMove)
         {
+        case FIELD_MOVE_CUT:
+            return FlagGet(FLAG_BADGE01_GET) && FlagGet(FLAG_NEO_PLAYER_CUTTER);
+        case FIELD_MOVE_ROCK_SMASH:
+            return FlagGet(FLAG_NEO_MAUVILLE_BRIEFED);
+        case FIELD_MOVE_DIVE:
+            return FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE)
+                && FlagGet(FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED)
+                && FlagGet(FLAG_BADGE07_GET)
+                && FlagGet(FLAG_NEO_DEEPWATER_CERTIFIED);
         case FIELD_MOVE_STRENGTH:
         case FIELD_MOVE_SURF:
         case FIELD_MOVE_FLY:
             return FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE);
         case FIELD_MOVE_FLASH:
         case FIELD_MOVE_WATERFALL:
-            // Badge seven release: the later Briney reward is not implemented.
-            // Do not silently grant either ability through a vanilla badge.
-            return FALSE;
+            return FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE)
+                && FlagGet(FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED)
+                && FlagGet(FLAG_BADGE07_GET)
+                && FlagGet(FLAG_BADGE08_GET)
+                && FlagGet(FLAG_NEO_BRINEY_FINAL_GEAR);
         default:
             break;
         }
@@ -187,7 +198,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     {
         .fieldMoveFunc = SetUpFieldMove_RockClimb,
 #if OW_ROCK_CLIMB_FIELD_MOVE
-        .unlockType = ALWAYS_UNLOCKED,
+        .unlockType = IS_FRLG ? ALWAYS_UNLOCKED : CANT_UNLOCK,
 #else
         .unlockType = CANT_UNLOCK,
 #endif
@@ -199,7 +210,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     {
         .fieldMoveFunc = SetUpFieldMove_Defog,
 #if OW_DEFOG_FIELD_MOVE
-        .unlockType = ALWAYS_UNLOCKED,
+        .unlockType = IS_FRLG ? ALWAYS_UNLOCKED : CANT_UNLOCK,
 #else
         .unlockType = CANT_UNLOCK,
 #endif

@@ -304,25 +304,42 @@ TEST("Neo ecological survey aggregates native land slots and rejects missing tab
     EXPECT_EQ(survey.species, first.weight >= other.weight ? SPECIES_POOCHYENA : SPECIES_ZIGZAGOON);
 }
 
-TEST("Neo Ranger legacy field moves respect debrief and pending Briney reward")
+TEST("Neo Ranger traversal authorization cannot be earned by vanilla badges alone")
 {
-    FlagClear(FLAG_NEO_NULL_DEBRIEF_DONE);
-    for (u16 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE08_GET; badge++)
-        FlagSet(badge);
-    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_STRENGTH));
-    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_SURF));
-    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_FLY));
-    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_FLASH));
-    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_WATERFALL));
-    FlagSet(FLAG_NEO_NULL_DEBRIEF_DONE);
-    EXPECT(IsFieldMoveUnlocked(FIELD_MOVE_STRENGTH));
-    EXPECT(IsFieldMoveUnlocked(FIELD_MOVE_SURF));
-    EXPECT(IsFieldMoveUnlocked(FIELD_MOVE_FLY));
-    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_FLASH));
-    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_WATERFALL));
-    FlagClear(FLAG_NEO_NULL_DEBRIEF_DONE);
-    for (u16 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE08_GET; badge++)
-        FlagClear(badge);
+    static const u16 flags[] = {FLAG_NEO_PLAYER_CUTTER, FLAG_NEO_MAUVILLE_BRIEFED,
+        FLAG_NEO_NULL_DEBRIEF_DONE, FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED,
+        FLAG_NEO_DEEPWATER_CERTIFIED, FLAG_NEO_BRINEY_FINAL_GEAR,
+        FLAG_BADGE07_GET, FLAG_BADGE08_GET};
+    FlagSet(FLAG_BADGE01_GET);
+    for (u32 mask = 0; mask < (1u << ARRAY_COUNT(flags)); mask++)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+            if (mask & (1u << i)) FlagSet(flags[i]); else FlagClear(flags[i]);
+        bool32 dive = (mask & 92) == 92;
+        bool32 finalGear = (mask & 236) == 236;
+        EXPECT_EQ(IsFieldMoveUnlocked(FIELD_MOVE_CUT), !!(mask & 1));
+        EXPECT_EQ(IsFieldMoveUnlocked(FIELD_MOVE_ROCK_SMASH), !!(mask & 2));
+        EXPECT_EQ(IsFieldMoveUnlocked(FIELD_MOVE_STRENGTH), !!(mask & 4));
+        EXPECT_EQ(IsFieldMoveUnlocked(FIELD_MOVE_SURF), !!(mask & 4));
+        EXPECT_EQ(IsFieldMoveUnlocked(FIELD_MOVE_FLY), !!(mask & 4));
+        EXPECT_EQ(IsFieldMoveUnlocked(FIELD_MOVE_DIVE), dive);
+        EXPECT_EQ(IsFieldMoveUnlocked(FIELD_MOVE_FLASH), finalGear);
+        EXPECT_EQ(IsFieldMoveUnlocked(FIELD_MOVE_WATERFALL), finalGear);
+        if (!(mask & 4))
+        {
+            EXPECT(!SetUpFieldMove(FIELD_MOVE_SURF));
+            EXPECT(!SetUpFieldMove(FIELD_MOVE_FLY));
+            EXPECT(!SetUpFieldMove(FIELD_MOVE_STRENGTH));
+        }
+        if (!dive) EXPECT(!SetUpFieldMove(FIELD_MOVE_DIVE));
+        if (!finalGear)
+        {
+            EXPECT(!SetUpFieldMove(FIELD_MOVE_FLASH));
+            EXPECT(!SetUpFieldMove(FIELD_MOVE_WATERFALL));
+        }
+    }
+    for (u32 i = 0; i < ARRAY_COUNT(flags); i++) FlagClear(flags[i]);
+    FlagClear(FLAG_BADGE01_GET);
 }
 
 // These tests exercise compiled map data, actual event bytecode and engine
