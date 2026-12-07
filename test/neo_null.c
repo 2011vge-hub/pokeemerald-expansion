@@ -17,6 +17,7 @@
 #include "field_specials.h"
 #include "constants/neo_ranger.h"
 #include "map_name_popup.h"
+#include "menu.h"
 #include "string_util.h"
 #include "text.h"
 #include "overworld.h"
@@ -771,6 +772,25 @@ TEST("Neo Null floor arrival names distinguish all three floors")
         EXPECT_EQ(StringCompare(name, names[i]), 0);
         EXPECT_LE(GetStringWidth(FONT_NARROWER, name, 0), 80);
     }
+}
+
+TEST("Neo Null save location labels distinguish all three floors")
+{
+    static const u16 maps[] = {MAP_FORTREE_NULL_BASE_B1F, MAP_FORTREE_NULL_BASE_B2F, MAP_FORTREE_NULL_BASE_B3F};
+    static const u8 names[][16] = {_("NULL BASE B1F"), _("NULL BASE B2F"), _("NULL BASE B3F")};
+    struct MapHeader previousHeader = gMapHeader;
+    u8 name[MAP_POPUP_STRING_BUFFER_LENGTH + 6];
+    for (u32 i = 0; i < ARRAY_COUNT(maps); i++)
+    {
+        gMapHeader = *Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(maps[i]), MAP_NUM(maps[i]));
+        BufferSaveMenuText(SAVE_MENU_LOCATION, name, TEXT_COLOR_GREEN);
+        EXPECT_EQ(StringCompare(name + 6, names[i]), 0);
+        EXPECT_LE(GetStringWidth(FONT_NORMAL, name + 6, 0), 112);
+    }
+    gMapHeader = *Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_FORTREE_CITY), MAP_NUM(MAP_FORTREE_CITY));
+    BufferSaveMenuText(SAVE_MENU_LOCATION, name, TEXT_COLOR_GREEN);
+    EXPECT_EQ(StringCompare(name + 6, COMPOUND_STRING("FORTREE CITY")), 0);
+    gMapHeader = previousHeader;
 }
 
 TEST("Neo Null lower floors reclose stale unlocked tiles without earned flags")
