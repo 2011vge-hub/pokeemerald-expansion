@@ -60,3 +60,20 @@ assert any(c["direction"]=="emerge" and c["map"]==surface["id"] for c in reef["c
 assert [(w["x"],w["y"],w["dest_map"],w["dest_warp_id"]) for w in wreck["warp_events"]] == [
     (3,7,"MAP_ABANDONED_SHIP_UNDERWATER2","0"), (4,7,"MAP_ABANDONED_SHIP_UNDERWATER2","0")]
 print("PASS: native reef/wreck passage coordinates, reciprocal surface connections, gating and original ship warp IDs")
+
+# Independent optional encounter: original passage and exits are not reused.
+wreck_map, ww = load_map("AbandonedShip_Underwater1")
+cargo = [e for e in wreck_map["bg_events"] if (e["x"], e["y"]) == (4,5)]
+assert len(cargo) == 1 and cargo[0]["script"] == "AbandonedShip_Underwater1_NeoAquaCargo"
+assert cargo[0]["type"] == "sign" and cargo[0]["elevation"] == 3
+assert (ww(4,4) & 0xC00) == 0 and (ww(4,4) >> 12) == 3
+assert not any((w["x"],w["y"]) == (4,5) for w in wreck_map["warp_events"])
+script = (DATA / "maps/AbandonedShip_Underwater1/scripts.inc").read_text()
+entry = script.split("AbandonedShip_Underwater1_NeoAquaCargo::",1)[1].split("AbandonedShip_Underwater1_NeoAquaCargoExit:",1)[0]
+for flag in ("FLAG_NEO_NULL_DEBRIEF_DONE", "FLAG_BADGE07_GET",
+             "FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED", "FLAG_NEO_DEEPWATER_CERTIFIED"):
+    assert entry.index("goto_if_unset " + flag + ",") < entry.index("MSGBOX_YESNO")
+assert entry.index("MSGBOX_YESNO") < entry.index("goto_if_ne VAR_RESULT, YES, AbandonedShip_Underwater1_NeoAquaCargoExit") < entry.index("setwildbattle SPECIES_CRAWDAUNT, 42") < entry.index("dowildbattle")
+assert not any(re.search(r"(?m)^\s*" + op + r"\b", entry) for op in ("setflag","clearflag","setvar","warp","trainerbattle","giveitem"))
+assert script.split("AbandonedShip_Underwater1_NeoAquaCargoExit:\n",1)[1].startswith("\treleaseall\n\tend")
+print("PASS: optional salvage encounter source contract; combat/retry/persistence require runtime")
