@@ -1,0 +1,11 @@
+# Sky Pillar C16 candidate: The marks below
+
+Built on the isolated Fortree story/Takao candidate 3d423ab7, with production last checked at ad9499aa. This branch does not modify production or the hourly branches.
+
+- A returning B2F Null squad leader confronts the player on the Sky Pillar summit. The same underlying trainer ID, party and prior Fortree defeat are preserved. The rerun bypasses only the historical “already defeated” check, and its outcome is checked independently. Fewer than two healthy Pokémon leaves a safe, open retreat.
+- Victory plays the May scene, preserves the three administrators’ anonymity, and records the Bell’s departure with a new campaign bit in the existing Emerald flag array. The scene includes a provisional existing-sprite cast; no new Bell model, palette, trainer party, binding, or Arceus encounter.
+- Ranger Nav points back to Phoebe afterward. The preliminary agents leave that map, and Phoebe acknowledges the Bell and the evacuation. This is the opening of C17 only. No path in the prototype awards final Brawly clearance.
+- Candidate bit 0x2A0 was named unused on the inspected production, story, gameplay, Fortree private QA, and Undersea QA branches. Current source search found no Emerald flag consumers (FRLG's separate Two Island flag and metatile/mail literals are unrelated). No flag-table size, trainer ABI, rewind, warp index, or save layout changes. Independently verify the formerly unused bit against relevant historical revisions and real battery saves before production integration.
+- Source validation: both summit layouts leave combat reachable and the original return stair undisturbed; 256 Ranger Nav combinations and dialogue-width checks passed. No stage after C16 is claimed playable. Native runtime and save compatibility are tracked separately.
+
+Next acceptance: observe entrant/reject/whiteout/retry and genuine win on the candidate ROM, cold Continue and verify the same prior Fortree defeat bit and the new summit bit, verify the original historian on a completed visit, then walk into the Mt. Pyre return briefing. Implement the approved final Mt. Pyre incident and the earned Hale authorization only once the distinct Vesta/Caspian parties and safe loss/retreat paths can be proven without reassigning existing trainer identities. Keep the release on hold.
