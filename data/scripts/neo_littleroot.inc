@@ -264,20 +264,65 @@ NeoArchive_ArchiveGuardNeedTwo:
 NeoArchive_NullHQLog:
 	msgbox NeoArchive_NullHQText, MSGBOX_DEFAULT
 	goto NeoLog_Close
+@ Read-only, newest earned milestone first. Never award field gear here.
 NeoArchive_NullDebriefLog:
+	goto_if_set FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, NeoArchive_DewfordProgress
 	goto_if_set FLAG_NEO_PYRE_INVESTIGATION_COMPLETE, NeoArchive_SkyAssignment
 	msgbox NeoArchive_NullDebriefText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoArchive_DewfordProgress:
+	goto_if_set FLAG_BADGE07_GET, NeoArchive_DeepwaterProgress
+	msgbox NeoArchive_BrawlyAssignmentText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoArchive_DeepwaterProgress:
+	goto_if_set FLAG_BADGE08_GET, NeoArchive_CoralProgress
+	goto_if_set FLAG_NEO_DEEPWATER_CERTIFIED, NeoArchive_CoralAssignment
+	msgbox NeoArchive_DeepwaterAssignmentText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoArchive_CoralAssignment:
+	msgbox NeoArchive_CoralAssignmentText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoArchive_CoralProgress:
+	goto_if_set FLAG_NEO_BRINEY_FINAL_GEAR, NeoArchive_LeagueAssignment
+	msgbox NeoArchive_BrineyAssignmentText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoArchive_LeagueAssignment:
+	goto_if_set FLAG_SYS_GAME_CLEAR, NeoArchive_LeagueComplete
+	msgbox NeoArchive_LeagueAssignmentText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoArchive_LeagueComplete:
+	msgbox NeoArchive_LeagueCompleteText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoArchive_SkyAssignment:
 	msgbox NeoArchive_SkyAssignmentText, MSGBOX_DEFAULT
 	goto NeoLog_Close
 NeoArchive_SkyAssignmentText:
-	.string "PHOEBE traced the transmissions.\n"
-	.string "Investigate SKY PILLAR.$"
+	.string "PHOEBE says the WATER BELL is at\n"
+	.string "SKY PILLAR. Investigate the summit.$"
+
+NeoArchive_BrawlyAssignmentText:
+	.string "HALE cleared you for DEWFORD GYM.\n"
+	.string "Challenge BRAWLY for badge seven.$"
+NeoArchive_DeepwaterAssignmentText:
+	.string "Badge seven earned. See TECH REMY\n"
+	.string "at MOSSDEEP RANGER HQ, floor 2.$"
+NeoArchive_CoralAssignmentText:
+	.string "DEEPWATER SUIT active. Your next\n"
+	.string "GYM is CORAL's in PACIFIDLOG.$"
+NeoArchive_BrineyAssignmentText:
+	.string "Badge eight earned. Visit BRINEY\n"
+	.string "at his cottage on ROUTE 104.$"
+NeoArchive_LeagueAssignmentText:
+	.string "Field gear complete. Head for the\n"
+	.string "POKéMON LEAGUE at EVER GRANDE.$"
+NeoArchive_LeagueCompleteText:
+	.string "LEAGUE challenge complete.\n"
+	.string "Your field certifications remain.$"
 NeoArchive_NullHQText:
 	.string "BIRCH rescued. Report to MOSSDEEP\nRANGER HQ for the briefing.$"
 NeoArchive_NullDebriefText:
-	.string "NULL intelligence filed.\nInvestigate the lead at MT. PYRE.$"
+	.string "BIRCH is safe. Meet PHOEBE on the\n"
+	.string "summit of MT. PYRE.$"
 
 NeoArchive_LogCabinet:
 	msgbox NeoArchive_LogCabinetText, MSGBOX_DEFAULT

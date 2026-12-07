@@ -682,10 +682,11 @@ MtPyre_Summit_NeoPhoebeWelcomeText:
 	.string "Please treat this place with care.$"
 
 MtPyre_Summit_NeoPhoebeInvestigationText:
-	.string "PHOEBE: RANGER! You made it.\p"
-	.string "These two have just lost a battle\n"
-	.string "to my POKéMON.\p"
-	.string "They have some explaining to do.$"
+	.string "PHOEBE: RANGER. Keep your voice low.\n"
+	.string "People came here to remember.\p"
+	.string "These two picked a fight with my\n"
+	.string "POKéMON. They lost.\p"
+	.string "Now they can tell us why.$"
 
 MtPyre_Summit_NeoAgentMagmaText:
 	.string "NEO MAGMA AGENT: All right!\p"
@@ -700,5 +701,7 @@ MtPyre_Summit_NeoAgentAquaText:
 MtPyre_Summit_NeoPhoebeSkyText:
 	.string "PHOEBE: The WATER BELL is atop\n"
 	.string "SKY PILLAR.\p"
-	.string "Follow that lead, RANGER.\n"
-	.string "I will see to these two.$"
+	.string "Follow that lead. I'll see to these\n"
+	.string "two and keep the summit clear.\p"
+	.string "If you have to turn back, do it.\n"
+	.string "The mountain will still be here.$"

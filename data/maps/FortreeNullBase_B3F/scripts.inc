@@ -110,16 +110,18 @@ FortreeNullBase_B3F_StanBack:
 
 FortreeNullBase_B3F_BirchText:
 	.string "BIRCH: A RANGER? Thank goodness.\p"
-	.string "There's no time to explain here.\n"
-	.string "Call Commander HALE immediately.$"
+	.string "I kept listening for footsteps.\n"
+	.string "After a while, I stopped.\p"
+	.string "I'm glad I was wrong.\n"
+	.string "Call Commander HALE. We must go.$"
 FortreeNullBase_B3F_Emergency:
 	.string "RANGER NAV: Emergency channel.\p"
 	.string "{PLAYER}: Professor BIRCH located.\n"
 	.string "Detention level secured.$"
 FortreeNullBase_B3F_HaleReply:
 	.string "HALE: BIRCH is alive? Understood.\p"
-	.string "I'm authorizing emergency extraction.\n"
-	.string "Report to MOSSDEEP HQ.$"
+	.string "Stay with him, RANGER. Both of you\n"
+	.string "are coming home. MOSSDEEP HQ.$"
 FortreeNullBase_B3F_ExtractAsk:
 	.string "Extract with BIRCH now?$"
 FortreeNullBase_B3F_StanOffer:

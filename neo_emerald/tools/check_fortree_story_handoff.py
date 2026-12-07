@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Source checks for the Fortree chapter pass; not a gameplay playthrough."""
+import itertools
+import json
+import re
+import struct
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def read(path):
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+def map_script(name):
+    return read(f"data/maps/{name}/scripts.inc")
+
+
+def commands(src, begin, end):
+    body = src.split(begin + ":\n", 1)[1].split("\n" + end + ":", 1)[0]
+    return [line for line in body.splitlines() if line.strip() and not line.startswith("@")]
+
+
+def check_log():
+    src = read("data/scripts/neo_littleroot.inc")
+    lines = commands(src, "NeoArchive_NullDebriefLog", "NeoArchive_SkyAssignmentText")
+    labels = {line[:-1]: i for i, line in enumerate(lines) if line.endswith(":") and line[0] != "\t"}
+    labels["NeoArchive_NullDebriefLog"] = -1
+
+    def run(active):
+        i, msg, steps = 0, None, 0
+        while steps < 30:
+            steps += 1
+            line = lines[i].strip()
+            i += 1
+            if line.endswith(":"):
+                continue
+            rule = re.fullmatch(r"goto_if_set (FLAG_\w+), (\w+)", line)
+            info = re.fullmatch(r"msgbox (NeoArchive_\w+Text), MSGBOX_DEFAULT", line)
+            if rule:
+                flag, label = rule.groups()
+                if flag in active:
+                    i = labels[label] + 1
+            elif info:
+                require(msg is None, "The field log must display exactly one objective")
+                msg = info[1]
+            elif line == "goto NeoLog_Close":
+                return msg
+            else:
+                raise SystemExit(f"Unexpected or mutating field-log operation: {line}")
+        raise SystemExit("Field-log dispatch did not terminate")
+
+    names = ("FLAG_NEO_PYRE_INVESTIGATION_COMPLETE", "FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED",
+             "FLAG_BADGE07_GET", "FLAG_NEO_DEEPWATER_CERTIFIED", "FLAG_BADGE08_GET",
+             "FLAG_NEO_BRINEY_FINAL_GEAR", "FLAG_SYS_GAME_CLEAR")
+    for pyre, auth, seventh, dive, eighth, briney, league in itertools.product((False, True), repeat=7):
+        active = {flag for flag, on in zip(names, (pyre, auth, seventh, dive, eighth, briney, league)) if on}
+        if not auth:
+            expected = "SkyAssignment" if pyre else "NullDebrief"
+        elif not seventh:
+            expected = "BrawlyAssignment"
+        elif eighth:
+            expected = ("LeagueComplete" if league else "LeagueAssignment") if briney else "BrineyAssignment"
+        else:
+            expected = "CoralAssignment" if dive else "DeepwaterAssignment"
+        require(run(active) == f"NeoArchive_{expected}Text", f"Wrong field order for {sorted(active)}")
+
+
+def check_plaque():
+    name = "SkyPillar_3F"
+    m = json.loads(read(f"data/maps/{name}/map.json"))
+    layouts = json.loads(read("data/layouts/layouts.json"))["layouts"]
+    l = next(l for l in layouts if l["id"] == m["layout"])
+    w, h = l["width"], l["height"]
+    raw = (ROOT / l["blockdata_filepath"]).read_bytes()
+    require(len(raw) == w * h * 2, "Sky Pillar map length mismatch")
+    walk = {(x, y) for y in range(h) for x in range(w)
+            if struct.unpack_from("<H", raw, 2*(y*w+x))[0] & 0xFC00 == 0x3000}
+    anchors = {(e["x"], e["y"]) for e in m["warp_events"]}
+    require(anchors == {(3, 1), (7, 1), (11, 1)}, "Sky Pillar stair anchors changed")
+    plaque, = [e for e in m["object_events"] if e["script"] == "SkyPillar_3F_NeoSurveyPlaque"]
+    place = (plaque["x"], plaque["y"])
+    require(place in walk and place not in anchors and plaque["flag"] == "0", "Invalid plaque cell")
+
+    def neighbors(x, y):
+        return {(x-1,y), (x+1,y), (x,y-1), (x,y+1)}
+
+    walk -= {(e["x"], e["y"]) for e in m["object_events"]}
+    seen, pending = set(), {(3, 2)}
+    while pending:
+        xy = pending.pop()
+        if xy not in walk or xy in seen:
+            continue
+        seen.add(xy)
+        pending.update(neighbors(*xy) - seen)
+    require(anchors <= seen and len(neighbors(*place) & seen) >= 2,
+            "Survey marker blocks travel or is not readable from the stairs")
+    actor = commands(map_script(name), "SkyPillar_3F_NeoSurveyPlaque:", "SkyPillar_3F_NeoSurveyPlaqueText")
+    require(actor == ["\tmsgbox SkyPillar_3F_NeoSurveyPlaqueText, MSGBOX_SIGN", "\tend"],
+            "Survey marker must never alter campaign progress")
+
+
+def check_text():
+    fonts = read("src/fonts.c")
+    widths = tuple(map(int, re.findall(r"\d+", fonts.split("gFontNormalLatinGlyphWidths[] = {", 1)[1].split("};", 1)[0])))
+    cmap = {}
+    for line in read("charmap.txt").splitlines():
+        glyph = re.match(r"^'(.+?)'\s*=\s*([A-Fa-f0-9]{2})(?:\s|$)", line)
+        if glyph:
+            char = glyph[1].replace("\\'", "'")
+            cmap[char] = int(glyph[2], 16)
+    messages = [
+        ("FortreeNullBase_B3F", "FortreeNullBase_B3F_", ("BirchText", "HaleReply")),
+        ("MossdeepCity_RangerBase_2F", "MossdeepCity_RangerBase_2F_", ("NullOpening", "NullRival", "NullOrders")),
+        ("MtPyre_Summit", "MtPyre_Summit_", ("NeoPhoebeInvestigationText", "NeoPhoebeSkyText")),
+        ("SkyPillar_Outside", "SkyPillar_", ("NeoGuideReadyText",)),
+        ("SkyPillar_3F", "SkyPillar_3F_", ("NeoSurveyPlaqueText",)),
+        (None, "NeoArchive_", tuple(stem+"Text" for stem in ("NullDebrief", "SkyAssignment", "BrawlyAssignment",
+            "DeepwaterAssignment", "CoralAssignment", "BrineyAssignment", "LeagueAssignment", "LeagueComplete"))),
+    ]
+    for map_name, prefix, labels in messages:
+        src = map_script(map_name) if map_name else read("data/scripts/neo_littleroot.inc")
+        for label in labels:
+            parts = re.match(r'((?:\t\.string "[^"\n]*"\n)+)', src.split(prefix+label+":\n",1)[1])[1]
+            lines = re.split(r"\\[npl]", "".join(re.findall(r'\.string "(.*?)"',parts)).removesuffix("$"))
+            for line in lines:
+                require(all(c in cmap for c in line), f"Missing glyph in {label}: {line}")
+                px = sum(widths[cmap[c]] for c in line)
+                require(px <= 212, f"{label} has wide dialogue ({px}px): {line}")
+
+
+def check_state_contract():
+    hq = map_script("MossdeepCity_RangerBase_2F")
+    scene = commands(hq, "MossdeepCity_RangerBase_2F_NullDebrief",
+                     "MossdeepCity_RangerBase_2F_NullOpening")
+    done = "\tsetflag FLAG_NEO_NULL_DEBRIEF_DONE"
+    require(scene.count(done) == scene.count("\tcall NeoOffice_MissionCredit") == 1,
+            "The Mossdeep scene must issue one completion and one credit")
+    order = [next(i for i, line in enumerate(scene) if marker in line) for marker in (
+        "goto_if_unset FLAG_NEO_NULL_BIRCH_RESCUED", "goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE",
+        "msgbox MossdeepCity_RangerBase_2F_NullLeagueAttack",
+        "msgbox MossdeepCity_RangerBase_2F_NullOrders", done, "call NeoOffice_MissionCredit")]
+    require(order == sorted(order), "The briefing's gates, attack call, orders or credit changed order")
+    pyre = map_script("MtPyre_Summit")
+    prelim = commands(pyre, "MtPyre_Summit_NeoPhoebeInvestigation", "MtPyre_Summit_NeoPhoebeAfterInvestigation")
+    require(prelim.count("\tsetflag FLAG_NEO_PYRE_INVESTIGATION_COMPLETE") == 1,
+            "Phoebe's original investigation state changed")
+    require(not any("setflag FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED" in line for line in prelim),
+            "Preliminary investigation must not award final Mt. Pyre authorization")
+
+
+check_log()
+check_plaque()
+check_text()
+check_state_contract()
+print("PASS: 128 mission-log states, native stair paths/readable plaque, dialogue widths, rescue/debrief order")

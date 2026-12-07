@@ -5,6 +5,7 @@ on:
       - neo-emerald/build-25-preview
       - neo-emerald/build-26-production-sprint
       - neo-emerald/integration-reserve-session23
+      - neo-emerald/fortree-story-passage-qa
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,6 +36,9 @@ jobs:
       - name: Validate native conservation blockout
         if: github.ref == 'refs/heads/neo-emerald/integration-reserve-session23' || github.ref == 'refs/heads/neo-emerald/build-26-production-sprint'
         run: python3 neo_emerald/tools/check_conservation_reserve_blockout.py
+      - name: Require Fortree story and campaign log source checks
+        if: github.ref == 'refs/heads/neo-emerald/fortree-story-passage-qa'
+        run: python3 neo_emerald/tools/check_fortree_story_handoff.py
       - name: Compile preview ROM
         run: make -j$(nproc) -O all
       - name: Run campaign source and ROM regression checks

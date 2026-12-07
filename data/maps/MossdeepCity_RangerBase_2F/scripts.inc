@@ -378,8 +378,8 @@ MossdeepCity_RangerBase_2F_NullDebriefEnd:
 	end
 
 MossdeepCity_RangerBase_2F_NullOpening:
-	.string "HALE: BIRCH, you're safe. The team\n"
-	.string "is assembled. Tell us what happened.$"
+	.string "HALE: You're safe now, Professor.\n"
+	.string "Take a moment. We're listening.$"
 
 MossdeepCity_RangerBase_2F_NullBirch:
 	.string "BIRCH: Years ago I recruited RANGERS\n"
@@ -404,7 +404,8 @@ MossdeepCity_RangerBase_2F_NullSteven:
 	.string "BIRCH, what did you discover?$"
 
 MossdeepCity_RangerBase_2F_NullRival:
-	.string "RIVAL: If NULL has your research,\n"
+	.string "RIVAL: We got you out of there.\p"
+	.string "But if NULL kept your research,\n"
 	.string "what are they going to do with it?$"
 
 MossdeepCity_RangerBase_2F_NullRitual:
@@ -426,11 +427,14 @@ MossdeepCity_RangerBase_2F_NullWallace:
 	.string "We cannot let that happen.$"
 
 MossdeepCity_RangerBase_2F_NullOrders:
-	.string "HALE: Keep this intelligence secure.\n"
-	.string "Investigate the lead at MT. PYRE.\p"
-	.string "We'll coordinate the response.\n"
-	.string "The remaining badges are still\p"
-	.string "part of your field qualification.$"
+	.string "HALE: WALLACE, coordinate here.\n"
+	.string "RANGER, find PHOEBE at MT. PYRE.\p"
+	.string "I'm clearing you to use STRENGTH,\n"
+	.string "SURF and FLY. Check your RANGER NAV.\p"
+	.string "Your POKéMON don't need to know\n"
+	.string "those moves. Your gear can do it.\p"
+	.string "Keep a way back open, RANGER.\n"
+	.string "A rescue isn't over at the door.$"
 
 
 @ User-approved League attack during the one-time Null debrief.

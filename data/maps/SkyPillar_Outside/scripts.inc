@@ -141,4 +141,6 @@ SkyPillar_NeoGuideReadyText:
 	.string "the upper galleries.\p"
 	.string "Look for the tide marks as you\n"
 	.string "climb. The oldest ones are cut\l"
-	.string "into the stone itself.$"
+	.string "into the stone itself.\p"
+	.string "The sea left the marks, but people\n"
+	.string "put them into the record.$"
