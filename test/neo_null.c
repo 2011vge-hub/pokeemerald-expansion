@@ -271,6 +271,55 @@ TEST("Neo persistent training prototype excludes the previous prize and counts o
     EXPECT_EQ(NeoTrainingGetCompletions(NEO_TRAINING_SLATEPORT), 0);
 }
 
+TEST("Neo training milestone survives a full bag and isolates facility records")
+{
+    SetBagItemsPointers();
+    ClearBag();
+    memset(gSaveBlock1Ptr->filler1, 0, sizeof(gSaveBlock1Ptr->filler1));
+    VarSet(VAR_NEO_FERRY_DISPATCH, 5);
+    for (u16 i = 0; i < 4; i++)
+    {
+        gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_FULL_HEAL;
+        EXPECT(NeoClaimSlateportTrainingPrize());
+    }
+    gSpecialVar_0x8004 = SLATEPORT_TENT_FUNC_SET_RANDOM_PRIZE;
+    CallSlateportTentFunction();
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.slateportTentPrize, ITEM_HP_UP);
+    struct BagPocket *pocket = &gBagPockets[GetItemPocket(ITEM_HP_UP)];
+    for (u32 i = 0; i < pocket->capacity; i++)
+        BagPocket_SetSlotItemIdAndCount(pocket, i, ITEM_POTION, 1);
+    u16 merit = VarGet(VAR_NEO_RANGER_XP);
+    u16 exp = VarGet(VAR_NEO_PARTNER_EXP_PENDING);
+    EXPECT(!NeoClaimSlateportTrainingPrize());
+    EXPECT_EQ(NeoTrainingGetCompletions(NEO_TRAINING_SLATEPORT), 4);
+    EXPECT_EQ(NeoTrainingGetPreviousPrize(NEO_TRAINING_SLATEPORT), ITEM_FULL_HEAL);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), merit);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), exp);
+    CallSlateportTentFunction();
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.slateportTentPrize, ITEM_HP_UP);
+    ClearBag();
+    EXPECT(NeoClaimSlateportTrainingPrize());
+    EXPECT_EQ(NeoTrainingGetCompletions(NEO_TRAINING_SLATEPORT), 5);
+    EXPECT_EQ(NeoTrainingGetPreviousPrize(NEO_TRAINING_SLATEPORT), ITEM_HP_UP);
+    EXPECT(!NeoClaimSlateportTrainingPrize());
+
+    gSaveBlock2Ptr->frontier.verdanturfTentPrize = ITEM_NEST_BALL;
+    gSpecialVar_0x8004 = VERDANTURF_TENT_FUNC_GIVE_PRIZE;
+    CallVerdanturfTentFunction();
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+    gSaveBlock2Ptr->frontier.fallarborTentPrize = ITEM_HYPER_POTION;
+    gSpecialVar_0x8004 = FALLARBOR_TENT_FUNC_GIVE_PRIZE;
+    CallFallarborTentFunction();
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+    EXPECT_EQ(NeoTrainingGetCompletions(NEO_TRAINING_SLATEPORT), 5);
+    EXPECT_EQ(NeoTrainingGetCompletions(NEO_TRAINING_VERDANTURF), 1);
+    EXPECT_EQ(NeoTrainingGetCompletions(NEO_TRAINING_FALLARBOR), 1);
+    EXPECT_EQ(NeoTrainingGetCompletions(NEO_TRAINING_LILYCOVE), 0);
+    EXPECT_EQ(NeoTrainingGetPreviousPrize(NEO_TRAINING_VERDANTURF), ITEM_NEST_BALL);
+    EXPECT_EQ(NeoTrainingGetPreviousPrize(NEO_TRAINING_FALLARBOR), ITEM_HYPER_POTION);
+    EXPECT_EQ(NeoTrainingGetPreviousPrize(NEO_TRAINING_LILYCOVE), ITEM_NONE);
+}
+
 TEST("Neo ecological survey lists unique species level ranges and rod-specific slots")
 {
     static const struct WildPokemon mons[NUM_LAND_MONS_ENCOUNTER_SLOTS] =
