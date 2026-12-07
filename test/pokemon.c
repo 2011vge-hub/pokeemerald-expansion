@@ -753,6 +753,26 @@ TEST("BoxPokemon encryption works")
 
 
 #if !IS_FRLG
+TEST("Neo Mightyena held items preserve the legitimate Grimyena evolution gate")
+{
+    struct Pokemon mon;
+    bool32 canStopEvo = TRUE;
+    u16 item = ITEM_FOCUS_SASH;
+    CreateRandomMonWithIVs(&mon, SPECIES_MIGHTYENA, 37, 0);
+    SetMonData(&mon, MON_DATA_HELD_ITEM, &item);
+    EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_NORMAL, 0, NULL, &canStopEvo, CHECK_EVO), SPECIES_NONE);
+    CreateRandomMonWithIVs(&mon, SPECIES_MIGHTYENA, 38, 0);
+    SetMonData(&mon, MON_DATA_HELD_ITEM, &item);
+    canStopEvo = TRUE;
+    EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_NORMAL, 0, NULL, &canStopEvo, CHECK_EVO), SPECIES_GRIMYENA);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_HELD_ITEM), ITEM_FOCUS_SASH);
+    item = ITEM_EVERSTONE;
+    SetMonData(&mon, MON_DATA_HELD_ITEM, &item);
+    canStopEvo = TRUE;
+    EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_NORMAL, 0, NULL, &canStopEvo, CHECK_EVO), SPECIES_NONE);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_HELD_ITEM), ITEM_EVERSTONE);
+}
+
 TEST("Neo Grimyena evolves at level 38 and learns Fire Fang through the evolution routine")
 {
     struct Pokemon mon;
