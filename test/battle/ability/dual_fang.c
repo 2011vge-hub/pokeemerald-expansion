@@ -82,3 +82,19 @@ SINGLE_BATTLE_TEST("Dual Fang repeats Thunder Fang half the time")
     }
 }
 
+SINGLE_BATTLE_TEST("Dual Fang repeats Ice Fang half the time")
+{
+    PASSES_RANDOMLY(1, 2, RNG_HITS);
+    GIVEN {
+        ASSUME(IsBitingMove(MOVE_ICE_FANG));
+        ASSUME(GetMoveStrikeCount(MOVE_ICE_FANG) < 2);
+        PLAYER(SPECIES_GRIMYENA) { Level(20); Ability(ABILITY_DUAL_FANG); }
+        OPPONENT(SPECIES_WOBBUFFET) { Level(100); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_ICE_FANG); }
+    } SCENE {
+        HP_BAR(opponent);
+        HP_BAR(opponent);
+        MESSAGE("The Pokémon was hit 2 times!");
+    }
+}
