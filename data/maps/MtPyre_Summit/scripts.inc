@@ -11,6 +11,7 @@ MtPyre_Summit_OnTransition:
 	setflag FLAG_TEMP_1
 	call_if_unset FLAG_NEO_SKY_BELL_TAKEN, MtPyre_Summit_NeoCheckShowAgents
 	call MtPyre_Summit_NeoC17SelectCast
+	call_if_set FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, MtPyre_Summit_NeoC17ClearSky
 	end
 
 MtPyre_Summit_NeoCheckShowAgents:
@@ -22,6 +23,7 @@ MtPyre_Summit_NeoShowAgentsEnd:
 MtPyre_Summit_NeoResume:
 	call MtPyre_Summit_NeoRemoveLegacyActors
 	call MtPyre_Summit_NeoC17SyncCast
+	call_if_set FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, MtPyre_Summit_NeoC17ClearSky
 	goto_if_set FLAG_NEO_SKY_BELL_TAKEN, MtPyre_Summit_NeoHideAgents
 	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoResumeAgents
 MtPyre_Summit_NeoHideAgents:
@@ -749,6 +751,11 @@ MtPyre_Summit_NeoC17SyncCast:
 	addobject LOCALID_NEO_PYRE_CASPIAN
 	return
 
+MtPyre_Summit_NeoC17ClearSky:
+	setweather WEATHER_NONE
+	doweather
+	return
+
 MtPyre_Summit_NeoC17RemoveCast:
 	removeobject LOCALID_NEO_PYRE_VESTA
 	removeobject LOCALID_NEO_PYRE_CASPIAN
@@ -768,6 +775,9 @@ MtPyre_Summit_NeoC17Encounter::
 	msgbox MtPyre_Summit_NeoC17Challenge, MSGBOX_YESNO
 	goto_if_ne VAR_RESULT, YES, MtPyre_Summit_NeoC17End
 	closemessage
+	@ Let the fog unload its sprites before the battle takes over VRAM.
+	call MtPyre_Summit_NeoC17ClearSky
+	special WaitWeather
 	@ Both IDs are battle-only. Only the script's earned completion persists.
 	trainerbattle LOCALID_NEO_PYRE_VESTA, TRAINER_NEO_VESTA_MT_PYRE, NULL, MtPyre_Summit_NeoC17VestaDefeat, MtPyre_Summit_NeoC17Victory, LOCALID_NEO_PYRE_CASPIAN, TRAINER_NEO_CASPIAN_MT_PYRE, NULL, MtPyre_Summit_NeoC17CaspianDefeat, MtPyre_Summit_NeoC17Victory, NULL, MtPyre_Summit_NeoC17NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, TRUE
 	goto MtPyre_Summit_NeoC17End
