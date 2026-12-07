@@ -19,4 +19,15 @@ void CB2_EndSafariBattle(void);
 struct Pokeblock *SafariZoneGetActivePokeblock(void);
 void SafariZoneActivatePokeblockFeeder(u8 pkblId);
 
+#define NEO_RESERVE_POKEBLOCK_PRICE 100
+enum
+{
+    NEO_RESERVE_BUY_INVALID,
+    NEO_RESERVE_BUY_OK,
+    NEO_RESERVE_BUY_NO_CASE,
+    NEO_RESERVE_BUY_NO_MONEY,
+    NEO_RESERVE_BUY_FULL
+};
+u8 NeoReservePurchasePokeblock(u16 selection);
+void NeoReserveBuyPokeblock(void);
 #endif // GUARD_SAFARI_ZONE_H

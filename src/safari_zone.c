@@ -5,6 +5,9 @@
 #include "overworld.h"
 #include "main.h"
 #include "pokeblock.h"
+#include "item.h"
+#include "money.h"
+#include "constants/items.h"
 #include "safari_zone.h"
 #include "script.h"
 #include "string_util.h"
@@ -61,7 +64,7 @@ void EnterSafariMode(void)
     if (IS_FRLG)
         gSafariZoneStepCounter = 600;
     else
-        gSafariZoneStepCounter = 500;
+        gSafariZoneStepCounter = 0; // Hoenn reserve visits are limited only by Safari Balls.
     sSafariZoneCaughtMons = 0;
     sSafariZonePkblkUses = 0;
 }
@@ -83,7 +86,11 @@ bool8 SafariZoneTakeStep(void)
     }
 
     DecrementFeederStepCounters();
-    gSafariZoneStepCounter--;
+    // Walking still ages feeder bait, but never ends a Hoenn reserve visit.
+    if (!IS_FRLG)
+        return FALSE;
+    if (gSafariZoneStepCounter != 0)
+        gSafariZoneStepCounter--;
     if (gSafariZoneStepCounter == 0)
     {
         ScriptContext_SetupScript(SafariZone_EventScript_TimesUp);
@@ -113,12 +120,41 @@ void CB2_EndSafariBattle(void)
         gFieldCallback = FieldCB_ReturnToFieldNoScriptCheckMusic;
         SetMainCallback2(CB2_LoadMap);
     }
-    else if (gBattleOutcome == B_OUTCOME_CAUGHT)
+    else if (gBattleOutcome == B_OUTCOME_CAUGHT || !IS_FRLG)
     {
+        // Hoenn: every zero-ball outcome must leave the reserve, even a flee.
         ScriptContext_SetupScript(SafariZone_EventScript_OutOfBalls);
         ScriptContext_Stop();
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }
+}
+
+// Basic single-flavor bait; native Pokeblock Case storage, not Bag items.
+static const struct Pokeblock sReservePokeblocks[] =
+{
+    {PBLOCK_CLR_RED,    10,  0,  0,  0,  0, 20},
+    {PBLOCK_CLR_BLUE,    0, 10,  0,  0,  0, 20},
+    {PBLOCK_CLR_PINK,    0,  0, 10,  0,  0, 20},
+    {PBLOCK_CLR_GREEN,   0,  0,  0, 10,  0, 20},
+    {PBLOCK_CLR_YELLOW,  0,  0,  0,  0, 10, 20},
+};
+u8 NeoReservePurchasePokeblock(u16 selection)
+{
+    if (IS_FRLG || selection >= ARRAY_COUNT(sReservePokeblocks))
+        return NEO_RESERVE_BUY_INVALID;
+    if (!CheckBagHasItem(ITEM_POKEBLOCK_CASE, 1))
+        return NEO_RESERVE_BUY_NO_CASE;
+    if (!IsEnoughMoney(&gSaveBlock1Ptr->money, NEO_RESERVE_POKEBLOCK_PRICE))
+        return NEO_RESERVE_BUY_NO_MONEY;
+    if (!AddPokeblock(&sReservePokeblocks[selection]))
+        return NEO_RESERVE_BUY_FULL;
+    RemoveMoney(&gSaveBlock1Ptr->money, NEO_RESERVE_POKEBLOCK_PRICE);
+    return NEO_RESERVE_BUY_OK;
+}
+
+void NeoReserveBuyPokeblock(void)
+{
+    gSpecialVar_Result = NeoReservePurchasePokeblock(gSpecialVar_0x8004);
 }
 
 static void ClearPokeblockFeeder(u8 index)

@@ -643,3 +643,4 @@ gSpecials::
 	def_special NeoFortreeCanDescend
 	def_special NeoRangerBufferLandSurvey
 	def_special NeoRangerBufferSurveyRow
+	def_special NeoReserveBuyPokeblock
