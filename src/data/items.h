@@ -7314,9 +7314,9 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "A stone for research\n"
-            "into Grimyena's\n"
-            "Mega Evolution."),
+            "A stone for\n"
+            "Grimyena's Mega\n"
+            "Evolution."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7333,9 +7333,9 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "A stone for research\n"
-            "into Breloom's\n"
-            "Mega Evolution."),
+            "A stone for\n"
+            "Breloom's Mega\n"
+            "Evolution."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
@@ -7352,9 +7352,9 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "A stone for research\n"
-            "into Walrein's\n"
-            "Mega Evolution."),
+            "A stone for\n"
+            "Walrein's Mega\n"
+            "Evolution."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
