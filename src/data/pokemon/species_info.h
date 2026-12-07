@@ -3,6 +3,13 @@
 #include "species_info/shared_dex_text.h"
 #include "species_info/shared_front_pic_anims.h"
 
+// Isolated native conversion prototype; retain original species IDs and mechanics.
+static const u32 sNeoGrimyenaFront[] = INCGFX_U32("graphics/pokemon/grimyena/anim_front.png", ".4bpp.smol");
+static const u32 sNeoGrimyenaBack[] = INCGFX_U32("graphics/pokemon/grimyena/back.png", ".4bpp.smol");
+static const u16 sNeoGrimyenaNormal[] = INCGFX_U16("graphics/pokemon/grimyena/normal.pal", ".gbapal");
+static const u16 sNeoGrimyenaShiny[] = INCGFX_U16("graphics/pokemon/grimyena/shiny.pal", ".gbapal");
+static const u8 sNeoGrimyenaIcon[] = INCGFX_U8("graphics/pokemon/grimyena/icon.png", ".4bpp");
+
 // Macros for ease of use.
 
 #define EVOLUTION(...) (const struct Evolution[]) { __VA_ARGS__, { EVOLUTIONS_END }, }
@@ -196,9 +203,9 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .pokemonOffset = 9,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Mightyena,
-        .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 56) : MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 4 : 3,
+        .frontPic = sNeoGrimyenaFront,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 3,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 27),
             ANIMCMD_FRAME(1, 6),
@@ -207,13 +214,13 @@ const struct SpeciesInfo gSpeciesInfo[] =
             ANIMCMD_FRAME(0, 6),
         ),
         .frontAnimId = ANIM_V_SHAKE,
-        .backPic = gMonBackPic_Mightyena,
-        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 56) : MON_COORDS_SIZE(64, 64),
-        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 4 : 3,
+        .backPic = sNeoGrimyenaBack,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 3,
         .backAnimId = BACK_ANIM_H_SHAKE,
-        .palette = gMonPalette_Mightyena,
-        .shinyPalette = gMonShinyPalette_Mightyena,
-        .iconSprite = gMonIcon_Mightyena,
+        .palette = sNeoGrimyenaNormal,
+        .shinyPalette = sNeoGrimyenaShiny,
+        .iconSprite = sNeoGrimyenaIcon,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(-2, 6, SHADOW_SIZE_L)

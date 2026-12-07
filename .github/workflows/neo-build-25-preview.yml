@@ -5,6 +5,7 @@ on:
       - neo-emerald/build-25-preview
       - neo-emerald/build-26-production-sprint
       - neo-emerald/integration-reserve-session23
+      - neo-emerald/integration-grimyena-session26
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,8 +32,11 @@ jobs:
       - name: Require native save-slot header regression
         run: python3 neo_emerald/tools/check_save_slot_headers.py
       - name: Validate native conservation blockout
-        if: github.ref == 'refs/heads/neo-emerald/integration-reserve-session23' || github.ref == 'refs/heads/neo-emerald/build-26-production-sprint'
+        if: github.ref == 'refs/heads/neo-emerald/integration-reserve-session23' || github.ref == 'refs/heads/neo-emerald/build-26-production-sprint' || github.ref == 'refs/heads/neo-emerald/integration-grimyena-session26'
         run: python3 neo_emerald/tools/check_conservation_reserve_blockout.py
+      - name: Validate native Grimyena graphics
+        if: github.ref == 'refs/heads/neo-emerald/integration-grimyena-session26'
+        run: python3 neo_emerald/tools/check_grimyena_native_art.py
       - name: Compile preview ROM
         run: make -j$(nproc) -O all
       - name: Run campaign source and ROM regression checks
