@@ -4,6 +4,7 @@ on:
     branches:
       - neo-emerald/build-25-preview
       - neo-emerald/build-26-production-sprint
+      - neo-emerald/qa-fortree-session29-current
       - neo-emerald/integration-reserve-session23
   workflow_dispatch:
 permissions:

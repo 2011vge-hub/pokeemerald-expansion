@@ -47,6 +47,7 @@
 
 // Keep disabled until earned entrance and full dungeon traversal are qualified.
 // Build-time release control, not a persistent player flag or hidden cheat.
-#define NEO_FORTREE_DESCENT_RELEASED FALSE
+// Private earned-campaign QA branch only. Preserve all normal prerequisites.
+#define NEO_FORTREE_DESCENT_RELEASED TRUE
 
 #endif // GUARD_CONSTANTS_NEO_RANGER_H
