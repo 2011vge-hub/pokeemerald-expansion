@@ -1,4 +1,5 @@
 #include "global.h"
+#include "global.fieldmap.h"
 #include "battle_setup.h"
 #include "battle.h"
 #include "match_call.h"
@@ -352,6 +353,40 @@ static void LoadNullMap(u16 map)
     ClearTempFieldEventData();
     RunOnTransitionMapScript();
     InitMap();
+}
+
+// The native staging entry must not bypass the party/menu/interaction gates.
+TEST("Neo native Dive staging requires all certifications and preserves legacy resurfacing")
+{
+    static const u16 flags[] = {FLAG_NEO_NULL_DEBRIEF_DONE,
+        FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, FLAG_BADGE07_GET,
+        FLAG_NEO_DEEPWATER_CERTIFIED};
+    struct MapPosition position = {.x = 30 + MAP_OFFSET, .y = 32 + MAP_OFFSET};
+
+    // This Route124 tile has a reciprocal native Dive/Emerge connection.
+    LoadNullMap(MAP_ROUTE124);
+    gPlayerAvatar.objectEventId = 0;
+    gObjectEvents[0].currentCoords.x = position.x;
+    gObjectEvents[0].currentCoords.y = position.y;
+    EXPECT_EQ(MapGridGetMetatileBehaviorAt(position.x, position.y), MB_DEEP_WATER);
+    for (u32 mask = 0; mask < (1u << ARRAY_COUNT(flags)); mask++)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+            if (mask & (1u << i)) FlagSet(flags[i]); else FlagClear(flags[i]);
+        bool32 qualified = mask == (1u << ARRAY_COUNT(flags)) - 1;
+        EXPECT_EQ(TrySetDiveWarp(), qualified ? 2 : 0);
+        if (!qualified)
+            EXPECT(!TryDoDiveWarp(&position, MB_DEEP_WATER));
+    }
+
+    // A legacy battery save underwater must still be able to stage an escape.
+    for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+        FlagClear(flags[i]);
+    LoadNullMap(MAP_UNDERWATER_ROUTE124);
+    gPlayerAvatar.objectEventId = 0;
+    gObjectEvents[0].currentCoords.x = position.x;
+    gObjectEvents[0].currentCoords.y = position.y;
+    EXPECT_EQ(TrySetDiveWarp(), 1);
 }
 
 static bool32 Blocked(s32 x, s32 y)
