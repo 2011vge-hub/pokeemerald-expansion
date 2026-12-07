@@ -119,7 +119,10 @@ def check_text():
     messages = [
         ("FortreeNullBase_B3F", "FortreeNullBase_B3F_", ("BirchText", "HaleReply")),
         ("MossdeepCity_RangerBase_2F", "MossdeepCity_RangerBase_2F_", ("NullOpening", "NullRival", "NullOrders")),
-        ("MtPyre_Summit", "MtPyre_Summit_", ("NeoPhoebeInvestigationText", "NeoPhoebeSkyText", "NeoPhoebeReturnText")),
+        ("MtPyre_Summit", "MtPyre_Summit_", ("NeoPhoebeInvestigationText", "NeoPhoebeSkyText", "NeoPhoebeReturnText", "NeoC17VestaIntro",
+            "NeoC17CaspianIntro", "NeoC17Challenge", "NeoC17NeedTwo", "NeoC17VestaDefeat",
+            "NeoC17CaspianDefeat", "NeoC17VestaClue", "NeoC17CaspianClue", "NeoC17PhoebeSafe",
+            "NeoC17HaleReply", "NeoPhoebeAfterC17Text")),
         ("SkyPillar_Outside", "SkyPillar_", ("NeoGuideReadyText",)),
         ("SkyPillar_3F", "SkyPillar_3F_", ("NeoSurveyPlaqueText",)),
         ("SkyPillar_Top", "SkyPillar_Neo", ("GuardIntro", "GuardDefeat", "GuardNeedTwo", "StandOffText", "MaySurvey", "MayDeparture", "NavReturn")),
@@ -172,7 +175,7 @@ def check_summit():
             "Sky Pillar progress must follow a fresh real win")
     intro = commands(map_script("MtPyre_Summit"), "MtPyre_Summit_NeoPhoebeReturn",
                      "MtPyre_Summit_NeoPhoebeAfterInvestigation")
-    require(intro == ["\tmsgbox MtPyre_Summit_NeoPhoebeReturnText, MSGBOX_DEFAULT", "\treleaseall", "\tend"],
+    require(not any("setflag" in line for line in intro) and intro.count("\tend") == 2,
             "The Mt. Pyre return briefing must not unlock the Gym")
 
     m = json.loads(read("data/maps/SkyPillar_Top/map.json"))
@@ -200,11 +203,52 @@ def check_summit():
         require(bool(seen & {(x-1,y),(x+1,y),(x,y-1),(x,y+1)}), f"Summit patrol inaccessible in {l['id']}")
 
 
+def check_c17():
+    pyre = map_script("MtPyre_Summit")
+    entry = commands(pyre, "MtPyre_Summit_NeoC17Encounter:", "MtPyre_Summit_NeoC17TooFew")
+    battle = next(i for i, c in enumerate(entry) if c.strip().startswith("trainerbattle "))
+    cmd = entry[battle]
+    for trainer in ("TRAINER_NEO_VESTA_MT_PYRE,", "TRAINER_NEO_CASPIAN_MT_PYRE,"):
+        require(trainer in cmd, f"Missing distinct Mt. Pyre trainer: {trainer}")
+    for condition in ("FLAG_NEO_NULL_DEBRIEF_DONE", "FLAG_NEO_PYRE_INVESTIGATION_COMPLETE",
+                      "FLAG_NEO_SKY_BELL_TAKEN", "FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED",
+                      "PLAYER_HAS_TWO_USABLE_MONS", "VAR_RESULT, YES"):
+        require(any(condition in line for line in entry[:battle]), f"Missing C17 gate: {condition}")
+    victory = commands(pyre, "MtPyre_Summit_NeoC17Victory", "MtPyre_Summit_NeoC17End")
+    award = "\tsetflag FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED"
+    checks = ("\tspecialvar VAR_RESULT, GetBattleOutcome",
+              "\tgoto_if_ne VAR_RESULT, B_OUTCOME_WON, MtPyre_Summit_NeoC17End",
+              "\tmsgbox MtPyre_Summit_NeoC17HaleReply, MSGBOX_DEFAULT", award)
+    order = [victory.index(line) for line in checks]
+    require(order == sorted(order) and pyre.count(award) == 1,
+            "Brawly clearance must follow a fresh C17 win, never dialogue/loss")
+    m = json.loads(read("data/maps/MtPyre_Summit/map.json"))
+    caster = [o for o in m["object_events"] if o.get("script") == "MtPyre_Summit_NeoC17Encounter"]
+    layout = next(x for x in json.loads(read("data/layouts/layouts.json"))["layouts"] if x["id"] == m["layout"])
+    w, h = layout["width"], layout["height"]
+    raw = (ROOT / layout["blockdata_filepath"]).read_bytes()
+    walkable = {(x, y) for y in range(h) for x in range(w)
+                if struct.unpack_from("<H", raw, 2*(y*w+x))[0] & 0xFC00 == 0x3000}
+    spots = {(o["x"], o["y"]) for o in caster}
+    require(len(spots) == 2 and spots <= walkable, "Mt. Pyre leaders must stand on two reachable floor spots")
+    stairs = {(e["x"],e["y"]) for e in m["warp_events"]}
+    pending, seen = {(23,30)}, set()
+    while pending:
+        x,y = pending.pop()
+        if (x,y) not in walkable or (x,y) in spots or (x,y) in seen:
+            continue
+        seen.add((x,y))
+        pending.update({(x-1,y),(x+1,y),(x,y-1),(x,y+1)}-seen)
+    require(stairs <= seen and all(seen & {(x-1,y),(x+1,y),(x,y-1),(x,y+1)} for x,y in spots),
+            "Mt. Pyre C17 blocks an exit or an interaction")
+
+
 check_log()
 check_plaque()
 check_text()
 check_state_contract()
 check_summit()
+check_c17()
 party = read("src/data/trainers.party").split("=== TRAINER_TAKAO ===\n", 1)[1].split("\n=== ", 1)[0]
 require(party.count("Fightinium Z") == 1 and "Machamp @ Fightinium Z\nLevel: 50" in party
         and "- Cross Chop" in party, "Takao must have one compatible Z-Move user")

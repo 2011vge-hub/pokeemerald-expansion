@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE_FNV32 = 0x6f6c7350
 BASELINE_COUNT = 864
+BATTLE_ONLY = {866: "TRAINER_NEO_VESTA_MT_PYRE", 867: "TRAINER_NEO_CASPIAN_MT_PYRE"}
 TOKEN = re.compile(r"\bTRAINER_[A-Z0-9_]+\b")
 
 
@@ -28,11 +29,12 @@ def fingerprint(ids):
     return value
 
 
-def parse_ids(source):
+def parse_ids(source, has_battle_only):
     pairs = [(int(i), name) for name, i in re.findall(
         r"^#define\s+(TRAINER_[A-Z0-9_]+)\s+(\d+)\b", source, re.M)]
     ids = dict(pairs)
-    if len(pairs) != len(ids) or set(ids) != set(range(BASELINE_COUNT)):
+    expected = set(range(BASELINE_COUNT)) | (set(BATTLE_ONLY) if has_battle_only else set())
+    if len(pairs) != len(ids) or set(ids) != expected:
         raise ValueError("trainer IDs are duplicated, missing or outside the frozen ABI")
     if len(set(ids.values())) != len(ids):
         raise ValueError("duplicate trainer names")
@@ -97,11 +99,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", type=Path, help="write full inventory to this path")
     args = parser.parse_args()
-    ids = parse_ids(read("include/constants/opponents.h"))
-    if fingerprint(ids) != BASELINE_FNV32:
+    flags = read("include/constants/flags.h")
+    extended = read("include/constants/opponents.h")
+    has_battle_only = "#define TRAINERS_COUNT_EMERALD     868" in extended
+    ids = parse_ids(extended, has_battle_only)
+    if has_battle_only:
+        if "#define MAX_TRAINERS_COUNT_EMERALD 864" not in extended or "SYSTEM_FLAGS != 0x860" not in flags:
+            raise SystemExit("C17 must leave all saved trainer/system boundaries fixed")
+        mapper = read("src/battle_setup.c").split("static u16 TrainerIdToDefeatFlag(u16 trainerId)", 1)[1].split("static u16 GetTrainerAFlag", 1)[0]
+        if not re.search(r"if \(trainerId >= MAX_TRAINERS_COUNT\)\s*return 0;", mapper):
+            raise SystemExit("C17 battle-only IDs must not look up or write a persistent defeat flag")
+    if fingerprint({i: name for i, name in ids.items() if i < BASELINE_COUNT}) != BASELINE_FNV32:
         raise SystemExit("Existing trainer ID/name mapping changed; require audited migration")
     parties = re.findall(r"^===\s+(TRAINER_[A-Z0-9_]+)\s+===", read("src/data/trainers.party"), re.M)
-    if len(parties) != BASELINE_COUNT or set(parties) != set(ids.values()):
+    if len(parties) != len(ids) or set(parties) != set(ids.values()):
         raise SystemExit("Trainer party coverage mismatch")
     refs = defaultdict(lambda: defaultdict(set))
     paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
@@ -122,10 +133,12 @@ def main():
     rows = []
     for i, name in sorted(ids.items()):
         ref = refs[name]
-        rows.append([i, name, f"0x{0x500+i:03X}",
+        rows.append([i, name, f"0x{0x500+i:03X}" if i < BASELINE_COUNT else "BATTLE_ONLY",
                      *[";".join(sorted(ref[c])) for c in ("map_script", "rematch", "facility", "other", "test")],
                      "REVIEW_ONLY" if not any(ref[c] for c in ("map_script", "rematch", "facility", "other")) else "REFERENCED"])
-    print(f"ABI: {len(ids)} IDs, {len(parties)} party definitions, flags 0x500-0x85F")
+    print(f"ABI: {BASELINE_COUNT} persistent identities, {len(parties)} party definitions, flags 0x500-0x85F")
+    if has_battle_only:
+        print("C17: 866/867 are battle-only; 864/865 remain reserved for partner indexing")
     for j, label in enumerate(("map_script", "rematch", "facility", "other", "test"), 3):
         print(f"{label}: {sum(bool(row[j]) for row in rows)} identities with lexical references")
     candidates = [row[1] for row in rows if row[-1] == "REVIEW_ONLY"]

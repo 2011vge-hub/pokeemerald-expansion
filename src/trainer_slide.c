@@ -122,6 +122,10 @@ static u32 GetPartyMonCount(u32 lastId, struct Pokemon *party, bool32 onlyAlive)
 
 static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u32 trainerId, u32 slideId)
 {
+    static const u8 *const noSlides[TRAINER_SLIDE_COUNT] = {0};
+
+    if (!(gBattleTypeFlags & BATTLE_TYPE_FRONTIER) && trainerId >= TRAINER_PARTNER(PARTNER_COUNT))
+        return noSlides;
 #if TESTING
     return (FlagGet(TESTING_FLAG_TRAINER_SLIDES) ? sTestTrainerSlides[difficulty][trainerId] : NULL);
 #else

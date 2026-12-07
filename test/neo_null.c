@@ -2,6 +2,7 @@
 #include "global.fieldmap.h"
 #include "battle_setup.h"
 #include "battle.h"
+#include "data.h"
 #include "match_call.h"
 #include "vs_seeker.h"
 #include "item.h"
@@ -628,6 +629,34 @@ TEST("Neo trainer victory flags preserve all legacy IDs and reject invalid alias
     if (!old)
         FlagClear(FLAG_SYS_POKEMON_GET);
 }
+
+#if !IS_FRLG
+TEST("Neo Mt Pyre battle-only trainer slots cannot alias saved flags or partner IDs")
+{
+    EXPECT(IsOrdinaryTrainerTableId(TRAINER_NEO_VESTA_MT_PYRE));
+    EXPECT(IsOrdinaryTrainerTableId(TRAINER_NEO_CASPIAN_MT_PYRE));
+    EXPECT(!IsOrdinaryTrainerTableId(TRAINER_PARTNER(PARTNER_NONE)));
+    EXPECT(!IsOrdinaryTrainerTableId(TRAINER_PARTNER(PARTNER_STEVEN)));
+    EXPECT(IsPartnerTrainerId(TRAINER_PARTNER(PARTNER_STEVEN)));
+    EXPECT(!IsPartnerTrainerId(TRAINER_NEO_VESTA_MT_PYRE));
+    EXPECT(!IsPartnerTrainerId(TRAINER_NEO_CASPIAN_MT_PYRE));
+    EXPECT(!IsOrdinaryTrainerTableId(TRAINERS_COUNT_EMERALD));
+    bool8 oldNav = FlagGet(FLAG_SYS_POKENAV_GET);
+    bool8 oldOther = FlagGet(FLAG_UNUSED_0x863);
+    FlagClear(FLAG_SYS_POKENAV_GET);
+    FlagSet(FLAG_UNUSED_0x863);
+    SetTrainerFlag(TRAINER_NEO_VESTA_MT_PYRE);
+    ClearTrainerFlag(TRAINER_NEO_CASPIAN_MT_PYRE);
+    EXPECT(!HasTrainerBeenFought(TRAINER_NEO_VESTA_MT_PYRE));
+    EXPECT(!HasTrainerBeenFought(TRAINER_NEO_CASPIAN_MT_PYRE));
+    EXPECT(!FlagGet(FLAG_SYS_POKENAV_GET));
+    EXPECT(FlagGet(FLAG_UNUSED_0x863));
+    if (oldNav)
+        FlagSet(FLAG_SYS_POKENAV_GET);
+    if (!oldOther)
+        FlagClear(FLAG_UNUSED_0x863);
+}
+#endif
 
 TEST("Neo Fortree trainer victory persistence requires an explicit win")
 {

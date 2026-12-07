@@ -18845,3 +18845,53 @@ Level: 95
 - Bullet Seed
 - Drain Punch
 
+
+=== TRAINER_NEO_VESTA_MT_PYRE ===
+Name: VESTA
+Class: Magma Leader
+Pic: Neo Vesta
+Gender: Female
+Music: Magma
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / Ace Pokemon
+
+Ceruledge
+Level: 59
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Bitter Blade
+- Shadow Sneak
+- Close Combat
+- Protect
+
+Camerupt @ Cameruptite
+Level: 61
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Heat Wave
+- Earth Power
+- Rock Slide
+- Protect
+
+=== TRAINER_NEO_CASPIAN_MT_PYRE ===
+Name: CASPIAN
+Class: Aqua Leader
+Pic: Neo Caspian
+Gender: Male
+Music: Aqua
+Double Battle: Yes
+AI: Basic Trainer / Smart Switching / Ace Pokemon
+
+Dhelmise
+Level: 59
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Power Whip
+- Anchor Shot
+- Shadow Claw
+- Protect
+
+Sharpedo @ Sharpedonite
+Level: 61
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Crunch
+- Liquidation
+- Ice Fang
+- Protect

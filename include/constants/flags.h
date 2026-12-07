@@ -1356,8 +1356,8 @@
 #if TRAINER_FLAGS_START != 0x500 || TRAINER_FLAGS_END != 0x85F || SYSTEM_FLAGS != 0x860
 #error "Neo Emerald trainer/system flag ABI changed; existing saves would be incompatible"
 #endif
-#if TRAINERS_COUNT_EMERALD > MAX_TRAINERS_COUNT_EMERALD
-#error "Neo Emerald trainer count exceeds its reserved defeat flag capacity"
+#if TRAINER_NEO_VESTA_MT_PYRE != 866 || TRAINER_NEO_CASPIAN_MT_PYRE != 867 || TRAINERS_COUNT_EMERALD != 868
+#error "Unreviewed change to the battle-only Mt. Pyre slots"
 #endif
 
 // Keep the existing partner namespace distinct from future overworld IDs.

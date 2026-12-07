@@ -257,9 +257,20 @@ static inline bool32 IsSpecialTrainer(u16 trainerId)
     return FALSE;
 }
 
+static inline bool32 IsOrdinaryTrainerTableId(u16 trainerId)
+{
+#if !IS_FRLG
+    return trainerId < MAX_TRAINERS_COUNT
+        || trainerId == TRAINER_NEO_VESTA_MT_PYRE
+        || trainerId == TRAINER_NEO_CASPIAN_MT_PYRE;
+#else
+    return trainerId < TRAINERS_COUNT;
+#endif
+}
+
 static inline u16 SanitizeTrainerId(u16 trainerId)
 {
-    assertf(trainerId < TRAINERS_COUNT, "invalid trainer: %d", trainerId)
+    assertf(IsOrdinaryTrainerTableId(trainerId), "invalid trainer: %d", trainerId)
     {
         return TRAINER_NONE;
     }
@@ -290,8 +301,9 @@ static inline const struct Trainer *GetTrainerStructFromId(u16 trainerId)
     }
     else
     {
-        difficulty = GetTrainerDifficultyLevel(trainerId);
-        return &gTrainers[difficulty][SanitizeTrainerId(trainerId)];
+        u16 tableId = SanitizeTrainerId(trainerId);
+        difficulty = GetTrainerDifficultyLevel(tableId);
+        return &gTrainers[difficulty][tableId];
     }
 }
 

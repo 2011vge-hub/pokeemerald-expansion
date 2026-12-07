@@ -10,6 +10,7 @@ MtPyre_Summit_OnTransition:
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA
 	setflag FLAG_TEMP_1
 	call_if_unset FLAG_NEO_SKY_BELL_TAKEN, MtPyre_Summit_NeoCheckShowAgents
+	call MtPyre_Summit_NeoC17SelectCast
 	end
 
 MtPyre_Summit_NeoCheckShowAgents:
@@ -20,6 +21,7 @@ MtPyre_Summit_NeoShowAgentsEnd:
 
 MtPyre_Summit_NeoResume:
 	call MtPyre_Summit_NeoRemoveLegacyActors
+	call MtPyre_Summit_NeoC17SyncCast
 	goto_if_set FLAG_NEO_SKY_BELL_TAKEN, MtPyre_Summit_NeoHideAgents
 	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoResumeAgents
 MtPyre_Summit_NeoHideAgents:
@@ -667,7 +669,13 @@ MtPyre_Summit_NeoPhoebeInvestigation:
 
 @ The return briefing opens the next scene, not the Gym gate.
 MtPyre_Summit_NeoPhoebeReturn:
+	goto_if_set FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, MtPyre_Summit_NeoPhoebeAfterC17
 	msgbox MtPyre_Summit_NeoPhoebeReturnText, MSGBOX_DEFAULT
+	releaseall
+	end
+
+MtPyre_Summit_NeoPhoebeAfterC17:
+	msgbox MtPyre_Summit_NeoPhoebeAfterC17Text, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -722,3 +730,109 @@ MtPyre_Summit_NeoPhoebeReturnText:
 	.string "memorial stones with the BELL.\p"
 	.string "Everyone who came to mourn is\n"
 	.string "off the summit. We can act now.$"
+
+@ Final Mt. Pyre incident. Only a fresh battle victory earns authorization.
+MtPyre_Summit_NeoC17SelectCast:
+	setflag FLAG_TEMP_2
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoC17CastEnd
+	goto_if_unset FLAG_NEO_PYRE_INVESTIGATION_COMPLETE, MtPyre_Summit_NeoC17CastEnd
+	goto_if_unset FLAG_NEO_SKY_BELL_TAKEN, MtPyre_Summit_NeoC17CastEnd
+	goto_if_set FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, MtPyre_Summit_NeoC17CastEnd
+	clearflag FLAG_TEMP_2
+MtPyre_Summit_NeoC17CastEnd:
+	return
+
+MtPyre_Summit_NeoC17SyncCast:
+	call MtPyre_Summit_NeoC17SelectCast
+	goto_if_set FLAG_TEMP_2, MtPyre_Summit_NeoC17RemoveCast
+	addobject LOCALID_NEO_PYRE_VESTA
+	addobject LOCALID_NEO_PYRE_CASPIAN
+	return
+
+MtPyre_Summit_NeoC17RemoveCast:
+	removeobject LOCALID_NEO_PYRE_VESTA
+	removeobject LOCALID_NEO_PYRE_CASPIAN
+	return
+
+MtPyre_Summit_NeoC17Encounter::
+	lockall
+	faceplayer
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoC17End
+	goto_if_unset FLAG_NEO_PYRE_INVESTIGATION_COMPLETE, MtPyre_Summit_NeoC17End
+	goto_if_unset FLAG_NEO_SKY_BELL_TAKEN, MtPyre_Summit_NeoC17End
+	goto_if_set FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, MtPyre_Summit_NeoC17End
+	special HasEnoughMonsForDoubleBattle
+	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, MtPyre_Summit_NeoC17TooFew
+	msgbox MtPyre_Summit_NeoC17VestaIntro, MSGBOX_DEFAULT
+	msgbox MtPyre_Summit_NeoC17CaspianIntro, MSGBOX_DEFAULT
+	msgbox MtPyre_Summit_NeoC17Challenge, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, MtPyre_Summit_NeoC17End
+	closemessage
+	@ Both IDs are battle-only. Only the script's earned completion persists.
+	trainerbattle LOCALID_NEO_PYRE_VESTA, TRAINER_NEO_VESTA_MT_PYRE, NULL, MtPyre_Summit_NeoC17VestaDefeat, MtPyre_Summit_NeoC17Victory, LOCALID_NEO_PYRE_CASPIAN, TRAINER_NEO_CASPIAN_MT_PYRE, NULL, MtPyre_Summit_NeoC17CaspianDefeat, MtPyre_Summit_NeoC17Victory, NULL, MtPyre_Summit_NeoC17NeedTwo, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, TRUE
+	goto MtPyre_Summit_NeoC17End
+
+MtPyre_Summit_NeoC17TooFew:
+	msgbox MtPyre_Summit_NeoC17NeedTwo, MSGBOX_DEFAULT
+	goto MtPyre_Summit_NeoC17End
+
+MtPyre_Summit_NeoC17Victory:
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, MtPyre_Summit_NeoC17End
+	goto_if_unset FLAG_NEO_SKY_BELL_TAKEN, MtPyre_Summit_NeoC17End
+	goto_if_set FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, MtPyre_Summit_NeoC17End
+	lockall
+	msgbox MtPyre_Summit_NeoC17VestaClue, MSGBOX_DEFAULT
+	msgbox MtPyre_Summit_NeoC17CaspianClue, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	setflag FLAG_TEMP_2
+	call MtPyre_Summit_NeoC17RemoveCast
+	fadescreen FADE_FROM_BLACK
+	msgbox MtPyre_Summit_NeoC17PhoebeSafe, MSGBOX_DEFAULT
+	msgbox MtPyre_Summit_NeoC17HaleReply, MSGBOX_DEFAULT
+	setflag FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED
+MtPyre_Summit_NeoC17End:
+	releaseall
+	end
+
+MtPyre_Summit_NeoC17VestaIntro:
+	.string "VESTA: We broke the ritual before\n"
+	.string "MAY could finish. She slipped away.\p"
+	.string "If you want answers, RANGER,\n"
+	.string "you'll have to go through us.$"
+MtPyre_Summit_NeoC17CaspianIntro:
+	.string "CASPIAN: Nobody else gets hurt.\n"
+	.string "Settle it here, you against us.$"
+MtPyre_Summit_NeoC17Challenge:
+	.string "Face VESTA and CASPIAN now?$"
+MtPyre_Summit_NeoC17NeedTwo:
+	.string "Bring two healthy POKéMON.\n"
+	.string "The way back is clear.$"
+MtPyre_Summit_NeoC17VestaDefeat:
+	.string "It seems we owe you an answer.$"
+MtPyre_Summit_NeoC17CaspianDefeat:
+	.string "Enough. We aren't fighting anymore.$"
+MtPyre_Summit_NeoC17VestaClue:
+	.string "VESTA: We didn't come for ARCEUS.\n"
+	.string "We needed the BELL empty.\p"
+	.string "The carving at SCORCHED SLAB\n"
+	.string "matches the rim exactly.$"
+MtPyre_Summit_NeoC17CaspianClue:
+	.string "CASPIAN: There's a sealed chamber\n"
+	.string "below it. That's our lead.\p"
+	.string "We're not in shape to follow it\n"
+	.string "tonight. Neither are our teams.$"
+MtPyre_Summit_NeoC17PhoebeSafe:
+	.string "PHOEBE: The mountain is quiet.\n"
+	.string "Everyone's accounted for, RANGER.\p"
+	.string "I'll stay to watch the memorial.\n"
+	.string "Report in to HALE.$"
+MtPyre_Summit_NeoC17HaleReply:
+	.string "HALE: You kept the road open and\n"
+	.string "got people out. That's the job.\p"
+	.string "You're cleared for DEWFORD GYM.\n"
+	.string "BRAWLY is your next qualification.$"
+MtPyre_Summit_NeoPhoebeAfterC17Text:
+	.string "PHOEBE: The summit is safe again.\n"
+	.string "HALE has cleared you for DEWFORD.$"

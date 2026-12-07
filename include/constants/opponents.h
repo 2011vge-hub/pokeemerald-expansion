@@ -891,7 +891,11 @@
 #define TRAINER_NEO_CORAL             861
 #define TRAINER_NEO_GIOVANNI          862
 #define TRAINER_NEO_HALE              863
-#define TRAINERS_COUNT_EMERALD     864
+// Keep 0..863 and the 864/865 partner namespace fixed. These two C17
+// battle-only IDs never acquire a trainer defeat bit; the story owns completion.
+#define TRAINER_NEO_VESTA_MT_PYRE   866
+#define TRAINER_NEO_CASPIAN_MT_PYRE 867
+#define TRAINERS_COUNT_EMERALD     868
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG
