@@ -113,3 +113,18 @@ SINGLE_BATTLE_TEST("Dual Fang does not repeat an inherently multi-strike move")
         MESSAGE("The Pokémon was hit 2 times!");
     }
 }
+
+SINGLE_BATTLE_TEST("Dual Fang does not repeat a biting move against an immune target")
+{
+    GIVEN {
+        ASSUME(IsBitingMove(MOVE_THUNDER_FANG));
+        ASSUME(GetMoveStrikeCount(MOVE_THUNDER_FANG) < 2);
+        PLAYER(SPECIES_GRIMYENA) { Level(20); Ability(ABILITY_DUAL_FANG); }
+        OPPONENT(SPECIES_DIGLETT) { Level(100); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_THUNDER_FANG); }
+    } SCENE {
+        NOT HP_BAR(opponent);
+        NOT MESSAGE("The Pokémon was hit 2 times!");
+    }
+}
