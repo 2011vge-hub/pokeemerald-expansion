@@ -9,7 +9,7 @@ Underwater_Route124_NeoWreckPassage::
 	goto_if_unset FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, Underwater_Route124_NeoWreckLocked
 	goto_if_unset FLAG_NEO_DEEPWATER_CERTIFIED, Underwater_Route124_NeoWreckLocked
 	msgbox Underwater_Route124_Text_NeoWreckPassage, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, Underwater_Route124_NeoWreckCancel
+	goto_if_ne VAR_RESULT, YES, Underwater_Route124_NeoWreckCancel
 	closemessage
 	warp MAP_ABANDONED_SHIP_UNDERWATER1, 3, 4
 	waitstate
