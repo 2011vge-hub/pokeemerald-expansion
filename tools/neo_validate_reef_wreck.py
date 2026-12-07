@@ -34,6 +34,17 @@ def passage(name, trigger, arrival, trigger_word, arrival_word, label, destinati
                  "FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED", "FLAG_NEO_DEEPWATER_CERTIFIED"):
         assert block.index("goto_if_unset " + flag + ",") < block.index("MSGBOX_YESNO") < block.index(destination)
     assert destination in block and "MSGBOX_YESNO" in block
+    # Each denial must lead to a terminal path without any warp, and only
+    # explicit YES may cross the passage (including unexpected menu results).
+    import re
+    entry = block.split("\n\n", 1)[0]
+    prompt = entry.index("MSGBOX_YESNO")
+    cancel = re.search(r"goto_if_ne VAR_RESULT, YES, (\w+)", entry)
+    assert cancel and prompt < cancel.start() < entry.index(destination)
+    for target in re.findall(r"goto_if_unset FLAG_\w+, (\w+)", entry) + [cancel.group(1)]:
+        tail = script.split("\n" + target + ":\n", 1)[1].split("\n\tend", 1)[0]
+        assert "\n\twarp " not in tail and "\n\treleaseall" in tail
+    assert "\n\tlockall" in entry
     return m
 
 reef = passage("Underwater_Route124", (30,31), (30,32), 0x3216, 0x3216,
