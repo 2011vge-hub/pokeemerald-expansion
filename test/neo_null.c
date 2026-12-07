@@ -28,12 +28,54 @@
 #include "constants/metatile_behaviors.h"
 #include "constants/vars.h"
 #include "test/test.h"
+#include "decompress.h"
+#include "pokemon_icon.h"
+#include "constants/abilities.h"
 #include "wild_encounter.h"
 #include "battle_tent.h"
 #include "constants/battle_tent.h"
 #include "script_menu.h"
 
 #if !IS_FRLG
+TEST("Neo Grimyena uses distinct native battle graphics and palettes through species loaders")
+{
+    const struct SpeciesInfo *g = &gSpeciesInfo[SPECIES_GRIMYENA];
+    const struct SpeciesInfo *m = &gSpeciesInfo[SPECIES_MIGHTYENA];
+    static u32 front[1024];
+    static u32 back[512];
+    static u32 original[1024];
+    EXPECT_EQ(GetSpeciesBaseStatTotal(SPECIES_GRIMYENA), 530);
+    EXPECT_EQ(GetSpeciesType(SPECIES_GRIMYENA, 0), TYPE_DARK);
+    EXPECT_EQ(GetSpeciesType(SPECIES_GRIMYENA, 1), TYPE_FIRE);
+    EXPECT_EQ(GetSpeciesAbility(SPECIES_GRIMYENA, 0), ABILITY_DUAL_FANG);
+    EXPECT(g->frontPic != m->frontPic);
+    EXPECT(g->backPic != m->backPic);
+    EXPECT(g->iconSprite != m->iconSprite);
+    EXPECT_EQ(GetDecompressedDataSize(g->frontPic), sizeof(front));
+    EXPECT_EQ(GetDecompressedDataSize(g->backPic), sizeof(back));
+    memset(front, 0, sizeof(front));
+    memset(back, 0, sizeof(back));
+    memset(original, 0, sizeof(original));
+    HandleLoadSpecialPokePic(TRUE, front, SPECIES_GRIMYENA, 0);
+    HandleLoadSpecialPokePic(FALSE, back, SPECIES_GRIMYENA, 0);
+    HandleLoadSpecialPokePic(TRUE, original, SPECIES_MIGHTYENA, 0);
+    bool32 frontNonzero = FALSE, backNonzero = FALSE;
+    for (u32 i = 0; i < ARRAY_COUNT(back); i++)
+    {
+        frontNonzero |= front[i] != 0;
+        backNonzero |= back[i] != 0;
+    }
+    EXPECT(frontNonzero);
+    EXPECT(backNonzero);
+    EXPECT(memcmp(front, front + ARRAY_COUNT(back), sizeof(back)) != 0);
+    EXPECT(memcmp(front, original, sizeof(front)) != 0);
+    EXPECT(GetMonSpritePalFromSpecies(SPECIES_GRIMYENA, FALSE, FALSE) == g->palette);
+    EXPECT(GetMonSpritePalFromSpecies(SPECIES_GRIMYENA, TRUE, FALSE) == g->shinyPalette);
+    EXPECT(memcmp(g->palette, g->shinyPalette, 32) != 0);
+    EXPECT(GetMonIconPtr(SPECIES_GRIMYENA, 0) == g->iconSprite);
+    EXPECT_EQ(GetMonIconPaletteIndexFromSpecies(SPECIES_GRIMYENA), 2);
+}
+
 TEST("Neo Ranger Nav hides unearned and compromised contacts without shifting script choices")
 {
     static const u16 flags[] = {FLAG_NEO_C1_FLIGHT_RUSTBORO, FLAG_NEO_MAUVILLE_BRIEFED,
