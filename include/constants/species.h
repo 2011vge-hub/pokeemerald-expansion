@@ -1692,11 +1692,14 @@ enum __attribute__((packed)) Species
 
     SPECIES_CUSTOM_START = SPECIES_GLIMMORA_MEGA,
     // Neo Emerald custom species (append only; do not reorder saved IDs).
-    SPECIES_GRIMYENA,
-    SPECIES_CUSTOM_END,
-
-    SPECIES_EGG = SPECIES_CUSTOM_END,
-    NUM_SPECIES = SPECIES_EGG,
+    SPECIES_GRIMYENA = 1573,
+    // Preserve the legacy display-egg identifier; never recycle it as a Mega form.
+    SPECIES_EGG = 1574,
+    SPECIES_GRIMYENA_MEGA = 1575,
+    SPECIES_BRELOOM_MEGA = 1576,
+    SPECIES_WALREIN_MEGA = 1577,
+    SPECIES_CUSTOM_END = 1578,
+    NUM_SPECIES = SPECIES_CUSTOM_END,
 };
 
 #define SPECIES_SHINY_TAG 5000

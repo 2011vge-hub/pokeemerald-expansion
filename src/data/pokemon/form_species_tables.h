@@ -2568,3 +2568,24 @@ static const u16 sTerapagosFormSpeciesIdTable[] = {
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_TERAPAGOS
+
+// Neo isolated Mega activation prototype.
+#if P_MEGA_EVOLUTIONS && 1
+static const u16 sNeoGrimyenaFormSpeciesIdTable[] = {
+    SPECIES_GRIMYENA, SPECIES_GRIMYENA_MEGA, FORM_SPECIES_END,
+};
+#endif
+
+// Neo isolated Mega activation prototype.
+#if P_MEGA_EVOLUTIONS && P_FAMILY_SHROOMISH
+static const u16 sNeoBreloomFormSpeciesIdTable[] = {
+    SPECIES_BRELOOM, SPECIES_BRELOOM_MEGA, FORM_SPECIES_END,
+};
+#endif
+
+// Neo isolated Mega activation prototype.
+#if P_MEGA_EVOLUTIONS && P_FAMILY_SPHEAL
+static const u16 sNeoWalreinFormSpeciesIdTable[] = {
+    SPECIES_WALREIN, SPECIES_WALREIN_MEGA, FORM_SPECIES_END,
+};
+#endif

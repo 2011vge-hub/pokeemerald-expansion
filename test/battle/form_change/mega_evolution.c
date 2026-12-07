@@ -254,3 +254,66 @@ SINGLE_BATTLE_TEST("Rayquaza returns its base Form upon fainting end after Mega 
         EXPECT_EQ(player->species, SPECIES_RAYQUAZA);
     }
 }
+
+
+#if P_MEGA_EVOLUTIONS && 1
+SINGLE_BATTLE_TEST("Neo custom Mega Grimyena activates and reverts at battle end")
+{
+    GIVEN {
+        PLAYER(SPECIES_GRIMYENA) { Item(ITEM_GRIMYENITE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+    } THEN {
+        EXPECT_EQ(player->species, SPECIES_GRIMYENA_MEGA);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_GRIMYENA);
+    }
+}
+#endif
+
+
+#if P_MEGA_EVOLUTIONS && P_FAMILY_SHROOMISH
+SINGLE_BATTLE_TEST("Neo custom Mega Breloom activates and reverts at battle end")
+{
+    GIVEN {
+        PLAYER(SPECIES_BRELOOM) { Item(ITEM_BRELOOMITE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+    } THEN {
+        EXPECT_EQ(player->species, SPECIES_BRELOOM_MEGA);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_BRELOOM);
+    }
+}
+#endif
+
+
+#if P_MEGA_EVOLUTIONS && P_FAMILY_SPHEAL
+SINGLE_BATTLE_TEST("Neo custom Mega Walrein activates and reverts at battle end")
+{
+    GIVEN {
+        PLAYER(SPECIES_WALREIN) { Item(ITEM_WALREINITE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+    } THEN {
+        EXPECT_EQ(player->species, SPECIES_WALREIN_MEGA);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_WALREIN);
+    }
+}
+#endif
+
+#if P_MEGA_EVOLUTIONS
+SINGLE_BATTLE_TEST("Neo enemy Mega Grimyena activates through native trainer gimmick")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_GRIMYENA) { Item(ITEM_GRIMYENITE); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+    } THEN {
+        EXPECT_EQ(opponent->species, SPECIES_GRIMYENA_MEGA);
+        EXPECT_EQ(GetSpeciesAbility(SPECIES_GRIMYENA_MEGA, 0), ABILITY_TRIPLE_FANG);
+    }
+}
+#endif

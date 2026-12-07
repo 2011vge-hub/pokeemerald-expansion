@@ -257,7 +257,106 @@ const struct SpeciesInfo gSpeciesInfo[] =
         },
         .teachableLearnset = sMightyenaTeachableLearnset,
         .eggMoveLearnset = sPoochyenaEggMoveLearnset,
+#if P_MEGA_EVOLUTIONS
+        .formSpeciesIdTable = sNeoGrimyenaFormSpeciesIdTable,
+        .formChangeTable = sNeoGrimyenaFormChangeTable,
+#endif
     },
+
+#if P_MEGA_EVOLUTIONS
+    // PROTOTYPE ONLY: base stats and sprites retained pending approved Mega balance/art.
+    [SPECIES_GRIMYENA_MEGA] =
+    {
+        .baseHP        = 75,
+        .baseAttack    = 125,
+        .baseDefense   = 75,
+        .baseSpeed     = 100,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 85,
+        .types = MON_TYPES(TYPE_DARK, TYPE_FIRE),
+        .catchRate = 45,
+        .expYield = 220,
+        .evYield_Attack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_TRIPLE_FANG, ABILITY_TRIPLE_FANG, ABILITY_TRIPLE_FANG },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Grimyena"),
+        .cryId = CRY_MIGHTYENA,
+        .natDexNum = NATIONAL_DEX_NONE,
+        .categoryName = _("Dual Fang"),
+        .height = 15,
+        .weight = 510,
+        .description = COMPOUND_STRING(
+            "Its two heads hunt in perfect harmony.\n"
+            "It fiercely protects its territory and\n"
+            "never abandons a trusted partner."),
+        .pokemonScale = 362,
+        .pokemonOffset = 9,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = sNeoGrimyenaFront,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 3,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 27),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+        ),
+        .frontAnimId = ANIM_V_SHAKE,
+        .backPic = sNeoGrimyenaBack,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 3,
+        .backAnimId = BACK_ANIM_H_SHAKE,
+        .palette = sNeoGrimyenaNormal,
+        .shinyPalette = sNeoGrimyenaShiny,
+        .iconSprite = sNeoGrimyenaIcon,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-2, 6, SHADOW_SIZE_L)
+        FOOTPRINT(Mightyena)
+        OVERWORLD(
+            sPicTable_Mightyena,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Mightyena,
+            gShinyOverworldPalette_Mightyena
+        )
+        .levelUpLearnset = (const struct LevelUpMove[]) {
+            LEVEL_UP_MOVE(0, MOVE_FIRE_FANG),
+            LEVEL_UP_MOVE(1, MOVE_TACKLE),
+            LEVEL_UP_MOVE(1, MOVE_HOWL),
+            LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
+            LEVEL_UP_MOVE(1, MOVE_BITE),
+            LEVEL_UP_MOVE(5, MOVE_HOWL),
+            LEVEL_UP_MOVE(9, MOVE_SAND_ATTACK),
+            LEVEL_UP_MOVE(13, MOVE_BITE),
+            LEVEL_UP_MOVE(17, MOVE_ODOR_SLEUTH),
+            LEVEL_UP_MOVE(22, MOVE_ROAR),
+            LEVEL_UP_MOVE(27, MOVE_SWAGGER),
+            LEVEL_UP_MOVE(32, MOVE_SCARY_FACE),
+            LEVEL_UP_MOVE(37, MOVE_TAKE_DOWN),
+            LEVEL_UP_MOVE(40, MOVE_FLAME_CHARGE),
+            LEVEL_UP_MOVE(42, MOVE_TAUNT),
+            LEVEL_UP_MOVE(47, MOVE_CRUNCH),
+            LEVEL_UP_MOVE(52, MOVE_THIEF),
+            LEVEL_UP_MOVE(57, MOVE_FLARE_BLITZ),
+            LEVEL_UP_END
+        },
+        .teachableLearnset = sMightyenaTeachableLearnset,
+        .eggMoveLearnset = sPoochyenaEggMoveLearnset,
+        .isMegaEvolution = TRUE,
+        .formSpeciesIdTable = sNeoGrimyenaFormSpeciesIdTable,
+        .formChangeTable = sNeoGrimyenaFormChangeTable,
+    },
+#endif
 
     [SPECIES_EGG] =
     {
@@ -272,6 +371,9 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .iconSprite = gMonIcon_Egg,
         .iconPalIndex = 1,
     },
+
+    // Keep an addressable sentinel for the existing <= NUM_SPECIES bounds check.
+    [NUM_SPECIES] = {0},
 
     /* You may add any custom species below this point based on the following structure: */
 
