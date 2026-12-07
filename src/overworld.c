@@ -2225,6 +2225,8 @@ void CB2_ContinueSavedGame(void)
           || gMapHeader.mapLayoutId == LAYOUT_LITTLEROOT_TOWN
           || gMapHeader.mapLayoutId == LAYOUT_FORTREE_CITY
           || gMapHeader.mapLayoutId == LAYOUT_FORTREE_CITY_GYM
+          || gMapHeader.mapLayoutId == LAYOUT_SKY_PILLAR_TOP
+          || gMapHeader.mapLayoutId == LAYOUT_SKY_PILLAR_TOP_CLEAN
           || gMapHeader.mapLayoutId == LAYOUT_MT_PYRE_SUMMIT
           || gMapHeader.mapLayoutId == LAYOUT_MOSSDEEP_CITY_RANGER_BASE_2F
           || gMapHeader.mapLayoutId == LAYOUT_ROUTE101

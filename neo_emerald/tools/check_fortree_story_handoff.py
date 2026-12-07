@@ -56,13 +56,14 @@ def check_log():
                 raise SystemExit(f"Unexpected or mutating field-log operation: {line}")
         raise SystemExit("Field-log dispatch did not terminate")
 
-    names = ("FLAG_NEO_PYRE_INVESTIGATION_COMPLETE", "FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED",
-             "FLAG_BADGE07_GET", "FLAG_NEO_DEEPWATER_CERTIFIED", "FLAG_BADGE08_GET",
-             "FLAG_NEO_BRINEY_FINAL_GEAR", "FLAG_SYS_GAME_CLEAR")
-    for pyre, auth, seventh, dive, eighth, briney, league in itertools.product((False, True), repeat=7):
-        active = {flag for flag, on in zip(names, (pyre, auth, seventh, dive, eighth, briney, league)) if on}
+    names = ("FLAG_NEO_PYRE_INVESTIGATION_COMPLETE", "FLAG_NEO_SKY_BELL_TAKEN",
+             "FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED", "FLAG_BADGE07_GET", "FLAG_NEO_DEEPWATER_CERTIFIED",
+             "FLAG_BADGE08_GET", "FLAG_NEO_BRINEY_FINAL_GEAR", "FLAG_SYS_GAME_CLEAR")
+    for states in itertools.product((False, True), repeat=len(names)):
+        pyre, sky, auth, seventh, dive, eighth, briney, league = states
+        active = {flag for flag, on in zip(names, states) if on}
         if not auth:
-            expected = "SkyAssignment" if pyre else "NullDebrief"
+            expected = "ReturnPyre" if sky else "SkyAssignment" if pyre else "NullDebrief"
         elif not seventh:
             expected = "BrawlyAssignment"
         elif eighth:
@@ -118,11 +119,12 @@ def check_text():
     messages = [
         ("FortreeNullBase_B3F", "FortreeNullBase_B3F_", ("BirchText", "HaleReply")),
         ("MossdeepCity_RangerBase_2F", "MossdeepCity_RangerBase_2F_", ("NullOpening", "NullRival", "NullOrders")),
-        ("MtPyre_Summit", "MtPyre_Summit_", ("NeoPhoebeInvestigationText", "NeoPhoebeSkyText")),
+        ("MtPyre_Summit", "MtPyre_Summit_", ("NeoPhoebeInvestigationText", "NeoPhoebeSkyText", "NeoPhoebeReturnText")),
         ("SkyPillar_Outside", "SkyPillar_", ("NeoGuideReadyText",)),
         ("SkyPillar_3F", "SkyPillar_3F_", ("NeoSurveyPlaqueText",)),
+        ("SkyPillar_Top", "SkyPillar_Neo", ("GuardIntro", "GuardDefeat", "GuardNeedTwo", "StandOffText", "MaySurvey", "MayDeparture", "NavReturn")),
         ("DewfordTown_Gym", "DewfordTown_Gym_Text_", ("TakaoIntro",)),
-        (None, "NeoArchive_", tuple(stem+"Text" for stem in ("NullDebrief", "SkyAssignment", "BrawlyAssignment",
+        (None, "NeoArchive_", tuple(stem+"Text" for stem in ("NullDebrief", "SkyAssignment", "ReturnPyre", "BrawlyAssignment",
             "DeepwaterAssignment", "CoralAssignment", "BrineyAssignment", "LeagueAssignment", "LeagueComplete"))),
     ]
     for map_name, prefix, labels in messages:
@@ -156,12 +158,55 @@ def check_state_contract():
             "Preliminary investigation must not award final Mt. Pyre authorization")
 
 
+def check_summit():
+    src = map_script("SkyPillar_Top")
+    guard = commands(src, "SkyPillar_NeoGuard:", "SkyPillar_NeoGuardTooFew")
+    require(any("TRAINER_NEO_NULL_B2F_WAVE2" in line and line.endswith(", TRUE") for line in guard),
+            "Sky Pillar encounter must use the same squad leader without skipping the battle on prior defeat")
+    require(not any("cleartrainerflag" in line for line in guard), "The rematch must preserve the Fortree defeat bit")
+    win = commands(src, "SkyPillar_NeoSummitVictory", "SkyPillar_NeoGuardEnd")
+    get = next(i for i, line in enumerate(win) if "GetBattleOutcome" in line)
+    won = next(i for i, line in enumerate(win) if "B_OUTCOME_WON" in line)
+    mark = win.index("\tsetflag FLAG_NEO_SKY_BELL_TAKEN")
+    require(get < won < mark and src.count("\tsetflag FLAG_NEO_SKY_BELL_TAKEN") == 1,
+            "Sky Pillar progress must follow a fresh real win")
+    intro = commands(map_script("MtPyre_Summit"), "MtPyre_Summit_NeoPhoebeReturn",
+                     "MtPyre_Summit_NeoPhoebeAfterInvestigation")
+    require(intro == ["\tmsgbox MtPyre_Summit_NeoPhoebeReturnText, MSGBOX_DEFAULT", "\treleaseall", "\tend"],
+            "The Mt. Pyre return briefing must not unlock the Gym")
+
+    m = json.loads(read("data/maps/SkyPillar_Top/map.json"))
+    cast = [o for o in m["object_events"] if o.get("local_id", "").startswith("LOCALID_NEO_SKY_")]
+    blocked = {(o["x"], o["y"]) for o in cast}
+    for l in (x for x in json.loads(read("data/layouts/layouts.json"))["layouts"]
+              if x["id"] in (m["layout"], "LAYOUT_SKY_PILLAR_TOP_CLEAN")):
+        w, h = l["width"], l["height"]
+        raw = (ROOT / l["blockdata_filepath"]).read_bytes()
+        walk = {(x, y) for y in range(h) for x in range(w)
+                if struct.unpack_from("<H", raw, 2*(y*w+x))[0] & 0xFC00 == 0x3000}
+        require(len(blocked) == 5 and blocked <= walk, f"Sky Pillar cast on invalid tile in {l['id']}")
+        stairs = {(e["x"], e["y"]) for e in m["warp_events"]}
+        require(stairs == {(16, 14)} and not blocked & stairs, "Summit return stair changed")
+        pending = set(stairs)
+        seen = set()
+        while pending:
+            x, y = pending.pop()
+            if (x,y) not in walk or (x,y) in blocked or (x,y) in seen:
+                continue
+            seen.add((x,y))
+            pending.update({(x+1,y),(x-1,y),(x,y+1),(x,y-1)}-seen)
+        guard = next(o for o in cast if o.get("local_id") == "LOCALID_NEO_SKY_GUARD")
+        x, y = guard["x"], guard["y"]
+        require(bool(seen & {(x-1,y),(x+1,y),(x,y-1),(x,y+1)}), f"Summit patrol inaccessible in {l['id']}")
+
+
 check_log()
 check_plaque()
 check_text()
 check_state_contract()
+check_summit()
 party = read("src/data/trainers.party").split("=== TRAINER_TAKAO ===\n", 1)[1].split("\n=== ", 1)[0]
 require(party.count("Fightinium Z") == 1 and "Machamp @ Fightinium Z\nLevel: 50" in party
         and "- Cross Chop" in party, "Takao must have one compatible Z-Move user")
 require("TRAINER_TAKAO" in map_script("DewfordTown_Gym"), "Takao's native trainer is no longer connected")
-print("PASS: 128 mission-log states, native stair paths/readable plaque, dialogue widths, rescue/debrief order")
+print("PASS: 256 mission-log states, dialogue widths, stair access, and genuine-win handoff source checks")

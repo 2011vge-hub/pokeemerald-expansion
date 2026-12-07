@@ -267,6 +267,7 @@ NeoArchive_NullHQLog:
 @ Read-only, newest earned milestone first. Never award field gear here.
 NeoArchive_NullDebriefLog:
 	goto_if_set FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, NeoArchive_DewfordProgress
+	goto_if_set FLAG_NEO_SKY_BELL_TAKEN, NeoArchive_ReturnPyre
 	goto_if_set FLAG_NEO_PYRE_INVESTIGATION_COMPLETE, NeoArchive_SkyAssignment
 	msgbox NeoArchive_NullDebriefText, MSGBOX_DEFAULT
 	goto NeoLog_Close
@@ -296,6 +297,12 @@ NeoArchive_LeagueComplete:
 NeoArchive_SkyAssignment:
 	msgbox NeoArchive_SkyAssignmentText, MSGBOX_DEFAULT
 	goto NeoLog_Close
+NeoArchive_ReturnPyre:
+	msgbox NeoArchive_ReturnPyreText, MSGBOX_DEFAULT
+	goto NeoLog_Close
+NeoArchive_ReturnPyreText:
+	.string "MAY took the WATER BELL.\n"
+	.string "Return to PHOEBE at MT. PYRE.$"
 NeoArchive_SkyAssignmentText:
 	.string "PHOEBE says the WATER BELL is at\n"
 	.string "SKY PILLAR. Investigate the summit.$"

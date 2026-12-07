@@ -9,16 +9,20 @@ MtPyre_Summit_OnTransition:
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE
 	setflag FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA
 	setflag FLAG_TEMP_1
-	call_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoShowAgentsFlag
+	call_if_unset FLAG_NEO_SKY_BELL_TAKEN, MtPyre_Summit_NeoCheckShowAgents
 	end
 
-MtPyre_Summit_NeoShowAgentsFlag:
+MtPyre_Summit_NeoCheckShowAgents:
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoShowAgentsEnd
 	clearflag FLAG_TEMP_1
+MtPyre_Summit_NeoShowAgentsEnd:
 	return
 
 MtPyre_Summit_NeoResume:
 	call MtPyre_Summit_NeoRemoveLegacyActors
+	goto_if_set FLAG_NEO_SKY_BELL_TAKEN, MtPyre_Summit_NeoHideAgents
 	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoResumeAgents
+MtPyre_Summit_NeoHideAgents:
 	setflag FLAG_TEMP_1
 	removeobject LOCALID_NEO_PYRE_AGENT_MAGMA
 	removeobject LOCALID_NEO_PYRE_AGENT_AQUA
@@ -644,6 +648,7 @@ MtPyre_Summit_NeoKeeperText:
 MtPyre_Summit_NeoPhoebe::
 	lockall
 	faceplayer
+	goto_if_set FLAG_NEO_SKY_BELL_TAKEN, MtPyre_Summit_NeoPhoebeReturn
 	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, MtPyre_Summit_NeoPhoebeInvestigation
 	msgbox MtPyre_Summit_NeoPhoebeWelcomeText, MSGBOX_DEFAULT
 	releaseall
@@ -657,6 +662,12 @@ MtPyre_Summit_NeoPhoebeInvestigation:
 	msgbox MtPyre_Summit_NeoAgentAquaText, MSGBOX_DEFAULT
 	msgbox MtPyre_Summit_NeoPhoebeSkyText, MSGBOX_DEFAULT
 	setflag FLAG_NEO_PYRE_INVESTIGATION_COMPLETE
+	releaseall
+	end
+
+@ The return briefing opens the next scene, not the Gym gate.
+MtPyre_Summit_NeoPhoebeReturn:
+	msgbox MtPyre_Summit_NeoPhoebeReturnText, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -705,3 +716,9 @@ MtPyre_Summit_NeoPhoebeSkyText:
 	.string "two and keep the summit clear.\p"
 	.string "If you have to turn back, do it.\n"
 	.string "The mountain will still be here.$"
+
+MtPyre_Summit_NeoPhoebeReturnText:
+	.string "PHOEBE: I saw them go past the\n"
+	.string "memorial stones with the BELL.\p"
+	.string "Everyone who came to mourn is\n"
+	.string "off the summit. We can act now.$"
