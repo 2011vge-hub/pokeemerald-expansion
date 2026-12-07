@@ -5,6 +5,7 @@ on:
       - neo-emerald/build-25-preview
       - neo-emerald/build-26-production-sprint
       - neo-emerald/integration-reserve-session23
+      - neo-emerald/qa-reef-wreck-rebase
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,6 +36,9 @@ jobs:
       - name: Validate native conservation blockout
         if: github.ref == 'refs/heads/neo-emerald/integration-reserve-session23' || github.ref == 'refs/heads/neo-emerald/build-26-production-sprint'
         run: python3 neo_emerald/tools/check_conservation_reserve_blockout.py
+      - name: Validate reef-to-wreck passage on the QA candidate
+        if: github.ref == 'refs/heads/neo-emerald/qa-reef-wreck-rebase'
+        run: python3 tools/neo_validate_reef_wreck.py
       - name: Compile preview ROM
         run: make -j$(nproc) -O all
       - name: Run campaign source and ROM regression checks
