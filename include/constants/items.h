@@ -1052,6 +1052,11 @@ enum __attribute__((packed)) Item
     ITEM_TATSUGIRINITE = 872,
     ITEM_GLIMMORANITE = 873,
 
+    // Neo custom Mega stones: append only; never reassign a saved item ID.
+    ITEM_GRIMYENITE = 874,
+    ITEM_BRELOOMITE = 875,
+    ITEM_WALREINITE = 876,
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

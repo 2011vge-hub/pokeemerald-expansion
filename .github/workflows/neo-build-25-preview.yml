@@ -6,6 +6,7 @@ on:
       - neo-emerald/build-26-production-sprint
       - neo-emerald/integration-reserve-session23
       - neo-emerald/integration-grimyena-session29
+      - neo-emerald/prototype-mega-stone-registration-session30
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,7 +35,7 @@ jobs:
       - name: Require native save transition regression
         run: python3 neo_emerald/tools/check_native_save_transition.py
       - name: Validate native conservation blockout
-        if: github.ref == 'refs/heads/neo-emerald/integration-reserve-session23' || github.ref == 'refs/heads/neo-emerald/build-26-production-sprint' || github.ref == 'refs/heads/neo-emerald/integration-grimyena-session29'
+        if: github.ref == 'refs/heads/neo-emerald/integration-reserve-session23' || github.ref == 'refs/heads/neo-emerald/build-26-production-sprint' || github.ref == 'refs/heads/neo-emerald/integration-grimyena-session29' || github.ref == 'refs/heads/neo-emerald/prototype-mega-stone-registration-session30'
         run: python3 neo_emerald/tools/check_conservation_reserve_blockout.py
       - name: Require native Grimyena asset validation
         run: python3 neo_emerald/tools/check_grimyena_native_art.py

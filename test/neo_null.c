@@ -1526,3 +1526,23 @@ TEST("Neo all transient ordinary route rematches retain unique trainer identitie
     EXPECT(!VsSeekerGetRematchReady(REMATCH_VS_ROUTE120_CALLIE));
 }
 #endif
+
+#if !IS_FRLG
+TEST("Neo custom Mega stone IDs append without changing existing held item ABI")
+{
+    EXPECT_EQ(ITEM_LUCARIONITE, 334);
+    EXPECT_EQ(ITEM_GLIMMORANITE, 873);
+    EXPECT_EQ(ITEM_GRIMYENITE, 874);
+    EXPECT_EQ(ITEM_BRELOOMITE, 875);
+    EXPECT_EQ(ITEM_WALREINITE, 876);
+    EXPECT(ITEM_WALREINITE < 1024); // saved Pokemon held-item bitfield
+    const enum Item stones[] = {ITEM_GRIMYENITE, ITEM_BRELOOMITE, ITEM_WALREINITE};
+    for (u32 i = 0; i < ARRAY_COUNT(stones); i++)
+    {
+        EXPECT_EQ(GetItemHoldEffect(stones[i]), HOLD_EFFECT_MEGA_STONE);
+        EXPECT_EQ(GetItemPocket(stones[i]), POCKET_ITEMS);
+        EXPECT_EQ(GetItemPrice(stones[i]), 0);
+        EXPECT_EQ(GetItemFlingPower(stones[i]), 80);
+    }
+}
+#endif
