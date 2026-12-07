@@ -2,6 +2,7 @@
 """Static native layout and passage audit. Does not qualify executable gameplay."""
 import json
 import pathlib
+import re
 import struct
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -36,14 +37,15 @@ def passage(name, trigger, arrival, trigger_word, arrival_word, label, destinati
     assert destination in block and "MSGBOX_YESNO" in block
     # Each denial must lead to a terminal path without any warp, and only
     # explicit YES may cross the passage (including unexpected menu results).
-    import re
     entry = block.split("\n\n", 1)[0]
     prompt = entry.index("MSGBOX_YESNO")
     cancel = re.search(r"goto_if_ne VAR_RESULT, YES, (\w+)", entry)
     assert cancel and prompt < cancel.start() < entry.index(destination)
     for target in re.findall(r"goto_if_unset FLAG_\w+, (\w+)", entry) + [cancel.group(1)]:
         tail = script.split("\n" + target + ":\n", 1)[1].split("\n\tend", 1)[0]
-        assert "\n\twarp " not in tail and "\n\treleaseall" in tail
+        commands = [line.strip() for line in tail.splitlines() if line.startswith("\t")]
+        assert commands and commands[-1] == "releaseall", (name, target, commands)
+        assert all(command == "releaseall" or command.startswith("msgbox ") for command in commands), (name, target, commands)
     assert "\n\tlockall" in entry
     return m
 
