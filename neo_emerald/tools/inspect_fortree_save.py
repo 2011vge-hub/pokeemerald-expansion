@@ -67,10 +67,14 @@ def main():
     parser.add_argument('--expect-set', choices=FLAGS, action='append', default=[])
     parser.add_argument('--expect-clear', choices=FLAGS, action='append', default=[])
     parser.add_argument('--expect-map', type=int, nargs=2)
+    parser.add_argument('--expect-position', type=int, nargs=2)
+    parser.add_argument('--expect-only-changed-flags', choices=FLAGS, nargs='*', default=None,
+                        help='Exact set of changed tracked flags relative to baseline; empty means none')
     parser.add_argument('--expect-mission-delta', type=int)
     parser.add_argument('--expect-xp-delta', type=int)
     args = parser.parse_args()
-    if (args.expect_mission_delta is not None or args.expect_xp_delta is not None) and not args.baseline:
+    if (args.expect_mission_delta is not None or args.expect_xp_delta is not None
+            or args.expect_only_changed_flags is not None) and not args.baseline:
         parser.error('delta expectations require --baseline')
     state = inspect(args.save)
     errors = []
@@ -82,8 +86,14 @@ def main():
             errors.append(f'{name} not clear')
     if args.expect_map is not None and state['map'] != args.expect_map:
         errors.append('map mismatch')
+    if args.expect_position is not None and state['position'] != args.expect_position:
+        errors.append('position mismatch')
     if args.baseline:
         before = inspect(args.baseline)
+        changed = sorted(name for name in FLAGS if before['flags'][name] != state['flags'][name])
+        state['changed_tracked_flags'] = changed
+        if args.expect_only_changed_flags is not None and set(changed) != set(args.expect_only_changed_flags):
+            errors.append(f'tracked flag changes mismatch: expected {sorted(set(args.expect_only_changed_flags))}, got {changed}')
         for name, expected in [('missions', args.expect_mission_delta), ('xp', args.expect_xp_delta)]:
             actual = state[name] - before[name]
             state[name + '_delta'] = actual
