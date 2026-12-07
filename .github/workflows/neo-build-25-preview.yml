@@ -4,6 +4,7 @@ on:
     branches:
       - neo-emerald/build-25-preview
       - neo-emerald/build-26-production-sprint
+      - neo-emerald/integration-maritime-session20
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +28,8 @@ jobs:
         run: |
           mkdir -p preview-artifact
           python3 neo_emerald/tools/check_trainer_identity_abi.py --csv preview-artifact/TRAINER-REFERENCE-INVENTORY.csv
+      - name: Validate certified native reef and wreck routes
+        run: python3 tools/neo_validate_reef_wreck.py
       - name: Compile preview ROM
         run: make -j$(nproc) -O all
       - name: Run campaign source and ROM regression checks
