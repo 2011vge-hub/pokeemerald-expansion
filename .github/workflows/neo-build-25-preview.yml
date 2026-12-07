@@ -4,6 +4,7 @@ on:
     branches:
       - neo-emerald/build-25-preview
       - neo-emerald/build-26-production-sprint
+      - neo-emerald/integration-grimyena-session22
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +28,8 @@ jobs:
         run: |
           mkdir -p preview-artifact
           python3 neo_emerald/tools/check_trainer_identity_abi.py --csv preview-artifact/TRAINER-REFERENCE-INVENTORY.csv
+      - name: Validate native Grimyena graphics
+        run: python3 neo_emerald/tools/check_grimyena_native_art.py
       - name: Compile preview ROM
         run: make -j$(nproc) -O all
       - name: Run campaign source and ROM regression checks
