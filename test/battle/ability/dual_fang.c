@@ -98,3 +98,18 @@ SINGLE_BATTLE_TEST("Dual Fang repeats Ice Fang half the time")
         MESSAGE("The Pokémon was hit 2 times!");
     }
 }
+
+SINGLE_BATTLE_TEST("Dual Fang does not repeat an inherently multi-strike move")
+{
+    GIVEN {
+        ASSUME(GetMoveStrikeCount(MOVE_DOUBLE_KICK) == 2);
+        PLAYER(SPECIES_GRIMYENA) { Level(20); Ability(ABILITY_DUAL_FANG); }
+        OPPONENT(SPECIES_WOBBUFFET) { Level(100); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_DOUBLE_KICK); }
+    } SCENE {
+        HP_BAR(opponent);
+        HP_BAR(opponent);
+        MESSAGE("The Pokémon was hit 2 times!");
+    }
+}
