@@ -1,0 +1,80 @@
+name: Neo Emerald underwater native binary recovery
+on:
+  push:
+    branches:
+      - neo-emerald/prototype-underwater-certified
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-map-integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Export verified native layout bytes directly from Git
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import pathlib
+          import subprocess
+          import struct
+
+          root = pathlib.Path("underwater-native")
+          root.mkdir(exist_ok=True)
+          layouts_path = "data/layouts/layouts.json"
+          def git_bytes(path):
+              raw = subprocess.check_output(["git", "show", "HEAD:" + path])
+              expected = subprocess.check_output(["git", "rev-parse", "HEAD:" + path], text=True).strip()
+              actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+              if expected != actual:
+                  raise ValueError(f"{path}: Git blob hash mismatch")
+              return raw, expected
+          layout_raw, _ = git_bytes(layouts_path)
+          layouts = {entry["id"]: entry for entry in json.loads(layout_raw)["layouts"]}
+          manifest = {"source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(), "files": []}
+          ids = ("LAYOUT_ROUTE105", "LAYOUT_ROUTE124", "LAYOUT_UNDERWATER_ROUTE105",
+                 "LAYOUT_UNDERWATER_ROUTE124", "LAYOUT_ABANDONED_SHIP_UNDERWATER1",
+                 "LAYOUT_ABANDONED_SHIP_UNDERWATER2", "LAYOUT_UNDERWATER_ROUTE126",
+                 "LAYOUT_UNDERWATER_MARINE_CAVE")
+          def export(path, expected_size=None):
+              raw, sha = git_bytes(path)
+              if expected_size is not None and len(raw) != expected_size:
+                  raise ValueError(f"{path}: {len(raw)} bytes; expected {expected_size}")
+              target = root / path
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(raw)
+              manifest["files"].append({"path": path, "bytes": len(raw), "git_blob": sha, "sha256": hashlib.sha256(raw).hexdigest()})
+              print(path, len(raw), sha)
+              return raw
+          export(layouts_path)
+          for layout_id in ids:
+              entry = layouts[layout_id]
+              raw = export(entry["blockdata_filepath"], 2 * entry["width"] * entry["height"])
+              export(entry["border_filepath"])
+              # Decode native little-endian map words without modifying the source.
+              assert len(tuple(struct.iter_unpack("<H", raw))) == entry["width"] * entry["height"]
+          for name in ("Route105", "Route124", "Underwater_Route105", "Underwater_Route124",
+                       "AbandonedShip_Underwater1", "AbandonedShip_Underwater2",
+                       "Underwater_Route126", "Underwater_MarineCave"):
+              export(f"data/maps/{name}/map.json")
+          for name in ("general", "dewford", "mossdeep", "underwater", "inside_ship"):
+              group = "primary" if name == "general" else "secondary"
+              path = f"data/tilesets/{group}/{name}/metatile_attributes.bin"
+              if pathlib.Path(path).is_file():
+                  export(path)
+          (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+          PY
+      - name: Audit native reef-to-wreck passage
+        run: python3 tools/neo_validate_reef_wreck.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Neo-Emerald-underwater-native-maps
+          path: underwater-native/
+          if-no-files-found: error
+          retention-days: 7
