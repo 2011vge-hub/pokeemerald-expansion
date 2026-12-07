@@ -7,6 +7,7 @@
 #include "field_control_avatar.h"
 #include "field_effect.h"
 #include "field_effect_helpers.h"
+#include "field_move.h"
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
 #include "field_weather.h"
@@ -2064,6 +2065,11 @@ static bool8 EscalatorWarpIn_End(struct Task *task)
 bool8 FldEff_UseWaterfall(void)
 {
     u8 taskId;
+    if (!IS_FRLG && !IsFieldMoveUnlocked(FIELD_MOVE_WATERFALL))
+    {
+        FieldEffectActiveListRemove(FLDEFF_USE_WATERFALL);
+        return FALSE;
+    }
     taskId = CreateTask(Task_UseWaterfall, 0xff);
     gTasks[taskId].tMonId = gFieldEffectArguments[0];
     Task_UseWaterfall(taskId);
@@ -2089,8 +2095,11 @@ static bool8 WaterfallFieldEffect_ShowMon(struct Task *task, struct ObjectEvent 
     if (!ObjectEventIsMovementOverridden(objectEvent))
     {
         ObjectEventClearHeldMovementIfFinished(objectEvent);
-        gFieldEffectArguments[0] = task->tMonId;
-        FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
+        if (task->tMonId != PARTY_SIZE)
+        {
+            gFieldEffectArguments[0] = task->tMonId;
+            FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
+        }
         task->tState++;
     }
     return FALSE;
@@ -2160,8 +2169,11 @@ static bool8 DiveFieldEffect_Init(struct Task *task)
 static bool8 DiveFieldEffect_ShowMon(struct Task *task)
 {
     LockPlayerFieldControls();
-    gFieldEffectArguments[0] = task->data[15];
-    FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
+    if (task->data[15] != PARTY_SIZE)
+    {
+        gFieldEffectArguments[0] = task->data[15];
+        FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
+    }
     task->data[0]++;
     return FALSE;
 }
@@ -2174,7 +2186,11 @@ static bool8 DiveFieldEffect_TryWarp(struct Task *task)
     // Wait for show mon first
     if (!FieldEffectActiveListContains(FLDEFF_FIELD_MOVE_SHOW_MON))
     {
-        TryDoDiveWarp(&mapPosition, gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior);
+        if (!TryDoDiveWarp(&mapPosition, gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior))
+        {
+            UnlockPlayerFieldControls();
+            gPlayerAvatar.preventStep = FALSE;
+        }
         DestroyTask(FindTaskIdByFunc(Task_UseDive));
         FieldEffectActiveListRemove(FLDEFF_USE_DIVE);
     }
@@ -3344,6 +3360,11 @@ static void SpriteCB_FieldMoveMonSlideOffscreen(struct Sprite *sprite)
 
 u8 FldEff_UseSurf(void)
 {
+    if (!IS_FRLG && !IsFieldMoveUnlocked(FIELD_MOVE_SURF))
+    {
+        FieldEffectActiveListRemove(FLDEFF_USE_SURF);
+        return FALSE;
+    }
     u8 taskId = CreateTask(Task_SurfFieldEffect, 0xff);
     gTasks[taskId].tMonId = gFieldEffectArguments[0];
     Overworld_ClearSavedMusic();

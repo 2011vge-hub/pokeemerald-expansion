@@ -198,7 +198,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     {
         .fieldMoveFunc = SetUpFieldMove_RockClimb,
 #if OW_ROCK_CLIMB_FIELD_MOVE
-        .unlockType = ALWAYS_UNLOCKED,
+        .unlockType = IS_FRLG ? ALWAYS_UNLOCKED : CANT_UNLOCK,
 #else
         .unlockType = CANT_UNLOCK,
 #endif
@@ -210,7 +210,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     {
         .fieldMoveFunc = SetUpFieldMove_Defog,
 #if OW_DEFOG_FIELD_MOVE
-        .unlockType = ALWAYS_UNLOCKED,
+        .unlockType = IS_FRLG ? ALWAYS_UNLOCKED : CANT_UNLOCK,
 #else
         .unlockType = CANT_UNLOCK,
 #endif

@@ -63,6 +63,9 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *, u8, enum D
 static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *, u8, enum Direction);
 static const u8 *GetInteractedMetatileScript(struct MapPosition *, u8, enum Direction);
 static const u8 *GetInteractedWaterScript(struct MapPosition *, u8, enum Direction);
+#if !IS_FRLG
+extern const u8 NeoRanger_UseFloodlight[];
+#endif
 static bool32 TrySetupDiveDownScript(void);
 static bool32 TrySetupDiveEmergeScript(void);
 static bool8 CheckStandardWildEncounter(u16);
@@ -237,6 +240,15 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     }
     if (input->pressedAButton && TrySetupDiveDownScript() == TRUE)
         return TRUE;
+#if !IS_FRLG
+    // A on an otherwise non-interactive dark cave tile activates issued gear.
+    if (input->pressedAButton && gMapHeader.cave && !FlagGet(FLAG_SYS_USE_FLASH)
+        && IsFieldMoveUnlocked(FIELD_MOVE_FLASH))
+    {
+        ScriptContext_SetupScript(NeoRanger_UseFloodlight);
+        return TRUE;
+    }
+#endif
     if (input->input_field_1_2)
     {
         ScriptContext_SetupScript(Neo_EventScript_PortablePC);
@@ -688,7 +700,10 @@ static bool32 TrySetupDiveEmergeScript(void)
     if (!CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_DIVE))
         return FALSE;
 
-    if (IsFieldMoveUnlocked(FIELD_MOVE_DIVE) && gMapHeader.mapType == MAP_TYPE_UNDERWATER && TrySetDiveWarp() == 1)
+    // Never trap an imported save underwater when a certificate was added.
+    // This exception allows only reciprocal resurfacing, not new descent.
+    if ((!IS_FRLG || IsFieldMoveUnlocked(FIELD_MOVE_DIVE))
+        && gMapHeader.mapType == MAP_TYPE_UNDERWATER && TrySetDiveWarp() == 1)
     {
         ScriptContext_SetupScript(EventScript_UseDiveUnderwater);
         return TRUE;
@@ -1353,6 +1368,8 @@ bool8 TryDoDiveWarp(struct MapPosition *position, u16 metatileBehavior)
     }
     else if (MetatileBehavior_IsDiveable(metatileBehavior) == TRUE)
     {
+        if (!IS_FRLG && !IsFieldMoveUnlocked(FIELD_MOVE_DIVE))
+            return FALSE;
         if (SetDiveWarpDive(position->x - MAP_OFFSET, position->y - MAP_OFFSET))
         {
             StoreInitialPlayerAvatarState();

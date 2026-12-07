@@ -2,7 +2,7 @@ EventScript_UseSurf::
 #if !IS_FRLG
 	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, NeoRanger_UseSurfGear
 #endif
-	checkfieldmove FIELD_MOVE_SURF
+	checkfieldmove FIELD_MOVE_SURF, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_EndUseSurf
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	setfieldeffectargument 0, VAR_RESULT

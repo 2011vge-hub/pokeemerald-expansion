@@ -338,6 +338,14 @@ Text_StrengthActivated:
 
 EventScript_UseWaterfall::
 	lockall
+#if !IS_FRLG
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, EventScript_CantWaterfall
+	goto_if_unset FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, EventScript_CantWaterfall
+	goto_if_unset FLAG_BADGE07_GET, EventScript_CantWaterfall
+	goto_if_unset FLAG_BADGE08_GET, EventScript_CantWaterfall
+	goto_if_unset FLAG_NEO_BRINEY_FINAL_GEAR, EventScript_CantWaterfall
+	goto NeoRanger_WaterfallGear
+#endif
 	checkfieldmove FIELD_MOVE_WATERFALL, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantWaterfall
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -373,6 +381,13 @@ Text_MonUsedWaterfall:
 
 EventScript_UseDive::
 	lockall
+#if !IS_FRLG
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, EventScript_CantDive
+	goto_if_unset FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, EventScript_CantDive
+	goto_if_unset FLAG_BADGE07_GET, EventScript_CantDive
+	goto_if_unset FLAG_NEO_DEEPWATER_CERTIFIED, EventScript_CantDive
+	goto NeoRanger_DiveGear
+#endif
 	checkfieldmove FIELD_MOVE_DIVE, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantDive
 	copyvar 0x8004 VAR_RESULT
@@ -400,6 +415,11 @@ EventScript_EndDive::
 
 EventScript_UseDiveUnderwater::
 	lockall
+#if !IS_FRLG
+	@ Imported saves may be underwater without the new certificate.
+	@ Only the existing native reciprocal surface warp is permitted.
+	goto NeoRanger_SurfaceGear
+#endif
 	checkfieldmove FIELD_MOVE_DIVE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSurface
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -529,3 +549,45 @@ Text_MonUsedRockClimb:
 Text_CantRockClimb:
 	.string "The cliff is steep.\n"
 	.string "A Pokémon may be able to climb it.$"
+
+#if !IS_FRLG
+NeoRanger_DiveGear:
+	msgbox NeoRanger_DiveGearPrompt, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, EventScript_EndDive
+	msgbox NeoRanger_DiveGearUsed, MSGBOX_DEFAULT
+	hidefollowernpc
+	setfieldeffectargument 0, PARTY_SIZE
+	setfieldeffectargument 1, 1
+	dofieldeffect FLDEFF_USE_DIVE
+	goto EventScript_EndDive
+
+NeoRanger_SurfaceGear:
+	msgbox NeoRanger_SurfaceGearPrompt, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, EventScript_NoSurface
+	hidefollowernpc
+	setfieldeffectargument 0, PARTY_SIZE
+	setfieldeffectargument 1, 1
+	dofieldeffect FLDEFF_USE_DIVE
+	goto EventScript_EndSurface
+
+NeoRanger_WaterfallGear:
+	msgbox NeoRanger_WaterfallGearPrompt, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, EventScript_EndWaterfall
+	msgbox NeoRanger_WaterfallGearUsed, MSGBOX_DEFAULT
+	hidefollowernpc
+	setfieldeffectargument 0, PARTY_SIZE
+	dofieldeffect FLDEFF_USE_WATERFALL
+	callnative FollowerNPC_WarpSetEnd
+	goto EventScript_EndWaterfall
+
+NeoRanger_DiveGearPrompt:
+	.string "Deploy your DEEPWATER SUIT?$"
+NeoRanger_DiveGearUsed:
+	.string "{PLAYER} activated the suit!$"
+NeoRanger_SurfaceGearPrompt:
+	.string "Return to the surface?$"
+NeoRanger_WaterfallGearPrompt:
+	.string "Activate your HYDRO BOOSTER?$"
+NeoRanger_WaterfallGearUsed:
+	.string "{PLAYER} activated the BOOSTER!$"
+#endif
