@@ -9,10 +9,10 @@ GREEN = executable acceptance; YELLOW = partial source/evidence; RED = confirmed
 | ID | Status | Objective | Acceptance evidence |
 | --- | --- | --- | --- |
 | W001 | YELLOW | Grimyena full species assets and evolution | ca954da6 native candidate passed mandatory asset validation, compilation, full engine tests and harness 47756627589; visual acceptance, follower, cry, Dex, shiny canon, evolution and production merge pending |
-| W002 | WHITE | Mega Grimyena full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W002 | YELLOW | Mega Grimyena full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W003 | RED | Grimyenite acquisition and missed reward recovery | Approved Littleroot vault; native item constants and definitions absent at 9aba5e7; register stone, Mega form and one-time recovery, verify old saves |
-| W004 | WHITE | Mega Breloom full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
-| W005 | WHITE | Mega Walrein full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W004 | YELLOW | Mega Breloom full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W005 | YELLOW | Mega Walrein full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W006 | WHITE | Other approved custom Megas | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W007 | WHITE | Hoennian Corsola design and native assets | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W008 | WHITE | Hoennian Cursola design and native assets | Audit source, implement approved scope, compile and verify runtime acceptance |
@@ -321,3 +321,9 @@ Session 1 CI 47535036533 passed compile, regression and emulator-harness jobs; m
 - W001 YELLOW: reconciled6095e5e8 CI47878584979 compile and full engine regression passed; cancelled harness job rerun succeeded, all three green. Existing art README explicitly requires in-game normal/shiny/icon render and art approval before merge; no claim of shiny approval or production merge. Existing candidate engine tests cover native loaders and held-item threshold/evolution learnset.
 - Isolated branch neo-emerald/prototype-mega-stone-registration-session30 a5bd45b2669ef416769be922b48a2935207e22e0 appends ITEM_GRIMYENITE874, ITEM_BRELOOMITE875, ITEM_WALREINITE876 after873, metadata HOLD_EFFECT_MEGA_STONE, test for existing item IDs and new metadata/10-bit range. Provisional Lucarionite icon reused, no acquisition, form mapping or canon artwork claim. CI47882775171 compile/harness passed, engine pending at observation. W003 remains RED (production acquisition and recovery absent); W002/W004/W005 remain WHITE (actual forms unimplemented). Ordinary existing Mega Lucario activation verified during earned scout battle on separate corrective QA, not custom Mega qualification.
 - Rechecked gameplay77cfea61, underwater f668c1e8, maritime a77a83f, training4c1d0bf, Reserve prototype0cb05b6c, integrated Reserve7c3bf397 (ancestor), story d37a65e2 and environment f7614c1d. No new world-feature merges or executable acceptance; preserve all56 rows.
+
+
+### Session 31 — isolated custom Mega form source implementation
+
+- W002/W004/W005 YELLOW (partial source only): native form candidate 19387bb9780af2c5cbda02685c878ccb1e0f1a38 adds IDs1575/1576/1577 after legacy Grimyena1573 and egg1574, updates form tables and faint/end-battle reversion, adds player activation/reversion and enemy Grimyena activation tests. Base stats and existing graphics deliberately provisional; Triple Fang assigned to Mega Grimyena; Breloom Technician and Walrein Thick Fat temporary test abilities, NOT final approved design. Permafrost remains unimplemented. Egg/display sentinel boundary and all save/array assumptions need qualification. No approved Mega art, shiny selection, acquisition or production merge. Grimyena design doc explicitly requires review of conflicting stats. W003 RED retained; item IDs874–876 remain isolated and vault/recovery absent.
+- Stone CI47882775171 compile/harness PASS; engine FAIL one item-description width test at Grimyenite 108>102 pixels. Candidate 9a08e00be5f0ed9187f8616e8ee6b473260e9c46 shortens all three descriptions; CI47888476669 pending at observation. Initial form CI47888260488 pending. W001 remains YELLOW. No new world-expansion merge claimed. All56 world rows retained.

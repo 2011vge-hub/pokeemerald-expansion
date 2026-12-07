@@ -224,7 +224,8 @@ FortreeNullBase_B1F_NeedTwo:
 	.string "Two healthy POKéMON are required.\nRetreat if you must.$"
 
 FortreeNullBase_B1F_SCOUT::
-	lockall
+	@ Let the moving patrol finish its current step before the battle lock.
+	lock
 	goto_if_set FLAG_NEO_NULL_B1F_SCOUT_CLEAR, FortreeNullBase_B1F_Release
 	@ Independent clear flag defeats stale legacy Gym trainer flags.
 	cleartrainerflag TRAINER_NEO_NULL_B1F_SCOUT
@@ -244,7 +245,8 @@ FortreeNullBase_B1F_SCOUTLoss:
 	.string "I've failed the perimeter...$"
 
 FortreeNullBase_B1F_PATROL::
-	lockall
+	@ Let the moving patrol finish its current step before the battle lock.
+	lock
 	goto_if_set FLAG_NEO_NULL_B1F_PATROL_CLEAR, FortreeNullBase_B1F_Release
 	@ Independent clear flag defeats stale legacy Gym trainer flags.
 	cleartrainerflag TRAINER_NEO_NULL_B1F_PATROL
