@@ -13,6 +13,11 @@ Route104_MrBrineysHouse_OnTransition:
 @ Restore visibility on map entry, including existing saves, but do not
 @ duplicate Briney during departure or while his boat is at Dewford.
 Route104_MrBrineysHouse_NeoHomeTransition:
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, Route104_MrBrineysHouse_NeoNormalHome
+	goto_if_unset FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, Route104_MrBrineysHouse_NeoNormalHome
+	goto_if_unset FLAG_BADGE07_GET, Route104_MrBrineysHouse_NeoNormalHome
+	goto_if_set FLAG_BADGE08_GET, Route104_MrBrineysHouse_NeoShowHome
+Route104_MrBrineysHouse_NeoNormalHome:
 	goto_if_eq VAR_BOARD_BRINEY_BOAT_STATE, 1, Route104_MrBrineysHouse_NeoHomeDone
 	goto_if_eq VAR_BOARD_BRINEY_BOAT_STATE, 2, Route104_MrBrineysHouse_NeoShowHome
 	goto_if_set FLAG_VISITED_DEWFORD_TOWN, Route104_MrBrineysHouse_NeoHomeDone
@@ -36,6 +41,13 @@ Route104_MrBrineysHouse_EventScript_SetBrineyPeekoPos::
 Route104_MrBrineysHouse_EventScript_Briney::
 	lock
 	faceplayer
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, Route104_MrBrineysHouse_NeoEarlyBriney
+	goto_if_unset FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, Route104_MrBrineysHouse_NeoEarlyBriney
+	goto_if_unset FLAG_BADGE07_GET, Route104_MrBrineysHouse_NeoEarlyBriney
+	goto_if_unset FLAG_BADGE08_GET, Route104_MrBrineysHouse_NeoEarlyBriney
+	goto_if_set FLAG_NEO_BRINEY_FINAL_GEAR, Route104_MrBrineysHouse_NeoRetired
+	goto Route104_MrBrineysHouse_NeoFinalGear
+Route104_MrBrineysHouse_NeoEarlyBriney:
 	goto_if_eq VAR_NEO_CH3_STEP, 9, Route104_MrBrineysHouse_NeoDewfordOffer
 	goto_if_set FLAG_NEO_C2_AQUA_DONE, Route104_MrBrineysHouse_EventScript_C2BrineyReport
 	goto_if_set FLAG_NEO_C1_FLIGHT_RUSTBORO, Route104_MrBrineysHouse_EventScript_C2BeforeRelief
@@ -231,3 +243,38 @@ Route104_MrBrineysHouse_NeoDeclineSailing:
 Route104_MrBrineysHouse_NeoDeclineText:
 	.string "BRINEY: Take your time, RANGER.\p"
 	.string "PEEKO and I will be right here.$"
+
+Route104_MrBrineysHouse_NeoFinalGear:
+	msgbox Route104_MrBrineysHouse_Text_FinalGearBrief, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox Route104_MrBrineysHouse_Text_FinalGearIssued, MSGBOX_DEFAULT
+	waitfanfare
+	setflag FLAG_NEO_BRINEY_FINAL_GEAR
+	msgbox Route104_MrBrineysHouse_Text_FinalGearUse, MSGBOX_DEFAULT
+	release
+	end
+
+Route104_MrBrineysHouse_NeoRetired:
+	msgbox Route104_MrBrineysHouse_Text_Retired, MSGBOX_DEFAULT
+	release
+	end
+
+Route104_MrBrineysHouse_Text_FinalGearBrief:
+	.string "BRINEY: All eight BADGES, eh?\n"
+	.string "PEEKO and I have earned our rest.\p"
+	.string "The sea still needs a watchful eye.\n"
+	.string "Take my last pieces of equipment.$"
+
+Route104_MrBrineysHouse_Text_FinalGearIssued:
+	.string "{PLAYER} received the HYDRO\n"
+	.string "BOOSTER and RANGER FLOODLIGHT!$"
+
+Route104_MrBrineysHouse_Text_FinalGearUse:
+	.string "Use the BOOSTER at waterfalls.\n"
+	.string "The FLOODLIGHT lights dark caves.\p"
+	.string "You don't need a POKéMON to carry\n"
+	.string "these moves for you.$"
+
+Route104_MrBrineysHouse_Text_Retired:
+	.string "BRINEY: The sea is in your hands\n"
+	.string "now, RANGER. Keep her safe.$"

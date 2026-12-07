@@ -30,18 +30,21 @@ static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
         case FIELD_MOVE_ROCK_SMASH:
             return FlagGet(FLAG_NEO_MAUVILLE_BRIEFED);
         case FIELD_MOVE_DIVE:
-            // Retain the existing seventh-badge boundary, but require the
-            // preceding story clearance as well. A learned move is not a permit.
-            return FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE) && FlagGet(FLAG_BADGE07_GET);
+            return FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE)
+                && FlagGet(FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED)
+                && FlagGet(FLAG_BADGE07_GET)
+                && FlagGet(FLAG_NEO_DEEPWATER_CERTIFIED);
         case FIELD_MOVE_STRENGTH:
         case FIELD_MOVE_SURF:
         case FIELD_MOVE_FLY:
             return FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE);
         case FIELD_MOVE_FLASH:
         case FIELD_MOVE_WATERFALL:
-            // Badge seven release: the later Briney reward is not implemented.
-            // Do not silently grant either ability through a vanilla badge.
-            return FALSE;
+            return FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE)
+                && FlagGet(FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED)
+                && FlagGet(FLAG_BADGE07_GET)
+                && FlagGet(FLAG_BADGE08_GET)
+                && FlagGet(FLAG_NEO_BRINEY_FINAL_GEAR);
         default:
             break;
         }

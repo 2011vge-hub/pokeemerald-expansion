@@ -250,6 +250,11 @@ MossdeepCity_RangerBase_2F_Text_CommanderTopRank:
 MossdeepCity_RangerBase_2F_EventScript_Technician::
 	lock
 	faceplayer
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, MossdeepCity_RangerBase_2F_NeoTechRank
+	goto_if_unset FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, MossdeepCity_RangerBase_2F_NeoTechRank
+	goto_if_unset FLAG_BADGE07_GET, MossdeepCity_RangerBase_2F_NeoTechRank
+	goto_if_unset FLAG_NEO_DEEPWATER_CERTIFIED, MossdeepCity_RangerBase_2F_NeoIssueDive
+MossdeepCity_RangerBase_2F_NeoTechRank:
 	goto_if_ge VAR_NEO_RANGER_RANK, RANGER_RANK_SENIOR, MossdeepCity_RangerBase_2F_EventScript_TechnicianCleared
 	msgbox MossdeepCity_RangerBase_2F_Text_Technician, MSGBOX_DEFAULT
 	release
@@ -508,3 +513,33 @@ MossdeepCity_RangerBase_2F_NullLeagueBell:
 MossdeepCity_RangerBase_2F_NullLeagueUrgency:
 	.string "BIRCH: MT. PYRE! We must contact\n"
 	.string "PHOEBE immediately!$"
+
+@ Certification is a persistent equipment capability; no item pocket or party move needed.
+MossdeepCity_RangerBase_2F_NeoIssueDive:
+	msgbox MossdeepCity_RangerBase_2F_Text_DeepwaterBrief, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox MossdeepCity_RangerBase_2F_Text_DeepwaterIssued, MSGBOX_DEFAULT
+	waitfanfare
+	setflag FLAG_NEO_DEEPWATER_CERTIFIED
+	msgbox MossdeepCity_RangerBase_2F_Text_DeepwaterUse, MSGBOX_DEFAULT
+	release
+	end
+
+MossdeepCity_RangerBase_2F_Text_DeepwaterBrief:
+	.string "TECH REMY: Seven BADGES, and you've\n"
+	.string "completed HALE's field clearance.\p"
+	.string "We can trust you below the surface.\p"
+	.string "The currents have exposed wrecks\n"
+	.string "and passages we haven't charted.\p"
+	.string "Survey them. Bring everyone home.$"
+
+MossdeepCity_RangerBase_2F_Text_DeepwaterIssued:
+	.string "{PLAYER} received the RANGER\n"
+	.string "DEEPWATER SUIT!$"
+
+MossdeepCity_RangerBase_2F_Text_DeepwaterUse:
+	.string "Press A over deep, diveable water.\n"
+	.string "Press B where you can resurface.\p"
+	.string "No POKéMON needs to know DIVE.\p"
+	.string "Do not enter an uncharted passage\n"
+	.string "without a safe way back.$"

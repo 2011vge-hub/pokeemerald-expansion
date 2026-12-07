@@ -481,6 +481,8 @@ DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
 	.string "CORAL is waiting in PACIFIDLOG.\p"
 	.string "Speak to MR. BRINEY before\n"
 	.string "you leave DEWFORD.\p"
+	.string "Then see TECH REMY in MOSSDEEP\n"
+	.string "for your deepwater certification.\p"
 	.string "Take this TECHNICAL MACHINE, too.$"
 
 DewfordTown_Gym_Text_ExplainBulkUp:

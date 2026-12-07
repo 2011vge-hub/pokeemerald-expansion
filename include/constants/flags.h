@@ -704,8 +704,8 @@
 #define FLAG_NEO_NULL_ENTRY_GUARD2 0x287 // Fortree independent entrance victory
 #define FLAG_NEO_PYRE_INVESTIGATION_COMPLETE 0x288 // Earned preliminary incident only; not ritual completion
 #define FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED 0x289 // Set only by final Mt. Pyre handoff; never by preliminary investigation
-#define FLAG_UNUSED_0x28A  0x28A // Unused Flag
-#define FLAG_UNUSED_0x28B  0x28B // Unused Flag
+#define FLAG_NEO_DEEPWATER_CERTIFIED 0x28A // Remy issues Dive after Brawly and campaign clearance
+#define FLAG_NEO_BRINEY_FINAL_GEAR 0x28B // Briney issues Waterfall and Flash after Coral
 #define FLAG_UNUSED_0x28C  0x28C // Unused Flag
 #define FLAG_UNUSED_0x28D  0x28D // Unused Flag
 #define FLAG_UNUSED_0x28E  0x28E // Unused Flag
