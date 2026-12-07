@@ -13,12 +13,20 @@ assert re.search(r"u8\s+filler1\[0x34\];", header)
 # A new reference requires manual review; broad whole-struct writes and
 # historical external writers still need separate analysis.
 allowed = {"include/global.h", "src/battle_tent.c", "test/neo_null.c"}
+# Reviewed unrelated structure declarations, exact path + source text only.
+# Any new usage in these files still fails the audit.
+unrelated = {
+    ("include/battle_frontier.h", "u8 filler1[3];"),
+    ("include/contest.h", "u8 filler1[4];"),
+    ("src/union_room_chat.c", "u32 filler1;"),
+}
 p = subprocess.run(["git", "grep", "-n", "-w", "filler1", "--", "*.c", "*.h", "*.inc", "*.s"], cwd=ROOT, text=True, capture_output=True)
 assert p.returncode == 0, p.stderr
 unexpected = []
 for line in p.stdout.splitlines():
     print(line)
-    if line.split(":", 1)[0] not in allowed:
+    path, number, source = line.split(":", 2)
+    if path not in allowed and (path, source.strip()) not in unrelated:
         unexpected.append(line)
 assert not unexpected, "Review additional filler1 references before integration: " + repr(unexpected)
 print("PASS tracked literal reference allowlist; not a complete historical migration audit")
