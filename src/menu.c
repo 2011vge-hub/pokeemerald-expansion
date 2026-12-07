@@ -26,6 +26,7 @@
 #include "text_window.h"
 #include "window.h"
 #include "constants/songs.h"
+#include "constants/layouts.h"
 
 struct MenuInfoIcon
 {
@@ -1853,7 +1854,16 @@ void BufferSaveMenuText(u8 textId, u8 *dest, u8 color)
         ConvertIntToDecimalStringN(string, gSaveBlock2Ptr->playTimeMinutes, STR_CONV_MODE_LEADING_ZEROS, 2);
         break;
     case SAVE_MENU_LOCATION:
-        GetMapNameGeneric(string, gMapHeader.regionMapSectionId);
+#if !IS_FRLG
+        // The three detention floors share Fortree's region map section.
+        // Use the already-qualified floor label without altering save data.
+        if (gMapHeader.mapLayoutId == LAYOUT_FORTREE_NULL_BASE_B1F
+         || gMapHeader.mapLayoutId == LAYOUT_FORTREE_NULL_BASE_B2F
+         || gMapHeader.mapLayoutId == LAYOUT_FORTREE_NULL_BASE_B3F)
+            GetPopUpMapName(string, &gMapHeader);
+        else
+#endif
+            GetMapNameGeneric(string, gMapHeader.regionMapSectionId);
         break;
     case SAVE_MENU_BADGES:
         for (curFlag = FLAG_BADGE01_GET, flagCount = 0, endOfString = string + 1; curFlag < FLAG_BADGE01_GET + NUM_BADGES; curFlag++)
