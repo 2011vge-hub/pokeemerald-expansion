@@ -28,6 +28,8 @@ jobs:
         run: |
           mkdir -p preview-artifact
           python3 neo_emerald/tools/check_trainer_identity_abi.py --csv preview-artifact/TRAINER-REFERENCE-INVENTORY.csv
+      - name: Require native save-slot header regression
+        run: python3 neo_emerald/tools/check_save_slot_headers.py
       - name: Validate native conservation blockout
         if: github.ref == 'refs/heads/neo-emerald/integration-reserve-session23' || github.ref == 'refs/heads/neo-emerald/build-26-production-sprint'
         run: python3 neo_emerald/tools/check_conservation_reserve_blockout.py
