@@ -488,6 +488,7 @@ NeoNav_Tips:
 	switch VAR_RESULT
 	case 0, NeoNav_Steven
 	case 1, NeoNav_May
+	case 2, NeoNav_Roxanne
 	goto NeoNav_Home
 NeoNav_MissionLog:
 	goto_if_set FLAG_NEO_LILYCOVE_REPORT, NeoNav_NullStatus
@@ -495,10 +496,16 @@ NeoNav_MissionLog:
 	releaseall
 	goto NeoRanger_FieldLog
 NeoNav_Hale:
+	goto_if_set FLAG_NEO_C1_FLIGHT_RUSTBORO, NeoNav_HaleRegistered
+	goto_if_unset FLAG_NEO_MAUVILLE_BRIEFED, NeoNav_NoSignal
+NeoNav_HaleRegistered:
 	goto_if_set FLAG_NEO_LILYCOVE_REPORT, NeoNav_NullHale
 	goto_if_set FLAG_NEO_MAUVILLE_BRIEFED, NeoLog_CallHale
 	goto NeoNav_MissionLog
 NeoNav_Steven:
+	goto_if_set FLAG_REGISTERED_STEVEN_POKENAV, NeoNav_StevenRegistered
+	goto_if_unset FLAG_NEO_NULL_DEBRIEF_DONE, NeoNav_NoSignal
+NeoNav_StevenRegistered:
 	switch VAR_0x8004
 	case 1, NeoNav_StevenRelicrest
 	case 2, NeoNav_StevenLavaridge
@@ -543,6 +550,50 @@ NeoNav_PartnerTraining:
 NeoNav_PartnerUnavailable:
 	msgbox NeoNav_PartnerUnavailableText, MSGBOX_DEFAULT
 	goto NeoLog_Close
+NeoNav_Roxanne:
+	goto_if_unset FLAG_BADGE01_GET, NeoNav_NoSignal
+	goto_if_unset FLAG_NEO_PLAYER_CUTTER, NeoNav_NoSignal
+	pokenavcall NeoNav_RoxanneIntroText
+	waitmessage
+	closemessage
+NeoNav_RoxanneMethod:
+	multichoice 0, 0, MULTI_NEO_SURVEY_METHOD, FALSE
+	goto_if_ge VAR_RESULT, 5, NeoNav_Home
+	copyvar VAR_0x8005, VAR_RESULT
+	setvar VAR_0x8006, 0
+NeoNav_RoxanneNext:
+	special NeoRangerBufferSurveyRow
+	goto_if_eq VAR_RESULT, FALSE, NeoNav_RoxanneEnd
+	msgbox NeoNav_RoxanneSurveyText, MSGBOX_DEFAULT
+	msgbox NeoNav_RoxanneMoreText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, NeoNav_RoxanneMethod
+	addvar VAR_0x8006, 1
+	goto NeoNav_RoxanneNext
+NeoNav_RoxanneEnd:
+	goto_if_eq VAR_0x8006, 0, NeoNav_RoxanneNoData
+	msgbox NeoNav_RoxanneFinishedText, MSGBOX_DEFAULT
+	goto NeoNav_RoxanneMethod
+NeoNav_RoxanneNoData:
+	msgbox NeoNav_RoxanneNoDataText, MSGBOX_DEFAULT
+	goto NeoNav_RoxanneMethod
+NeoNav_RoxanneIntroText:
+	.string "ROXANNE: Field survey service.\p"
+	.string "Choose an encounter method.\n"
+	.string "Rates are base slot weights.$"
+NeoNav_RoxanneSurveyText:
+	.string "{STR_VAR_1}\n"
+	.string "Levels: {STR_VAR_3}\p"
+	.string "Base weight: {STR_VAR_2}\p"
+	.string "Lures and abilities can change\n"
+	.string "actual encounters.$"
+NeoNav_RoxanneMoreText:
+	.string "Read the next species?$"
+NeoNav_RoxanneFinishedText:
+	.string "End of this method's survey.$"
+NeoNav_RoxanneNoDataText:
+	.string "No accessible public data here.\p"
+	.string "Check your gear or try another\n"
+	.string "route or encounter method.$"
 NeoNav_May:
 	goto_if_set FLAG_NEO_NULL_DEBRIEF_DONE, NeoNav_NoSignal
 	goto_if_set FLAG_NEO_MAY_REVEALED, NeoNav_NoSignal

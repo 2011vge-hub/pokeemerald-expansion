@@ -53,9 +53,11 @@ assert hale.count('addvar VAR_NEO_RANGER_XP, 100') == 1
 wf=(ROOT/expected).read_text()
 if 'goto_if_eq VAR_NEO_FERRY_DISPATCH, 4, MossdeepCity_Waterfront_EventScript_Boarding' not in wf:
     fail.append('boarding scene must run only at state 4')
-if wf.count('MossdeepCity_Waterfront_EventScript_Boarding')!=2:
+if len(re.findall(r'\bMossdeepCity_Waterfront_EventScript_Boarding\b', wf))!=2:
     fail.append('boarding referenced somewhere other than crew interaction and its label')
 body=wf.split('MossdeepCity_Waterfront_EventScript_Boarding:',1)[1].split('\tend',1)[0]
+if 'goto_if_ne VAR_NEO_FERRY_DISPATCH, 4, MossdeepCity_Waterfront_EventScript_BoardingUnavailable' not in body:
+    fail.append('boarding entry must reject stale or completed state')
 i_state=body.find('setvar VAR_NEO_FERRY_DISPATCH, 5')
 i_pay=body.find('addvar VAR_NEO_RANGER_MISSIONS')
 if not(0<=i_state<i_pay):

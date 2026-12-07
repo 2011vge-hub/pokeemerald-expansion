@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_data.h"
 #include "test/battle.h"
 #include "battle_ai_util.h"
 #include "move.h"
@@ -444,5 +445,68 @@ AI_SINGLE_BATTLE_TEST("Neo AI does not repeat Tailwind immediately after setting
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, MOVE_TAILWIND); }
         TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, MOVE_AERIAL_ACE); SEND_OUT(player, 1); }
+    }
+}
+
+// A full hazard stack must not consume another turn when an attack is available.
+AI_SINGLE_BATTLE_TEST("Neo AI attacks instead of adding a fourth layer of Spikes")
+{
+    SetStartingStatus(STARTING_STATUS_SPIKES_PLAYER_L3);
+
+    GIVEN {
+        ASSUME(GetMoveEffect(MOVE_SPIKES) == EFFECT_SPIKES);
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_POWERFUL_STATUS);
+        PLAYER(SPECIES_MAGIKARP) { Ability(ABILITY_SWIFT_SWIM); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_SKARMORY) { Ability(ABILITY_KEEN_EYE); Moves(MOVE_SPIKES, MOVE_AERIAL_ACE); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, MOVE_AERIAL_ACE); }
+    } THEN {
+        ResetStartingStatuses();
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Neo AI attacks instead of adding a third layer of Toxic Spikes")
+{
+    SetStartingStatus(STARTING_STATUS_TOXIC_SPIKES_PLAYER_L2);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_POWERFUL_STATUS);
+        PLAYER(SPECIES_MAGIKARP) { Ability(ABILITY_SWIFT_SWIM); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_SKARMORY) { Ability(ABILITY_KEEN_EYE); Moves(MOVE_TOXIC_SPIKES, MOVE_AERIAL_ACE); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, MOVE_AERIAL_ACE); }
+    } THEN {
+        ResetStartingStatuses();
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Neo AI attacks instead of repeating Stealth Rock")
+{
+    SetStartingStatus(STARTING_STATUS_STEALTH_ROCK_PLAYER);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_POWERFUL_STATUS);
+        PLAYER(SPECIES_MAGIKARP) { Ability(ABILITY_SWIFT_SWIM); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_SKARMORY) { Ability(ABILITY_KEEN_EYE); Moves(MOVE_STEALTH_ROCK, MOVE_AERIAL_ACE); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, MOVE_AERIAL_ACE); }
+    } THEN {
+        ResetStartingStatuses();
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Neo AI attacks instead of repeating Sticky Web")
+{
+    SetStartingStatus(STARTING_STATUS_STICKY_WEB_PLAYER);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_POWERFUL_STATUS);
+        PLAYER(SPECIES_MAGIKARP) { Ability(ABILITY_SWIFT_SWIM); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_SKARMORY) { Ability(ABILITY_KEEN_EYE); Moves(MOVE_STICKY_WEB, MOVE_AERIAL_ACE); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, MOVE_AERIAL_ACE); }
+    } THEN {
+        ResetStartingStatuses();
     }
 }

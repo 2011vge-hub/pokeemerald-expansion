@@ -1254,14 +1254,24 @@ static void TryUpdateGymLeaderRematchFromTrainer(void)
         UpdateGymLeaderRematch();
 }
 
+// Keep the original defeat flag ABI. Non-overworld identities must never
+// alias system flags or address memory outside the saved flag array.
+// Future extension IDs require an explicitly allocated persistent mapping.
+static u16 TrainerIdToDefeatFlag(u16 trainerId)
+{
+    if (trainerId >= MAX_TRAINERS_COUNT)
+        return 0; // FlagGet/Set/Clear treat zero as a no-op.
+    return TRAINER_FLAGS_START + trainerId;
+}
+
 static u16 GetTrainerAFlag(void)
 {
-    return TRAINER_FLAGS_START + TRAINER_BATTLE_PARAM.opponentA;
+    return TrainerIdToDefeatFlag(TRAINER_BATTLE_PARAM.opponentA);
 }
 
 static u16 GetTrainerBFlag(void)
 {
-    return TRAINER_FLAGS_START + TRAINER_BATTLE_PARAM.opponentB;
+    return TrainerIdToDefeatFlag(TRAINER_BATTLE_PARAM.opponentB);
 }
 
 static bool32 IsPlayerDefeated(u32 battleOutcome)
@@ -1571,7 +1581,7 @@ void ConfigureApproachingFacilityTrainerBattle(struct ApproachingTrainer *approa
 bool32 GetTrainerFlagFromScriptPointer(const u8 *data)
 {
     TrainerBattleParameter *temp = (TrainerBattleParameter*)(data + TRAINERBATTLE_OPCODE_OFFSET);
-    return FlagGet(TRAINER_FLAGS_START + temp->params.opponentA);
+    return FlagGet(TrainerIdToDefeatFlag(temp->params.opponentA));
 }
 
 bool32 GetRematchFromScriptPointer(const u8 *data)
@@ -1612,11 +1622,25 @@ bool8 GetTrainerFlag(void)
         return FlagGet(GetTrainerAFlag());
 }
 
-static void SetBattledTrainersFlags(void)
+// Ordinary overworld trainers earn persistent defeat flags only on a win.
+// Early-rival scripts intentionally retain their separate loss-handling path.
+bool32 TryRecordTrainerBattleVictory(u32 battleOutcome)
 {
-    if (TRAINER_BATTLE_PARAM.opponentB != 0)
+    if (battleOutcome != B_OUTCOME_WON)
+        return FALSE;
+
+    // A missing/special opponent A is not an earned overworld victory.
+    if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_NONE || GetTrainerAFlag() == 0)
+        return FALSE;
+
+    // A single-opponent double battle has only one trainer identity.
+    // Do not award a stale second identity unless the battle actually used it.
+    if ((gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
+     && !BATTLE_TWO_VS_ONE_OPPONENT
+     && TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE)
         FlagSet(GetTrainerBFlag());
     FlagSet(GetTrainerAFlag());
+    return TRUE;
 }
 
 static void UNUSED SetBattledTrainerFlag(void)
@@ -1626,17 +1650,17 @@ static void UNUSED SetBattledTrainerFlag(void)
 
 bool8 HasTrainerBeenFought(u16 trainerId)
 {
-    return FlagGet(TRAINER_FLAGS_START + trainerId);
+    return FlagGet(TrainerIdToDefeatFlag(trainerId));
 }
 
 void SetTrainerFlag(u16 trainerId)
 {
-    FlagSet(TRAINER_FLAGS_START + trainerId);
+    FlagSet(TrainerIdToDefeatFlag(trainerId));
 }
 
 void ClearTrainerFlag(u16 trainerId)
 {
-    FlagClear(TRAINER_FLAGS_START + trainerId);
+    FlagClear(TrainerIdToDefeatFlag(trainerId));
 }
 
 void BattleSetup_StartTrainerBattle(void)
@@ -1820,11 +1844,9 @@ static void CB2_EndTrainerBattle(void)
     {
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         DowngradeBadPoison();
-        if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && !InTrainerHillChallenge())
-        {
+        if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && !InTrainerHillChallenge()
+         && TryRecordTrainerBattleVictory(gBattleOutcome))
             RegisterTrainerInMatchCall();
-            SetBattledTrainersFlags();
-        }
     }
 }
 
@@ -1842,9 +1864,11 @@ static void CB2_EndRematchBattle(void)
     else
     {
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
-        RegisterTrainerInMatchCall();
-        SetBattledTrainersFlags();
-        HandleRematchVarsOnBattleEnd();
+        if (TryRecordTrainerBattleVictory(gBattleOutcome))
+        {
+            RegisterTrainerInMatchCall();
+            HandleRematchVarsOnBattleEnd();
+        }
         DowngradeBadPoison();
     }
 }
@@ -2357,7 +2381,6 @@ static void HandleRematchVarsOnBattleEnd(void)
         ClearRematchMovementByTrainerId();
 
     ClearTrainerWantRematchState(gRematchTable, TRAINER_BATTLE_PARAM.opponentA);
-    SetBattledTrainersFlags();
 }
 
 void ShouldTryGetTrainerScript(void)

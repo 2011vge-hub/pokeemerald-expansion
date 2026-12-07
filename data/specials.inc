@@ -641,3 +641,5 @@ gSpecials::
 	def_special NeoRangerCreditMissionTraining
 
 	def_special NeoFortreeCanDescend
+	def_special NeoRangerBufferLandSurvey
+	def_special NeoRangerBufferSurveyRow

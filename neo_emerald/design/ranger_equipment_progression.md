@@ -1,18 +1,18 @@
 # Ranger equipment progression — Build 26 and onward
 Status: design directive; Cutter and Rock Breaker exist in source; remaining upgrades require implementation and emulator acceptance. Preserve Build 26 stability scope through Littleroot; do not extend the playable campaign just to implement late gear.
-Canonical badges: Roxanne, Cayton, Flannery, Stern, Wattson, Wally, Brawly, Coral.
+Canonical badges: Roxanne, Cayton, Stern, Flannery, Wattson, Wally, Brawly, Coral.
 
 ## Acquisition and field use
 | Gear | HM replacement | Required acquisition | First demonstration / dependency |
 |---|---|---|---|
 | Ranger Cutter | Cut | Roxanne after badge 1; preserve FLAG_NEO_PLAYER_CUTTER | Existing Rustboro field certification |
-| Ranger Floodlight | Flash | Mandatory early Dewford rescue briefing, before any dark interior | Illuminate a rescue passage; ensure old saves past the briefing are eligible |
+| Ranger Floodlight | Flash | Briney after Coral and eighth badge; FLAG_NEO_BRINEY_FINAL_GEAR | Dark caves; no party move |
 | Ranger Rock Breaker | Rock Smash | Hale after Cayton, with existing expedition kit / FLAG_NEO_MAUVILLE_BRIEFED | Route 111 boulders before Route 112/cable car |
-| Ranger Hydraulic Lift | Strength | Flannery after badge 3, during a volcanic recovery debrief | Shift a fallen boulder to recover trapped worker/equipment; no extra gate on required exits |
-| Ranger Aqua Glider | Surf | Stern after badge 4, harbor rescue certification | Controlled harbor crossing; route-specific story gates protect eastern dispatch and later ocean sequence |
-| Ranger Flight Beacon | Fly | Mandatory Fortree investigation report after badge 5; Ranger airlift network | Return to previously visited eligible towns, especially Lilycove/Petalburg journey; no unseen towns or plot bypass |
-| Ranger Deepwater Suit | Dive | Proposed post-Littleroot maritime expedition, Stern/authorized maritime quartermaster before first required underwater entry | Underwater rescue/evidence survey; return to surface must remain possible even after imported saves |
-| Ranger Hydro Booster | Waterfall | Coral after badge 8, before required Ever Grande approach | Ascend waterfall to Victory Road; verify both directions and safe exits |
+| Ranger Hydraulic Lift | Strength | Mossdeep post-Fortree debrief | Move boulders without a party move |
+| Ranger Aqua Glider | Surf | Mossdeep post-Fortree debrief | Controlled maritime access; route-specific gates remain |
+| Ranger Flight Beacon | Fly | Mossdeep post-Fortree debrief | Visited eligible locations only |
+| Ranger Deepwater Suit | Dive | Tech Remy at Mossdeep HQ after Brawly badge seven, debrief and Mt. Pyre handoff; FLAG_NEO_DEEPWATER_CERTIFIED | Survey deepwater wrecks and passages; safe resurfacing even for legacy saves |
+| Ranger Hydro Booster | Waterfall | Briney at his Route 104 cottage after Coral; FLAG_NEO_BRINEY_FINAL_GEAR | Ascend waterfall before Ever Grande; verify safe exits |
 
 Wattson's badge 5 opens eastern dispatch and walkable bridge; no Surf or Flight Beacon needed to reach Fortree. Wally badge 6 and Norman memorial precede Littleroot; neither requires later maritime equipment. Dewford's gym remains seventh badge, with six previous badges required, distinct from early rescue. Do not make early Dewford rescue depend on Surf, Dive, or Brawly's badge. The exact late-game maritime mission locations and dialogue are provisional pending approved chapter design.
 
@@ -28,3 +28,5 @@ Wattson's badge 5 opens eastern dispatch and walkable bridge; no Surf or Flight 
 
 ## Acceptance matrix
 For each upgrade test fresh save, eligible imported Build 25/26 battery save, missing gear, acquisition, repeat talk, cancellation, field use with a party that knows no corresponding HM, follower enabled/disabled, map reload, save/reload, return journey, and intentional pre-clearance denial. Verify no reward duplication, no softlocks, no incorrect party animation, and no bypass of story gates. Test consecutive checkpoints from Cayton to Hale/Route 111/112/Mt. Chimney/Flannery/Stern/Wattson/Fortree/Lilycove/Wally/Littleroot, then later Dewford/Brawly/Pacifidlog/Coral/Ever Grande/Victory Road as implemented. Preserve existing validators and record actual emulator results separately from source review and compilation. Prioritize mandatory obstacles in current playable scope; later gear is roadmap, not a claim of implemented gameplay.
+
+Session 14 supersedes obsolete early HM acquisition dates. 0x28A and 0x28B are unused declarations on all nine reconciled branches; use only after literal-reference audit and legacy battery inspection. Implemented award scripts do not depend on rank, bag capacity, or party moves. Coral's Gym and post-Coral travel still need implementation/qualification; avoid treating the late reward as playable before its prerequisites exist.

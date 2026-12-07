@@ -117,8 +117,33 @@ LilycoveCity_LilycoveMuseum_1F_EventScript_PokeBallSculpture::
 	end
 
 LilycoveCity_LilycoveMuseum_1F_EventScript_StoneTablet::
-	msgbox LilycoveCity_LilycoveMuseum_1F_Text_StoneTabletWithAncientText, MSGBOX_SIGN
+	lockall
+	msgbox LilycoveCity_LilycoveMuseum_1F_Text_StoneTabletWithAncientText, MSGBOX_DEFAULT
+	msgbox NeoArtMuseum_TabletQuestion, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, NeoArtMuseum_TabletCorrect
+	msgbox NeoArtMuseum_TabletExplain, MSGBOX_DEFAULT
+	releaseall
 	end
+
+NeoArtMuseum_TabletCorrect:
+	msgbox NeoArtMuseum_TabletCorrectText, MSGBOX_DEFAULT
+	releaseall
+	end
+
+NeoArtMuseum_TabletQuestion:
+	.string "RANGER FIELD CHECK:\p"
+	.string "Should you scrape an ancient tablet\n"
+	.string "to make its markings easier to read?$"
+
+NeoArtMuseum_TabletCorrectText:
+	.string "Correct! Leave the surface intact.\p"
+	.string "Record what you see and consult\n"
+	.string "a specialist before moving it.$"
+
+NeoArtMuseum_TabletExplain:
+	.string "Scraping can destroy evidence.\p"
+	.string "Record what you see and consult\n"
+	.string "a specialist before moving it.$"
 
 LilycoveCity_LilycoveMuseum_1F_EventScript_SchoolKidM::
 	msgbox LilycoveCity_LilycoveMuseum_1F_Text_MustntForgetLoveForFineArts, MSGBOX_NPC

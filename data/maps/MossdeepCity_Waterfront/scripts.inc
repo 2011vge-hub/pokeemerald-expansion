@@ -16,7 +16,9 @@ MossdeepCity_Waterfront_FerryVisibilityDone:
 	end
 
 @ Crew-triggered boarding scene. State 5 is set before paying +1 mission and +100 XP.
-MossdeepCity_Waterfront_EventScript_Boarding:
+MossdeepCity_Waterfront_EventScript_Boarding::
+	@ Recheck earned boarding state at the reward scene entry, not only at the crew dispatcher.
+	goto_if_ne VAR_NEO_FERRY_DISPATCH, 4, MossdeepCity_Waterfront_EventScript_BoardingUnavailable
 	lockall
 	@ Both evacuees turn toward the Ranger before thanks and boarding.
 	applymovement LOCALID_WATERFRONT_RESCUE_CHILD, Common_Movement_FacePlayer
@@ -53,6 +55,9 @@ MossdeepCity_Waterfront_EventScript_Boarding:
 	msgbox MossdeepCity_Waterfront_Text_PartnerTraining, MSGBOX_DEFAULT
 	msgbox MossdeepCity_Waterfront_Text_DispatchDebrief, MSGBOX_DEFAULT
 	releaseall
+	end
+
+MossdeepCity_Waterfront_EventScript_BoardingUnavailable:
 	end
 
 MossdeepCity_Waterfront_Movement_Board:
@@ -106,10 +111,10 @@ MossdeepCity_Waterfront_Text_FerryDeparts:
 	.string "The last evacuees are aboard!$"
 
 MossdeepCity_Waterfront_Text_MissionComplete:
-	.string "MISSION COMPLETE:\n"
+	.string "CONTRACT 001 COMPLETE:\n"
 	.string "MOSSDEEP EVACUATION\p"
 	.string "+1 RANGER MISSION\n"
-	.string "+100 RANGER XP$"
+	.string "+100 RANGER MERIT$"
 
 MossdeepCity_Waterfront_Text_PartnerTraining:
 	.string "RANGER PARTNER TRAINING:\n"

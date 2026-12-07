@@ -53,6 +53,8 @@ SlateportCity_BattleTentLobby_EventScript_GivePrize::
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
+	goto_if_lt VAR_NEO_FERRY_DISPATCH, 5, SlateportCity_BattleTentLobby_EventScript_EndGivePrize
+	msgbox NeoSlateportTraining_Text_Reward, MSGBOX_DEFAULT
 	goto SlateportCity_BattleTentLobby_EventScript_EndGivePrize
 
 SlateportCity_BattleTentLobby_EventScript_NoRoomForPrize::
@@ -93,6 +95,7 @@ SlateportCity_BattleTentLobby_EventScript_Attendant::
 	slateporttent_getprize
 	goto_if_ne VAR_RESULT, ITEM_NONE, SlateportCity_BattleTentLobby_EventScript_GivePrize
 	special SavePlayerParty
+	msgbox NeoSlateportTraining_Text_Welcome, MSGBOX_DEFAULT
 	msgbox SlateportCity_BattleTentLobby_Text_WelcomeToBattleTent, MSGBOX_DEFAULT
 SlateportCity_BattleTentLobby_EventScript_AskEnterChallenge::
 	message SlateportCity_BattleTentLobby_Text_TakeChallenge
@@ -305,3 +308,14 @@ SlateportCity_BattleTentLobby_Text_NiceIfMoreSelection:
 	.string "Wouldn't it be nice if they had more of\n"
 	.string "a selection?$"
 
+
+NeoSlateportTraining_Text_Welcome:
+	.string "SLATEPORT RANGER TRAINING\p"
+	.string "Rental battles test adaptability.\n"
+	.string "Win all three to finish the drill.\p"
+	.string "Registered RANGERS earn MERIT\n"
+	.string "and reserved partner EXP.$"
+NeoSlateportTraining_Text_Reward:
+	.string "TACTICAL DRILL COMPLETE\p"
+	.string "MERIT earned: {STR_VAR_2}\n"
+	.string "Partner EXP reserved: {STR_VAR_3}$"

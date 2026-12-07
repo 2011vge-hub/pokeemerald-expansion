@@ -77,6 +77,27 @@ u32 ChooseHiddenMonIndex(void);
 bool32 MapHasNoEncounterData(void);
 enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area);
 
+// Read-only base land survey, not ability/lure/outbreak-adjusted odds.
+struct NeoLandSurvey
+{
+    enum Species species;
+    u16 weight;
+    u16 total;
+};
+bool8 NeoSummarizeLandTable(const struct WildPokemonInfo *info, struct NeoLandSurvey *survey);
+bool8 NeoGetCurrentLandSurvey(struct NeoLandSurvey *survey);
+enum NeoSurveyMethod
+{
+    NEO_SURVEY_LAND, NEO_SURVEY_WATER, NEO_SURVEY_OLD_ROD, NEO_SURVEY_GOOD_ROD, NEO_SURVEY_SUPER_ROD
+};
+struct NeoSurveyRow
+{
+    enum Species species;
+    u16 weight, total;
+    u8 minLevel, maxLevel;
+};
+bool8 NeoGetSurveyTableRow(const struct WildPokemonInfo *info, u8 method, u8 row, struct NeoSurveyRow *out);
+bool8 NeoGetCurrentSurveyRow(u8 method, u8 row, struct NeoSurveyRow *out);
 u8 GetLandEncounterSlotForMatchCall(void);
 u8 GetWaterEncounterSlotForMatchCall(void);
 

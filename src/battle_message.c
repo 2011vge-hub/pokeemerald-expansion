@@ -2918,6 +2918,8 @@ static bool32 IsNeoNullGrunt(u16 trainerId)
 #if !IS_FRLG
     switch (trainerId)
     {
+    case TRAINER_NEO_NULL_ENTRY_GUARD1:
+    case TRAINER_NEO_NULL_ENTRY_GUARD2:
     case TRAINER_SAMANTHA:
     case TRAINER_MAURA:
     case TRAINER_JARED:
@@ -2991,7 +2993,7 @@ static const u8 *BattleStringGetOpponentNameByTrainerId(u16 trainerId, u8 *text,
     }
     else
     {
-        enum TrainerClassID trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
+        enum TrainerClassID trainerClass = GetTrainerClassFromId(trainerId);
 
         if (trainerClass == TRAINER_CLASS_RIVAL_EARLY_FRLG || trainerClass == TRAINER_CLASS_RIVAL_LATE_FRLG || trainerClass == TRAINER_CLASS_CHAMPION_FRLG)
             toCpy = GetExpandedPlaceholder(PLACEHOLDER_ID_RIVAL);

@@ -63,6 +63,9 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *, u8, enum D
 static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *, u8, enum Direction);
 static const u8 *GetInteractedMetatileScript(struct MapPosition *, u8, enum Direction);
 static const u8 *GetInteractedWaterScript(struct MapPosition *, u8, enum Direction);
+#if !IS_FRLG
+extern const u8 NeoRanger_UseFloodlight[];
+#endif
 static bool32 TrySetupDiveDownScript(void);
 static bool32 TrySetupDiveEmergeScript(void);
 static bool8 CheckStandardWildEncounter(u16);
@@ -237,6 +240,15 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     }
     if (input->pressedAButton && TrySetupDiveDownScript() == TRUE)
         return TRUE;
+#if !IS_FRLG
+    // A on an otherwise non-interactive dark cave tile activates issued gear.
+    if (input->pressedAButton && gMapHeader.cave && !FlagGet(FLAG_SYS_USE_FLASH)
+        && IsFieldMoveUnlocked(FIELD_MOVE_FLASH))
+    {
+        ScriptContext_SetupScript(NeoRanger_UseFloodlight);
+        return TRUE;
+    }
+#endif
     if (input->input_field_1_2)
     {
         ScriptContext_SetupScript(Neo_EventScript_PortablePC);
@@ -688,7 +700,10 @@ static bool32 TrySetupDiveEmergeScript(void)
     if (!CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_DIVE))
         return FALSE;
 
-    if (IsFieldMoveUnlocked(FIELD_MOVE_DIVE) && gMapHeader.mapType == MAP_TYPE_UNDERWATER && TrySetDiveWarp() == 1)
+    // Never trap an imported save underwater when a certificate was added.
+    // This exception allows only reciprocal resurfacing, not new descent.
+    if ((!IS_FRLG || IsFieldMoveUnlocked(FIELD_MOVE_DIVE))
+        && gMapHeader.mapType == MAP_TYPE_UNDERWATER && TrySetDiveWarp() == 1)
     {
         ScriptContext_SetupScript(EventScript_UseDiveUnderwater);
         return TRUE;
@@ -1154,6 +1169,25 @@ static bool8 TryDoorWarp(struct MapPosition *position, u16 metatileBehavior, enu
 }
 
 #if !IS_FRLG
+// Authorization is required at the actual destination warp, not only at its door.
+bool32 NeoCanEnterBrawlyGym(void)
+{
+    return FlagGet(FLAG_BADGE01_GET) && FlagGet(FLAG_BADGE02_GET)
+        && FlagGet(FLAG_BADGE03_GET) && FlagGet(FLAG_BADGE04_GET)
+        && FlagGet(FLAG_BADGE05_GET) && FlagGet(FLAG_BADGE06_GET)
+        && (FlagGet(FLAG_BADGE07_GET)
+            || (FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE)
+                && FlagGet(FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED)));
+}
+
+// Preliminary assignment access is not earned summit or ritual completion.
+bool32 NeoCanEnterSkyPillar(void)
+{
+    return FlagGet(FLAG_SYS_GAME_CLEAR)
+        || (FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE)
+            && FlagGet(FLAG_NEO_PYRE_INVESTIGATION_COMPLETE));
+}
+
 // Downward security warps must agree with the persistent door and wave state.
 // Upward retreat is intentionally unrestricted, including older save files.
 bool32 NeoNullCanUseFloorWarp(u16 layoutId, u8 warpId)
@@ -1184,23 +1218,24 @@ static s8 GetWarpEventAtPosition(struct MapHeader *mapHeader, u16 x, u16 y, u8 e
         if ((u16)warpEvent->x == x && (u16)warpEvent->y == y
             && (warpEvent->elevation == elevation || warpEvent->elevation == ELEVATION_TRANSITION))
         {
-            // Dewford is the seventh Gym. Gate the destination, including its underground entrance.
+            // Dewford is the seventh Gym. Gate only entry, never retreat.
             if (mapHeader == &gMapHeader
                 && warpEvent->mapGroup == MAP_GROUP(MAP_DEWFORD_TOWN_GYM)
                 && warpEvent->mapNum == MAP_NUM(MAP_DEWFORD_TOWN_GYM)
+#if !IS_FRLG
+                && !NeoCanEnterBrawlyGym())
+#else
                 && (!FlagGet(FLAG_BADGE01_GET) || !FlagGet(FLAG_BADGE02_GET)
                     || !FlagGet(FLAG_BADGE03_GET) || !FlagGet(FLAG_BADGE04_GET)
                     || !FlagGet(FLAG_BADGE05_GET) || !FlagGet(FLAG_BADGE06_GET)))
+#endif
                 return WARP_ID_NONE;
 
 #if !IS_FRLG
-            // The preliminary Sky Pillar assignment is distinct from the later
-            // ritual. Preserve postgame access; block stale open tiles otherwise.
+            // Block stale open tiles; a history interaction is not authorization.
             if (mapHeader == &gMapHeader
                 && mapHeader->mapLayoutId == LAYOUT_SKY_PILLAR_OUTSIDE && i == 1
-                && !FlagGet(FLAG_SYS_GAME_CLEAR)
-                && (!FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE)
-                    || !FlagGet(FLAG_NEO_PYRE_INVESTIGATION_COMPLETE)))
+                && !NeoCanEnterSkyPillar())
                 return WARP_ID_NONE;
 
             // Also gate the warp itself; stale/open cached tiles cannot bypass clearance.
@@ -1333,6 +1368,8 @@ bool8 TryDoDiveWarp(struct MapPosition *position, u16 metatileBehavior)
     }
     else if (MetatileBehavior_IsDiveable(metatileBehavior) == TRUE)
     {
+        if (!IS_FRLG && !IsFieldMoveUnlocked(FIELD_MOVE_DIVE))
+            return FALSE;
         if (SetDiveWarpDive(position->x - MAP_OFFSET, position->y - MAP_OFFSET))
         {
             StoreInitialPlayerAvatarState();
@@ -1358,6 +1395,10 @@ u8 TrySetDiveWarp(void)
     }
     else if (MetatileBehavior_IsDiveable(metatileBehavior) == TRUE)
     {
+        // A failed Ranger qualification must not even stage a descent destination.
+        // Keep the reciprocal underwater escape above independent of certification.
+        if (!IS_FRLG && !IsFieldMoveUnlocked(FIELD_MOVE_DIVE))
+            return 0;
         if (SetDiveWarpDive(x - MAP_OFFSET, y - MAP_OFFSET) == TRUE)
             return 2;
     }

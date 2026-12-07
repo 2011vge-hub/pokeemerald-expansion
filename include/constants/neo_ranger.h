@@ -35,11 +35,15 @@
 #define RANGER_REQ_TOP_XP            1600
 #define RANGER_REQ_TOP_BADGES        8
 
-// First rescue pays once when the ferry boarding scene is completed.
+// Ranger Merit is the player-facing name for existing career XP (no new save field).
+// Contract 001 pays once when the ferry boarding scene is completed.
 #define NEO_MISSION_FERRY_RESCUE_XP  100
 #define NEO_RANGER_TRAINING_XP_ROOKIE 250
 #define NEO_RANGER_TRAINING_XP_STEP     50
 #define NEO_RANGER_TRAINING_XP_MAJOR 1000
+// Provisional repeatable Slateport rental-course award; no mission count.
+#define NEO_RANGER_SLATEPORT_TRAINING_MERIT 25
+#define NEO_RANGER_SLATEPORT_TRAINING_EXP 100
 
 // Keep disabled until earned entrance and full dungeon traversal are qualified.
 // Build-time release control, not a persistent player flag or hidden cheat.

@@ -34,6 +34,8 @@ u8 TrySetDiveWarp(void);
 const u8 *GetInteractedLinkPlayerScript(struct MapPosition *position, u8 metatileBehavior, enum Direction direction);
 const u8 *GetCoordEventScriptAtMapPosition(struct MapPosition *position);
 #if !IS_FRLG
+bool32 NeoCanEnterBrawlyGym(void);
+bool32 NeoCanEnterSkyPillar(void);
 bool32 NeoNullCanUseFloorWarp(u16 layoutId, u8 warpId);
 #endif
 void ClearPoisonStepCounter(void);

@@ -1,9 +1,13 @@
 #include "global.h"
+#include "global.fieldmap.h"
 #include "battle_setup.h"
+#include "battle.h"
 #include "match_call.h"
 #include "vs_seeker.h"
 #include "item.h"
 #include "constants/items.h"
+#include "constants/battle.h"
+#include "constants/opponents.h"
 #include "constants/trainers.h"
 #include "event_data.h"
 #include "fieldmap.h"
@@ -17,32 +21,326 @@
 #include "text.h"
 #include "overworld.h"
 #include "script.h"
+#include "trainer_see.h"
+#include "constants/trainer_types.h"
+#include "constants/script_commands.h"
 #include "constants/flags.h"
 #include "constants/maps.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/vars.h"
 #include "test/test.h"
+#include "wild_encounter.h"
+#include "battle_tent.h"
+#include "constants/battle_tent.h"
+#include "script_menu.h"
 
 #if !IS_FRLG
-TEST("Neo Ranger legacy field moves respect debrief and pending Briney reward")
+TEST("Neo Ranger Nav hides unearned and compromised contacts without shifting script choices")
 {
-    FlagClear(FLAG_NEO_NULL_DEBRIEF_DONE);
-    for (u16 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE08_GET; badge++)
-        FlagSet(badge);
-    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_STRENGTH));
-    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_SURF));
-    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_FLY));
-    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_FLASH));
-    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_WATERFALL));
-    FlagSet(FLAG_NEO_NULL_DEBRIEF_DONE);
-    EXPECT(IsFieldMoveUnlocked(FIELD_MOVE_STRENGTH));
-    EXPECT(IsFieldMoveUnlocked(FIELD_MOVE_SURF));
-    EXPECT(IsFieldMoveUnlocked(FIELD_MOVE_FLY));
-    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_FLASH));
-    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_WATERFALL));
-    FlagClear(FLAG_NEO_NULL_DEBRIEF_DONE);
-    for (u16 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE08_GET; badge++)
+    static const u16 flags[] = {FLAG_NEO_C1_FLIGHT_RUSTBORO, FLAG_NEO_MAUVILLE_BRIEFED,
+        FLAG_NEO_C2_RIVAL_MET, FLAG_REGISTERED_STEVEN_POKENAV, FLAG_NEO_NULL_DEBRIEF_DONE,
+        FLAG_NEO_ARCHIVE_MAY_MET, FLAG_NEO_MAY_REVEALED, FLAG_BADGE01_GET, FLAG_NEO_PLAYER_CUTTER};
+    for (u32 mask = 0; mask < (1u << ARRAY_COUNT(flags)); mask++)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+            if (mask & (1u << i)) FlagSet(flags[i]); else FlagClear(flags[i]);
+        bool8 expected[] = {(mask & 24) != 0, (mask & 32) && !(mask & 80), (mask & 384) == 384, TRUE};
+        u8 row = 0;
+        for (u32 i = 0; i < ARRAY_COUNT(expected); i++)
+        {
+            EXPECT_EQ(NeoNavChoiceAvailable(MULTI_NEO_NAV_TIPS, i), expected[i]);
+            if (expected[i]) EXPECT_EQ(NeoNavResolveChoice(MULTI_NEO_NAV_TIPS, row++), i);
+        }
+        EXPECT_EQ(NeoNavResolveChoice(MULTI_NEO_NAV_TIPS, row), MULTI_B_PRESSED);
+        EXPECT_EQ(NeoNavChoiceAvailable(MULTI_NEO_NAV_COMMS_NESSA, 0), (mask & 3) != 0);
+        EXPECT_EQ(NeoNavChoiceAvailable(MULTI_NEO_NAV_COMMS_VERN, 1), (mask & 4) != 0);
+        EXPECT(NeoNavChoiceAvailable(MULTI_NEO_NAV_COMMS_NESSA, 2));
+    }
+    for (u32 i = 0; i < ARRAY_COUNT(flags); i++) FlagClear(flags[i]);
+}
+
+extern const u8 MossdeepCity_Waterfront_EventScript_Boarding[];
+TEST("Neo Contract 001 stale boarding entry cannot mutate saved rewards")
+{
+    static const u16 stale[] = {0, 1, 2, 3, 5, 6, 0xFFFF};
+    VarSet(VAR_NEO_RANGER_MISSIONS, 7);
+    VarSet(VAR_NEO_RANGER_XP, 900);
+    VarSet(VAR_NEO_PARTNER_EXP_PENDING, 321);
+    for (u32 i = 0; i < ARRAY_COUNT(stale); i++)
+    {
+        VarSet(VAR_NEO_FERRY_DISPATCH, stale[i]);
+        EXPECT(Script_HasNoEffect(MossdeepCity_Waterfront_EventScript_Boarding));
+        EXPECT_EQ(VarGet(VAR_NEO_FERRY_DISPATCH), stale[i]);
+        EXPECT_EQ(VarGet(VAR_NEO_RANGER_MISSIONS), 7);
+        EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 900);
+        EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 321);
+    }
+}
+
+TEST("Neo Slateport training prize consumes receipt and credits bounded Merit and EXP once")
+{
+    SetBagItemsPointers();
+    ClearBag();
+    VarSet(VAR_NEO_FERRY_DISPATCH, 5);
+    VarSet(VAR_NEO_RANGER_XP, 0xFFFF - 10);
+    VarSet(VAR_NEO_PARTNER_EXP_PENDING, 0xFFFF - 20);
+    VarSet(VAR_NEO_RANGER_MISSIONS, 1);
+    gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_FULL_HEAL;
+    EXPECT(NeoClaimSlateportTrainingPrize());
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.slateportTentPrize, ITEM_NONE);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 0xFFFF);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 0xFFFF);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_MISSIONS), 1);
+    VarSet(VAR_NEO_RANGER_XP, 0);
+    VarSet(VAR_NEO_PARTNER_EXP_PENDING, 0);
+    EXPECT(!NeoClaimSlateportTrainingPrize());
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 0);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 0);
+    gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_FULL_HEAL;
+    EXPECT(NeoClaimSlateportTrainingPrize());
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), NEO_RANGER_SLATEPORT_TRAINING_EXP);
+}
+
+TEST("Neo Slateport training full bag preserves receipt and non-Rangers receive no career credit")
+{
+    SetBagItemsPointers();
+    ClearBag();
+    VarSet(VAR_NEO_FERRY_DISPATCH, 5);
+    VarSet(VAR_NEO_RANGER_XP, 20);
+    VarSet(VAR_NEO_PARTNER_EXP_PENDING, 30);
+    VarSet(VAR_NEO_RANGER_MISSIONS, 2);
+    struct BagPocket *pocket = &gBagPockets[GetItemPocket(ITEM_FULL_HEAL)];
+    for (u32 i = 0; i < pocket->capacity; i++)
+        BagPocket_SetSlotItemIdAndCount(pocket, i, ITEM_POTION, 1);
+    gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_FULL_HEAL;
+    EXPECT(!CheckBagHasSpace(ITEM_FULL_HEAL, 1));
+    EXPECT(!NeoClaimSlateportTrainingPrize());
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.slateportTentPrize, ITEM_FULL_HEAL);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 20);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 30);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_MISSIONS), 2);
+    ClearBag();
+    EXPECT(NeoClaimSlateportTrainingPrize());
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 20 + NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 30 + NEO_RANGER_SLATEPORT_TRAINING_EXP);
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.slateportTentPrize, ITEM_NONE);
+    VarSet(VAR_NEO_FERRY_DISPATCH, 3);
+    VarSet(VAR_NEO_RANGER_XP, 0);
+    VarSet(VAR_NEO_PARTNER_EXP_PENDING, 0);
+    gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_FULL_HEAL;
+    EXPECT(NeoClaimSlateportTrainingPrize());
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 0);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 0);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_MISSIONS), 2);
+}
+
+// Call the native dispatchers rather than testing a duplicate reward model.
+extern void CallSlateportTentFunction(void);
+extern void CallVerdanturfTentFunction(void);
+extern void CallFallarborTentFunction(void);
+
+TEST("Neo Ranger training prizes respect badge gates and preserve pending receipts")
+{
+    for (u32 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE08_GET; badge++)
         FlagClear(badge);
+
+    for (u32 i = 0; i < 32; i++)
+    {
+        gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_NONE;
+        gSpecialVar_0x8004 = SLATEPORT_TENT_FUNC_SET_RANDOM_PRIZE;
+        CallSlateportTentFunction();
+        u16 slateport = gSaveBlock2Ptr->frontier.slateportTentPrize;
+        EXPECT(slateport == ITEM_FULL_HEAL || slateport == ITEM_GREAT_BALL);
+        CallSlateportTentFunction();
+        EXPECT_EQ(gSaveBlock2Ptr->frontier.slateportTentPrize, slateport);
+
+        gSaveBlock2Ptr->frontier.verdanturfTentPrize = ITEM_NONE;
+        gSpecialVar_0x8004 = VERDANTURF_TENT_FUNC_SET_RANDOM_PRIZE;
+        CallVerdanturfTentFunction();
+        u16 verdanturf = gSaveBlock2Ptr->frontier.verdanturfTentPrize;
+        EXPECT(verdanturf == ITEM_NEST_BALL || verdanturf == ITEM_SUPER_POTION);
+        CallVerdanturfTentFunction();
+        EXPECT_EQ(gSaveBlock2Ptr->frontier.verdanturfTentPrize, verdanturf);
+
+        gSaveBlock2Ptr->frontier.fallarborTentPrize = ITEM_NONE;
+        gSpecialVar_0x8004 = FALLARBOR_TENT_FUNC_SET_RANDOM_PRIZE;
+        CallFallarborTentFunction();
+        u16 fallarbor = gSaveBlock2Ptr->frontier.fallarborTentPrize;
+        EXPECT(fallarbor == ITEM_SUPER_POTION || fallarbor == ITEM_HYPER_POTION);
+        CallFallarborTentFunction();
+        EXPECT_EQ(gSaveBlock2Ptr->frontier.fallarborTentPrize, fallarbor);
+    }
+
+    // A previously earned native prize must survive even if its item is no
+    // longer eligible under the player's present badge state.
+    gSaveBlock2Ptr->frontier.slateportTentPrize = ITEM_RARE_CANDY;
+    gSpecialVar_0x8004 = SLATEPORT_TENT_FUNC_SET_RANDOM_PRIZE;
+    CallSlateportTentFunction();
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.slateportTentPrize, ITEM_RARE_CANDY);
+}
+
+TEST("Neo Verdanturf and Fallarbor training receipts grant bounded career rewards once")
+{
+    SetBagItemsPointers();
+    ClearBag();
+    VarSet(VAR_NEO_FERRY_DISPATCH, 5);
+    VarSet(VAR_NEO_RANGER_XP, 0);
+    VarSet(VAR_NEO_PARTNER_EXP_PENDING, 0);
+    VarSet(VAR_NEO_RANGER_MISSIONS, 2);
+    gSaveBlock2Ptr->frontier.verdanturfTentPrize = ITEM_NEST_BALL;
+    gSpecialVar_0x8004 = VERDANTURF_TENT_FUNC_GIVE_PRIZE;
+    CallVerdanturfTentFunction();
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.verdanturfTentPrize, ITEM_NONE);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), NEO_RANGER_SLATEPORT_TRAINING_EXP);
+    CallVerdanturfTentFunction();
+    EXPECT_EQ(gSpecialVar_Result, FALSE);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+
+    gSaveBlock2Ptr->frontier.fallarborTentPrize = ITEM_HYPER_POTION;
+    struct BagPocket *pocket = &gBagPockets[GetItemPocket(ITEM_HYPER_POTION)];
+    for (u32 i = 0; i < pocket->capacity; i++)
+        BagPocket_SetSlotItemIdAndCount(pocket, i, ITEM_POTION, 1);
+    gSpecialVar_0x8004 = FALLARBOR_TENT_FUNC_GIVE_PRIZE;
+    CallFallarborTentFunction();
+    EXPECT_EQ(gSpecialVar_Result, FALSE);
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.fallarborTentPrize, ITEM_HYPER_POTION);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+    ClearBag();
+    CallFallarborTentFunction();
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.fallarborTentPrize, ITEM_NONE);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 2 * NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 2 * NEO_RANGER_SLATEPORT_TRAINING_EXP);
+    CallFallarborTentFunction();
+    EXPECT_EQ(gSpecialVar_Result, FALSE);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 2 * NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_MISSIONS), 2);
+
+    VarSet(VAR_NEO_FERRY_DISPATCH, 3);
+    gSaveBlock2Ptr->frontier.verdanturfTentPrize = ITEM_NEST_BALL;
+    gSpecialVar_0x8004 = VERDANTURF_TENT_FUNC_GIVE_PRIZE;
+    CallVerdanturfTentFunction();
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+    EXPECT_EQ(VarGet(VAR_NEO_RANGER_XP), 2 * NEO_RANGER_SLATEPORT_TRAINING_MERIT);
+    EXPECT_EQ(VarGet(VAR_NEO_PARTNER_EXP_PENDING), 2 * NEO_RANGER_SLATEPORT_TRAINING_EXP);
+}
+
+TEST("Neo ecological survey lists unique species level ranges and rod-specific slots")
+{
+    static const struct WildPokemon mons[NUM_LAND_MONS_ENCOUNTER_SLOTS] =
+    {
+        {2, 5, SPECIES_POOCHYENA}, {7, 4, SPECIES_POOCHYENA},
+        {10, 12, SPECIES_ZIGZAGOON}, {11, 14, SPECIES_ZIGZAGOON},
+        {15, 18, SPECIES_MAGIKARP}, {20, 22, SPECIES_GOLDEEN},
+        {20, 22, SPECIES_GOLDEEN}, {20, 22, SPECIES_GOLDEEN},
+        {20, 22, SPECIES_GOLDEEN}, {20, 22, SPECIES_GOLDEEN}
+    };
+    const struct WildPokemonInfo info = {20, mons};
+    struct NeoSurveyRow row;
+    EXPECT(NeoGetSurveyTableRow(&info, NEO_SURVEY_LAND, 0, &row));
+    EXPECT_EQ(row.species, SPECIES_POOCHYENA);
+    EXPECT_EQ(row.minLevel, 2);
+    EXPECT_EQ(row.maxLevel, 7);
+    EXPECT(NeoGetSurveyTableRow(&info, NEO_SURVEY_LAND, 1, &row));
+    EXPECT_EQ(row.species, SPECIES_ZIGZAGOON);
+    EXPECT_EQ(row.maxLevel, 14);
+    EXPECT(NeoGetSurveyTableRow(&info, NEO_SURVEY_OLD_ROD, 0, &row));
+    EXPECT_EQ(row.species, SPECIES_POOCHYENA);
+    EXPECT_EQ(row.weight, row.total);
+    EXPECT(!NeoGetSurveyTableRow(&info, NEO_SURVEY_OLD_ROD, 1, &row));
+    EXPECT(!NeoGetSurveyTableRow(&info, 255, 0, &row));
+}
+
+TEST("Neo ecological survey aggregates native land slots and rejects missing tables")
+{
+    static const struct WildPokemon mons[NUM_LAND_MONS_ENCOUNTER_SLOTS] =
+    {
+        {2, 3, SPECIES_POOCHYENA},
+        {2, 3, SPECIES_POOCHYENA},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+        {2, 3, SPECIES_ZIGZAGOON},
+    };
+    const struct WildPokemonInfo info = {20, mons};
+    const struct WildPokemonInfo empty = {0, mons};
+    struct NeoLandSurvey survey;
+    EXPECT(!NeoSummarizeLandTable(NULL, &survey));
+    EXPECT(!NeoSummarizeLandTable(&empty, &survey));
+    EXPECT(NeoSummarizeLandTable(&info, &survey));
+    // The thresholds are private to the generated encounter implementation.
+    // Isolate each species in the same slot positions; the two weights must
+    // partition the actual denominator and the combined result must be the larger.
+    struct WildPokemon isolated[NUM_LAND_MONS_ENCOUNTER_SLOTS];
+    struct WildPokemonInfo isolatedInfo = {20, isolated};
+    struct NeoLandSurvey first, other;
+    for (u32 i = 0; i < ARRAY_COUNT(isolated); i++)
+    {
+        isolated[i] = mons[i];
+        if (isolated[i].species != SPECIES_POOCHYENA)
+            isolated[i].species = SPECIES_NONE;
+    }
+    EXPECT(NeoSummarizeLandTable(&isolatedInfo, &first));
+    for (u32 i = 0; i < ARRAY_COUNT(isolated); i++)
+    {
+        isolated[i] = mons[i];
+        if (isolated[i].species != SPECIES_ZIGZAGOON)
+            isolated[i].species = SPECIES_NONE;
+    }
+    EXPECT(NeoSummarizeLandTable(&isolatedInfo, &other));
+    EXPECT(survey.total > 0);
+    EXPECT_EQ(first.total, survey.total);
+    EXPECT_EQ(other.total, survey.total);
+    EXPECT_EQ(first.weight + other.weight, survey.total);
+    EXPECT_EQ(survey.weight, max(first.weight, other.weight));
+    EXPECT_EQ(survey.species, first.weight >= other.weight ? SPECIES_POOCHYENA : SPECIES_ZIGZAGOON);
+}
+
+TEST("Neo Ranger traversal authorization cannot be earned by vanilla badges alone")
+{
+    static const u16 flags[] = {FLAG_NEO_PLAYER_CUTTER, FLAG_NEO_MAUVILLE_BRIEFED,
+        FLAG_NEO_NULL_DEBRIEF_DONE, FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED,
+        FLAG_NEO_DEEPWATER_CERTIFIED, FLAG_NEO_BRINEY_FINAL_GEAR,
+        FLAG_BADGE07_GET, FLAG_BADGE08_GET};
+    FlagSet(FLAG_BADGE01_GET);
+    for (u32 mask = 0; mask < (1u << ARRAY_COUNT(flags)); mask++)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+            if (mask & (1u << i)) FlagSet(flags[i]); else FlagClear(flags[i]);
+        bool32 dive = (mask & 92) == 92;
+        bool32 finalGear = (mask & 236) == 236;
+        EXPECT_EQ(IsFieldMoveUnlocked(FIELD_MOVE_CUT), !!(mask & 1));
+        EXPECT_EQ(IsFieldMoveUnlocked(FIELD_MOVE_ROCK_SMASH), !!(mask & 2));
+        EXPECT_EQ(IsFieldMoveUnlocked(FIELD_MOVE_STRENGTH), !!(mask & 4));
+        EXPECT_EQ(IsFieldMoveUnlocked(FIELD_MOVE_SURF), !!(mask & 4));
+        EXPECT_EQ(IsFieldMoveUnlocked(FIELD_MOVE_FLY), !!(mask & 4));
+        EXPECT_EQ(IsFieldMoveUnlocked(FIELD_MOVE_DIVE), dive);
+        EXPECT_EQ(IsFieldMoveUnlocked(FIELD_MOVE_FLASH), finalGear);
+        EXPECT_EQ(IsFieldMoveUnlocked(FIELD_MOVE_WATERFALL), finalGear);
+        if (!(mask & 4))
+        {
+            EXPECT(!SetUpFieldMove(FIELD_MOVE_SURF));
+            EXPECT(!SetUpFieldMove(FIELD_MOVE_FLY));
+            EXPECT(!SetUpFieldMove(FIELD_MOVE_STRENGTH));
+        }
+        if (!dive) EXPECT(!SetUpFieldMove(FIELD_MOVE_DIVE));
+        if (!finalGear)
+        {
+            EXPECT(!SetUpFieldMove(FIELD_MOVE_FLASH));
+            EXPECT(!SetUpFieldMove(FIELD_MOVE_WATERFALL));
+        }
+    }
+    for (u32 i = 0; i < ARRAY_COUNT(flags); i++) FlagClear(flags[i]);
+    FlagClear(FLAG_BADGE01_GET);
 }
 
 // These tests exercise compiled map data, actual event bytecode and engine
@@ -55,6 +353,40 @@ static void LoadNullMap(u16 map)
     ClearTempFieldEventData();
     RunOnTransitionMapScript();
     InitMap();
+}
+
+// The native staging entry must not bypass the party/menu/interaction gates.
+TEST("Neo native Dive staging requires all certifications and preserves legacy resurfacing")
+{
+    static const u16 flags[] = {FLAG_NEO_NULL_DEBRIEF_DONE,
+        FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED, FLAG_BADGE07_GET,
+        FLAG_NEO_DEEPWATER_CERTIFIED};
+    struct MapPosition position = {.x = 30 + MAP_OFFSET, .y = 32 + MAP_OFFSET};
+
+    // This Route124 tile has a reciprocal native Dive/Emerge connection.
+    LoadNullMap(MAP_ROUTE124);
+    gPlayerAvatar.objectEventId = 0;
+    gObjectEvents[0].currentCoords.x = position.x;
+    gObjectEvents[0].currentCoords.y = position.y;
+    EXPECT_EQ(MapGridGetMetatileBehaviorAt(position.x, position.y), MB_DEEP_WATER);
+    for (u32 mask = 0; mask < (1u << ARRAY_COUNT(flags)); mask++)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+            if (mask & (1u << i)) FlagSet(flags[i]); else FlagClear(flags[i]);
+        bool32 qualified = mask == (1u << ARRAY_COUNT(flags)) - 1;
+        EXPECT_EQ(TrySetDiveWarp(), qualified ? 2 : 0);
+        if (!qualified)
+            EXPECT(!TryDoDiveWarp(&position, MB_DEEP_WATER));
+    }
+
+    // A legacy battery save underwater must still be able to stage an escape.
+    for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+        FlagClear(flags[i]);
+    LoadNullMap(MAP_UNDERWATER_ROUTE124);
+    gPlayerAvatar.objectEventId = 0;
+    gObjectEvents[0].currentCoords.x = position.x;
+    gObjectEvents[0].currentCoords.y = position.y;
+    EXPECT_EQ(TrySetDiveWarp(), 1);
 }
 
 static bool32 Blocked(s32 x, s32 y)
@@ -211,6 +543,219 @@ static void CheckWarp(u16 fromMap, u8 index, u16 expectedMap, u8 expectedIndex, 
     EXPECT_EQ(gSaveBlock1Ptr->location.mapNum, MAP_NUM(expectedMap));
     EXPECT_EQ(gSaveBlock1Ptr->pos.x, x);
     EXPECT_EQ(gSaveBlock1Ptr->pos.y, y);
+}
+
+TEST("Neo trainer victory flags preserve all legacy IDs and reject invalid aliases")
+{
+    // Restore each original saved bit after testing its mapping.
+    for (u16 id = 0; id < MAX_TRAINERS_COUNT_EMERALD; id++)
+    {
+        u16 flag = TRAINER_FLAGS_START + id;
+        bool8 previous = FlagGet(flag);
+        ClearTrainerFlag(id);
+        EXPECT(!FlagGet(flag));
+        EXPECT(!HasTrainerBeenFought(id));
+        SetTrainerFlag(id);
+        EXPECT(FlagGet(flag));
+        EXPECT(HasTrainerBeenFought(id));
+        if (!previous)
+            ClearTrainerFlag(id);
+    }
+
+    // The first out-of-range ID formerly aliased FLAG_SYS_POKEMON_GET.
+    bool8 old = FlagGet(FLAG_SYS_POKEMON_GET);
+    FlagClear(FLAG_SYS_POKEMON_GET);
+    SetTrainerFlag(MAX_TRAINERS_COUNT_EMERALD);
+    EXPECT(!FlagGet(FLAG_SYS_POKEMON_GET));
+    FlagSet(FLAG_SYS_POKEMON_GET);
+    EXPECT(!HasTrainerBeenFought(MAX_TRAINERS_COUNT_EMERALD));
+    ClearTrainerFlag(MAX_TRAINERS_COUNT_EMERALD);
+    EXPECT(FlagGet(FLAG_SYS_POKEMON_GET));
+    SetTrainerFlag(TRAINER_SECRET_BASE);
+    ClearTrainerFlag(TRAINER_LINK_OPPONENT);
+    EXPECT(!HasTrainerBeenFought(TRAINER_UNION_ROOM));
+    if (!old)
+        FlagClear(FLAG_SYS_POKEMON_GET);
+}
+
+TEST("Neo Fortree trainer victory persistence requires an explicit win")
+{
+    static const u16 ids[] = {
+        TRAINER_NEO_NULL_ENTRY_GUARD1, TRAINER_NEO_NULL_ENTRY_GUARD2,
+        TRAINER_NEO_NULL_B1F_KEY, TRAINER_NEO_NULL_B1F_WAVE1,
+        TRAINER_NEO_NULL_B1F_WAVE2, TRAINER_NEO_NULL_B2F_KEY,
+        TRAINER_NEO_NULL_B2F_WAVE1, TRAINER_NEO_NULL_B2F_WAVE2,
+        TRAINER_NEO_NULL_B3F_GUARD, TRAINER_NEO_MENACE_STAN,
+    };
+    static const u32 nonWins[] = {
+        0, B_OUTCOME_LOST, B_OUTCOME_DREW, B_OUTCOME_RAN,
+        B_OUTCOME_PLAYER_TELEPORTED, B_OUTCOME_MON_FLED, B_OUTCOME_CAUGHT,
+        B_OUTCOME_NO_SAFARI_BALLS, B_OUTCOME_FORFEITED,
+        B_OUTCOME_MON_TELEPORTED, B_OUTCOME_LINK_BATTLE_RAN,
+    };
+    TrainerBattleParameter saved = gTrainerBattleParameter;
+    u32 oldBattleType = gBattleTypeFlags;
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
+    bool8 previous[ARRAY_COUNT(ids)];
+    bool8 nonePrevious = HasTrainerBeenFought(TRAINER_NONE);
+
+    for (u32 i = 0; i < ARRAY_COUNT(ids); i++)
+    {
+        previous[i] = HasTrainerBeenFought(ids[i]);
+        ClearTrainerFlag(ids[i]);
+        for (u32 j = 0; j < i; j++)
+            EXPECT(ids[i] != ids[j]);
+    }
+    ClearTrainerFlag(TRAINER_NONE);
+    for (u32 i = 0; i < ARRAY_COUNT(ids); i++)
+    {
+        TRAINER_BATTLE_PARAM.opponentA = ids[i];
+        TRAINER_BATTLE_PARAM.opponentB = TRAINER_NONE;
+        for (u32 j = 0; j < ARRAY_COUNT(nonWins); j++)
+        {
+            EXPECT(!TryRecordTrainerBattleVictory(nonWins[j]));
+            EXPECT(!HasTrainerBeenFought(ids[i]));
+        }
+        EXPECT(TryRecordTrainerBattleVictory(B_OUTCOME_WON));
+        for (u32 j = 0; j < ARRAY_COUNT(ids); j++)
+            EXPECT_EQ(HasTrainerBeenFought(ids[j]), i == j);
+        ClearTrainerFlag(ids[i]);
+    }
+    // A double battle against one trainer must not mark a stale second ID.
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE;
+    TRAINER_BATTLE_PARAM.opponentA = ids[0];
+    TRAINER_BATTLE_PARAM.opponentB = ids[1];
+    EXPECT(TryRecordTrainerBattleVictory(B_OUTCOME_WON));
+    EXPECT(HasTrainerBeenFought(ids[0]));
+    EXPECT(!HasTrainerBeenFought(ids[1]));
+    ClearTrainerFlag(ids[0]);
+
+    // A two-trainer win must mark exactly both identities, not a third.
+    gBattleTypeFlags |= BATTLE_TYPE_TWO_OPPONENTS;
+    EXPECT(!TryRecordTrainerBattleVictory(B_OUTCOME_LOST));
+    EXPECT(!HasTrainerBeenFought(ids[0]));
+    EXPECT(!HasTrainerBeenFought(ids[1]));
+    EXPECT(TryRecordTrainerBattleVictory(B_OUTCOME_WON));
+    for (u32 i = 0; i < ARRAY_COUNT(ids); i++)
+        EXPECT_EQ(HasTrainerBeenFought(ids[i]), i < 2);
+
+    TRAINER_BATTLE_PARAM.opponentA = TRAINER_NONE;
+    TRAINER_BATTLE_PARAM.opponentB = ids[2];
+    EXPECT(!TryRecordTrainerBattleVictory(B_OUTCOME_WON));
+    EXPECT(!HasTrainerBeenFought(TRAINER_NONE));
+    EXPECT(!HasTrainerBeenFought(ids[2]));
+
+    for (u32 i = 0; i < ARRAY_COUNT(ids); i++)
+    {
+        ClearTrainerFlag(ids[i]);
+        if (previous[i])
+            SetTrainerFlag(ids[i]);
+    }
+    if (nonePrevious)
+        SetTrainerFlag(TRAINER_NONE);
+    gTrainerBattleParameter = saved;
+    gBattleTypeFlags = oldBattleType;
+}
+
+TEST("Neo Brawly entry requires earned authorization and preserves seventh badge saves")
+{
+    static const u16 flags[] = {
+        FLAG_BADGE01_GET, FLAG_BADGE02_GET, FLAG_BADGE03_GET,
+        FLAG_BADGE04_GET, FLAG_BADGE05_GET, FLAG_BADGE06_GET,
+        FLAG_BADGE07_GET, FLAG_NEO_NULL_DEBRIEF_DONE,
+        FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED,
+    };
+    for (u32 mask = 0; mask < (1u << ARRAY_COUNT(flags)); mask++)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+        {
+            if (mask & (1u << i))
+                FlagSet(flags[i]);
+            else
+                FlagClear(flags[i]);
+        }
+        EXPECT_EQ(NeoCanEnterBrawlyGym(),
+            (mask & 63) == 63 && ((mask & 64) || (mask & 384) == 384));
+    }
+    for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+        FlagClear(flags[i]);
+    // Verify destination indices without interpreting diagnostic warps as gameplay.
+    CheckWarp(MAP_GRANITE_CAVE_B2F, 6, MAP_DEWFORD_TOWN_GYM, 0, 5, 27);
+    CheckWarp(MAP_DEWFORD_TOWN_GYM, 0, MAP_GRANITE_CAVE_B2F, 6, 20, 14);
+    CheckWarp(MAP_DEWFORD_TOWN_GYM, 1, MAP_GRANITE_CAVE_B2F, 6, 20, 14);
+}
+
+TEST("Neo legacy Dewford Gym trainees honor campaign authorization")
+{
+    const struct MapHeader *header = Overworld_GetMapHeaderByGroupAndId(
+        MAP_GROUP(MAP_DEWFORD_TOWN_GYM), MAP_NUM(MAP_DEWFORD_TOWN_GYM));
+    u8 oldGroup = gSaveBlock1Ptr->location.mapGroup;
+    u8 oldNum = gSaveBlock1Ptr->location.mapNum;
+    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_DEWFORD_TOWN_GYM);
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_DEWFORD_TOWN_GYM);
+    for (u16 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE07_GET; badge++)
+        FlagClear(badge);
+    FlagClear(FLAG_NEO_NULL_DEBRIEF_DONE);
+    FlagClear(FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED);
+    EXPECT(!CheckForTrainersWantingBattle());
+    for (u16 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE06_GET; badge++)
+        FlagSet(badge);
+    u32 count = 0;
+    for (u32 i = 0; i < header->events->objectEventCount; i++)
+    {
+        const struct ObjectEventTemplate *obj = &header->events->objectEvents[i];
+        if (obj->trainerType != TRAINER_TYPE_NORMAL)
+            continue;
+        count++;
+        for (u32 mask = 0; mask < 8; mask++)
+        {
+            static const u16 flags[] = {FLAG_BADGE07_GET, FLAG_NEO_NULL_DEBRIEF_DONE,
+                FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED};
+            for (u32 j = 0; j < ARRAY_COUNT(flags); j++)
+            {
+                if (mask & (1u << j))
+                    FlagSet(flags[j]);
+                else
+                    FlagClear(flags[j]);
+            }
+            struct ScriptContext ctx;
+            bool32 effect = RunScriptImmediatelyUntilEffect(
+                SCREFF_V1 | SCREFF_SAVE | SCREFF_HARDWARE | SCREFF_TRAINERBATTLE,
+                obj->script, &ctx);
+            bool32 battle = effect && *ctx.scriptPtr == SCR_OP_TRAINERBATTLE;
+            EXPECT_EQ(battle, (mask & 1) != 0 || (mask & 6) == 6);
+        }
+    }
+    EXPECT_EQ(count, 6);
+    for (u16 badge = FLAG_BADGE01_GET; badge <= FLAG_BADGE07_GET; badge++)
+        FlagClear(badge);
+    FlagClear(FLAG_NEO_NULL_DEBRIEF_DONE);
+    FlagClear(FLAG_NEO_BRAWLY_CAMPAIGN_AUTHORIZED);
+    gSaveBlock1Ptr->location.mapGroup = oldGroup;
+    gSaveBlock1Ptr->location.mapNum = oldNum;
+}
+
+TEST("Neo Sky Pillar preliminary access ignores history and preserves postgame")
+{
+    static const u16 flags[] = {
+        FLAG_NEO_NULL_DEBRIEF_DONE, FLAG_NEO_PYRE_INVESTIGATION_COMPLETE,
+        FLAG_SYS_GAME_CLEAR, FLAG_NEO_SKY_HISTORY_READ,
+    };
+    for (u32 mask = 0; mask < (1u << ARRAY_COUNT(flags)); mask++)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+        {
+            if (mask & (1u << i))
+                FlagSet(flags[i]);
+            else
+                FlagClear(flags[i]);
+        }
+        EXPECT_EQ(NeoCanEnterSkyPillar(), (mask & 4) != 0 || (mask & 3) == 3);
+    }
+    for (u32 i = 0; i < ARRAY_COUNT(flags); i++)
+        FlagClear(flags[i]);
+    CheckWarp(MAP_SKY_PILLAR_5F, 1, MAP_SKY_PILLAR_TOP, 0, 16, 14);
+    CheckWarp(MAP_SKY_PILLAR_TOP, 0, MAP_SKY_PILLAR_5F, 1, 10, 1);
 }
 
 TEST("Neo Null floor arrival names distinguish all three floors")

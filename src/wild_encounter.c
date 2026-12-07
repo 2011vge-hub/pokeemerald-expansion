@@ -31,6 +31,7 @@
 #include "constants/items.h"
 #include "constants/layouts.h"
 #include "constants/weather.h"
+#include "constants/flags.h"
 
 extern const u8 EventScript_SprayWoreOff[];
 
@@ -485,6 +486,135 @@ enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area
         return GenConfigTimeOfDay(timeOfDay);
 }
 
+// Use the engine's cumulative slot thresholds; no independent rate table.
+// Exact base slot weights from the same cumulative thresholds used by encounter selection.
+// Fishing uses the engine's shared random denominator; never combine rods.
+bool8 NeoGetSurveyTableRow(const struct WildPokemonInfo *info, u8 method, u8 row, struct NeoSurveyRow *out)
+{
+    static const u16 land[] = {ENCOUNTER_CHANCE_LAND_MONS_SLOT_0, ENCOUNTER_CHANCE_LAND_MONS_SLOT_1, ENCOUNTER_CHANCE_LAND_MONS_SLOT_2, ENCOUNTER_CHANCE_LAND_MONS_SLOT_3, ENCOUNTER_CHANCE_LAND_MONS_SLOT_4, ENCOUNTER_CHANCE_LAND_MONS_SLOT_5, ENCOUNTER_CHANCE_LAND_MONS_SLOT_6, ENCOUNTER_CHANCE_LAND_MONS_SLOT_7, ENCOUNTER_CHANCE_LAND_MONS_SLOT_8, ENCOUNTER_CHANCE_LAND_MONS_SLOT_9, ENCOUNTER_CHANCE_LAND_MONS_SLOT_10, ENCOUNTER_CHANCE_LAND_MONS_TOTAL};
+    static const u16 water[] = {ENCOUNTER_CHANCE_WATER_MONS_SLOT_0, ENCOUNTER_CHANCE_WATER_MONS_SLOT_1, ENCOUNTER_CHANCE_WATER_MONS_SLOT_2, ENCOUNTER_CHANCE_WATER_MONS_SLOT_3, ENCOUNTER_CHANCE_WATER_MONS_TOTAL};
+    #define NEO_FISH_AB (ENCOUNTER_CHANCE_FISHING_MONS_OLD_ROD_TOTAL > ENCOUNTER_CHANCE_FISHING_MONS_GOOD_ROD_TOTAL ? ENCOUNTER_CHANCE_FISHING_MONS_OLD_ROD_TOTAL : ENCOUNTER_CHANCE_FISHING_MONS_GOOD_ROD_TOTAL)
+    #define NEO_FISH_TOTAL (NEO_FISH_AB > ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_TOTAL ? NEO_FISH_AB : ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_TOTAL)
+    static const u16 oldRod[] = {ENCOUNTER_CHANCE_FISHING_MONS_OLD_ROD_SLOT_0, NEO_FISH_TOTAL};
+    static const u16 goodRod[] = {ENCOUNTER_CHANCE_FISHING_MONS_GOOD_ROD_SLOT_2, ENCOUNTER_CHANCE_FISHING_MONS_GOOD_ROD_SLOT_3, ENCOUNTER_CHANCE_FISHING_MONS_GOOD_ROD_SLOT_4};
+    static const u16 superRod[] = {ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_SLOT_5, ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_SLOT_6, ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_SLOT_7, ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_SLOT_8, ENCOUNTER_CHANCE_FISHING_MONS_SUPER_ROD_SLOT_9};
+    const u16 *ends;
+    u8 count, offset = 0;
+    if (!info || !info->wildPokemon || !info->encounterRate || !out)
+        return FALSE;
+    switch (method)
+    {
+    case NEO_SURVEY_LAND: ends = land; count = ARRAY_COUNT(land); break;
+    case NEO_SURVEY_WATER: ends = water; count = ARRAY_COUNT(water); break;
+    case NEO_SURVEY_OLD_ROD: ends = oldRod; count = ARRAY_COUNT(oldRod); break;
+    case NEO_SURVEY_GOOD_ROD: ends = goodRod; count = ARRAY_COUNT(goodRod); offset = 2; break;
+    case NEO_SURVEY_SUPER_ROD: ends = superRod; count = ARRAY_COUNT(superRod); offset = 5; break;
+    default: return FALSE;
+    }
+    // Refuse unusual generated fishing tables that do not cover the full RNG range.
+    if (method >= NEO_SURVEY_OLD_ROD && ends[count - 1] != NEO_FISH_TOTAL)
+        return FALSE;
+    #undef NEO_FISH_TOTAL
+    #undef NEO_FISH_AB
+    for (u8 i = 0; i < count; i++)
+    {
+        enum Species species = info->wildPokemon[offset + i].species;
+        bool8 seen = FALSE;
+        if (species == SPECIES_NONE)
+            continue;
+        for (u8 j = 0; j < i; j++)
+            if (info->wildPokemon[offset + j].species == species)
+                seen = TRUE;
+        if (seen)
+            continue;
+        if (row != 0)
+        {
+            row--;
+            continue;
+        }
+        out->species = species;
+        out->weight = 0;
+        out->total = ends[count - 1];
+        out->minLevel = 255;
+        out->maxLevel = 0;
+        for (u8 j = i; j < count; j++)
+        {
+            const struct WildPokemon *mon = &info->wildPokemon[offset + j];
+            if (mon->species == species)
+            {
+                out->weight += ends[j] - (j ? ends[j - 1] : 0);
+                out->minLevel = min(out->minLevel, min(mon->minLevel, mon->maxLevel));
+                out->maxLevel = max(out->maxLevel, max(mon->minLevel, mon->maxLevel));
+            }
+        }
+        return TRUE;
+    }
+    return FALSE;
+}
+bool8 NeoSummarizeLandTable(const struct WildPokemonInfo *info, struct NeoLandSurvey *survey)
+{
+    struct NeoSurveyRow row;
+    if (!survey)
+        return FALSE;
+    survey->species = SPECIES_NONE;
+    survey->weight = 0;
+    for (u8 i = 0; NeoGetSurveyTableRow(info, NEO_SURVEY_LAND, i, &row); i++)
+        if (row.weight > survey->weight)
+        {
+            survey->species = row.species;
+            survey->weight = row.weight;
+            survey->total = row.total;
+        }
+    return survey->species != SPECIES_NONE;
+}
+static const struct WildPokemonInfo *NeoCurrentSurveyTable(u8 method)
+{
+    u16 map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    switch (map)
+    {
+    case MAP_ROUTE101: case MAP_ROUTE102: case MAP_ROUTE103: case MAP_ROUTE104:
+    case MAP_ROUTE105: case MAP_ROUTE106: case MAP_ROUTE107: case MAP_ROUTE108: case MAP_ROUTE109:
+    case MAP_ROUTE110: case MAP_ROUTE111: case MAP_ROUTE112: case MAP_ROUTE113:
+    case MAP_ROUTE114: case MAP_ROUTE115: case MAP_ROUTE116: case MAP_ROUTE117:
+    case MAP_ROUTE118: case MAP_ROUTE119: case MAP_ROUTE120:
+        break;
+    default: return NULL;
+    }
+    enum WildPokemonArea area;
+    switch (method)
+    {
+    case NEO_SURVEY_LAND: area = WILD_AREA_LAND; break;
+    case NEO_SURVEY_WATER:
+        // Conservative: use the actual Neo Ranger free-surf authorization.
+        if (!FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE)) return NULL;
+        area = WILD_AREA_WATER; break;
+    case NEO_SURVEY_OLD_ROD:
+        if (!CheckBagHasItem(ITEM_OLD_ROD, 1)) return NULL;
+        area = WILD_AREA_FISHING; break;
+    case NEO_SURVEY_GOOD_ROD:
+        if (!CheckBagHasItem(ITEM_GOOD_ROD, 1)) return NULL;
+        area = WILD_AREA_FISHING; break;
+    case NEO_SURVEY_SUPER_ROD:
+        if (!CheckBagHasItem(ITEM_SUPER_ROD, 1)) return NULL;
+        area = WILD_AREA_FISHING; break;
+    default: return NULL;
+    }
+    u16 header = GetCurrentMapWildMonHeaderId();
+    if (header == HEADER_NONE) return NULL;
+    enum TimeOfDay time = GetTimeOfDayForEncounters(header, area);
+    const struct WildEncounterTypes *types = &gWildMonHeaders[header].encounterTypes[time];
+    if (area == WILD_AREA_LAND) return types->landMonsInfo;
+    if (area == WILD_AREA_WATER) return types->waterMonsInfo;
+    return types->fishingMonsInfo;
+}
+bool8 NeoGetCurrentLandSurvey(struct NeoLandSurvey *survey)
+{
+    return NeoSummarizeLandTable(NeoCurrentSurveyTable(NEO_SURVEY_LAND), survey);
+}
+bool8 NeoGetCurrentSurveyRow(u8 method, u8 row, struct NeoSurveyRow *out)
+{
+    return NeoGetSurveyTableRow(NeoCurrentSurveyTable(method), method, row, out);
+}
 static u8 PickWildMonNature(enum Species species)
 {
     u8 i;

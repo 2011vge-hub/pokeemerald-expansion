@@ -750,3 +750,41 @@ TEST("BoxPokemon encryption works")
     EXPECT_EQ(GetMonData(&mon, MON_DATA_DYNAMAX_LEVEL), 3);
     EXPECT_EQ(GetMonData(&mon, MON_DATA_OT_GENDER), 0);
 }
+
+
+#if !IS_FRLG
+TEST("Neo Grimyena evolves at level 38 and learns Fire Fang through the evolution routine")
+{
+    struct Pokemon mon;
+    bool32 canStopEvo = TRUE;
+    CreateRandomMonWithIVs(&mon, SPECIES_MIGHTYENA, 37, 0);
+    EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_NORMAL, 0, NULL, &canStopEvo, CHECK_EVO), SPECIES_NONE);
+    CreateRandomMonWithIVs(&mon, SPECIES_MIGHTYENA, 38, 0);
+    canStopEvo = TRUE;
+    EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_NORMAL, 0, NULL, &canStopEvo, CHECK_EVO), SPECIES_GRIMYENA);
+
+    // Exercise the native move-learning routine used by the evolution scene.
+    // An empty slot avoids requiring the interactive move replacement UI.
+    u16 species = SPECIES_GRIMYENA;
+    u16 emptyMove = MOVE_NONE;
+    SetMonData(&mon, MON_DATA_SPECIES, &species);
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        SetMonData(&mon, MON_DATA_MOVE1 + i, &emptyMove);
+    EXPECT_EQ(MonTryLearningNewMoveEvolution(&mon, TRUE), MOVE_FIRE_FANG);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_MOVE1), MOVE_FIRE_FANG);
+}
+#endif
+
+#if !IS_FRLG
+TEST("Neo Grimyena learns Flame Charge at level 40 through native level-up routine")
+{
+    struct Pokemon mon;
+    u16 emptyMove = MOVE_NONE;
+    CreateRandomMonWithIVs(&mon, SPECIES_GRIMYENA, 39, 0);
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        SetMonData(&mon, MON_DATA_MOVE1 + i, &emptyMove);
+    EXPECT_EQ(MonTryLearningNewMoveAtLevel(&mon, TRUE, 39), MOVE_NONE);
+    EXPECT_EQ(MonTryLearningNewMoveAtLevel(&mon, TRUE, 40), MOVE_FLAME_CHARGE);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_MOVE1), MOVE_FLAME_CHARGE);
+}
+#endif

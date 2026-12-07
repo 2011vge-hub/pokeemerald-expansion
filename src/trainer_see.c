@@ -5,6 +5,7 @@
 #include "event_scripts.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
+#include "field_control_avatar.h"
 #include "follower_npc.h"
 #include "pokemon.h"
 #include "script.h"
@@ -446,6 +447,15 @@ bool8 CheckForTrainersWantingBattle(void)
 
     gNoOfApproachingTrainers = 0;
     gApproachingTrainerId = 0;
+
+#if !IS_FRLG
+    // Older saves can resume inside the Gym despite the new entrance gate.
+    // Do not let sight-triggered trainees intercept a Ranger who must retreat.
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DEWFORD_TOWN_GYM)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DEWFORD_TOWN_GYM)
+        && !NeoCanEnterBrawlyGym())
+        return FALSE;
+#endif
 
     // Adds trainers wanting to battle to array
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)

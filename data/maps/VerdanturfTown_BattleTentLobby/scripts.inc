@@ -55,6 +55,9 @@ VerdanturfTown_BattleTentLobby_EventScript_GivePrize::
 	waitmessage
 	playfanfare MUS_OBTAIN_ITEM
 	waitfanfare
+	goto_if_lt VAR_NEO_FERRY_DISPATCH, 5, VerdanturfTown_BattleTentLobby_NeoTrainingFarewell
+	msgbox VerdanturfTown_BattleTentLobby_Text_NeoTrainingReward, MSGBOX_DEFAULT
+VerdanturfTown_BattleTentLobby_NeoTrainingFarewell:
 	msgbox VerdanturfTown_BattleTentLobby_Text_ReturnFortified, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_TEMP_CHALLENGE_STATUS, 255
@@ -377,3 +380,8 @@ VerdanturfTown_BattleTentLobby_Text_ScottVisitRegularly:
 	.string "SCOTT: I visit here regularly in hopes\n"
 	.string "of seeing tough TRAINERS in action\l"
 	.string "in whatever the situation.$"
+
+VerdanturfTown_BattleTentLobby_Text_NeoTrainingReward:
+	.string "DEVELOPMENT DRILL COMPLETE\p"
+	.string "MERIT earned: {STR_VAR_2}\n"
+	.string "Partner EXP reserved: {STR_VAR_3}$"

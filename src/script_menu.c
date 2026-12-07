@@ -22,6 +22,7 @@
 #include "constants/items.h"
 #include "constants/script_menu.h"
 #include "constants/vars.h"
+#include "constants/flags.h"
 #include "constants/neo_ranger.h"
 #include "constants/seagallop.h"
 #include "constants/songs.h"
@@ -453,6 +454,48 @@ static void DrawMultichoiceMenuDynamic(u8 left, u8 top, u8 argc, struct ListMenu
 
 // Native Ranger Nav field panel: use the existing window allocator, cursor and
 // cleanup task. No independent palette load, sprite allocation or save data.
+// The menu returns the original script choice, not the filtered row number.
+// Use only earned persistent evidence; Exit is always visible.
+bool8 NeoNavChoiceAvailable(u8 id, u8 choice)
+{
+    if (id == MULTI_NEO_NAV_COMMS_NESSA || id == MULTI_NEO_NAV_COMMS_VERN)
+    {
+        if (choice == 0)
+            return FlagGet(FLAG_NEO_C1_FLIGHT_RUSTBORO) || FlagGet(FLAG_NEO_MAUVILLE_BRIEFED);
+        if (choice == 1)
+            return FlagGet(FLAG_NEO_C2_RIVAL_MET);
+        return choice == 2;
+    }
+    if (id == MULTI_NEO_NAV_TIPS)
+    {
+        if (choice == 0)
+            return FlagGet(FLAG_REGISTERED_STEVEN_POKENAV) || FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE);
+        if (choice == 1)
+            return FlagGet(FLAG_NEO_ARCHIVE_MAY_MET) && !FlagGet(FLAG_NEO_MAY_REVEALED)
+                && !FlagGet(FLAG_NEO_NULL_DEBRIEF_DONE);
+        if (choice == 2)
+            return FlagGet(FLAG_BADGE01_GET) && FlagGet(FLAG_NEO_PLAYER_CUTTER);
+        return choice == 3;
+    }
+    return TRUE;
+}
+static bool8 IsNeoNavContactPanel(u8 id)
+{
+    return id == MULTI_NEO_NAV_COMMS_NESSA || id == MULTI_NEO_NAV_COMMS_VERN || id == MULTI_NEO_NAV_TIPS;
+}
+u8 NeoNavResolveChoice(u8 id, u8 visibleRow)
+{
+    u8 count = id == MULTI_NEO_NAV_TIPS ? 4 : 3;
+    for (u8 i = 0; i < count; i++)
+        if (NeoNavChoiceAvailable(id, i))
+        {
+            if (visibleRow == 0)
+                return i;
+            visibleRow--;
+        }
+    return MULTI_B_PRESSED;
+}
+
 static bool32 IsNeoNavPanel(u8 id)
 {
     return id == MULTI_NEO_NAV_HOME || id == MULTI_NEO_NAV_HOME_FLY || id == MULTI_NEO_NAV_COMMS_NESSA
@@ -498,6 +541,17 @@ static void DrawNeoNavPanel(u8 id, bool8 ignoreBPress, u8 cursorPos, const struc
     u16 rankValue = VarGet(VAR_NEO_RANGER_RANK);
     const u8 *rank = rankValue < ARRAY_COUNT(sRankNames) ? sRankNames[rankValue] : COMPOUND_STRING("UNKNOWN");
     u8 missions[6];
+    struct MenuAction filtered[4];
+    if (IsNeoNavContactPanel(id))
+    {
+        u8 visible = 0;
+        for (u8 i = 0; i < count; i++)
+            if (NeoNavChoiceAvailable(id, i))
+                filtered[visible++] = actions[i];
+        actions = filtered;
+        count = visible;
+        cursorPos = min(cursorPos, count - 1);
+    }
     u8 windowId = CreateWindowFromRect(1, 1, 24, 4 + count * 2);
     if (id == MULTI_NEO_NAV_COMMS_NESSA || id == MULTI_NEO_NAV_COMMS_VERN)
         title = COMPOUND_STRING("COMMUNICATIONS");
@@ -689,7 +743,8 @@ static void Task_HandleMultichoiceInput(u8 taskId)
                 }
                 else
                 {
-                    gSpecialVar_Result = selection;
+                    gSpecialVar_Result = IsNeoNavContactPanel(tMultichoiceId)
+                        ? NeoNavResolveChoice(tMultichoiceId, selection) : selection;
                 }
                 ClearToTransparentAndRemoveWindow(tWindowId);
                 DestroyTask(taskId);

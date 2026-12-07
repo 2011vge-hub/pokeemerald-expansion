@@ -31,6 +31,7 @@ MossdeepCity_RangerBase_1F_EventScript_NewRecruit:
 	msgbox MossdeepCity_RangerBase_1F_Text_PartnerRegistered, MSGBOX_DEFAULT
 	playse SE_SELECT
 	msgbox MossdeepCity_RangerBase_1F_Text_StormEmergency, MSGBOX_DEFAULT
+	msgbox MossdeepCity_RangerBase_1F_Text_FirstContract, MSGBOX_DEFAULT
 	msgbox MossdeepCity_RangerBase_1F_Text_AriFarewell, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -79,6 +80,13 @@ MossdeepCity_RangerBase_1F_Text_StormEmergency:
 	.string "a passenger head count. Go now!\p"
 	.string "MEDIC and QUARTERMASTER are here\n"
 	.string "if you need supplies first.$"
+
+MossdeepCity_RangerBase_1F_Text_FirstContract:
+	.string "JUNE: Your first RANGER CONTRACT.\p"
+	.string "Check the ferry roster, find the\n"
+	.string "missing and confirm boarding.\p"
+	.string "Finish the job to earn MERIT and\n"
+	.string "training EXP for your partner.$"
 
 MossdeepCity_RangerBase_1F_Text_AriFarewell:
 	.string "ARI: First day and already on call?\p"
@@ -242,17 +250,21 @@ MossdeepCity_RangerBase_1F_EventScript_MissionBoardSearch:
 	end
 
 MossdeepCity_RangerBase_1F_EventScript_MissionBoardDone:
+	buffernumberstring STR_VAR_1, VAR_NEO_RANGER_XP
+	buffernumberstring STR_VAR_2, VAR_NEO_RANGER_MISSIONS
 	msgbox MossdeepCity_RangerBase_1F_Text_MissionBoardDone, MSGBOX_SIGN
 	end
 
 MossdeepCity_RangerBase_1F_Text_MissionBoardDone:
-	.string "MISSION BOARD\n"
-	.string "EVACUATION - COMPLETE\p"
-	.string "All passengers aboard.\n"
+	.string "CONTRACT 001 - COMPLETE\p"
+	.string "MOSSDEEP EVACUATION\n"
+	.string "All passengers aboard.\p"
+	.string "RANGER MERIT: {STR_VAR_1}\n"
+	.string "MISSIONS FILED: {STR_VAR_2}\p"
 	.string "Report upstairs to HALE.$"
 
 MossdeepCity_RangerBase_1F_Text_MissionBoardCheckIn:
-	.string "MISSION BOARD - URGENT\n"
+	.string "CONTRACT 001 - URGENT\n"
 	.string "MOSSDEEP EVACUATION\p"
 	.string "1. Head count at the ferry.\n"
 	.string "   Report to sailor outside the HQ.\p"
@@ -260,7 +272,7 @@ MossdeepCity_RangerBase_1F_Text_MissionBoardCheckIn:
 	.string "3. Escort stragglers aboard.$"
 
 MossdeepCity_RangerBase_1F_Text_MissionBoardSearch:
-	.string "MISSION BOARD - URGENT\n"
+	.string "CONTRACT 001 - URGENT\n"
 	.string "MOSSDEEP EVACUATION\p"
 	.string "1. Head count at the ferry. DONE\n"
 	.string "2. MISSING: boy + POOCHYENA,\l"
@@ -287,6 +299,6 @@ MossdeepCity_RangerBase_1F_Text_RookieBoarding:
 	.string "Meet the sailor at the dock.\n"
 	.string "I'll tell dispatch you're back.$"
 MossdeepCity_RangerBase_1F_Text_MissionBoardBoarding:
-	.string "MISSION BOARD - EVACUATION\p"
+	.string "CONTRACT 001 - EVACUATION\p"
 	.string "Missing passengers located.\n"
 	.string "Confirm boarding at the dock.$"
