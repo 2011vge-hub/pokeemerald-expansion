@@ -545,3 +545,7 @@ CI 47535036533 on 9aba5e7 passed all three jobs. Named Sunny Day and Tailwind te
 
 - Q003 remains YELLOW. Guard CI47863434594 and production47865067366 all three jobs passed. Three guarded uninterrupted native saves and cold reloads passed: historical campaign95→96→97, isolated candidate92→93; prior newest slot preserved byte-for-byte, consecutive complete headers,180-frame stability. Gabite's existing Rare Candy consumption and Lv46 persisted, candidate Mightyena withdrawal by swap and Breloom Box1 placement persisted. Exact inspector confirmed first two full SaveBlock1 checksums and zero change to24 tracked flags, missions9 XP950. Original unchanged; complete payload checksum/PC/inventory matrix and wider ROM coverage still pending.
 - Q052 remains YELLOW: player-earned Woods traversal to north Route104 and wild Silcoon victory (Kleavor+7 EXP). No successful Vs. Seeker recharge/rematch or stronger trainer acceptance; no level grant/stat edit. All100 rows preserved.
+
+### Session 29 — authentic Fortree save baseline and guarded branch
+
+- Q003 remains YELLOW: new authentic battery cold Continue on current production de39653e and old private Fortree QA774810da succeeded; two complete structural generations94/95, original byte-identical, no new native Save performed in this session. Party/storage records inspected read-only; no full payload checksum matrix or post-save acceptance claimed. New private QA b91ad0c1 inherits guard41f881b; CI47879786596 pending at observation. Do not restore states across ROMs or mid-SAVING. All100 rows unchanged.
