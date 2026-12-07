@@ -1,0 +1,93 @@
+{
+  "status": "isolated native terrain expansion phase 2; not release",
+  "parent": "363e014e5631233c6df8549d88a8c836f15dd05b",
+  "originalBaselineZeroCollision": 5091,
+  "previousZeroCollision": 5899,
+  "currentZeroCollision": 9736,
+  "geometricTarget": 15273,
+  "totalRawOutdoorCells": 16000,
+  "originalRawOutdoorCells": 9600,
+  "dimensions": {
+    "Northeast": [
+      120,
+      40
+    ],
+    "Southeast": [
+      120,
+      40
+    ]
+  },
+  "reachableNewElevation3Cells": [
+    {
+      "name": "NE meadow",
+      "cells": 1295
+    },
+    {
+      "name": "NE woodland",
+      "cells": 1315
+    },
+    {
+      "name": "SE grassland",
+      "cells": 1209
+    }
+  ],
+  "reciprocalCrossing": {
+    "x": [
+      96,
+      97
+    ],
+    "northY": 39,
+    "southY": 0
+  },
+  "originalCellChangesOnlyIn": {
+    "Northeast": [
+      30,
+      24,
+      39,
+      25
+    ],
+    "Southeast": [
+      70,
+      20,
+      79,
+      21
+    ]
+  },
+  "signs": {
+    "Northeast": [
+      {
+        "x": 56,
+        "y": 17,
+        "script": "NeoReserve_MeadowSign"
+      },
+      {
+        "x": 100,
+        "y": 23,
+        "script": "NeoReserve_WoodlandSign"
+      }
+    ],
+    "Southeast": [
+      {
+        "x": 101,
+        "y": 19,
+        "script": "NeoReserve_GrasslandSign"
+      }
+    ]
+  },
+  "tiles": {
+    "ground": "0x3001",
+    "grass": "0x300d",
+    "sign": "0x3403",
+    "treePattern": [
+      "0x05d4",
+      "0x05d5",
+      "0x05dc",
+      "0x05dd"
+    ]
+  },
+  "notes": [
+    "New meadow, woodland edge and grassland are authored native terrain blockouts, not new encounter tables.",
+    "Existing map identities, connections and event coordinates retained; no new persistent IDs.",
+    "Zero collision counts are a proxy, not actual explorable area. Runtime traversal, encounter behavior, visual polish and gates pending."
+  ]
+}
