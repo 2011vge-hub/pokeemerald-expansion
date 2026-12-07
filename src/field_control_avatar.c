@@ -1395,6 +1395,10 @@ u8 TrySetDiveWarp(void)
     }
     else if (MetatileBehavior_IsDiveable(metatileBehavior) == TRUE)
     {
+        // A failed Ranger qualification must not even stage a descent destination.
+        // Keep the reciprocal underwater escape above independent of certification.
+        if (!IS_FRLG && !IsFieldMoveUnlocked(FIELD_MOVE_DIVE))
+            return 0;
         if (SetDiveWarpDive(x - MAP_OFFSET, y - MAP_OFFSET) == TRUE)
             return 2;
     }
