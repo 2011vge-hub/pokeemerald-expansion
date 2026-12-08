@@ -41,3 +41,9 @@ The gameplay tree at `349a25a0d459b411454c90203cab8c3fed170540` built locally wi
 - Yes launched the normal Level 42 Crawdaunt battle. Running returned control and the next Yes relaunched the battle. On a separate input branch from the same encounter, the campaign's Level 66 Lucario defeated Crawdaunt with Aura Sphere and received 936 EXP. The log and encounter prompt remained accessible afterward.
 - Returned from the victory branch via the wreck passage to the reef at (30,32), then surfaced to Route 124 at the same coordinates. This verifies the first optional story and battle loop, not challenge balance (the lead was overleveled for Crawdaunt), catch or blackout behavior, or release readiness.
 - No production changes, release, or private battery publication. The current at-level balance and a visual hint for the wreck remain follow-up design items.
+
+## Next campaign gate: Remy's Dive trial
+
+Player direction: After Brawly and the existing campaign prerequisites, Remy should battle the player as a Grass-type trainer. Defeating Remy earns the Deepwater Suit and Dive authorization. This is an approved design requirement, not implemented in the previously verified ROM. A maritime rain team with a Ludicolo ace is a roster proposal, not final canon.
+
+Acceptance for a private candidate: no trial before authorization; defeat or decline leaves Dive locked and allows normal retry; win grants the suit and authorization exactly once; cold Continue preserves the win; Route 124 Dive, wreck access, return and safe resurfacing still work; saves with genuinely earned existing Dive retain it. Keep existing badge, story, save and warp protections intact. No public release.
