@@ -124,7 +124,9 @@ SINGLE_BATTLE_TEST("Dual Fang does not repeat a biting move against an immune ta
     } WHEN {
         TURN { MOVE(player, MOVE_THUNDER_FANG); }
     } SCENE {
-        NOT HP_BAR(opponent);
-        NOT MESSAGE("The Pokémon was hit 2 times!");
+        NONE_OF {
+            HP_BAR(opponent);
+            MESSAGE("The Pokémon was hit 2 times!");
+        }
     }
 }
