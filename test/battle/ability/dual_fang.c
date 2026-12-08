@@ -130,3 +130,19 @@ SINGLE_BATTLE_TEST("Dual Fang does not repeat a biting move against an immune ta
         }
     }
 }
+
+SINGLE_BATTLE_TEST("Dual Fang cannot bypass Protect")
+{
+    GIVEN {
+        ASSUME(IsBitingMove(MOVE_BITE));
+        PLAYER(SPECIES_GRIMYENA) { Level(20); Ability(ABILITY_DUAL_FANG); }
+        OPPONENT(SPECIES_WOBBUFFET) { Level(100); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_BITE); MOVE(opponent, MOVE_PROTECT); }
+    } SCENE {
+        NONE_OF {
+            HP_BAR(opponent);
+            MESSAGE("The Pokémon was hit 2 times!");
+        }
+    }
+}
