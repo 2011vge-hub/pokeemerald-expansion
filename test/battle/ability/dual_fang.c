@@ -161,3 +161,19 @@ SINGLE_BATTLE_TEST("Dual Fang does not repeat non-biting Dark moves")
         NOT MESSAGE("The Pokémon was hit 2 times!");
     }
 }
+
+SINGLE_BATTLE_TEST("Dual Fang does not repeat status moves")
+{
+    GIVEN {
+        ASSUME(!IsBitingMove(MOVE_GROWL));
+        PLAYER(SPECIES_GRIMYENA) { Level(20); Ability(ABILITY_DUAL_FANG); }
+        OPPONENT(SPECIES_WOBBUFFET) { Level(100); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_GROWL); }
+    } SCENE {
+        NONE_OF {
+            HP_BAR(opponent);
+            MESSAGE("The Pokémon was hit 2 times!");
+        }
+    }
+}
