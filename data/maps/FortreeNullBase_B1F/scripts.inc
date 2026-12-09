@@ -266,7 +266,7 @@ FortreeNullBase_B1F_PATROLLoss:
 	.string "Our formation broke...$"
 
 FortreeNullBase_B1F_TECH::
-	@ Let the moving patrol finish its current step before the battle lock.
+	@ Stationary sight-triggered trainer: retain selected-object lock pending runtime qualification.
 	lock
 	goto_if_set FLAG_NEO_NULL_B1F_TECH_CLEAR, FortreeNullBase_B1F_Release
 	@ Independent clear flag defeats stale legacy Gym trainer flags.
