@@ -166,6 +166,7 @@ SINGLE_BATTLE_TEST("Dual Fang does not repeat status moves")
 {
     GIVEN {
         ASSUME(!IsBitingMove(MOVE_GROWL));
+        ASSUME_STAT_CHANGE(MOVE_GROWL, attack: -1);
         PLAYER(SPECIES_GRIMYENA) { Level(20); Ability(ABILITY_DUAL_FANG); }
         OPPONENT(SPECIES_WOBBUFFET) { Level(100); }
     } WHEN {
@@ -175,5 +176,7 @@ SINGLE_BATTLE_TEST("Dual Fang does not repeat status moves")
             HP_BAR(opponent);
             MESSAGE("The Pokémon was hit 2 times!");
         }
+    } THEN {
+        EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE - 1);
     }
 }
