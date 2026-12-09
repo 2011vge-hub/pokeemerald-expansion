@@ -146,3 +146,18 @@ SINGLE_BATTLE_TEST("Dual Fang cannot bypass Protect")
         }
     }
 }
+
+SINGLE_BATTLE_TEST("Dual Fang does not repeat non-biting Dark moves")
+{
+    GIVEN {
+        ASSUME(!IsBitingMove(MOVE_KNOCK_OFF));
+        ASSUME(GetMoveStrikeCount(MOVE_KNOCK_OFF) < 2);
+        PLAYER(SPECIES_GRIMYENA) { Level(20); Ability(ABILITY_DUAL_FANG); }
+        OPPONENT(SPECIES_WOBBUFFET) { Level(100); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_KNOCK_OFF); }
+    } SCENE {
+        HP_BAR(opponent);
+        NOT MESSAGE("The Pokémon was hit 2 times!");
+    }
+}
