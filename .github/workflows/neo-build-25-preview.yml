@@ -4,6 +4,7 @@ on:
     branches:
       - neo-emerald/build-25-preview
       - neo-emerald/build-26-production-sprint
+      - neo-emerald/integration-reserve-session23
       - neo-emerald/gameplay-expansion
   workflow_dispatch:
 permissions:
@@ -28,6 +29,13 @@ jobs:
         run: |
           mkdir -p preview-artifact
           python3 neo_emerald/tools/check_trainer_identity_abi.py --csv preview-artifact/TRAINER-REFERENCE-INVENTORY.csv
+      - name: Require native save-slot header regression
+        run: python3 neo_emerald/tools/check_save_slot_headers.py
+      - name: Require native save transition regression
+        run: python3 neo_emerald/tools/check_native_save_transition.py
+      - name: Validate native conservation blockout
+        if: github.ref == 'refs/heads/neo-emerald/integration-reserve-session23' || github.ref == 'refs/heads/neo-emerald/build-26-production-sprint'
+        run: python3 neo_emerald/tools/check_conservation_reserve_blockout.py
       - name: Compile preview ROM
         run: make -j$(nproc) -O all
       - name: Run campaign source and ROM regression checks
@@ -115,7 +123,7 @@ jobs:
             case "$name" in libc.so.*|libm.so.*|libpthread.so.*|libdl.so.*|librt.so.*|ld-linux*) continue;; esac
             cp -L "$path" "qa-emulator/lib/$name"
           done < qa-emulator/DEPENDENCIES.txt
-          cp neo_emerald/tools/gba_input_qa.py qa-emulator/
+          cp neo_emerald/tools/gba_input_qa.py neo_emerald/tools/check_native_save_transition.py qa-emulator/
           python3 -m py_compile qa-emulator/gba_input_qa.py
           LD_LIBRARY_PATH="$PWD/qa-emulator/lib" python3 qa-emulator/gba_input_qa.py \
             --core qa-emulator/mgba_libretro.so --rom qa-rom/Pokemon-Neo-Emerald-Build-26-Experimental.gba \
