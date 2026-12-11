@@ -171,31 +171,41 @@ FortreeNullBase_B3F_GUARDLoss:
 	.string "The detention locks... breached...$"
 
 FortreeNullBase_B3F_Trash::
-	msgbox FortreeNullBase_B3F_TrashText, MSGBOX_SIGN
+	lockall
+	msgbox FortreeNullBase_B3F_TrashText, MSGBOX_DEFAULT
+	releaseall
 	end
 FortreeNullBase_B3F_TrashText:
 	.string "…Gross. Why is it so sticky?!$"
 
 FortreeNullBase_B3F_Bed::
-	msgbox FortreeNullBase_B3F_BedText, MSGBOX_SIGN
+	lockall
+	msgbox FortreeNullBase_B3F_BedText, MSGBOX_DEFAULT
+	releaseall
 	end
 FortreeNullBase_B3F_BedText:
 	.string "…Even the blanket is sticky.$"
 
 FortreeNullBase_B3F_Doll::
-	msgbox FortreeNullBase_B3F_DollText, MSGBOX_NPC
+	lockall
+	msgbox FortreeNullBase_B3F_DollText, MSGBOX_DEFAULT
+	releaseall
 	end
 FortreeNullBase_B3F_DollText:
 	.string "It's sticky, too. …Never mind.$"
 
 FortreeNullBase_B3F_Tray::
-	msgbox FortreeNullBase_B3F_TrayText, MSGBOX_SIGN
+	lockall
+	msgbox FortreeNullBase_B3F_TrayText, MSGBOX_DEFAULT
+	releaseall
 	end
 FortreeNullBase_B3F_TrayText:
 	.string "Why is the underside sticky?$"
 
 FortreeNullBase_B3F_Wall::
-	msgbox FortreeNullBase_B3F_WallText, MSGBOX_SIGN
+	lockall
+	msgbox FortreeNullBase_B3F_WallText, MSGBOX_DEFAULT
+	releaseall
 	end
 FortreeNullBase_B3F_WallText:
 	.string "…How is the WALL sticky?$"
