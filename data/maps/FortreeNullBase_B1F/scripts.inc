@@ -309,7 +309,7 @@ FortreeNullBase_B1F_KEYLoss:
 	.string "Take the card. It won't save you.$"
 
 FortreeNullBase_B1F_WAVE1::
-	lockall
+	lock
 	goto_if_set FLAG_NEO_NULL_B1F_WAVE1, FortreeNullBase_B1F_Release
 	goto_if_unset FLAG_NEO_NULL_B1F_DOOR, FortreeNullBase_B1F_Release
 	@ Independent clear flag defeats stale legacy Gym trainer flags.
@@ -333,7 +333,7 @@ FortreeNullBase_B1F_WAVE1Loss:
 	.string "First checkpoint lost...$"
 
 FortreeNullBase_B1F_WAVE2::
-	lockall
+	lock
 	goto_if_set FLAG_NEO_NULL_B1F_WAVE2, FortreeNullBase_B1F_Release
 	goto_if_unset FLAG_NEO_NULL_B1F_DOOR, FortreeNullBase_B1F_Release
 	goto_if_unset FLAG_NEO_NULL_B1F_WAVE1, FortreeNullBase_B1F_Release
