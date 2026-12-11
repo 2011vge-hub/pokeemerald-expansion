@@ -287,7 +287,8 @@ FortreeNullBase_B1F_TECHLoss:
 	.string "The circuit's compromised...$"
 
 FortreeNullBase_B1F_KEY::
-	lockall
+	@ Match selected-object locking used by the preceding patrol encounters.
+	lock
 	goto_if_set FLAG_NEO_NULL_B1F_KEY, FortreeNullBase_B1F_Release
 	@ Independent clear flag defeats stale legacy Gym trainer flags.
 	cleartrainerflag TRAINER_NEO_NULL_B1F_KEY
