@@ -63,7 +63,7 @@ FortreeNullBase_B3F_BIRCH::
 	end
 
 FortreeNullBase_B3F_STAN::
-	lockall
+	lock
 	faceplayer
 	goto_if_unset FLAG_NEO_NULL_B3F_GUARD, FortreeNullBase_B3F_Release
 	goto_if_set FLAG_NEO_NULL_STAN_CLEAR, FortreeNullBase_B3F_StanAfter
@@ -148,7 +148,7 @@ FortreeNullBase_B3F_NeedTwo:
 	.string "Two healthy POKéMON are required.\nRetreat if you must.$"
 
 FortreeNullBase_B3F_GUARD::
-	lockall
+	lock
 	goto_if_set FLAG_NEO_NULL_B3F_GUARD, FortreeNullBase_B3F_Release
 	special HasEnoughMonsForDoubleBattle
 	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, FortreeNullBase_B3F_TooFew
