@@ -18,7 +18,8 @@ REQUIRED = (
 )
 
 def validate(source):
-    names = re.findall(r'SINGLE_BATTLE_TEST\("([^"]+)"\)', source)
+    source = re.sub(r'//[^\n]*|/\*[\s\S]*?\*/', '', source)
+    names = re.findall(r'\bSINGLE_BATTLE_TEST\s*\(\s*"([^"]+)"\s*\)', source)
     return [name for name in REQUIRED if names.count(name) != 1]
 
 if __name__ == "__main__":
