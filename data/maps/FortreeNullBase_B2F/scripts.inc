@@ -126,7 +126,7 @@ FortreeNullBase_B2F_PATROLLoss:
 	.string "The security line has fallen...$"
 
 FortreeNullBase_B2F_KEY::
-	lockall
+	lock
 	goto_if_set FLAG_NEO_NULL_B2F_KEY, FortreeNullBase_B2F_Release
 	cleartrainerflag TRAINER_NEO_NULL_B2F_KEY
 	trainerbattle LOCALID_FORTREE_NULL_B2F_KEY, TRAINER_NEO_NULL_B2F_KEY, FortreeNullBase_B2F_KEYIntro, FortreeNullBase_B2F_KEYLoss, FortreeNullBase_B2F_KEYVictory, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FALSE
@@ -146,7 +146,7 @@ FortreeNullBase_B2F_KEYLoss:
 	.string "The security line has fallen...$"
 
 FortreeNullBase_B2F_WAVE1::
-	lockall
+	lock
 	goto_if_set FLAG_NEO_NULL_B2F_WAVE1, FortreeNullBase_B2F_Release
 	goto_if_unset FLAG_NEO_NULL_B2F_DOOR, FortreeNullBase_B2F_Release
 	special HasEnoughMonsForDoubleBattle
@@ -169,7 +169,7 @@ FortreeNullBase_B2F_WAVE1Loss:
 	.string "The security line has fallen...$"
 
 FortreeNullBase_B2F_WAVE2::
-	lockall
+	lock
 	goto_if_set FLAG_NEO_NULL_B2F_WAVE2, FortreeNullBase_B2F_Release
 	goto_if_unset FLAG_NEO_NULL_B2F_DOOR, FortreeNullBase_B2F_Release
 	goto_if_unset FLAG_NEO_NULL_B2F_WAVE1, FortreeNullBase_B2F_Release
