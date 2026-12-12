@@ -18,6 +18,15 @@ class ReconciliationGuardTests(unittest.TestCase):
     def test_duplicate_case(self):
         self.assertEqual(validate(self.source + "\n" + self.source.splitlines()[0]), [REQUIRED[0]])
 
+    def test_commented_case_not_counted(self):
+        first, rest = self.source.split("\n", 1)
+        for comment in ("// " + first, "/* " + first + " */"):
+            with self.subTest(comment=comment):
+                self.assertEqual(validate(comment + "\n" + rest), [REQUIRED[0]])
+
+    def test_whitespace_allowed(self):
+        self.assertEqual(validate(self.source.replace('TEST("', 'TEST (\n "')), [])
+
     def test_unrelated_case_allowed(self):
         self.assertEqual(validate(self.source + '\nSINGLE_BATTLE_TEST("Unrelated")'), [])
 
