@@ -19,3 +19,11 @@ Production inspected: 32b316b1d010dacbb1e92eceda5c4e4a5515002f. Gameplay and pro
 - Preserve W001–W010 and all 252 tracker objectives; no GREEN on this audit.
 
 Branch reconciliation remains pending (22 production-only commits, 9 gameplay-only at inspection). No gameplay or persistent changes in this audit.
+
+## 2026-12-12 source requalification
+Production eed5715f819561e60a77e38b995a2bd9c7cb5d4c; gameplay comparison before this update: 24 ahead, 53 behind, seven divergent files. All five audited headers still match both branches and the historical blob hashes above.
+
+- `src/data/pokemon/species_info/gen_3_families.h` (5534cd70bfeddeef5dd3a8ca53f737a1709fe8b9): Mightyena evolves at level 38 into Grimyena.
+- Grimyena stats HP/Atk/Def/SpA/SpD/Spe: 75/125/75/70/85/100 (BST 530); Dark/Fire; all three ability slots Dual Fang. Front/back, normal/shiny palettes, icon, overworld and cry explicitly reuse Mightyena. Native original art is therefore not qualified, even if approved art exists elsewhere.
+- `src/data/pokemon/form_change_tables.h` (3e1d3b710da52ed99758bff7f3654568a5cdab69) and `src/data/pokemon/form_species_tables.h` (44f0f60ee8498ba3dd15433e9f7d9bef4ac66571) on gameplay contain no explicit Grimyena, Breloom or Walrein references. Generated or alternative tables and reward scripts remain to be inspected.
+- Acceptance: retain existing IDs and reward behavior; resolve original art bindings, cry and dex registration; establish stone registration and form mapping before testing earned acquisition, full-bag retry, duplicate prevention, player/trainer activation and reversion, and old battery-save persistence. No runtime or compiled evidence in this update. No objective promotion.
