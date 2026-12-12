@@ -105,8 +105,11 @@ jobs:
           path: qa-rom
       - name: Install input-capable mGBA libretro core
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libretro-mgba
+          # Use the runner's signed Ubuntu archive only; unrelated third-party feeds can fail independently.
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          apt_sources=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_sources[@]}" update
+          sudo apt-get "${apt_sources[@]}" install -y --no-install-recommends libretro-mgba
       - name: Bundle core and run real ROM frame replay (no private save)
         shell: bash
         run: |
