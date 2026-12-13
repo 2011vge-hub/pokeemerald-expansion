@@ -41,6 +41,17 @@ class ReconciliationGuardTests(unittest.TestCase):
                     [name],
                 )
 
+    def test_multiple_missing_cases(self):
+        missing = (REQUIRED[0], REQUIRED[-1])
+        source = "\n".join(
+            line for line in self.source.splitlines()
+            if not any(f'"{name}"' in line for name in missing)
+        )
+        self.assertEqual(validate(source), list(missing))
+
+    def test_empty_source_reports_all_required_cases(self):
+        self.assertEqual(validate(""), list(REQUIRED))
+
     def test_unrelated_case_allowed(self):
         self.assertEqual(validate(self.source + '\nSINGLE_BATTLE_TEST("Unrelated")'), [])
 
