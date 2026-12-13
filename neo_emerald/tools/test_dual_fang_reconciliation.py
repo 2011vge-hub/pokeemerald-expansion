@@ -27,6 +27,20 @@ class ReconciliationGuardTests(unittest.TestCase):
     def test_whitespace_allowed(self):
         self.assertEqual(validate(self.source.replace('TEST("', 'TEST (\n "')), [])
 
+    def test_every_required_case_is_independently_required(self):
+        for name in REQUIRED:
+            with self.subTest(name=name):
+                declaration = f'SINGLE_BATTLE_TEST("{name}")'
+                self.assertEqual(validate(self.source.replace(declaration, "")), [name])
+
+    def test_every_required_case_rejects_duplicates(self):
+        for name in REQUIRED:
+            with self.subTest(name=name):
+                self.assertEqual(
+                    validate(self.source + f'\nSINGLE_BATTLE_TEST("{name}")'),
+                    [name],
+                )
+
     def test_unrelated_case_allowed(self):
         self.assertEqual(validate(self.source + '\nSINGLE_BATTLE_TEST("Unrelated")'), [])
 
