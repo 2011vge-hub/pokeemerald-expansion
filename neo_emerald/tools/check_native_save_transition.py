@@ -48,6 +48,57 @@ def verify(before, after, settled):
             'stable_sha256': hashlib.sha256(after).hexdigest()}
 
 
+def verify_bootstrap(before, after, settled):
+    """Explicit first-save mode; never relax established-save validation."""
+    if any(len(x) != SIZE for x in (before, after, settled)):
+        raise ValueError('expected 128 KiB native save')
+    if before != b'\xff' * SIZE:
+        raise ValueError('initial battery is not fully erased')
+    valid = []
+    for slot in range(2):
+        block = after[slot * SLOT:(slot + 1) * SLOT]
+        if block == b'\xff' * SLOT:
+            continue
+        rows = [struct.unpack_from('<HHII', block, (i + 1) * SECTOR - 12)
+                for i in range(14)]
+        if {r[0] for r in rows} != set(range(14)) or any(
+                r[2] != SIGNATURE or r[3] != 1 for r in rows):
+            raise ValueError('invalid first generation')
+        valid.append(slot)
+    if len(valid) != 1 or after != settled:
+        raise ValueError('expected one stable first generation')
+    return {'slot': valid[0], 'stable_sha256': hashlib.sha256(after).hexdigest()}
+
+
+def bootstrap_self_test():
+    blank = b'\xff' * SIZE
+    def fixture(slot):
+        data = bytearray(blank)
+        for i in range(14):
+            struct.pack_into('<HHII', data, slot * SLOT + (i + 1) * SECTOR - 12,
+                             i, 0, SIGNATURE, 1)
+        return bytes(data)
+    for slot in range(2):
+        good = fixture(slot)
+        assert verify_bootstrap(blank, good, good)['slot'] == slot
+    good = fixture(1)
+    dirty = bytearray(blank)
+    dirty[2 * SLOT] = 0
+    bad = bytearray(good)
+    bad[SLOT + SECTOR - 12] = 99
+    duplicate = fixture(0)[:SLOT] + good[SLOT:]
+    for a, b, c in ((dirty, good, good), (blank, duplicate, duplicate),
+                    (blank, bad, bad), (blank, good, blank),
+                    (good, good, good), (blank, blank, blank),
+                    (blank, good[:-1], good[:-1])):
+        try:
+            verify_bootstrap(a, b, c)
+        except ValueError:
+            continue
+        raise AssertionError('invalid bootstrap accepted')
+    print('PASS: first generation, both slots, seven negative cases')
+
+
 def self_test():
     def make(a, b):
         data = bytearray(SIZE)
@@ -74,16 +125,18 @@ def self_test():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--bootstrap', action='store_true')
     p.add_argument('--before', type=Path)
     p.add_argument('--after', type=Path)
     p.add_argument('--settled', type=Path)
     args = p.parse_args()
     if not any((args.before, args.after, args.settled)):
         self_test()
+        bootstrap_self_test()
         return
     if not all((args.before, args.after, args.settled)):
         p.error('provide all three battery snapshots')
-    print(json.dumps(verify(args.before.read_bytes(), args.after.read_bytes(), args.settled.read_bytes()), indent=2))
+    print(json.dumps((verify_bootstrap if args.bootstrap else verify)(args.before.read_bytes(), args.after.read_bytes(), args.settled.read_bytes()), indent=2))
 
 
 if __name__ == '__main__':
