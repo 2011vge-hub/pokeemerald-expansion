@@ -54,6 +54,8 @@ def verify_bootstrap(before, after, settled):
         raise ValueError('expected 128 KiB native save')
     if before != b'\xff' * SIZE:
         raise ValueError('initial battery is not fully erased')
+    if after[2 * SLOT:] != before[2 * SLOT:]:
+        raise ValueError('auxiliary region changed during first save')
     valid = []
     for slot in range(2):
         block = after[slot * SLOT:(slot + 1) * SLOT]
@@ -87,7 +89,10 @@ def bootstrap_self_test():
     bad = bytearray(good)
     bad[SLOT + SECTOR - 12] = 99
     duplicate = fixture(0)[:SLOT] + good[SLOT:]
-    for a, b, c in ((dirty, good, good), (blank, duplicate, duplicate),
+    dirty_after = bytearray(good)
+    dirty_after[2 * SLOT] = 0
+    for a, b, c in ((blank, dirty_after, dirty_after),
+                    (dirty, good, good), (blank, duplicate, duplicate),
                     (blank, bad, bad), (blank, good, blank),
                     (good, good, good), (blank, blank, blank),
                     (blank, good[:-1], good[:-1])):
@@ -96,7 +101,7 @@ def bootstrap_self_test():
         except ValueError:
             continue
         raise AssertionError('invalid bootstrap accepted')
-    print('PASS: first generation, both slots, seven negative cases')
+    print('PASS: first generation, both slots, eight negative cases')
 
 
 def self_test():
