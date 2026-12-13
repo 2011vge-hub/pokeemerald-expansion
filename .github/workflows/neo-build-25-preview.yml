@@ -41,6 +41,11 @@ jobs:
         run: |
           python3 neo_emerald/tools/check_dual_fang_reconciliation.py
           python3 -m unittest discover -s neo_emerald/tools -p test_dual_fang_reconciliation.py
+      - name: Require Grimyena base registration and unit tests
+        if: github.ref == 'refs/heads/neo-emerald/gameplay-expansion'
+        run: |
+          python3 neo_emerald/tools/check_grimyena_base_registration.py
+          python3 -m unittest discover -s neo_emerald/tools -p test_grimyena_base_registration.py
       - name: Compile preview ROM
         run: make -j$(nproc) -O all
       - name: Run campaign source and ROM regression checks
