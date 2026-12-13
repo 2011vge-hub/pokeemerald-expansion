@@ -85,6 +85,15 @@ AI_SINGLE_BATTLE_TEST("Neo Fortree trainer identity survives native battle victo
             SetTrainerFlag(id);
         EXPECT(!lossRecorded);
         EXPECT(retained);
+
+        // Replaying the victory callback must retain the same trainer identity.
+        SetTrainerFlag(id);
+        TryRecordTrainerBattleVictory(B_OUTCOME_WON);
+        bool8 replayRetained = HasTrainerBeenFought(id);
+        ClearTrainerFlag(id);
+        if (old)
+            SetTrainerFlag(id);
+        EXPECT(replayRetained);
     }
 }
 
