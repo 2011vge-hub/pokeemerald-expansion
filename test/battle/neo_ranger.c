@@ -94,6 +94,27 @@ AI_SINGLE_BATTLE_TEST("Neo Fortree trainer identity survives native battle victo
         if (old)
             SetTrainerFlag(id);
         EXPECT(replayRetained);
+
+        // A stale secondary identity must neither gain nor lose credit in
+        // this single-opponent battle, even when the victory callback repeats.
+        u16 secondary = TRAINER_NEO_NULL_ENTRY_GUARD2;
+        bool8 oldSecondary = HasTrainerBeenFought(secondary);
+        TRAINER_BATTLE_PARAM.opponentB = secondary;
+        ClearTrainerFlag(secondary);
+        TryRecordTrainerBattleVictory(B_OUTCOME_WON);
+        bool8 falseCredit = HasTrainerBeenFought(secondary);
+        SetTrainerFlag(secondary);
+        TryRecordTrainerBattleVictory(B_OUTCOME_WON);
+        bool8 secondaryRetained = HasTrainerBeenFought(secondary);
+        ClearTrainerFlag(secondary);
+        if (oldSecondary)
+            SetTrainerFlag(secondary);
+        TRAINER_BATTLE_PARAM.opponentB = TRAINER_NONE;
+        ClearTrainerFlag(id);
+        if (old)
+            SetTrainerFlag(id);
+        EXPECT(!falseCredit);
+        EXPECT(secondaryRetained);
     }
 }
 
