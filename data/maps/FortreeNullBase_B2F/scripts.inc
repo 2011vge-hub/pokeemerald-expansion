@@ -13,6 +13,8 @@ FortreeNullBase_B2F_Transition:
 	end
 
 FortreeNullBase_B2F_Restore:
+	setvar VAR_TEMP_2, 0
+	setvar VAR_TEMP_3, 0
 	@ Green directory screen on the original wall by the return stair.
 	setmetatile 7, 1, 0x2D6, TRUE
 	call_if_unset FLAG_NEO_NULL_B2F_DOOR, FortreeNullBase_B2F_CloseGate
