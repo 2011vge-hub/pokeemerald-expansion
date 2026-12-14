@@ -17,6 +17,8 @@ FortreeNullBase_B2F_Restore:
 	setmetatile 7, 1, 0x2D6, TRUE
 	call_if_unset FLAG_NEO_NULL_B2F_DOOR, FortreeNullBase_B2F_CloseGate
 	call_if_set FLAG_NEO_NULL_B2F_DOOR, FortreeNullBase_B2F_OpenGate
+	setvar VAR_TEMP_2, 0
+	setvar VAR_TEMP_3, 0
 	call_if_set FLAG_NEO_NULL_B2F_WAVE1, FortreeNullBase_B2F_Wave1Done
 	call_if_set FLAG_NEO_NULL_B2F_WAVE2, FortreeNullBase_B2F_Wave2Done
 	call FortreeNullBase_B2F_UpdateStair
