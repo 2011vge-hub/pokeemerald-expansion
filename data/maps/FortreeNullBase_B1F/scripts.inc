@@ -23,6 +23,8 @@ FortreeNullBase_B1F_ApplyCircuits:
 	call_if_set FLAG_NEO_NULL_B1F_GREEN, FortreeNullBase_B1F_OpenGreen
 	call_if_unset FLAG_NEO_NULL_B1F_DOOR, FortreeNullBase_B1F_CloseGate
 	call_if_set FLAG_NEO_NULL_B1F_DOOR, FortreeNullBase_B1F_OpenGate
+	setvar VAR_TEMP_4, 0
+	setvar VAR_TEMP_5, 0
 	call_if_set FLAG_NEO_NULL_B1F_WAVE1, FortreeNullBase_B1F_Wave1Done
 	call_if_set FLAG_NEO_NULL_B1F_WAVE2, FortreeNullBase_B1F_Wave2Done
 	call FortreeNullBase_B1F_UpdateStair
@@ -49,6 +51,7 @@ FortreeNullBase_B1F_EventScript_GreenButton::
 	end
 
 FortreeNullBase_B1F_CloseBlue:
+	setvar VAR_TEMP_1, 0
 	setmetatile 23, 34, METATILE_BikeShop_Barrier_Blue_Top, TRUE
 	setmetatile 23, 35, METATILE_BikeShop_Barrier_Blue_TopMid, TRUE
 	setmetatile 23, 36, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE
@@ -90,6 +93,7 @@ FortreeNullBase_B1F_OpenBlue:
 	return
 
 FortreeNullBase_B1F_CloseGreen:
+	setvar VAR_TEMP_2, 0
 	setmetatile 37, 33, METATILE_BikeShop_Barrier_Green_Top, TRUE
 	setmetatile 37, 34, METATILE_BikeShop_Barrier_Green_TopMid, TRUE
 	setmetatile 37, 35, METATILE_BikeShop_Barrier_Green_BottomMid, TRUE
@@ -137,6 +141,7 @@ FortreeNullBase_B1F_OpenGreen:
 	return
 
 FortreeNullBase_B1F_CloseGate:
+	setvar VAR_TEMP_3, 0
 	setmetatile 30, 5, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE
 	return
 
