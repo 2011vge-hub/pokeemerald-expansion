@@ -271,8 +271,9 @@ Route104_MrBrineysHouse_Text_FinalGearIssued:
 	.string "BOOSTER and RANGER FLOODLIGHT!$"
 
 Route104_MrBrineysHouse_Text_FinalGearUse:
-	.string "Press A facing a waterfall\n"
-	.string "to use the HYDRO BOOSTER.\p"
+	.string "Surf to the base of a waterfall.\n"
+	.string "Face north and press A to use\l"
+	.string "the HYDRO BOOSTER.\p"
 	.string "In a dark cave, face an empty\n"
 	.string "spot and press A for the\l"
 	.string "RANGER FLOODLIGHT.\p"
