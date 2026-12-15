@@ -679,6 +679,99 @@ static u8 PickWildMonNature(enum Species species)
     return GetSynchronizedNature(WILDMON_ORIGIN, species);
 }
 
+// Local post-League anomalies, not changes to global species data.
+bool32 IsNeoDreamAnomalyArea(void)
+{
+#if !IS_FRLG
+    if (!FlagGet(FLAG_SYS_GAME_CLEAR))
+        return FALSE;
+    switch ((gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum)
+    {
+    case MAP_ROUTE114:
+    case MAP_ROUTE115:
+    case MAP_METEOR_FALLS_1F_1R:
+    case MAP_METEOR_FALLS_1F_2R:
+    case MAP_METEOR_FALLS_B1F_1R:
+    case MAP_METEOR_FALLS_B1F_2R:
+        return TRUE;
+    }
+#endif
+    return FALSE;
+}
+
+// Encounter-specific moves and levels, never global learnset changes.
+// The post-League dream corridor uses a complete replacement encounter pool.
+static bool32 TryNeoDreamEncounter(bool32 aquatic, u8 flags, enum Species *species)
+{
+#if !IS_FRLG
+    u32 roll;
+    u8 level = 100;
+    enum Move moves[MAX_MON_MOVES] = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE};
+    if (!IsNeoDreamAnomalyArea())
+        return FALSE;
+    roll = Random() % 100;
+    // Land: Magikarp 15%, Caterpie 20%; aquatic: Magikarp 20%, Caterpie 15%.
+    // Both habitats share the remaining 65%.
+    if (roll < (aquatic ? 20 : 15))
+    {
+        *species = SPECIES_MAGIKARP;
+        moves[0] = MOVE_HYDRO_CANNON;
+        moves[1] = MOVE_HYPER_BEAM;
+        moves[2] = MOVE_SPLASH;
+        moves[3] = MOVE_BOUNCE;
+    }
+    else if (roll < 35)
+    {
+        *species = SPECIES_CATERPIE;
+        moves[0] = MOVE_DRAGON_ASCENT;
+        moves[1] = MOVE_TACKLE;
+    }
+    else if (roll < 50)
+    {
+        *species = SPECIES_ABRA;
+        moves[0] = MOVE_TELEPORT;
+    }
+    else if (roll < 65)
+    {
+        *species = SPECIES_SNORLAX;
+        level = 5;
+        moves[0] = MOVE_REST;
+        moves[1] = MOVE_SLEEP_TALK;
+        moves[2] = MOVE_DREAM_EATER;
+        moves[3] = MOVE_YAWN;
+    }
+    else if (roll < 80)
+    {
+        *species = SPECIES_DITTO;
+        moves[0] = MOVE_TRANSFORM;
+    }
+    else if (roll < 90)
+    {
+        *species = SPECIES_DUNSPARCE;
+        moves[0] = MOVE_ROAR_OF_TIME;
+    }
+    else
+    {
+        *species = SPECIES_JIGGLYPUFF;
+        level = 85;
+        moves[0] = MOVE_DARK_VOID;
+        moves[1] = MOVE_NIGHTMARE;
+        moves[2] = MOVE_DREAM_EATER;
+        moves[3] = MOVE_SING;
+    }
+    if ((flags & WILD_CHECK_REPEL) && !IsWildLevelAllowedByRepel(level))
+        return FALSE;
+    if ((flags & WILD_CHECK_KEEN_EYE) && !IsAbilityAllowingEncounter(level))
+        return FALSE;
+    CreateWildMon(*species, level);
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][0], moves[i], i);
+    return TRUE;
+#else
+    return FALSE;
+#endif
+}
+
 void CreateWildMon(enum Species species, u8 level)
 {
     ZeroEnemyPartyMons();
@@ -697,6 +790,11 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
 {
     u8 wildMonIndex = 0;
     u8 level;
+    enum Species anomalySpecies;
+
+    // A repelled anomaly must not fall back to a vanilla encounter.
+    if (IsNeoDreamAnomalyArea())
+        return TryNeoDreamEncounter(area == WILD_AREA_WATER || area == WILD_AREA_FISHING, flags, &anomalySpecies);
 
     switch (area)
     {
@@ -758,6 +856,8 @@ static u16 GenerateFishingWildMon(const struct WildPokemonInfo *wildMonInfo, u8 
     u8 level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, WILD_AREA_FISHING);
 
     UpdateChainFishingStreak();
+    if (TryNeoDreamEncounter(TRUE, 0, &wildMonSpecies))
+        return wildMonSpecies;
     CreateWildMon(wildMonSpecies, level);
     return wildMonSpecies;
 }
@@ -890,7 +990,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
             else if (WildEncounterCheck(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo->encounterRate, FALSE) != TRUE)
                 return FALSE;
 
-            if (TryStartRoamerEncounter())
+            if (!IsNeoDreamAnomalyArea() && TryStartRoamerEncounter())
             {
                 roamer = &gSaveBlock1Ptr->roamer[gEncounteredRoamerIndex];
                 if (!IsWildLevelAllowedByRepel(roamer->level))
@@ -901,7 +1001,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
             }
             else
             {
-                if (DoMassOutbreakEncounterTest() == TRUE && SetUpMassOutbreakEncounter(WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE) == TRUE)
+                if (!IsNeoDreamAnomalyArea() && DoMassOutbreakEncounterTest() == TRUE && SetUpMassOutbreakEncounter(WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE) == TRUE)
                 {
                     BattleSetup_StartWildBattle();
                     return TRUE;
@@ -941,7 +1041,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
             else if (WildEncounterCheck(gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo->encounterRate, FALSE) != TRUE)
                 return FALSE;
 
-            if (TryStartRoamerEncounter())
+            if (!IsNeoDreamAnomalyArea() && TryStartRoamerEncounter())
             {
                 roamer = &gSaveBlock1Ptr->roamer[gEncounteredRoamerIndex];
                 if (!IsWildLevelAllowedByRepel(roamer->level))
@@ -1063,13 +1163,13 @@ bool8 SweetScentWildEncounter(void)
             if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo == NULL)
                 return FALSE;
 
-            if (TryStartRoamerEncounter())
+            if (!IsNeoDreamAnomalyArea() && TryStartRoamerEncounter())
             {
                 BattleSetup_StartRoamerBattle();
                 return TRUE;
             }
 
-            if (DoMassOutbreakEncounterTest() == TRUE)
+            if (!IsNeoDreamAnomalyArea() && DoMassOutbreakEncounterTest() == TRUE)
                 SetUpMassOutbreakEncounter(0);
             else
                 TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo, WILD_AREA_LAND, 0);
@@ -1086,7 +1186,7 @@ bool8 SweetScentWildEncounter(void)
             if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo == NULL)
                 return FALSE;
 
-            if (TryStartRoamerEncounter())
+            if (!IsNeoDreamAnomalyArea() && TryStartRoamerEncounter())
             {
                 BattleSetup_StartRoamerBattle();
                 return TRUE;
@@ -1369,6 +1469,8 @@ bool8 TryDoDoubleWildBattle(void)
     if (FollowerNPCIsBattlePartner() && FNPC_FLAG_PARTNER_WILD_BATTLES != 0
      && (FNPC_FLAG_PARTNER_WILD_BATTLES == FNPC_ALWAYS || FlagGet(FNPC_FLAG_PARTNER_WILD_BATTLES)) && FNPC_NPC_FOLLOWER_WILD_BATTLE_VS_2 == TRUE)
         return TRUE;
+    else if (IsNeoDreamAnomalyArea())
+        return FALSE;
     else if (FlagGet(WE_FLAG_FORCE_DOUBLE_WILD))
         return TRUE;
     else if (RandomPercentage(RNG_NONE, WE_DOUBLE_WILD_CHANCE))
