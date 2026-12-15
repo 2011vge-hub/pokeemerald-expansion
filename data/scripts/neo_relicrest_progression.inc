@@ -433,7 +433,7 @@ Relicrest_BazaarRareBerriesText:
 	.string "I'm NAHLA, a desert botanist.\n"
 	.string "Rare berries thrive in the shade.$"
 	.align 2
-Relicrest_BazaarRareBerriesStock:
+Relicrest_BazaarRareBerriesStock::
 	.2byte ITEM_LUM_BERRY
 	.2byte ITEM_LEPPA_BERRY
 	.2byte ITEM_SHUCA_BERRY
