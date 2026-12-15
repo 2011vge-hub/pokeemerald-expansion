@@ -370,17 +370,54 @@ static u32 ChooseWildMonIndex_Fishing(u8 rod)
     return wildMonIndex;
 }
 
+// The investigation opens after the League. Keep the original encounter
+// levels on earlier visits and do not change the corridor's species or rates.
+static u8 NeoPostLeagueLandEncounterLevelFloor(enum WildPokemonArea area)
+{
+#if !IS_FRLG
+    if (area == WILD_AREA_LAND && FlagGet(FLAG_SYS_GAME_CLEAR))
+    {
+        u16 map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+        switch (map)
+        {
+        case MAP_ROUTE113:
+            return 64;
+        case MAP_ROUTE114:
+            return 66;
+        case MAP_METEOR_FALLS_1F_1R:
+            return 68;
+        case MAP_METEOR_FALLS_1F_2R:
+        case MAP_METEOR_FALLS_B1F_1R:
+        case MAP_METEOR_FALLS_B1F_2R:
+        case MAP_METEOR_FALLS_STEVENS_CAVE:
+            return 70;
+        }
+    }
+#else
+    (void)area;
+#endif
+    return 0;
+}
+
 u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area)
 {
     u8 min;
     u8 max;
     u8 range;
     u8 rand;
+    u8 levelFloor = NeoPostLeagueLandEncounterLevelFloor(area);
+    bool32 scale = levelFloor != 0 && wildPokemon[wildMonIndex].minLevel < levelFloor
+                 && wildPokemon[wildMonIndex].maxLevel < levelFloor;
 
     if (LURE_STEP_COUNT == 0)
     {
         // Make sure minimum level is less than maximum level
-        if (wildPokemon[wildMonIndex].maxLevel >= wildPokemon[wildMonIndex].minLevel)
+        if (scale)
+        {
+            min = levelFloor;
+            max = levelFloor + 4;
+        }
+        else if (wildPokemon[wildMonIndex].maxLevel >= wildPokemon[wildMonIndex].minLevel)
         {
             min = wildPokemon[wildMonIndex].minLevel;
             max = wildPokemon[wildMonIndex].maxLevel;
@@ -412,6 +449,8 @@ u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, en
     {
         // Looks for the max level of all slots that share the same species as the selected slot.
         max = GetMaxLevelOfSpeciesInWildTable(wildPokemon, wildPokemon[wildMonIndex].species, area);
+        if (scale && max < levelFloor + 4)
+            max = levelFloor + 4;
         if (max > 0)
             return max + 1;
         else // Failsafe
