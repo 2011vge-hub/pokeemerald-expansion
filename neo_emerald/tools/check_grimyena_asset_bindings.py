@@ -15,6 +15,11 @@ def unresolved(source):
         value = re.search(r"\." + field + r"\s*=\s*([A-Za-z0-9_]+)", block)
         if not value or "mightyena" in value.group(1).lower() or value.group(1) == "NATIONAL_DEX_NONE":
             issues.append(field)
+    # Macro-based assets are not covered by the designated initializer checks.
+    for macro, label in (("FOOTPRINT", "footprint"), ("OVERWORLD", "overworld")):
+        binding = re.search(r"\b" + macro + r"\s*\(([^)]*)\)", block)
+        if not binding or "mightyena" in binding.group(1).lower():
+            issues.append(label)
     return issues
 
 if __name__ == "__main__":
