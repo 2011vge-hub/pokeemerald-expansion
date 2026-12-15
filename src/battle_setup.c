@@ -6,6 +6,7 @@
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
+#include "wild_encounter.h"
 #include "battle_special.h"
 #include "battle_partner.h"
 #include "battle_tower.h"
@@ -539,6 +540,14 @@ void BattleSetup_StartMultiBattle(void)
 void BattleSetup_StartBattlePikeWildBattle(void)
 {
     DoBattlePikeWildBattle();
+}
+
+// Random wild encounters only; scripted legendaries retain normal rewards.
+bool32 IsNeoDreamRandomWildBattle(void)
+{
+    return !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_SAFARI | BATTLE_TYPE_GHOST))
+        && gMain.savedCallback == CB2_EndWildBattle
+        && IsNeoDreamAnomalyArea();
 }
 
 static void DoStandardWildBattle(bool32 isDouble)
