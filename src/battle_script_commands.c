@@ -2099,6 +2099,8 @@ FEATURE_FLAG_ASSERT(I_EXP_SHARE_FLAG, YouNeedToSetTheExpShareFlagToAnUnusedFlag)
 
 static bool32 BattleTypeAllowsExp(void)
 {
+    if (IsNeoDreamRandomWildBattle())
+        return FALSE;
     if (RECORDED_WILD_BATTLE)
         return TRUE;
     else if (gBattleTypeFlags &
@@ -8054,6 +8056,10 @@ static u32 ComputeCaptureOdds(u32 wildMonBattler, u32 playerBattler)
         catchRate = gBattleStruct->safariCatchFactor * 1275 / 100;
     else
         catchRate = GetBattleMonCatchRate(battleMon);
+
+    // The tiny dream Snorlax is intentionally easy to catch.
+    if (IsNeoDreamRandomWildBattle() && battleMon->species == SPECIES_SNORLAX && battleMon->level == 5)
+        catchRate = 255;
 
     catchRate += ball.flatBonus;
     if (catchRate <= 0)
