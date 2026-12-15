@@ -256,6 +256,7 @@ Route104_MrBrineysHouse_NeoFinalGear:
 
 Route104_MrBrineysHouse_NeoRetired:
 	msgbox Route104_MrBrineysHouse_Text_Retired, MSGBOX_DEFAULT
+	msgbox Route104_MrBrineysHouse_Text_FinalGearUse, MSGBOX_DEFAULT
 	release
 	end
 
@@ -270,10 +271,13 @@ Route104_MrBrineysHouse_Text_FinalGearIssued:
 	.string "BOOSTER and RANGER FLOODLIGHT!$"
 
 Route104_MrBrineysHouse_Text_FinalGearUse:
-	.string "Use the BOOSTER at waterfalls.\n"
-	.string "The FLOODLIGHT lights dark caves.\p"
-	.string "You don't need a POKéMON to carry\n"
-	.string "these moves for you.$"
+	.string "Press A facing a waterfall\n"
+	.string "to use the HYDRO BOOSTER.\p"
+	.string "In a dark cave, face an empty\n"
+	.string "spot and press A for the\l"
+	.string "RANGER FLOODLIGHT.\p"
+	.string "No POKéMON needs to learn\n"
+	.string "a move for either one.$"
 
 Route104_MrBrineysHouse_Text_Retired:
 	.string "BRINEY: The sea is in your hands\n"
