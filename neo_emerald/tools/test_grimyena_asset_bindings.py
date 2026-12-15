@@ -42,6 +42,18 @@ class AssetBindingTests(unittest.TestCase):
     def test_unrelated_macro_assets(self):
         self.assertEqual(unresolved(fixture("Poochyena", "Poochyena")), ["footprint", "overworld"])
 
+    def test_commented_designated_fields(self):
+        for field in FIELDS:
+            with self.subTest(field=field):
+                binding = f".{field} = GrimyenaAsset,"
+                for comment in (f"// {binding}", f"/* {binding} */"):
+                    self.assertEqual(unresolved(fixture().replace(binding, comment)), [field])
+
+    def test_commented_macros(self):
+        source = fixture().replace("FOOTPRINT(Grimyena)", "/* FOOTPRINT(Grimyena) */")
+        source = source.replace("OVERWORLD(Grimyena)", "// OVERWORLD(Grimyena)")
+        self.assertEqual(unresolved(source), ["footprint", "overworld"])
+
     def test_missing_species(self):
         with self.assertRaises(ValueError):
             unresolved("[SPECIES_OTHER] = {}")
