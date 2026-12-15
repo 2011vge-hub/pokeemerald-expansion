@@ -33,6 +33,15 @@ class AssetBindingTests(unittest.TestCase):
     def test_missing_designated_field(self):
         self.assertEqual(unresolved(fixture(omit=("cryId",))), ["cryId"])
 
+    def test_unrelated_designated_assets(self):
+        for field in FIELDS:
+            with self.subTest(field=field):
+                source = fixture().replace(f".{field} = GrimyenaAsset", f".{field} = PoochyenaAsset")
+                self.assertEqual(unresolved(source), [field])
+
+    def test_unrelated_macro_assets(self):
+        self.assertEqual(unresolved(fixture("Poochyena", "Poochyena")), ["footprint", "overworld"])
+
     def test_missing_species(self):
         with self.assertRaises(ValueError):
             unresolved("[SPECIES_OTHER] = {}")
