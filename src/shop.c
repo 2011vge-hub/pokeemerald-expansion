@@ -349,6 +349,7 @@ static const enum Item sShopItemsListDummy[] = { ITEM_NONE };
 
 #if !IS_FRLG
 extern const u16 Relicrest_BazaarBattleGearStock[];
+extern const u16 Relicrest_BazaarRareBerriesStock[];
 extern const u16 Route119_RareEvolutionStock[];
 extern const u16 NeoRelicrest_StoneStock[];
 extern const u16 NeoRelicrest_FossilStock[];
@@ -377,7 +378,7 @@ static u16 BramStockFlag(enum Item item)
 #endif
 }
 
-enum { NEO_VENDOR_NONE, NEO_VENDOR_RARE, NEO_VENDOR_STONES, NEO_VENDOR_FOSSILS, NEO_VENDOR_ARMOR };
+enum { NEO_VENDOR_NONE, NEO_VENDOR_RARE, NEO_VENDOR_STONES, NEO_VENDOR_FOSSILS, NEO_VENDOR_ARMOR, NEO_VENDOR_BERRIES };
 
 #define NEO_RARE_STOCK_COUNT 49
 #if !IS_FRLG
@@ -441,6 +442,8 @@ static void NeoRareStockConsume(enum Item item, u16 count)
 static u32 ShopItemPrice(enum Item item)
 {
 #if !IS_FRLG
+    if (sMartInfo.neoVendor == NEO_VENDOR_BERRIES && item == ITEM_LEPPA_BERRY)
+        return 400;
     if (sMartInfo.neoVendor == NEO_VENDOR_FOSSILS)
         return (item == ITEM_SKULL_FOSSIL || item == ITEM_ARMOR_FOSSIL) ? 35000 : 50000;
     if (sMartInfo.neoVendor == NEO_VENDOR_ARMOR)
@@ -1522,6 +1525,8 @@ void CreatePokemartMenu(const u16 *itemsForSale)
         sMartInfo.neoVendor = NEO_VENDOR_STONES;
     else if (itemsForSale == NeoRelicrest_FossilStock)
         sMartInfo.neoVendor = NEO_VENDOR_FOSSILS;
+    else if (itemsForSale == Relicrest_BazaarRareBerriesStock)
+        sMartInfo.neoVendor = NEO_VENDOR_BERRIES;
     else if (itemsForSale == NeoLavaridge_ArmorStock)
         sMartInfo.neoVendor = NEO_VENDOR_ARMOR;
     sMartInfo.bramLimitedStock = (itemsForSale == Relicrest_BazaarBattleGearStock);
