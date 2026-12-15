@@ -6,6 +6,8 @@ import sys
 FIELDS = ("frontPic", "backPic", "palette", "shinyPalette", "iconSprite", "cryId", "natDexNum")
 
 def unresolved(source):
+    # Ignore C comments, retaining newlines so species boundaries stay intact.
+    source = re.sub(r"/\*[\s\S]*?\*/|//[^\n]*", lambda m: " " + "\n" * m.group(0).count("\n"), source)
     match = re.search(r"(?m)^\s*\[SPECIES_GRIMYENA\]\s*=", source)
     if not match:
         raise ValueError("Grimyena species definition missing")
