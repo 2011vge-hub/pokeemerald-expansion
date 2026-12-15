@@ -116,6 +116,23 @@ AI_SINGLE_BATTLE_TEST("Neo Fortree trainer identity survives native battle victo
         EXPECT(!falseCredit);
         EXPECT(secondaryRetained);
 
+        // A non-winning retry must not credit either cleared trainer, even
+        // when a stale secondary identity survives the previous battle.
+        TRAINER_BATTLE_PARAM.opponentB = secondary;
+        ClearTrainerFlag(id);
+        ClearTrainerFlag(secondary);
+        bool32 retryRecorded = TryRecordTrainerBattleVictory(B_OUTCOME_LOST);
+        bool8 retryPrimary = HasTrainerBeenFought(id);
+        bool8 retrySecondary = HasTrainerBeenFought(secondary);
+        if (old)
+            SetTrainerFlag(id);
+        if (oldSecondary)
+            SetTrainerFlag(secondary);
+        TRAINER_BATTLE_PARAM.opponentB = TRAINER_NONE;
+        EXPECT(!retryRecorded);
+        EXPECT(!retryPrimary);
+        EXPECT(!retrySecondary);
+
         // A missing primary identity must not award the secondary trainer.
         TRAINER_BATTLE_PARAM.opponentA = TRAINER_NONE;
         TRAINER_BATTLE_PARAM.opponentB = secondary;
