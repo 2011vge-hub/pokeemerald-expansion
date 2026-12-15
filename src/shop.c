@@ -442,8 +442,13 @@ static void NeoRareStockConsume(enum Item item, u16 count)
 static u32 ShopItemPrice(enum Item item)
 {
 #if !IS_FRLG
-    if (sMartInfo.neoVendor == NEO_VENDOR_BERRIES && item == ITEM_LEPPA_BERRY)
-        return 400;
+    if (sMartInfo.neoVendor == NEO_VENDOR_BERRIES)
+    {
+        if (item == ITEM_LEPPA_BERRY)
+            return GetItemPrice(ITEM_REVIVE) / 2;
+        if (item == ITEM_LUM_BERRY)
+            return 750;
+    }
     if (sMartInfo.neoVendor == NEO_VENDOR_FOSSILS)
         return (item == ITEM_SKULL_FOSSIL || item == ITEM_ARMOR_FOSSIL) ? 35000 : 50000;
     if (sMartInfo.neoVendor == NEO_VENDOR_ARMOR)
