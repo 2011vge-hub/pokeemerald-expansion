@@ -1,0 +1,42 @@
+"""Regression fixtures for the Grimyena asset-reference audit."""
+import unittest
+
+from check_grimyena_asset_bindings import FIELDS, unresolved
+
+
+def fixture(footprint="Grimyena", overworld="Grimyena", omit=()):
+    fields = "\n".join(
+        f"    .{field} = GrimyenaAsset," for field in FIELDS if field not in omit
+    )
+    macros = "\n".join(
+        f"    {macro}({value})"
+        for macro, value in (("FOOTPRINT", footprint), ("OVERWORLD", overworld))
+        if value is not None
+    )
+    return f"[SPECIES_GRIMYENA] = {{\n{fields}\n{macros}\n}},\n"
+
+
+class AssetBindingTests(unittest.TestCase):
+    def test_native_references(self):
+        self.assertEqual(unresolved(fixture()), [])
+
+    def test_inherited_macros(self):
+        self.assertEqual(unresolved(fixture("Mightyena", "Mightyena")), ["footprint", "overworld"])
+
+    def test_missing_macros(self):
+        self.assertEqual(unresolved(fixture(None, None)), ["footprint", "overworld"])
+
+    def test_next_species_does_not_supply_missing_assets(self):
+        source = fixture(None, None) + "[SPECIES_OTHER] = {\n FOOTPRINT(Other)\n OVERWORLD(Other)\n},"
+        self.assertEqual(unresolved(source), ["footprint", "overworld"])
+
+    def test_missing_designated_field(self):
+        self.assertEqual(unresolved(fixture(omit=("cryId",))), ["cryId"])
+
+    def test_missing_species(self):
+        with self.assertRaises(ValueError):
+            unresolved("[SPECIES_OTHER] = {}")
+
+
+if __name__ == "__main__":
+    unittest.main()
