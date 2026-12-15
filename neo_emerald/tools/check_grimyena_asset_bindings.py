@@ -20,7 +20,7 @@ def unresolved(source):
     # Macro-based assets are not covered by the designated initializer checks.
     for macro, label in (("FOOTPRINT", "footprint"), ("OVERWORLD", "overworld")):
         binding = re.search(r"\b" + macro + r"\s*\(([^)]*)\)", block)
-        if not binding or not re.search(r"\bGrimyena\b", binding.group(1), re.IGNORECASE):
+        if not binding:\n            issues.append(label)\n            continue\n        args = [part.strip() for part in binding.group(1).split(",")]\n        # OVERWORLD accepts either the shorthand fixture or the native seven-argument form.\n        assets = args if macro == "FOOTPRINT" or len(args) == 1 else [args[i] for i in (0, 5, 6) if i < len(args)]\n        if (macro == "OVERWORLD" and len(args) not in (1, 7)) or not assets or not all(\n            re.fullmatch(r"(?:[A-Za-z][A-Za-z0-9]*_)*Grimyena(?:_[A-Za-z0-9]+)*", asset, re.IGNORECASE)\n            for asset in assets\n        ):
             issues.append(label)
     return issues
 
