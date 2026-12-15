@@ -146,6 +146,21 @@ AI_SINGLE_BATTLE_TEST("Neo Fortree trainer identity survives native battle victo
         TRAINER_BATTLE_PARAM.opponentB = TRAINER_NONE;
         EXPECT(!missingPrimaryRecorded);
         EXPECT(!missingPrimaryCredit);
+
+        // A missing primary identity must also preserve an earned secondary
+        // victory; rejecting the callback must not clear existing credit.
+        TRAINER_BATTLE_PARAM.opponentA = TRAINER_NONE;
+        TRAINER_BATTLE_PARAM.opponentB = secondary;
+        SetTrainerFlag(secondary);
+        bool32 missingPrimaryReplay = TryRecordTrainerBattleVictory(B_OUTCOME_WON);
+        bool8 earnedSecondaryRetained = HasTrainerBeenFought(secondary);
+        ClearTrainerFlag(secondary);
+        if (oldSecondary)
+            SetTrainerFlag(secondary);
+        TRAINER_BATTLE_PARAM.opponentA = id;
+        TRAINER_BATTLE_PARAM.opponentB = TRAINER_NONE;
+        EXPECT(!missingPrimaryReplay);
+        EXPECT(earnedSecondaryRetained);
     }
 }
 
