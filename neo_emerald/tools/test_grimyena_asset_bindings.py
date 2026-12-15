@@ -54,6 +54,19 @@ class AssetBindingTests(unittest.TestCase):
         source = source.replace("OVERWORLD(Grimyena)", "// OVERWORLD(Grimyena)")
         self.assertEqual(unresolved(source), ["footprint", "overworld"])
 
+    def test_native_overworld_mixed_assets(self):
+        for index in (0, 5, 6):
+            with self.subTest(index=index):
+                args = ["Grimyena", "SIZE", "WIDTH", "HEIGHT", "FLAGS", "Grimyena", "Grimyena"]
+                args[index] = "Mightyena"
+                self.assertEqual(unresolved(fixture(overworld=", ".join(args))), ["overworld"])
+
+    def test_native_overworld_all_owned(self):
+        self.assertEqual(unresolved(fixture(overworld="Grimyena, SIZE, WIDTH, HEIGHT, FLAGS, Grimyena, Grimyena")), [])
+
+    def test_invalid_overworld_arity(self):
+        self.assertEqual(unresolved(fixture(overworld="Grimyena, Grimyena")), ["overworld"])
+
     def test_missing_species(self):
         with self.assertRaises(ValueError):
             unresolved("[SPECIES_OTHER] = {}")
