@@ -119,7 +119,7 @@ Created December 3, 2026. Companion to [Build 27 master tracker](neo_emerald_bui
 | --- | --- | --- | --- | --- |
 | Q071 | YELLOW | P1 | Visible Norman tribute | Replace invisible Petalburg marker with native visible map art/background interaction; preserve FLAG_NEO_NORMAN_MEMORIAL and save access. |
 | Q072 | YELLOW | P1 | Norman directions and lore | Verify Wally and Ranger Nav distinguish Petalburg tribute from Littleroot memorial; actual Littleroot monument needs asset/story placement. |
-| Q073 | WHITE | P1 | Adult Wally redesign | Create approval-ready sprite concepts and native battle/overworld art; preserve character and team, do not ship unapproved redesign. |
+| Q073 | WHITE | P1 | Adult Wally redesign | Owner confirmed adult Wally redesign previously finalized (2026-12-28); recover the exact approved art and verify native battle/overworld integration. Do not request another redesign; preserve character and team. |
 | Q074 | RED | P1 | Slateport shoreline concrete | Correct coastline land/water transitions and textures without breaking new causeway or collisions. |
 | Q075 | WHITE | P2 | Lavaridge identity | Verify traditional dojo, cherry blossom and petals; correct visual/animation collisions and signage. |
 | Q076 | WHITE | P2 | Rustboro University fidelity | Compare exterior to approved reference and dedicated interior; verify floor transitions and NPC positions. |
