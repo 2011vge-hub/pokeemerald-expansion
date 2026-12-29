@@ -11,7 +11,7 @@ GREEN = executable acceptance; YELLOW = partial source/evidence; RED = confirmed
 | W001 | YELLOW | Grimyena full species assets and evolution | ca954da6 native candidate passed mandatory asset validation, compilation, full engine tests and harness 47756627589; visual acceptance, follower, cry, Dex, evolution and production merge pending; owner confirmed shiny colors use Mightyena's shiny palette (2026-12-28), native palette implementation/verification pending |
 | W002 | YELLOW | Mega Grimyena full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W003 | RED | Grimyenite acquisition and missed reward recovery | Approved Littleroot vault; native item constants and definitions absent at 9aba5e7; register stone, Mega form and one-time recovery, verify old saves |
-| W004 | YELLOW | Mega Breloom full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W004 | YELLOW | Mega Breloom full form and battle | Reused existing IDs 1576/875; owner-approved stats/Technician, new spiked glove/tail art; isolated native ROM 919b6eb8 confirmed actual Mega Evolution, front/back and reversion. Await art approval, merchant purchase and cumulative release regression. |
 | W005 | YELLOW | Mega Walrein full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W006 | WHITE | Other approved custom Megas | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W007 | WHITE | Hoennian Corsola design and native assets | Owner confirmed original Corsola visual and Rock/Poison typing on Dec. 28. Audit and verify native implementation. |
