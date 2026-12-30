@@ -12,7 +12,7 @@ GREEN = executable acceptance; YELLOW = partial source/evidence; RED = confirmed
 | W002 | YELLOW | Mega Grimyena full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W003 | RED | Grimyenite acquisition and missed reward recovery | Approved Littleroot vault; native item constants and definitions absent at 9aba5e7; register stone, Mega form and one-time recovery, verify old saves |
 | W004 | YELLOW | Mega Breloom full form and battle | Reused existing IDs 1576/875; owner-approved stats/Technician, new spiked glove/tail art; isolated native ROM 919b6eb8 confirmed actual Mega Evolution, front/back and reversion. Await art approval, merchant purchase and cumulative release regression. |
-| W005 | YELLOW | Mega Walrein full form and battle | Audit source, implement approved scope, compile and verify runtime acceptance |
+| W005 | YELLOW | Mega Walrein full form and battle | Owner approved V4 art Dec. 29 and Water/Ice, Snow Warning, 110/115/125/115/110/55 stats Dec. 30. Recover existing native IDs, integrate exact artwork/palette, compile and verify actual transformation, reversion and acquisition; cumulative release acceptance pending. |
 | W006 | WHITE | Other approved custom Megas | Audit source, implement approved scope, compile and verify runtime acceptance |
 | W007 | WHITE | Hoennian Corsola design and native assets | Owner confirmed original Corsola visual and Rock/Poison typing on Dec. 28. Audit and verify native implementation. |
 | W008 | WHITE | Hoennian Cursola design and native assets | Owner confirmed Ghost/Rock. Recover accepted assets and verify native implementation; no new type approval needed. |
